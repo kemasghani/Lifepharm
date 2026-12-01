@@ -734,7 +734,9 @@ html.lp-menu-open .product-quick-add:not(#lp-none) { visibility: hidden !importa
 .lp-stat__value { font-variant-numeric: lining-nums; }
 @media (max-width: 1199px) {
   #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { translate: 0 0; transition: translate 380ms cubic-bezier(.16, 1, .3, 1) !important; }
-  html.lp-sticky-on #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { translate: 0 calc(-1 * var(--lp-sticky-h, 88px)) !important; }
+  /* Lifted just clear of the sticky add-to-cart: the bubble's visible edge sits about 8px above the bar (the launcher frame has
+     7px of padding round the 50px bubble). It was 37px, high enough to cover the rating row on a short phone screen. */
+  html.lp-sticky-on #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { translate: 0 calc(29px - var(--lp-sticky-h, 88px)) !important; }
 }
 @media (prefers-reduced-motion: reduce) { #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { transition: none !important; } }
 

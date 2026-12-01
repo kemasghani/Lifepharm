@@ -28,6 +28,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 - Done (D-116): `snippets/lp-rating-row.liquid` wraps faces, stars and count in one link; styles in `assets/lp-premium.css`, smooth scroll with a landing check in `assets/lp-premium.js`. From Letisha's message of 2026-12-01: a customer could not find the reviews and did not know the rating was clickable.
 - Evidence: master 7d14b63, 31b4601; us 80fdd5c, eu 87ce9d9, uk c431312, staging a0dea7c plus API upload to 193151959352; news has no such files. `./init.sh --full` READY. UK draft: click lands with the heading at 122px (header 106 + 16), no hash, focus on the section; `pdp_rating_row_check.py` PASS at 1440 and 390 on UK and Europe, US 390 PASS, US 1440 only an app error (`reading 'sequence'`, not theme code).
+- Same day (D-117): ratings shown as one decimal rounded down everywhere (badge said 4.9, widget 4.8, true average 4.85). master cd545a2; us 5e4e784, eu e524735, uk a7812f3, staging b88f2b9 plus API upload. UK draft: row 4.8 before and after the widget loads, widget 4.8, homepage LAMININE card 4.8.
 - Next: Letisha to confirm the look.
 
 ## 2026-11-28 · chk-001 · Checkout trust block built (not deployed)

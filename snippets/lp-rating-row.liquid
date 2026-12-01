@@ -9,7 +9,7 @@
   2. anything else: the number of reviews across the store's products, rounded down.
   Nothing is shown when neither is available.
   With reviews, the faces, stars and count are one link to the reviews section (Letisha 2026-12-01: shoppers did
-  not see that the rating could be clicked). It shows the average, the count underlined and a down chevron;
+  not see that the rating could be clicked). It shows the average (one decimal rounded down, as the review widget shows it, D-117), the count underlined and a down chevron;
   lp-premium.js scrolls it to the Stamped widget, the address stays clean (no #anchor, see 1.).
 
   @param {product} product - The product being viewed
@@ -26,6 +26,7 @@
 
   assign rv_count = product.metafields.stamped.reviews_count.value | default: product.metafields.stamped.reviews_count | plus: 0
   assign proof_kind = ''
+  assign rv_avg = product.metafields.stamped.reviews_average.value | default: product.metafields.stamped.reviews_average | times: 1.0 | times: 10 | floor | divided_by: 10.0
 
   if rv_count == 0
     assign nbsp = '%C2%A0' | url_decode
@@ -90,7 +91,7 @@
   endif
 -%}
 <div class="lp-rating-row{% if proof_kind != blank %} lp-rating-row--proof{% endif %}"{% if product.featured_media %} data-lp-product-image="{{ product.featured_media | image_url: width: 200 }}"{% endif %}>
-  {%- if rv_count > 0 -%}<a class="lp-rating-row__link" href="#stamped-main-widget" data-lp-reviews-link>{%- endif -%}
+  {%- if rv_count > 0 -%}<a class="lp-rating-row__link" href="#stamped-main-widget" data-lp-reviews-link data-lp-avg="{{ rv_avg }}">{%- endif -%}
   {%- if lp_face_list.size > 0 -%}
     <span class="lp-rating-row__faces" aria-hidden="true">
       {%- for f in lp_face_list -%}

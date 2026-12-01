@@ -1203,6 +1203,18 @@
 (() => {
   const link = document.querySelector('[data-lp-reviews-link]');
   if (!link) return;
+  // Stamped rounds the same average two ways (badge 4.85 -> 4.9, widget 4.8). One number everywhere: one decimal rounded
+  // down, the widget's own figure once it is there, before that the average from the product metafield (D-117).
+  const widget = document.getElementById('stamped-main-widget');
+  const average = () => {
+    const caption = link.querySelector('.stamped-badge-caption');
+    if (!caption) return;
+    const live = widget && widget.querySelector('[class*="stamped-summary-text"][data-rating]');
+    const value = live ? Number(live.dataset.rating).toFixed(1) : link.dataset.lpAvg || (Math.floor(Number(caption.dataset.rating) * 10) / 10).toFixed(1);
+    if (caption.dataset.lpAvg !== value) caption.dataset.lpAvg = value;
+  };
+  [link, widget].filter(Boolean).forEach((el) => new MutationObserver(average).observe(el, { childList: true, subtree: true }));
+  average();
   link.addEventListener('click', (event) => {
     const section = document.getElementById('stamped-main-widget')?.closest('.shopify-section');
     if (!section) return;
@@ -1234,7 +1246,7 @@
     const count = Number(caption.dataset.reviews) || 0;
     row.hidden = count === 0;
     if (count > 0) {
-      row.querySelector('[data-lp-rating-value]').textContent = Number(caption.dataset.rating).toFixed(1);
+      row.querySelector('[data-lp-rating-value]').textContent = row.dataset.lpAvg || (Math.floor(Number(caption.dataset.rating) * 10) / 10).toFixed(1);
       row.querySelector('[data-lp-rating-count]').textContent = count === 1 ? row.dataset.one : row.dataset.many.replace('[n]', count.toLocaleString(document.documentElement.lang || 'en'));
     }
     const shown = Math.floor(count / 10) * 10;

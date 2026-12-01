@@ -1198,6 +1198,22 @@
   });
 })();
 
+/* Rating row under the product title: one link to the reviews (Letisha 2026-12-01). Runs before Stamped's own badge click,
+   scrolls to the reviews section without writing #anchor into the address, and moves focus there for keyboard users. */
+(() => {
+  const link = document.querySelector('[data-lp-reviews-link]');
+  if (!link) return;
+  link.addEventListener('click', (event) => {
+    const section = document.getElementById('stamped-main-widget')?.closest('.shopify-section');
+    if (!section) return;
+    event.preventDefault();
+    event.stopPropagation();
+    section.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  }, true);
+})();
+
 /* Home product cards and the [reviews] numbers follow the live Stamped badge, as Shop All and the product page do (D-092).
    Each card holds a hidden badge; Stamped fills it after the first view. */
 (() => {

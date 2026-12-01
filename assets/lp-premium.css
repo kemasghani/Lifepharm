@@ -262,8 +262,8 @@ html.lp-scrolled .header__wrapper { box-shadow: 0 10px 30px -18px rgb(var(--lp-i
    amber chevron. 44px tall hit area without moving the layout; hover turns the underline amber and nudges the chevron. */
 .lp-rating-row__link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 44px; margin-block: -6px; color: rgb(var(--lp-ink)); text-decoration: none; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; }
 .lp-rating-row__link .stamped-badge-caption { font-size: .9375rem; font-weight: 500; text-transform: capitalize; text-decoration: underline; text-decoration-color: rgb(var(--lp-ink) / .35); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
-.lp-rating-row__link .stamped-badge-caption::before { content: attr(data-rating); display: inline-block; margin-inline-end: .5rem; padding-inline-end: .5rem; border-inline-end: 1px solid rgb(var(--lp-ink) / .2); font-weight: 600; text-decoration: none; }
-.lp-rating-row__link .stamped-badge-caption[data-rating="0.0"]::before { content: none; }
+.lp-rating-row__link .stamped-badge-caption::before { content: attr(data-lp-avg); display: inline-block; margin-inline-end: .5rem; padding-inline-end: .5rem; border-inline-end: 1px solid rgb(var(--lp-ink) / .2); font-weight: 600; text-decoration: none; }
+.lp-rating-row__link .stamped-badge-caption:is([data-rating="0.0"], :not([data-lp-avg]))::before { content: none; }
 .lp-rating-row__cue { flex: none; margin-inline-start: -.3rem; color: rgb(var(--lp-amber)); transition: transform .2s cubic-bezier(.16,1,.3,1); }
 .lp-rating-row__link:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
 @media (hover: hover) {

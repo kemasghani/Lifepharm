@@ -19,7 +19,7 @@ Supported variables
 {%- assign rating_max = 5 -%}
 
 {%- if product.metafields.reviews.rating.value != blank -%}
-  {%- assign rating_value = product.metafields.reviews.rating.value.rating | round: 1 -%}
+  {%- assign rating_value = product.metafields.reviews.rating.value.rating | times: 10 | floor | divided_by: 10.0 -%}{%- comment -%} One decimal rounded down, as Stamped's review widget shows it (D-117) {%- endcomment -%}
   {%- assign rating_count = product.metafields.reviews.rating_count.value -%}
   {%- assign rating_max = product.metafields.reviews.rating.value.scale_max -%}
 {%- elsif show_empty -%}

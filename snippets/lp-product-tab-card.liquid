@@ -25,8 +25,8 @@
   </a>
   <div class="lp-pt__body">
     {%- assign r_count = product.metafields.reviews.rating_count.value | plus: 0 -%}
-    {%- assign r_value = product.metafields.reviews.rating.value.rating | round: 1 -%}
-    <p class="lp-pt__rating" data-lp-rating data-one="{{ 'product.rating_count' | t: count: 1 | escape }}" data-many="{{ 'product.rating_count' | t: count: 999 | replace: '999', '[n]' | escape }}"{% if r_count == 0 %} hidden{% endif %}>
+    {%- assign r_value = product.metafields.reviews.rating.value.rating | times: 10 | floor | divided_by: 10.0 -%}
+    <p class="lp-pt__rating" data-lp-rating{% if r_count > 0 %} data-lp-avg="{{ r_value }}"{% endif %} data-one="{{ 'product.rating_count' | t: count: 1 | escape }}" data-many="{{ 'product.rating_count' | t: count: 999 | replace: '999', '[n]' | escape }}"{% if r_count == 0 %} hidden{% endif %}>
       <span class="lp-pt__star" aria-hidden="true">★</span>
       <span><span data-lp-rating-value>{{ r_value }}</span> / 5.0</span>
       <span class="lp-pt__count">· <span data-lp-rating-count>{{ 'product.rating_count' | t: count: r_count }}</span></span>

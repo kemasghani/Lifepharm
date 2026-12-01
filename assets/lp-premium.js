@@ -1208,7 +1208,15 @@
     if (!section) return;
     event.preventDefault();
     event.stopPropagation();
-    section.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // Land with the section heading just under the sticky header (scroll-margin-top holds its height). Images above
+    // can still load during a smooth scroll and push the reviews down, so the end position is checked once more.
+    const mark = section.querySelector('h2, .h2, h3') || section;
+    const goal = () => mark.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(section).scrollMarginTop || 0);
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: goal(), behavior: smooth ? 'smooth' : 'auto' });
+    const settle = () => { if (Math.abs(goal() - window.scrollY) > 8) window.scrollTo({ top: goal(), behavior: 'auto' }); };
+    if (smooth && 'onscrollend' in window) window.addEventListener('scrollend', settle, { once: true });
+    else setTimeout(settle, smooth ? 900 : 100);
     if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
     section.focus({ preventScroll: true });
   }, true);

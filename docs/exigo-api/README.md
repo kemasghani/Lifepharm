@@ -35,7 +35,7 @@ Authorization: Basic base64Encoded(yourlogin@yourcompany:yourpassword)
 - Not every operation has a REST route; SOAP-only operations are marked in the index.
 - .NET helper: NuGet package `Exigo.Api.Client` (`new ExigoApiClient("company","login","password")`, async methods such as `CreateOrderAsync`).
 
-**2. SOAP 1.1 / 1.2** — `POST https://api.exigo.com/3.0/ExigoApi.asmx`, namespace `http://api.exigo.com/`, `SOAPAction: "https://api.exigo.com/{Operation}"`. WSDL: `https://api.exigo.com/3.0/ExigoApi.asmx?WSDL`.
+**2. SOAP 1.1 / 1.2** — `POST https://api.exigo.com/3.0/ExigoApi.asmx`, namespace `http://api.exigo.com/`, `SOAPAction: "http://api.exigo.com/{Operation}"` (http, not https: the https form is rejected, verified 2026-11-17). WSDL: `https://api.exigo.com/3.0/ExigoApi.asmx?WSDL`.
 
 Every SOAP call carries an `ApiAuthentication` header:
 

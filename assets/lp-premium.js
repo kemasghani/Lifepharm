@@ -1198,6 +1198,30 @@
   });
 })();
 
+/* Rating row under the product title: one link to the reviews (Letisha 2026-12-01). Runs before Stamped's own badge click,
+   scrolls to the reviews section without writing #anchor into the address, and moves focus there for keyboard users. */
+(() => {
+  const link = document.querySelector('[data-lp-reviews-link]');
+  if (!link) return;
+  link.addEventListener('click', (event) => {
+    const section = document.getElementById('stamped-main-widget')?.closest('.shopify-section');
+    if (!section) return;
+    event.preventDefault();
+    event.stopPropagation();
+    // Land with the section heading just under the sticky header (scroll-margin-top holds its height). Images above
+    // can still load during a smooth scroll and push the reviews down, so the end position is checked once more.
+    const mark = section.querySelector('h2, .h2, h3') || section;
+    const goal = () => mark.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(section).scrollMarginTop || 0);
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: goal(), behavior: smooth ? 'smooth' : 'auto' });
+    const settle = () => { if (Math.abs(goal() - window.scrollY) > 8) window.scrollTo({ top: goal(), behavior: 'auto' }); };
+    if (smooth && 'onscrollend' in window) window.addEventListener('scrollend', settle, { once: true });
+    else setTimeout(settle, smooth ? 900 : 100);
+    if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  }, true);
+})();
+
 /* Home product cards and the [reviews] numbers follow the live Stamped badge, as Shop All and the product page do (D-092).
    Each card holds a hidden badge; Stamped fills it after the first view. */
 (() => {

@@ -853,6 +853,26 @@
         "Staging: all items verified 2026-11-26 (docs/progress.md); theme changes on all branches"
       ],
       "notes": "Open: live store data (TD-043), IBO packs decision, Gut Defense System on the UK, orange text contrast (TD-042)."
+    },
+    {
+      "id": "pdp-reviews-link",
+      "area": "pdp",
+      "title": "Rating row under the product title is a clear link to the reviews (Letisha 2026-12-01)",
+      "status": "done",
+      "stores": [
+        "us",
+        "eu",
+        "uk",
+        "staging"
+      ],
+      "verification": [
+        "Click scrolls to the Customer Reviews heading under the sticky header, no hash in the address",
+        "390 and 1440: one row, 44px tap area, no horizontal scroll"
+      ],
+      "evidence": [
+        "D-116; master 31b4601; pdp_rating_row_check.py PASS UK and Europe 1440/390, US 390 (2026-12-02)"
+      ],
+      "notes": "Reviews section position unchanged (already above the FAQ)."
     }
   ]
 }

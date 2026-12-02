@@ -552,6 +552,26 @@
       "change": "Change",
       "done_text": "They'll be recognised for this order.",
       "continue": "Continue to Checkout"
+    },
+    "region": {
+      "eyebrow": "Your Region",
+      "title": "Shopping From [country]?",
+      "away": "This store does not deliver to [country].",
+      "text_uk": "Our UK store prices everything in pounds, with free UK delivery over [amount].",
+      "text_eu": "Our Europe store prices everything in euros, with free delivery over [amount].",
+      "text_us": "Our US store prices everything in dollars, with free shipping over [amount].",
+      "text_any": "Our [store] delivers to [country].",
+      "go": "Go to the [store]",
+      "stay": "Stay Here",
+      "store_uk": "UK Store",
+      "store_eu": "Europe Store",
+      "store_us": "US Store",
+      "the_countries": "GB US NL PH",
+      "nav": "LifePharm stores by region",
+      "region": "Region",
+      "name_uk": "United Kingdom",
+      "name_eu": "Europe",
+      "name_us": "United States"
     }
   }
 }

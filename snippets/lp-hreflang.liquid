@@ -1,0 +1,37 @@
+{%- doc -%}
+  Cross-store hreflang links (D-118). The US, UK and Europe stores are separate shops serving the same English pages, so
+  each page names its twins on the other stores: en-GB for the UK store, en-<country> for every country the Europe store
+  sells to, en and en-<country> for the US store. No x-default (see tools/seo/store_map.py).
+  Printed only on the home page, products, collections and pages, only when the page is its own canonical, and only
+  when the page has a twin on another store. The caller leaves it out for locked pages and canonical aliases.
+
+  @example
+  {% render 'lp-hreflang' %}
+{%- enddoc -%}
+{%- liquid
+  assign lp_ok = false
+  case request.page_type
+    when 'index', 'product', 'collection', 'page'
+      assign lp_ok = true
+  endcase
+  if canonical_url contains '?'
+    assign lp_ok = false
+  endif
+  if request.page_type == 'product' and product.price_max == 0
+    assign lp_ok = false
+  endif
+-%}
+{%- if lp_ok -%}
+  {%- capture lp_twins -%}{%- render 'lp-store-map', part: 'twins' -%}{%- endcapture -%}
+  {%- assign lp_twins = lp_twins | strip | split: ' ' -%}
+  {%- if lp_twins.size > 1 -%}
+    {%- for lp_twin in lp_twins -%}
+      {%- assign lp_pair = lp_twin | split: '>' -%}
+      {%- capture lp_langs -%}{%- render 'lp-store-map', part: 'langs', store: lp_pair[0] -%}{%- endcapture -%}
+      {%- assign lp_langs = lp_langs | strip | split: ' ' -%}
+      {%- for lp_lang in lp_langs %}
+    <link rel="alternate" hreflang="{{ lp_lang }}" href="{{ lp_pair[1] }}">
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}

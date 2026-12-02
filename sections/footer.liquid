@@ -168,6 +168,9 @@
         ----------------------------------------------------------------------------------------------------------------
         {%- endcomment -%}
 
+        {%- comment -%}LP: region row, the same page on the UK, Europe and US stores (D-118){%- endcomment -%}
+        {%- render 'lp-region-switcher' -%}
+
         <div class="footer__aside-bottom">
           {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
             <ul class="footer__payment-icons h-stack wrap gap-2">

@@ -1330,3 +1330,119 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   }));
   rows.forEach((row) => observer.observe(row));
 })();
+
+/* Store suggestion (D-118). Asks Shopify which country the visitor is in (browsing_context_suggestions.json, the store's
+   own GeoIP, once per session) and, when another LifePharm store sells to that country, offers it once in a card at the
+   bottom. Never redirects: GeoIP is not perfect and some IBOs order for someone abroad. The answer, go or stay, is kept 30
+   days. It waits for the cookie banner and any open dialog, and for a quiet moment after the page has loaded. The link is
+   the same page on that store (the hreflang twin in <head>) or its home page, and keeps ?ref= and utm_* so the referral and
+   the campaign survive the switch. On a draft or preview theme, ?lp_region_test=DE fakes the country. */
+(() => {
+  const card = document.querySelector('[data-lp-region]');
+  if (!card || /bot|crawl|spider|slurp|lighthouse|headless|pagespeed/i.test(navigator.userAgent)) return;
+  const CHOICE = 'lp-region-choice', SEEN = 'lp-region-country';
+  const params = new URLSearchParams(location.search);
+  const draft = window.Shopify?.theme?.role && window.Shopify.theme.role !== 'main';
+  const test = draft ? (params.get('lp_region_test') || '').toUpperCase() : '';
+  const choice = () => { try { const v = JSON.parse(localStorage.getItem(CHOICE) || 'null'); return v && v.until > Date.now() ? v.choice : null; } catch (e) { return null; } };
+  const remember = (value) => { try { localStorage.setItem(CHOICE, JSON.stringify({ choice: value, until: Date.now() + 30 * 864e5 })); } catch (e) {} };
+  if (!test && choice()) return;
+  let map, copy;
+  try { map = JSON.parse(card.querySelector('[data-lp-region-map]').textContent); copy = JSON.parse(card.dataset.copy); } catch (e) { return; }
+  const here = card.dataset.here;
+  const track = (action, detail) => {
+    const data = { action, ...detail, store: here };
+    try { window.Shopify?.analytics?.publish?.('lp_region_prompt', data); } catch (e) {}
+    try { (window.dataLayer = window.dataLayer || []).push({ event: 'lp_region_prompt', ...data }); } catch (e) {}
+  };
+
+  const detect = async () => {
+    if (test) return test;
+    try { const seen = sessionStorage.getItem(SEEN); if (seen !== null) return seen; } catch (e) {}
+    let code = '';
+    try {
+      const root = window.Shopify?.routes?.root || '/';
+      const res = await fetch(`${root}browsing_context_suggestions.json?country[enabled]=true`, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+      if (res.ok) code = String((await res.json())?.detected_values?.country?.handle || '').toUpperCase();
+    } catch (e) { return ''; }
+    try { sessionStorage.setItem(SEEN, code); } catch (e) {}
+    return code;
+  };
+
+  // Something else already holds the visitor's attention (an open dialog, drawer or sign-up popup) or the bottom of the screen (cookie banner)
+  const shown = (el) => {
+    const box = el.getBoundingClientRect(), style = getComputedStyle(el);
+    return box.height > 0 && box.width > 0 && style.visibility !== 'hidden' && style.display !== 'none' && +style.opacity !== 0;
+  };
+  const busy = () => !!document.querySelector('dialog[open]')
+    || [...document.querySelectorAll('[aria-modal="true"], [role="dialog"]')].some((el) => shown(el) && el.getBoundingClientRect().top < innerHeight)
+    || [...document.querySelectorAll('#shopify-pc__banner, [id^="pandectes"], [class*="pandectes-banner"], .cc-window')].some((el) => shown(el) && el.getBoundingClientRect().bottom > innerHeight * .5);
+  const whenFree = (fn, tries = 0) => (busy() && tries < 90 ? setTimeout(() => whenFree(fn, tries + 1), 1000) : fn());
+  const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1200));
+
+  const name = (code) => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'region' }).of(code) || code; } catch (e) { return code; } };
+  const withThe = (code) => ((copy.the || '').split(' ').includes(code) ? `the ${name(code)}` : name(code));
+  const target = (store) => {
+    const host = map.stores[store].host;
+    const twin = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].find((link) => { try { return new URL(link.href).hostname === host; } catch (e) { return false; } });
+    const url = new URL(twin ? twin.href : `https://${host}/`);
+    params.forEach((value, key) => { if (/^(ref|utm_[a-z]+)$/i.test(key)) url.searchParams.set(key, value); });
+    if (!url.searchParams.has('ref')) {
+      const cookie = document.cookie.match(/(?:^|;\s*)refId=([^;]+)/);
+      if (cookie) url.searchParams.set('ref', decodeURIComponent(cookie[1]));
+    }
+    return url.toString();
+  };
+
+  const show = (code, store) => {
+    const info = map.stores[store];
+    const storeName = copy[`store_${store}`] || store;
+    const country = withThe(code);
+    const home = info.home === code || (store === 'eu' && info.free);
+    const offer = home && info.free ? copy[`text_${store}`].replace('[amount]', info.free) : copy.text_any.replace('[store]', storeName).replace('[country]', country);
+    card.querySelector('[data-lp-region-title]').textContent = copy.title.replace('[country]', country);
+    card.querySelector('[data-lp-region-text]').textContent = `${copy.away.replace('[country]', country)} ${offer}`;
+    card.querySelector('[data-lp-region-go-label]').textContent = copy.go.replace('[store]', storeName);
+    const flag = card.querySelector('[data-lp-region-flag]');
+    flag.src = `https://cdn.shopify.com/static/images/flags/${code.toLowerCase()}.svg`;
+    flag.addEventListener('error', () => { flag.closest('.lp-region__flag').hidden = true; }, { once: true });
+    const go = card.querySelector('[data-lp-region-go]');
+    go.href = target(store);
+    go.hreflang = store === 'uk' ? 'en-GB' : 'en';
+
+    const close = (value) => {
+      remember(value);
+      card.classList.remove('is-in');
+      document.documentElement.classList.remove('lp-region-on');
+      const done = () => { card.hidden = true; };
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? done() : card.addEventListener('transitionend', done, { once: true });
+      setTimeout(done, 700);
+    };
+    go.addEventListener('click', () => { track('accept', { country: code, target: store }); remember('go'); });
+    card.querySelector('[data-lp-region-stay]').addEventListener('click', () => { track('dismiss', { country: code, target: store }); close('stay'); });
+    card.addEventListener('keydown', (event) => { if (event.key === 'Escape') { track('dismiss', { country: code, target: store }); close('stay'); } });
+
+    card.hidden = false;
+    document.documentElement.classList.add('lp-region-on');
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in')));
+    const status = document.querySelector('[data-lp-region-status]');
+    if (status) status.textContent = `${card.querySelector('[data-lp-region-title]').textContent} ${card.querySelector('[data-lp-region-text]').textContent}`;
+    track('shown', { country: code, target: store });
+  };
+
+  const start = async () => {
+    const code = await detect();
+    const store = code && map.countries[code];
+    if (!store || store === here || !map.stores[store]) return;
+    // On a phone the card covers the lower half of the hero, so it waits until the visitor starts to scroll (or 6 s)
+    const phone = !test && matchMedia('(max-width: 699px)').matches && scrollY < 40;
+    const go = () => whenFree(() => idle(() => show(code, store)));
+    if (!phone) return go();
+    let fired = false;
+    const once = () => { if (fired) return; fired = true; removeEventListener('scroll', once); go(); };
+    addEventListener('scroll', once, { passive: true });
+    setTimeout(once, 6000);
+  };
+  const begin = () => setTimeout(start, test ? 300 : 1800);
+  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+})();

@@ -1068,3 +1068,60 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 /* Field labels: the theme's half-transparent label is 3.4:1; this is above 4.5:1 on white and on sand. */
 .floating-label { opacity: .8; }
 
+
+/* ---------- Store suggestion (D-118): "Shopping from ...?" card, fixed at the bottom so it never shifts the page ---------- */
+.lp-region:not(#lp-none) {
+  position: fixed; z-index: 40; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
+  padding: 16px 16px 14px; border-radius: var(--lp-radius); background: rgb(var(--lp-ivory));
+  border: 1px solid var(--lp-hairline); box-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, var(--lp-shadow-2), 0 0 0 6px rgb(var(--lp-ivory) / .55);
+  color: rgb(var(--lp-ink)); font-family: var(--lp-sans);
+  opacity: 0; translate: 0 16px; transition: opacity 600ms cubic-bezier(.16, 1, .3, 1), translate 600ms cubic-bezier(.16, 1, .3, 1), bottom var(--lp-dur-2) var(--lp-ease);
+}
+.lp-region.is-in:not(#lp-none) { opacity: 1; translate: 0 0; }
+.lp-region[hidden]:not(#lp-none) { display: none; }
+html.lp-sticky-on .lp-region:not(#lp-none) { bottom: calc(var(--lp-sticky-h, 88px) + 4px + env(safe-area-inset-bottom, 0px)); }
+html.lp-menu-open .lp-region:not(#lp-none) { visibility: hidden; }
+.lp-region__flag { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; background: rgb(var(--lp-sand));
+  box-shadow: 0 0 0 1px rgb(var(--lp-ink) / .1), 0 0 0 4px rgb(var(--lp-sand)), 0 6px 14px -6px rgb(var(--lp-ink) / .35); margin: 2px 0 0 2px; }
+.lp-region__flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-region__eyebrow:not(#lp-none) { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 11px; line-height: 1; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-muted)); }
+.lp-region__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--lp-amber)); }
+.lp-region__title:not(#lp-none) { margin: 0; font-family: var(--lp-serif); font-weight: 400; font-size: 20px; line-height: 1.15; letter-spacing: -.01em; color: rgb(var(--lp-ink)); text-wrap: balance; }
+.lp-region__text:not(#lp-none) { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: rgb(var(--lp-muted)); text-wrap: pretty; }
+.lp-region__body { display: contents; }
+.lp-region__text-wrap { min-width: 0; }
+.lp-region__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 2px; }
+.lp-region__go:not(#lp-none) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px;
+  border-radius: 999px; background: rgb(var(--lp-amber)); color: #1F1E20; font-weight: 600; font-size: 14px; letter-spacing: .01em; text-decoration: none;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 8px 18px -10px rgb(var(--lp-amber-deep) / .7); transition: box-shadow var(--lp-dur-1) var(--lp-ease), background-color var(--lp-dur-1) var(--lp-ease); }
+.lp-region__go svg { transition: translate var(--lp-dur-2) var(--lp-ease); }
+.lp-region__go:hover:not(#lp-none) { background: rgb(255 156 26); box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 12px 22px -10px rgb(var(--lp-amber-deep) / .8); }
+.lp-region__go:hover svg { translate: 3px 0; }
+.lp-region__stay:not(#lp-none) { min-height: 44px; padding: 0 6px; background: none; border: 0; cursor: pointer; font: 600 14px/1 var(--lp-sans); color: rgb(var(--lp-ink));
+  text-decoration: underline; text-decoration-color: rgb(var(--lp-ink) / .3); text-underline-offset: 4px; transition: text-decoration-color var(--lp-dur-1) var(--lp-ease); }
+.lp-region__stay:hover:not(#lp-none) { text-decoration-color: rgb(var(--lp-ink)); }
+.lp-region :is(a, button):focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 3px; }
+@media (min-width: 700px) {
+  .lp-region:not(#lp-none) { inset-inline: 24px auto; bottom: 24px; width: 408px; padding: 22px 22px 20px; gap: 14px 16px; }
+  .lp-region__title:not(#lp-none) { font-size: 24px; }
+  .lp-region__text:not(#lp-none) { font-size: 14px; }
+}
+/* On phones the card takes the full width, so the chat bubble steps aside while it shows */
+@media (max-width: 699px) {
+  html.lp-region-on #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { visibility: hidden !important; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-region:not(#lp-none) { translate: 0 0; transition: opacity var(--lp-dur-1) linear; } .lp-region__go svg { transition: none; } }
+
+/* Region row in the footer: the same page on the UK, Europe and US stores */
+.lp-regions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 4px 8px; }
+.lp-regions__label:not(#lp-none) { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-muted)); }
+.lp-regions__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lp-regions__item:not(#lp-none) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px;
+  border: 1px solid rgb(var(--lp-ink) / .12); background: rgb(var(--lp-ivory) / .6); color: rgb(var(--lp-ink)); font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: border-color var(--lp-dur-1) var(--lp-ease), background-color var(--lp-dur-1) var(--lp-ease); }
+a.lp-regions__item:hover:not(#lp-none) { border-color: rgb(var(--lp-ink) / .35); background: rgb(var(--lp-ivory)); }
+.lp-regions__item.is-current:not(#lp-none) { border-color: rgb(var(--lp-amber)); background: rgb(var(--lp-ivory)); box-shadow: 0 0 0 1px rgb(var(--lp-amber)) inset; }
+.lp-regions__flag { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgb(var(--lp-ink) / .1); }
+.lp-regions__currency { font-weight: 500; color: rgb(var(--lp-muted)); font-size: 12px; letter-spacing: .04em; }
+.lp-regions__item:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }

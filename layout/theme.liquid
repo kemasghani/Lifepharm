@@ -102,6 +102,8 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- endif -%}
 
     <link rel="canonical" href="{{ lp_seo_alias | default: canonical_url }}">
+    {%- comment -%}Cross-store hreflang (D-118): not on locked pages or pages whose canonical is another page.{%- endcomment -%}
+    {%- unless lp_locked or lp_seo_alias != blank -%}{%- render 'lp-hreflang' -%}{%- endunless -%}
     {%- if lp_locked or request.page_type == 'product' and product.price_max == 0 -%}<meta name="robots" content="noindex">{%- endif -%}
 
     {%- if settings.favicon -%}
@@ -355,6 +357,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
       {%- endif -%}
     </main>
     {% render 'lp-referral-nudge' %}
+    {%- render 'lp-region-prompt' -%}
     <!-- Stamped -->
     {%- comment -%}Each store has its own Stamped account, as on its live theme: the UK one, and one shared by the US and Europe (D-096).{%- endcomment -%}
     {%- if shop.id == 79076655396 -%}

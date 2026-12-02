@@ -1,0 +1,61 @@
+{%- doc -%}
+  Region row in the footer (D-118): United Kingdom, Europe, United States, each a plain link to the same page on that store
+  when it has one there (the hreflang twin), otherwise to that store's home page. The current store is marked, not linked.
+  Plain links, so search engines also see how the three stores belong together. Not shown on stores outside the map.
+
+  @example
+  {% render 'lp-region-switcher' %}
+{%- enddoc -%}
+{%- capture lp_here -%}{%- render 'lp-store-map', part: 'store' -%}{%- endcapture -%}
+{%- assign lp_here = lp_here | strip -%}
+{%- if lp_here != blank -%}
+  {%- capture lp_homes -%}{%- render 'lp-store-map', part: 'homes' -%}{%- endcapture -%}
+  {%- capture lp_twins -%}{%- render 'lp-store-map', part: 'twins' -%}{%- endcapture -%}
+  {%- assign lp_homes = lp_homes | strip | split: ' ' -%}
+  {%- assign lp_twins = lp_twins | strip | split: ' ' -%}
+  {%- assign lp_order = 'uk,eu,us' | split: ',' -%}
+  <nav class="lp-regions" aria-label="{{ 'lp.region.nav' | t }}">
+    <p class="lp-regions__label">{{ 'lp.region.region' | t }}</p>
+    <ul class="lp-regions__list" role="list">
+      {%- for lp_store in lp_order -%}
+        {%- liquid
+          assign lp_url = ''
+          assign lp_prefix = lp_store | append: '>'
+          for lp_home in lp_homes
+            if lp_home contains lp_prefix
+              assign lp_url = lp_home | remove_first: lp_prefix
+            endif
+          endfor
+          for lp_twin in lp_twins
+            if lp_twin contains lp_prefix
+              assign lp_url = lp_twin | remove_first: lp_prefix
+            endif
+          endfor
+          case lp_store
+            when 'uk'
+              assign lp_flag = 'gb'
+              assign lp_currency = 'GBP'
+            when 'eu'
+              assign lp_flag = 'eu'
+              assign lp_currency = 'EUR'
+            else
+              assign lp_flag = 'us'
+              assign lp_currency = 'USD'
+          endcase
+          assign lp_name_key = 'lp.region.name_' | append: lp_store
+        -%}
+        <li>
+          {%- if lp_store == lp_here -%}
+            <span class="lp-regions__item is-current" aria-current="true">
+          {%- else -%}
+            <a class="lp-regions__item" href="{{ lp_url }}" data-lp-region-link="{{ lp_store }}" hreflang="{% if lp_store == 'uk' %}en-GB{% elsif lp_store == 'us' %}en-US{% else %}en{% endif %}">
+          {%- endif -%}
+            <img class="lp-regions__flag" src="https://cdn.shopify.com/static/images/flags/{{ lp_flag }}.svg" alt="" width="20" height="15" loading="lazy" decoding="async">
+            <span class="lp-regions__name">{{ lp_name_key | t }}</span>
+            <span class="lp-regions__currency">{{ lp_currency }}</span>
+          {%- if lp_store == lp_here -%}</span>{%- else -%}</a>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}

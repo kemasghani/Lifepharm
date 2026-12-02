@@ -977,6 +977,21 @@
     ]
   },
   {
+    "name": "Store suggestion",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A visitor from a country that another LifePharm store sells to is offered that store once, in a small card at the bottom of the page. It never redirects. The countries come from each store's markets (tools/seo/store_map.py)."
+      },
+      {
+        "type": "checkbox",
+        "id": "lp_region_prompt",
+        "label": "Suggest the shopper's own store",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "Favicon",
     "settings": [
       {

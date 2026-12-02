@@ -30,6 +30,8 @@
 /* LP: the title is the purpose statement, a full sentence, so it is set smaller than a short h1 (D-109) */
 .lp-ab-hero .lp-ab-hero__title { margin: 0; font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem); text-wrap: balance; }
 .lp-ab-hero__title em { font-style: normal; color: rgb(var(--lp-amber)); }
+/* LP: each accent phrase of the purpose stays on one line ("Build Lasting Income", not "Build / Lasting Income"); a very narrow phone may still wrap it */
+@media (min-width: 400px) { .lp-ab-hero__title em { white-space: nowrap; } }
 .lp-ab-hero__text { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.65; color: rgb(var(--lp-muted)); }
 .lp-ab-hero__text p { margin: 0; }
 .lp-ab-hero__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: .75rem 0 0; padding: 1.25rem 0 0; list-style: none; border-top: 1px solid var(--lp-hairline); }

@@ -1434,7 +1434,14 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     const code = await detect();
     const store = code && map.countries[code];
     if (!store || store === here || !map.stores[store]) return;
-    whenFree(() => idle(() => show(code, store)));
+    // On a phone the card covers the lower half of the hero, so it waits until the visitor starts to scroll (or 6 s)
+    const phone = !test && matchMedia('(max-width: 699px)').matches && scrollY < 40;
+    const go = () => whenFree(() => idle(() => show(code, store)));
+    if (!phone) return go();
+    let fired = false;
+    const once = () => { if (fired) return; fired = true; removeEventListener('scroll', once); go(); };
+    addEventListener('scroll', once, { passive: true });
+    setTimeout(once, 6000);
   };
   const begin = () => setTimeout(start, test ? 300 : 1800);
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });

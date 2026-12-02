@@ -21,9 +21,11 @@
     <script type="application/json" data-lp-region-map>{%- render 'lp-store-map', part: 'json' -%}</script>
     <span class="lp-region__flag" aria-hidden="true"><img src="https://cdn.shopify.com/static/images/flags/eu.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-lp-region-flag></span>
     <div class="lp-region__body">
-      <p class="lp-region__eyebrow">{{ 'lp.region.eyebrow' | t }}</p>
-      <p class="lp-region__title" id="lp-region-title" data-lp-region-title></p>
-      <p class="lp-region__text" data-lp-region-text></p>
+      <div class="lp-region__text-wrap">
+        <p class="lp-region__eyebrow">{{ 'lp.region.eyebrow' | t }}</p>
+        <p class="lp-region__title" id="lp-region-title" data-lp-region-title></p>
+        <p class="lp-region__text" data-lp-region-text></p>
+      </div>
       <div class="lp-region__actions">
         <a class="lp-region__go" href="#" data-lp-region-go>
           <span data-lp-region-go-label></span>

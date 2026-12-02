@@ -1125,3 +1125,10 @@ a.lp-regions__item:hover:not(#lp-none) { border-color: rgb(var(--lp-ink) / .35);
 .lp-regions__flag { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgb(var(--lp-ink) / .1); }
 .lp-regions__currency { font-weight: 500; color: rgb(var(--lp-muted)); font-size: 12px; letter-spacing: .04em; }
 .lp-regions__item:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
+/* Phones: the three regions stay on one row that scrolls sideways, the last one cut so it is clear there is more */
+@media (max-width: 699px) {
+  .lp-regions { display: grid; gap: 10px; min-width: 0; }
+  .lp-regions__list { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-block: 2px; }
+  .lp-regions__list::-webkit-scrollbar { display: none; }
+  .lp-regions__list > li { flex: none; scroll-snap-align: start; }
+}

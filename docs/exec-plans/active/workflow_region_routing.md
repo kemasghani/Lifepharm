@@ -38,7 +38,7 @@ Order counts and revenue for the baseline are kept out of this public repo (priv
 | Type | US | UK | Europe | On all three |
 |---|---|---|---|---|
 | Products | 21 | 14 | 15 | 14 |
-| Collections | 7 | 6 | 10 | 2 (`cell-regeneration` = `nutritionals`, `skin-regeneration` = `skin-health`, via `stores.json` remap) |
+| Collections | 7 | 5 | 10 | 2 (`cell-regeneration` = `nutritionals`, `skin-regeneration` = `skin-health`, via `stores.json` remap) |
 | Pages | 59 | 40 | 49 | 40 |
 
 Most pages share a handle, so a generated handle map covers them. US-only products (packs, enrolment kit) have no counterpart.

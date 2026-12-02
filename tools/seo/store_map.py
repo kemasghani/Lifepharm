@@ -27,33 +27,36 @@ SYMBOL = {'GBP': '£', 'EUR': '€', 'USD': '$'}
 # sells to the most countries. No x-default: German, Hungarian or Romanian readers match no English tag anyway, and an
 # x-default would send them to the US store, which cannot ship to them (D-118).
 CATCH_ALL = 'us'
-QUERY = '''query StoreMap {
-  shop { currencyCode primaryDomain { host } }
-  markets(first: 25) { nodes { status conditions { regionsCondition { regions(first: 250) { nodes { ... on MarketRegionCountry { code } } } } } } }
-  products(first: 250, query: "status:active") { nodes { handle onlineStoreUrl } }
-  collections(first: 250, query: "published_status:published") { nodes { handle } }
-  pages(first: 250) { nodes { handle isPublished } }
-}'''
+SHOP = '''query S { shop { currencyCode primaryDomain { host } }
+  markets(first: 50) { nodes { status conditions { regionsCondition { regions(first: 250) { nodes { ... on MarketRegionCountry { code } } } } } } } }'''
+# Every list is read to the end: the Europe store holds more than 250 pages (old unpublished copies), and a first page of
+# 250 silently left its published FAQ pages out of the map.
+LISTS = {
+    'product': ('''query P($after: String) { products(first: 250, after: $after, query: "status:active") { nodes { handle onlineStoreUrl } pageInfo { hasNextPage endCursor } } }''', 'products', lambda n: bool(n.get('onlineStoreUrl'))),
+    'collection': ('''query C($after: String) { collections(first: 250, after: $after, query: "published_status:published") { nodes { handle } pageInfo { hasNextPage endCursor } } }''', 'collections', lambda n: True),
+    'page': ('''query G($after: String) { pages(first: 250, after: $after, query: "published_status:published") { nodes { handle isPublished } pageInfo { hasNextPage endCursor } } }''', 'pages', lambda n: bool(n.get('isPublished'))),
+}
 PATHS = {'product': 'products', 'collection': 'collections', 'page': 'pages'}
 
 
 def read_store(store):
-    data = shopify.gql(store, QUERY)
-    data = data.get('data', data)
+    data = shopify.gql(store, SHOP)
+    if data.get('errors'):
+        sys.exit(f'{store}: {str(data["errors"])[:200]}')
+    data = data['data']
     countries = set()
     for market in data['markets']['nodes']:
         if market['status'] != 'ACTIVE':
             continue
         regions = ((market.get('conditions') or {}).get('regionsCondition') or {}).get('regions') or {}
         countries.update(node['code'] for node in regions.get('nodes', []) if node and node.get('code'))
-    return {
-        'host': data['shop']['primaryDomain']['host'],
-        'currency': data['shop']['currencyCode'],
-        'countries': sorted(countries),
-        'product': {n['handle'] for n in data['products']['nodes'] if n.get('onlineStoreUrl')},
-        'collection': {n['handle'] for n in data['collections']['nodes']},
-        'page': {n['handle'] for n in data['pages']['nodes'] if n.get('isPublished')},
-    }
+    result = {'host': data['shop']['primaryDomain']['host'], 'currency': data['shop']['currencyCode'], 'countries': sorted(countries)}
+    for kind, (query, key, keep) in LISTS.items():
+        nodes, error = shopify.paged(store, query, [key])
+        if error:
+            sys.exit(f'{store} {kind}: {error}')
+        result[kind] = {n['handle'] for n in nodes if keep(n)}
+    return result
 
 
 def threshold(store):

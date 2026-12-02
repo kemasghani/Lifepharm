@@ -1,6 +1,6 @@
 {
   "project": "LifePharm theme redesign (UK, US, EU) + News",
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-12-03",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -873,6 +873,46 @@
         "D-116; master 31b4601; pdp_rating_row_check.py PASS UK and Europe 1440/390, US 390 (2026-12-02)"
       ],
       "notes": "Reviews section position unchanged (already above the FAQ)."
+    },
+    {
+      "id": "geo-001",
+      "area": "seo",
+      "title": "Every shopper on their own store: cross-store hreflang, store suggestion card, footer Region row (D-118)",
+      "status": "passing",
+      "stores": [
+        "us",
+        "eu",
+        "uk",
+        "staging"
+      ],
+      "verification": [
+        "tools/qa/region_check.py PASS on the US, UK and Europe drafts at 1440 and 390",
+        "46 hreflang links on the home page, LAMININE and FAQ, self link equals canonical, no x-default",
+        "Card shown for a country another store sells to, absent for the store's own country and for an unserved one; Stay Here closes it; no horizontal scroll"
+      ],
+      "evidence": [
+        "D-118; master b386eb3 and follow-ups; region_check.py PASS us/uk/eu (2026-12-03); staging API upload, checksums match"
+      ],
+      "notes": "Takes effect when the three drafts are published together (owner). Open: TD-044."
+    },
+    {
+      "id": "company-purpose",
+      "area": "about",
+      "title": "Company page purpose in Letisha's new words (D-119)",
+      "status": "done",
+      "stores": [
+        "us",
+        "eu",
+        "uk",
+        "staging"
+      ],
+      "verification": [
+        "Hero title is the new purpose on every draft, accents on one line each, 390 and 1440 without horizontal scroll"
+      ],
+      "evidence": [
+        "D-119; screenshots of the UK, US and Europe drafts at 1440 and 390 (2026-12-03)"
+      ],
+      "notes": "Live themes unchanged until publish."
     }
   ]
 }

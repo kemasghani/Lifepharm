@@ -4,7 +4,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ## Snapshot (overwrite each session)
 
-- **Active feature:** `perf-001` in progress: first-view speed is in (D-083 to D-087); PageSpeed's late first paint is open and needs an API key to chase (TD-039). Off-repo: `int-002` lpsync (private marketing repo).
+- **Active feature:** `geo-001` passing on the drafts (D-118: cross-store hreflang, store suggestion, footer Region row), goes live with the publish; `perf-001` still in progress (TD-039). Off-repo: `int-002` lpsync (private marketing repo).
 - **Theme state:** `staging` branch (from `us`): API-uploaded theme 193151959352 is **published on the staging store** (D-079), the only store where the redesign is live; `master` = UK draft 189821452674; `us`, `eu`, `uk` branches equal to master in design; US draft 193373995317, EU draft 168919728345; News redesign on `news` (unpublished 190930518311). Nothing published.
 - **Waiting on Letisha / owner:** owner fixes from the storefront QA (TD-023 to TD-031: the 0.00 jade roller, CELLNERGY WELLNESS 110V first on the UK and Europe, the UK footer Join Us link, which claims apply to skin care and devices, Stamped settings), apps Keep/Remove decisions (`apps-001`), News review (`news-001`), science hero artwork + video (`sci-002`), checkout extension deploy approval (`ref-002`), publish approval (`launch-001`), Impact 7.2.0 in a library (`ms-003`), which products Truemed accepts for the US HSA/FSA note (TD-016), Stamped review requests for the products with no reviews (TD-019), struck reference prices and the compare-at field (TD-022).
 - **Known risks:** see [tech-debt.md](tech-debt.md) (top: customer data in public CSVs).
@@ -21,6 +21,17 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 - Next: ...
 - Blockers: ...
 ```
+
+---
+
+## 2026-12-03 · geo-001, company-purpose · Every shopper on their own store; Company purpose in Letisha's words
+
+- Done (D-118): plan `docs/exec-plans/active/workflow_region_routing.md` (track A one store = end state, track B built now). `tools/seo/store_map.py` writes `snippets/lp-store-map.liquid` from each store's markets and published handles; `snippets/lp-hreflang.liquid` (46 links per twin page, no x-default); `snippets/lp-region-prompt.liquid` + store suggestion in `assets/lp-premium.js` (Shopify GeoIP, never redirects, keeps ref and utm, phones wait for the first scroll); `snippets/lp-region-switcher.liquid` (footer Region row, sideways scroll on phones); theme setting "Suggest the shopper's own store"; `tools/qa/region_check.py`.
+- Done (D-119): Company hero purpose in Letisha's new words, accents "Regenerate Their Health" and "Build Lasting Income".
+- Evidence: master b386eb3 to 2e9803d; us 7b65eef, eu 854ff9d, uk 3ed87ff, staging e544581 plus API uploads to 193151959352 (checksums match). `./init.sh --full` READY (theme check 13 = baseline). Shopify `validate_theme` passes for every changed Liquid file. `region_check.py` PASS on the US, UK and Europe drafts at 1440 and 390. Screenshots of the card, footer row and Company hero checked at both widths. Work done in a clone outside iCloud (16 placeholders in the iCloud copy, L-059).
+- Lessons: L-090 (Admin API lists past 250).
+- Next: owner decides the publish (hreflang must go live on all three stores the same day); TD-044 (GA4 forwarding of the card event, B0 source split); track A discovery if the owner says go.
+- Blockers: none in the theme.
 
 ---
 

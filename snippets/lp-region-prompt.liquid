@@ -1,0 +1,37 @@
+{%- doc -%}
+  "Shopping from ...?" suggestion (D-118). Hidden in the page; assets/lp-premium.js (store suggestion) asks Shopify which
+  country the visitor is in (browsing_context_suggestions.json) and shows the card only when another LifePharm store sells
+  to that country. It never redirects. The copy is filled in by the script from the strings below and the store map.
+  Off on stores that are not in the map (staging, News) and when the theme setting "Suggest the shopper's own store" is off.
+
+  @example
+  {% render 'lp-region-prompt' %}
+{%- enddoc -%}
+{%- capture lp_here -%}{%- render 'lp-store-map', part: 'store' -%}{%- endcapture -%}
+{%- assign lp_here = lp_here | strip -%}
+{%- if lp_here != blank and settings.lp_region_prompt -%}
+  {%- capture lp_copy -%}
+    {"eyebrow":{{ 'lp.region.eyebrow' | t | json }},"title":{{ 'lp.region.title' | t | json }},"away":{{ 'lp.region.away' | t | json }},
+    "text_uk":{{ 'lp.region.text_uk' | t | json }},"text_eu":{{ 'lp.region.text_eu' | t | json }},"text_us":{{ 'lp.region.text_us' | t | json }},
+    "text_any":{{ 'lp.region.text_any' | t | json }},"go":{{ 'lp.region.go' | t | json }},
+    "store_uk":{{ 'lp.region.store_uk' | t | json }},"store_eu":{{ 'lp.region.store_eu' | t | json }},"store_us":{{ 'lp.region.store_us' | t | json }},
+    "the":{{ 'lp.region.the_countries' | t | json }}}
+  {%- endcapture -%}
+  <section class="lp-region" role="region" aria-labelledby="lp-region-title" hidden data-lp-region data-here="{{ lp_here }}" data-copy="{{ lp_copy | strip_newlines | escape }}">
+    <script type="application/json" data-lp-region-map>{%- render 'lp-store-map', part: 'json' -%}</script>
+    <span class="lp-region__flag" aria-hidden="true"><img src="https://cdn.shopify.com/static/images/flags/eu.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-lp-region-flag></span>
+    <div class="lp-region__body">
+      <p class="lp-region__eyebrow">{{ 'lp.region.eyebrow' | t }}</p>
+      <p class="lp-region__title" id="lp-region-title" data-lp-region-title></p>
+      <p class="lp-region__text" data-lp-region-text></p>
+      <div class="lp-region__actions">
+        <a class="lp-region__go" href="#" data-lp-region-go>
+          <span data-lp-region-go-label></span>
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button type="button" class="lp-region__stay" data-lp-region-stay>{{ 'lp.region.stay' | t }}</button>
+      </div>
+    </div>
+  </section>
+  <p class="sr-only" role="status" data-lp-region-status></p>
+{%- endif -%}

@@ -65,7 +65,7 @@
 </section>
 
 {% stylesheet %}
-.lp-ab-team { padding-block: var(--lp-section-gap); background: rgb(var(--lp-ivory)); }
+.lp-ab-team { padding-block: var(--lp-section-gap); background: rgb(var(--lp-page)); }
 /* Three per row, an unfinished last row is centred (so 5 people read 3 + 2, 6 read 3 + 3) */
 .lp-ab-team__grid { --cols: 3; --gx: clamp(1rem, 2vw, 1.5rem); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.25rem, 2.5vw, 2rem) var(--gx); max-width: 60rem; margin: 0 auto; padding: 0; list-style: none; }
 .lp-ab-team__card { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); min-width: 0; }

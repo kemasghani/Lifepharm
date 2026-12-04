@@ -47,7 +47,7 @@ Source: Dropbox "Branding Resources" > `LifePharm-QuickStyleGuide-2024.pdf`. Fon
 | `--lp-amber-deep` | #A65A00 | focus outlines, shadows and gradient depth only. **Not for text or icons**: on 2026-11-17 the developer asked for every orange accent to use `--lp-amber`, because the deep tone reads as brown/yellow |
 | Logo grey | #888B8D (Pantone 423) | logo and illustration only. Too dark as a panel background (tried and rejected) |
 | `--lp-muted` | #6B6A6C | secondary text |
-| `--lp-ivory` / `--lp-sand` | #FBF9F5 / #F3EFE7 | backgrounds. The footer is sand (#F3EFE7) |
+| `--lp-page` / `--lp-sand` | #FFFFFF / #F3EFE7 | page and section grounds are **white** (D-120, 2026-12-05: "it still looks beige"); sand only for small surfaces inside a section and the footer |
 
 - **Primary buttons are #FF8F00 with #1F1E20 text** (7.3:1). Never use white text on #FF8F00 (2.3:1). Do not bring back dark or "pale black" buttons.
 - Product colours, for product-specific accents only:
@@ -107,7 +107,7 @@ Source: Dropbox "Branding Resources" > `LifePharm-QuickStyleGuide-2024.pdf`. Fon
 Collected from her reviews on 2026-11-12. Treat these as the brief for every new design. If a new request conflicts, ask.
 
 ### Look
-- **Light and bright.** No dark panels. Prefer the warm cream surfaces (ivory, sand) over grey; the only grey surface left is the PDP comparison panel (#E2E3E4). Orange is the bright live-site orange #FF8F00.
+- **Light and bright.** No dark panels. The page is white (D-120); warm sand is for small surfaces and the footer, never grey; the only grey surface left is the PDP comparison panel (#E2E3E4). Orange is the bright live-site orange #FF8F00.
 - **Footer logo is all dark grey** (#414042, `LifePharm_logo_mono_ink.png`), not the two-tone logo (Letisha, 2026-11-17).
 - **Titles in title case**, never full caps. That includes accordion titles ("How to Use", "60-Day Money-Back Guarantee"), ingredient names and menu headlines.
 - **Menu headlines**: larger than the links, title case, orange (`--lp-amber`).

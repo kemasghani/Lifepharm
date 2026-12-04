@@ -913,6 +913,27 @@
         "D-119; screenshots of the UK, US and Europe drafts at 1440 and 390 (2026-12-03)"
       ],
       "notes": "Live themes unchanged until publish."
+    },
+    {
+      "id": "white-bg",
+      "area": "brand",
+      "title": "White site background; sand press band, orange studies button, tidy press grid on phones (D-120 to D-122)",
+      "status": "done",
+      "stores": [
+        "us",
+        "eu",
+        "uk",
+        "staging",
+        "news"
+      ],
+      "verification": [
+        "Body and section grounds white on the UK, US and Europe drafts at 390 and 1440, no horizontal scroll, no page errors",
+        "Press strip sand, 3 x 2 grid at 390 inside 20px gutters, one row at 1440; studies button orange (255 143 0)"
+      ],
+      "evidence": [
+        "2026-12-05 playwright check on the three drafts (body rgb 255,255,255; press rgb 243,239,231; hscroll false; errors none); staging theme 193151959352 updated by API and re-read equal to the branch"
+      ],
+      "notes": "Footer and small surfaces stay sand. Live themes unchanged until publish."
     }
   ]
 }

@@ -24,6 +24,15 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-05 · white-bg · White site background; press strip and studies button
+
+- Done (D-120): page, header and every full-width section ground white (`--lp-ivory` renamed `--lp-page` = white; sand bands, the before/after band and the Recharge portal background white). Footer and small surfaces stay sand. Developer: "it still looks beige".
+- Done (D-121): "As Featured In" on a sand band; homepage science "View Published Studies" is a primary orange button. Done (D-122): press strip on phones is a centred 3 x 2 grid, one centred row from 700px.
+- Evidence: master 21fd7be, c87abae, 67ba04d, 6107d25; us 06549f3..e559e97, eu 9da45a1..8e2879a, uk 0bad74c..8faf4bb, staging eae0c3a..4940d39 plus API uploads to 193151959352 (re-read equal); news e33f385 (white page only). `./init.sh --full` READY (theme check 13 = baseline). Playwright on UK, US, Europe drafts at 390 and 1440: body white, press sand, button orange, no horizontal scroll, no page errors. Shopify dev MCP validator not connected this session.
+- Next: Letisha to confirm the white look; decide whether the footer stays sand.
+
+---
+
 ## 2026-12-03 · geo-001, company-purpose · Every shopper on their own store; Company purpose in Letisha's words
 
 - Done (D-118): plan `docs/exec-plans/active/workflow_region_routing.md` (track A one store = end state, track B built now). `tools/seo/store_map.py` writes `snippets/lp-store-map.liquid` from each store's markets and published handles; `snippets/lp-hreflang.liquid` (46 links per twin page, no x-default); `snippets/lp-region-prompt.liquid` + store suggestion in `assets/lp-premium.js` (Shopify GeoIP, never redirects, keeps ref and utm, phones wait for the first scroll); `snippets/lp-region-switcher.liquid` (footer Region row, sideways scroll on phones); theme setting "Suggest the shopper's own store"; `tools/qa/region_check.py`.

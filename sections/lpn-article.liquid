@@ -261,7 +261,7 @@
 }
 
 /* Below 1200px: a slim bar under the header shows the current section and opens the full list */
-.lpn-tocbar { position: fixed; inset-inline: 0; top: var(--lpn-head, 8rem); z-index: 15; background: rgb(var(--lp-ivory) / .96); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid rgb(var(--lp-line)); transform: translateY(-100%); opacity: 0; visibility: hidden; transition: transform 250ms var(--lpn-ease), opacity 200ms ease-out, visibility 0s linear 250ms; }
+.lpn-tocbar { position: fixed; inset-inline: 0; top: var(--lpn-head, 8rem); z-index: 15; background: rgb(var(--lp-page) / .96); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid rgb(var(--lp-line)); transform: translateY(-100%); opacity: 0; visibility: hidden; transition: transform 250ms var(--lpn-ease), opacity 200ms ease-out, visibility 0s linear 250ms; }
 .lpn-tocbar.is-visible { transform: none; opacity: 1; visibility: visible; transition: transform 250ms var(--lpn-ease), opacity 200ms ease-out, visibility 0s; }
 .lpn-tocbar[hidden] { display: none; }
 .lpn-tocbar__btn { -webkit-appearance: none; appearance: none; display: flex; align-items: center; gap: 1.2rem; width: 100%; min-height: 56px; padding: .6rem var(--lpn-gutter); border: 0; background: transparent; color: rgb(var(--lp-ink)); font: inherit; text-align: start; cursor: pointer; }

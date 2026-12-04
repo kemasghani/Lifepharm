@@ -1,6 +1,6 @@
 /* LifePharm News: editorial layer on top of Dawn.
    Brand: Playfair Display 400 for display headings, Metropolis for everything else (self-hosted).
-   Colour: ink #414042 text, ivory #FBF9F5 page, sand #F3EFE7 surfaces, orange #FF8F00 accents. */
+   Colour: ink #414042 text, white #FFFFFF page (D-120), sand #F3EFE7 surfaces, orange #FF8F00 accents. */
 
 @font-face { font-family: 'Metropolis'; src: url('metropolis-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Metropolis'; src: url('metropolis-semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
@@ -13,7 +13,7 @@
   --lp-muted: 107 106 108;
   --lp-amber: 255 143 0;
   --lp-amber-deep: 166 90 0;
-  --lp-ivory: 251 249 245;
+  --lp-page: 255 255 255; /* page ground: white (D-120, 2026-12-05; was ivory 251 249 245) */
   --lp-sand: 243 239 231;
   --lp-line: 65 64 66 / .1;
   --lpn-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -26,7 +26,7 @@
 }
 
 html { scroll-padding-top: 9.6rem; }
-body { background: rgb(var(--lp-ivory)); color: rgb(var(--lp-ink)); font-family: var(--lpn-sans); font-size: 1.6rem; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+body { background: rgb(var(--lp-page)); color: rgb(var(--lp-ink)); font-family: var(--lpn-sans); font-size: 1.6rem; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
 body :is(h1, h2, .h0, .h1, .h2) { font-family: var(--lpn-serif); font-weight: 400; letter-spacing: -.01em; }
 body :is(h3, h4, h5, h6, .h3, .h4, .h5) { font-family: var(--lpn-sans); font-weight: 600; letter-spacing: -.005em; }
 ::selection { background: rgb(var(--lp-amber) / .25); }
@@ -105,13 +105,13 @@ body .lpn-card--row .lpn-card__title { font-size: 1.8rem; }
 .lpn-pills::-webkit-scrollbar { display: none; }
 .lpn-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.8rem; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .14); font-size: 1.4rem; font-weight: 600; color: rgb(var(--lp-ink)); text-decoration: none; white-space: nowrap; transition: background-color 200ms ease-out, box-shadow 200ms ease-out; }
 .lpn-pill:hover { box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .45); }
-.lpn-pill[aria-current="page"] { background: rgb(var(--lp-ink)); color: rgb(var(--lp-ivory)); box-shadow: none; }
+.lpn-pill[aria-current="page"] { background: rgb(var(--lp-ink)); color: rgb(var(--lp-page)); box-shadow: none; }
 
 /* Pagination */
 .lpn-pages { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin-block-start: clamp(4.8rem, 6vw, 7.2rem); font-size: 1.5rem; }
 .lpn-pages a, .lpn-pages span { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 0.8rem; border-radius: 999px; color: rgb(var(--lp-ink)); text-decoration: none; }
 .lpn-pages a:hover { background: rgb(var(--lp-ink) / .06); }
-.lpn-pages [aria-current="page"] { background: rgb(var(--lp-ink)); color: rgb(var(--lp-ivory)); font-weight: 600; }
+.lpn-pages [aria-current="page"] { background: rgb(var(--lp-ink)); color: rgb(var(--lp-page)); font-weight: 600; }
 
 /* Newsletter band */
 .lpn-news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2.4rem, 4vw, 6.4rem); padding: clamp(3.2rem, 5vw, 5.6rem); border-radius: calc(var(--lpn-radius) * 1.5); background: rgb(var(--lp-sand)); }

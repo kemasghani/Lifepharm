@@ -23,14 +23,19 @@
 {%- endif -%}
 
 {% stylesheet %}
-.lp-press { padding-block: clamp(1.25rem, 3vw, 2.25rem); border-block: 1px solid var(--lp-hairline); background: rgb(var(--lp-sand)); } /* sand band so the press logos stand out on the white page (D-121) */
-.lp-press__label { margin: 0 0 1rem; text-align: center; color: rgb(var(--lp-muted)); }
-.lp-press__list { display: flex; align-items: center; gap: clamp(1.75rem, 5vw, 4.5rem); margin: 0 calc(-1 * var(--container-gutter, 1rem)); padding: 0 var(--container-gutter, 1rem); list-style: none; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
-.lp-press__list::-webkit-scrollbar { display: none; }
-@media (min-width: 1000px) { .lp-press__list { justify-content: center; overflow: visible; margin: 0; padding: 0; } }
-.lp-press__item { flex: none; scroll-snap-align: start; }
-.lp-press__logo { display: block; width: auto; height: clamp(26px, 3vw, 36px); max-width: 160px; object-fit: contain; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: .78; transition: opacity 200ms ease-out; }
-.lp-press__item a:hover .lp-press__logo { opacity: 1; }
+/* Press strip: a calm sand band (D-121). Phones: a tidy centred 3 x 2 grid, every logo in an equal cell, nothing cut at the edge (D-122). From 700px: one centred row. */
+.lp-press { padding-block: clamp(1.75rem, 4vw, 2.5rem); border-block: 1px solid var(--lp-hairline); background: rgb(var(--lp-sand)); }
+.lp-press__label { margin: 0 0 clamp(1.25rem, 2.5vw, 1.5rem); text-align: center; color: rgb(var(--lp-muted)); }
+.lp-press__list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: .75rem; max-width: 22rem; margin: 0 auto; padding: 0; list-style: none; }
+.lp-press__item { flex: 0 0 33.333%; display: flex; justify-content: center; align-items: center; min-height: 44px; padding-inline: .5rem; }
+.lp-press__item a { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.lp-press__logo { display: block; width: auto; height: 26px; max-width: 100%; object-fit: contain; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: .72; transition: opacity 200ms ease-out; }
+@media (min-width: 700px) {
+  .lp-press__list { flex-wrap: nowrap; max-width: 64rem; justify-content: space-evenly; }
+  .lp-press__item { flex: 0 1 auto; padding-inline: clamp(.75rem, 2vw, 1.5rem); }
+  .lp-press__logo { height: clamp(28px, 2.6vw, 36px); max-width: 150px; }
+}
+@media (hover: hover) { .lp-press__item a:hover .lp-press__logo { opacity: 1; } }
 {% endstylesheet %}
 
 {% schema %}

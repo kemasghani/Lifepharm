@@ -65,7 +65,7 @@
 
 {% stylesheet %}
 .lp-cards { padding-block: var(--lp-section-gap); }
-.lp-cards--bg-sand { background: rgb(var(--lp-sand)); }
+.lp-cards--bg-sand { background: rgb(var(--lp-page)); } /* page is white since D-120: no beige bands */
 .lp-cards--bg-white { background: #fff; }
 /* A tinted band closes a little tighter than it opens: its last line is a card row or a small footnote, and a full gap under that reads as empty. */
 .lp-cards:is(.lp-cards--bg-sand, .lp-cards--bg-white) { padding-block-end: calc(var(--lp-section-gap) * .6); }
@@ -84,7 +84,7 @@
 }
 
 .lp-cards__card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--lp-radius-lg); background: #fff; box-shadow: inset 0 0 0 1px var(--lp-hairline), var(--lp-shadow-1); }
-.lp-cards--bg-white .lp-cards__card { background: rgb(var(--lp-ivory)); }
+.lp-cards--bg-white .lp-cards__card { background: rgb(var(--lp-page)); }
 .lp-cards__media { position: relative; aspect-ratio: 4 / 3; background: rgb(var(--lp-sand)); }
 .lp-cards__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .lp-cards__body { display: grid; align-content: start; justify-items: start; gap: .6rem; padding: clamp(1.25rem, 2.2vw, 1.75rem); }
@@ -109,7 +109,7 @@
     ] },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
     { "type": "select", "id": "background", "label": "Background", "default": "none", "options": [
-      { "value": "none", "label": "Page (ivory)" }, { "value": "sand", "label": "Sand" }, { "value": "white", "label": "White" }
+      { "value": "none", "label": "Page (white)" }, { "value": "sand", "label": "Sand (now white)" }, { "value": "white", "label": "White" }
     ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },

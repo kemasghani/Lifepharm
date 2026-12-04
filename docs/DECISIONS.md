@@ -32,6 +32,7 @@ Standing rules that follow from these decisions live in [CLAUDE.md](../CLAUDE.md
 - **D-020** · 2026-11-13 · Trust tiles: frameless line icons drawn from the brand badges, same size, stroke and colour. · Letisha and owner · Final after 13 commits of alternatives (see L-020).
 - **D-021** · 2026-11-16 / 11-17 · Imagery minimalist and premium: cream backgrounds, soft daylight, one subject, no baked-in text. · developer and Letisha
 - **D-120** · 2026-12-05 · The site background is white (#FFFFFF), not ivory: theme `background` and `header_background`, the Recharge portal `app_background`, and every full-width section ground (`--lp-ivory` renamed `--lp-page` = 255 255 255; the sand bands of the science chapters, company values, homepage offer, science, PDP formula, PDP cards and split "Sand" option, and the before/after band in product templates). Sand (#F3EFE7) stays only for small surfaces inside a section (cards, chips, image placeholders, FAQ open state) and for the footer (D-016). · developer ("it still looks beige, change it to white") · Supersedes the ivory page ground of the brand table; same on every store.
+- **D-121** · 2026-12-05 · Two homepage touches on the white page: the "As Featured In" press strip (`lp-press`) sits on a sand band (#F3EFE7) so it stands out, and the science section's "View Published Studies" button is a primary orange button (same orange and hover as the other CTAs) instead of an outline. · developer · Exception to D-120 for one deliberate band.
 
 ## Motion
 

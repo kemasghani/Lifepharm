@@ -44,7 +44,7 @@
       {%- endif -%}
 
       {%- if section.settings.button_label != blank -%}
-        <a href="{{ section.settings.button_url }}" class="button button--lg button--outline">{{ section.settings.button_label | escape }}</a>
+        <a href="{{ section.settings.button_url }}" class="button button--lg">{{ section.settings.button_label | escape }}</a>
       {%- endif -%}
       {%- if section.settings.disclaimer != blank -%}<p class="lp-science__disclaimer">{{ section.settings.disclaimer | escape }}</p>{%- endif -%}
     </div>

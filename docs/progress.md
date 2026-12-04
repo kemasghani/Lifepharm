@@ -29,7 +29,8 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 - Done (D-120): page, header and every full-width section ground white (`--lp-ivory` renamed `--lp-page` = white; sand bands, the before/after band and the Recharge portal background white). Footer and small surfaces stay sand. Developer: "it still looks beige".
 - Done (D-121): "As Featured In" on a sand band; homepage science "View Published Studies" is a primary orange button. Done (D-122): press strip on phones is a centred 3 x 2 grid, one centred row from 700px.
 - Evidence: master 21fd7be, c87abae, 67ba04d, 6107d25; us 06549f3..e559e97, eu 9da45a1..8e2879a, uk 0bad74c..8faf4bb, staging eae0c3a..4940d39 plus API uploads to 193151959352 (re-read equal); news e33f385 (white page only). `./init.sh --full` READY (theme check 13 = baseline). Playwright on UK, US, Europe drafts at 390 and 1440: body white, press sand, button orange, no horizontal scroll, no page errors. Shopify dev MCP validator not connected this session.
-- Next: Letisha to confirm the white look; decide whether the footer stays sand.
+- Same day (D-123): "View All Products" under the homepage product tabs is an orange outline button that fills orange on hover (five solid orange buttons in one row had no clear first action). Letisha approved: "Yes that looks good thanks". master 68b4082; us 9f2c2f3, eu 2108f68, uk f49b712, staging 7497f89 plus API upload; checked on the three drafts at 390 and 1440 (rest and hover).
+- Next: decide whether the footer stays sand.
 
 ---
 

@@ -428,7 +428,7 @@
         "before_text": "Before",
         "after_text": "After",
         "drag_initial_position": 60,
-        "background": "#f3efe7",
+        "background": "#ffffff",
         "background_gradient": "",
         "text_color": "#15171b",
         "before_text_color": "#ffffff",

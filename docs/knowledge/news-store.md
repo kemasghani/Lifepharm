@@ -6,3 +6,4 @@
 - Bloggle: 240 of 246 articles use `article.bloggle-custom`, blogs use `blog.bloggle`. Its content carries CSS targeting `#bloggy--article` (needs the id to override), empty `<p><br></p>` spacers and inline colours. Keep the "NEVER DELETE - Theme for Bloggle app" theme.
 - Merchant data issues seen (not edited): one article summary holds another article's text; menu order is alphabetical.
 - Health (140 of 246 articles) is the only blog still publishing.
+- Structured post data (D-124, 2026-12-08): metaobjects `blog_product`, `blog_faq`, `blog_author` and pinned article metafields `custom.key_takeaways`, `featured_products`, `faq`, `sources`, `related_articles`, `author`, `reviewed_by`. Created by `tools/store-audit/news_blog_definitions.py` (dry run by default). Not rendered yet: plan in `docs/exec-plans/active/news_blog_custom_data.md`. The store has no products, so product cards are metaobjects that link to the shops.

@@ -1,6 +1,6 @@
 {
   "project": "LifePharm theme redesign (UK, US, EU) + News",
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-08",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -934,6 +934,23 @@
         "2026-12-05 playwright check on the three drafts (body rgb 255,255,255; press rgb 243,239,231; hscroll false; errors none); staging theme 193151959352 updated by API and re-read equal to the branch"
       ],
       "notes": "Footer and small surfaces stay sand. Live themes unchanged until publish."
+    },
+    {
+      "id": "news-data",
+      "area": "news",
+      "title": "News blog structured post data: metaobjects and article metafields (D-124)",
+      "status": "in_progress",
+      "stores": [
+        "news"
+      ],
+      "verification": [
+        "Definitions exist on the News store with pinned order 1 to 7 and reference validations pointing at the right metaobject",
+        "Write, read and reject tests pass; no test data left"
+      ],
+      "evidence": [
+        "2026-12-08 news_blog_definitions.py --apply: 3 metaobject definitions and 7 article metafields created, no userErrors; round trip (metaobjectUpsert, metafieldsSet, read via references) ok; blog_faq refused in custom.author; example.com refused in url_us; test entries deleted, re-read empty"
+      ],
+      "notes": "Step 1 of docs/exec-plans/active/news_blog_custom_data.md. Theme rendering, product cards and pilot post not started; nothing shown on the live blog."
     }
   ]
 }

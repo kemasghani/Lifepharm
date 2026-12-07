@@ -4,7 +4,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ## Snapshot (overwrite each session)
 
-- **Active feature:** `geo-001` passing on the drafts (D-118: cross-store hreflang, store suggestion, footer Region row), goes live with the publish; `perf-001` still in progress (TD-039). Off-repo: `int-002` lpsync (private marketing repo).
+- **Active feature:** `news-data` step 1 done (D-124: News blog definitions, nothing rendered yet); `geo-001` passing on the drafts (D-118: cross-store hreflang, store suggestion, footer Region row), goes live with the publish; `perf-001` still in progress (TD-039). Off-repo: `int-002` lpsync (private marketing repo).
 - **Theme state:** `staging` branch (from `us`): API-uploaded theme 193151959352 is **published on the staging store** (D-079), the only store where the redesign is live; `master` = UK draft 189821452674; `us`, `eu`, `uk` branches equal to master in design; US draft 193373995317, EU draft 168919728345; News redesign on `news` (unpublished 190930518311). Nothing published.
 - **Waiting on Letisha / owner:** owner fixes from the storefront QA (TD-023 to TD-031: the 0.00 jade roller, CELLNERGY WELLNESS 110V first on the UK and Europe, the UK footer Join Us link, which claims apply to skin care and devices, Stamped settings), apps Keep/Remove decisions (`apps-001`), News review (`news-001`), science hero artwork + video (`sci-002`), checkout extension deploy approval (`ref-002`), publish approval (`launch-001`), Impact 7.2.0 in a library (`ms-003`), which products Truemed accepts for the US HSA/FSA note (TD-016), Stamped review requests for the products with no reviews (TD-019), struck reference prices and the compare-at field (TD-022).
 - **Known risks:** see [tech-debt.md](tech-debt.md) (top: customer data in public CSVs).
@@ -23,6 +23,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 ```
 
 ---
+
+## 2026-12-08 · news-data · News blog: metafield and metaobject definitions (D-124)
+- Done: on the News store, metaobjects `blog_product`, `blog_faq`, `blog_author` and seven pinned article metafields (`custom.key_takeaways`, `featured_products`, `faq`, `sources`, `related_articles`, `author`, `reviewed_by`), by `tools/store-audit/news_blog_definitions.py --apply`. Definitions only: the live blog shows nothing new. Best-practice map and scan of the 232 posts in `docs/exec-plans/active/news_blog_custom_data.md`.
+- Evidence: no userErrors; round trip write, read and reject tests pass; test data deleted and re-read empty. Shopify dev MCP not connected: mutations checked against the live 2026-04 schema by introspection and Context7 docs.
+- Decisions: D-124.
+- Next: product cards and authors (step 2), then theme rendering on the unpublished `news` theme and a pilot post with Letisha.
 
 ## 2026-12-05 · white-bg · White site background; press strip and studies button
 

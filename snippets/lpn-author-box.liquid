@@ -10,7 +10,7 @@
 {%- assign photo = author.photo.value -%}
 <section class="lpn-block lpn-author" aria-labelledby="lpn-author-name">
   {%- if photo -%}
-    <span class="lpn-author__photo">{{ photo | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', width: 120, height: 120, alt: '' }}</span>
+    <span class="lpn-author__photo">{{ photo | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '72px', alt: '' }}</span>
   {%- endif -%}
   <div class="lpn-author__body">
     <p class="lpn-author__label">{{ 'lpn.written_by_label' | t }}</p>
@@ -30,8 +30,8 @@
 
 {% stylesheet %}
 .lpn-author { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 2rem; padding: 2.4rem; border-radius: var(--lpn-radius); background: rgb(var(--lp-sand)); }
-.lpn-author__photo { display: block; overflow: hidden; width: 7.2rem; height: 7.2rem; border-radius: 50%; background: #fff; }
-.lpn-author__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lpn-author__photo { display: grid; place-items: center; overflow: hidden; width: 7.2rem; height: 7.2rem; padding: .8rem; border-radius: 50%; background: #fff; }
+.lpn-author__photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lpn-author__body { display: grid; gap: .4rem; justify-items: start; }
 .lpn-author__label { margin: 0; font-size: 1.1rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-amber)); }
 .lpn-author__name { margin: 0; font-size: 1.8rem; font-weight: 600; line-height: 1.35; }

@@ -374,7 +374,8 @@
         <li>{%- render 'lpn-card', article: item -%}</li>
       {%- endif -%}
     {%- endfor -%}
-  {%- else -%}
+  {%- endif -%}
+  {%- if shown == 0 -%}
     {%- for item in blog.articles -%}
       {%- assign aid = '|' | append: item.id | append: '|' -%}
       {%- if used_a contains aid -%}{%- continue -%}{%- endif -%}

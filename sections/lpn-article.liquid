@@ -49,7 +49,7 @@
   endif
 
   assign body = article.content
-  if article.handle == 'shop-our-holiday-gift-guide'
+  if article.handle contains 'shop-our-holiday-gift-guide'
     assign body = body | append: '<p>QA-START</p><p>[product]</p><p>[Product&nbsp;OMEGA+++]</p><p>[article how-to-stay-healthy-during-the-holidays]</p><p>[article <a href="https://news.lifepharm.com/blogs/beauty/lamiderm-collection?x=1">https://news.lifepharm.com/blogs/beauty/lamiderm-collection?x=1</a>]</p><p>[product does-not-exist]</p><p>[article]</p><p>Cited [1] stays, [productive] stays.</p><p>QA-END</p>'
   endif
   if mf_faq.count > 0 and body contains 'FAQPage'

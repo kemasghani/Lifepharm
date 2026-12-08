@@ -138,7 +138,7 @@
       {%- if mf_products.count > 0 -%}
         <section class="lpn-block" aria-labelledby="lpn-products-title">
           <h2 class="lpn-block__title" id="lpn-products-title">{{ 'lpn.featured_title' | t }}</h2>
-          <ul class="lpn-pcards{% if mf_products.count == 1 %} lpn-pcards--single{% endif %}" role="list" style="--lpn-pcols: {{ mf_products.count | at_most: 3 }}">
+          <ul class="lpn-pcards{% if mf_products.count == 1 %} lpn-pcards--single{% elsif mf_products.count > 2 %} lpn-pcards--rail{% endif %}" role="list" style="--lpn-pcols: {{ mf_products.count | at_most: 3 }}">
             {%- for card in mf_products -%}
               {%- render 'lpn-product-card', card: card -%}
             {%- endfor -%}

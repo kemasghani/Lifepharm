@@ -160,6 +160,15 @@
           endcapture
         endif
       endif
+      if card == ''
+        assign tail = out | slice: -3, 3
+        assign head = rest | slice: 0, 4
+        if tail == '<p>' and head == '</p>'
+          assign keep = out.size | minus: 3
+          assign out = out | slice: 0, keep
+          assign rest = rest | slice: 4, rest.size
+        endif
+      endif
       assign out = out | append: card | append: rest
     endfor
     assign body = out

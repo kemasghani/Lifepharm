@@ -27,7 +27,7 @@
     assign topic_handle = post.url | split: '/blogs/' | last | split: '/' | first
     assign label = blogs[topic_handle].title | default: topic_handle
     assign title = post.title
-    assign text = post.excerpt_or_content | strip_html | truncatewords: 22
+    assign text = post.excerpt | default: post.metafields.global.description_tag | strip_html | truncatewords: 22
     assign cta = 'lpn.read_article' | t
     assign alt = ''
   endif

@@ -42,6 +42,7 @@
 .lpn-video { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--lpn-radius); background: rgb(var(--lp-ink)); }
 .lpn-video__play { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .lpn-video__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lpn-video__play::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgb(0 0 0 / .18), transparent 60%); pointer-events: none; }
 .lpn-video__icon { position: relative; display: grid; place-items: center; width: 6.4rem; height: 6.4rem; border-radius: 50%; background: rgb(var(--lp-amber)); color: rgb(var(--lp-ink-deep)); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .6); transition: transform 200ms ease-out; }
 .lpn-video__play:hover .lpn-video__icon { transform: scale(1.06); }
 .lpn-video__play:focus-visible { outline: 3px solid rgb(var(--lp-amber)); outline-offset: -3px; }
@@ -50,6 +51,21 @@
 {% endstylesheet %}
 
 {% javascript %}
+(() => {
+  const sharpen = (img) => {
+    const id = img.closest('[data-lpn-video]')?.dataset.lpnVideo;
+    if (!id || img.dataset.sharp) return;
+    img.dataset.sharp = '1';
+    const hi = new Image();
+    hi.onload = () => { if (hi.naturalWidth > 320) img.src = hi.src; };
+    hi.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/maxresdefault.jpg`;
+  };
+  const run = () => document.querySelectorAll('.lpn-video__poster').forEach((img) => {
+    if (img.complete && img.naturalWidth) sharpen(img); else img.addEventListener('load', () => sharpen(img), { once: true });
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
 document.addEventListener('click', (event) => {
   const button = event.target.closest('.lpn-video__play');
   if (!button) return;

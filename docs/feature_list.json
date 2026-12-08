@@ -950,7 +950,8 @@
       ],
       "evidence": [
         "2026-12-08 news_blog_definitions.py --apply: 3 metaobject definitions and 7 article metafields created, no userErrors; round trip (metaobjectUpsert, metafieldsSet, read via references) ok; blog_faq refused in custom.author; example.com refused in url_us; test entries deleted, re-read empty",
-        "2026-12-09 news branch 7844470 + 61a6801; Shopify theme validator: all files pass; playwright on health/shop-our-holiday-gift-guide?preview_theme_id=190930518311: buttons, video, summary (4), FAQ (3), author, Keep Reading = the 2 chosen posts, faqLd 1, hscroll false, errors none; LAMININE product card rendered (then detached); live: lpn-blocks 0"
+        "2026-12-09 news branch 7844470 + 61a6801; Shopify theme validator: all files pass; playwright on health/shop-our-holiday-gift-guide?preview_theme_id=190930518311: buttons, video, summary (4), FAQ (3), author, Keep Reading = the 2 chosen posts, faqLd 1, hscroll false, errors none; LAMININE product card rendered (then detached); live: lpn-blocks 0",
+        "2026-12-09 QA round 2, news 2c55647, f6a458a, 8027cf1: video poster 1280px (maxresdefault, falls back to hqdefault); keyboard: play button outline 3px, FAQ opens with Enter; reading bar and contents bar run to the end of the blocks; product cards checked with 1, 2 and 3 cards at 390/820/1440 (one = wide card, names and links aligned, 3+ scroll sideways on phones with the next card cut in half); posts without fields unchanged (Bloggle blocks shown, one FAQPage); hscroll false, errors none, no 4xx"
       ],
       "notes": "Steps 1 to 3 of docs/exec-plans/active/news_blog_custom_data.md done. Next: show Letisha the pilot; move other posts only with her go-ahead; publish needs owner approval."
     }

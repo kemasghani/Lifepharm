@@ -26,7 +26,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ## 2026-12-09 · news-data · News: Bloggle-format template from post fields (D-125)
 - Done: Letisha uses Bloggle for "the faqs, related posts, and videos". The `news` theme's article section now renders the post fields in the Bloggle order: shop buttons, YouTube video (loads on play), Summary of the Main Points, FAQ (+ FAQPage data), featured products, sources, author box; Keep Reading from `related_articles`. Fields revised: `summary` (rich text) replaced `key_takeaways`, new `buttons` and `video`, pin order = post order, storefront access PUBLIC_READ (L-091). `tools/store-audit/news_bloggle_to_fields.py` copies a Bloggle post's blocks into its fields word for word; pilot on health/shop-our-holiday-gift-guide. One product card (LAMININE) created.
-- Evidence: news 7844470, 61a6801; validator passes; preview checks at 390 and 1440 (see feature_list `news-data`); live page unchanged (live theme reads no article metafields).
+- Evidence: news 7844470, 61a6801, QA round 2c55647, f6a458a, 8027cf1 (sharp video poster, single product as a wide card, aligned cards, phone rail, reading bar to the end); validator passes; preview checks at 390 and 1440 (see feature_list `news-data`); live page unchanged (live theme reads no article metafields).
 - Decisions: D-125. Lessons: L-091.
 - Next: show Letisha the pilot on the preview; move other posts only with her go-ahead; owner approval to publish the news theme.
 

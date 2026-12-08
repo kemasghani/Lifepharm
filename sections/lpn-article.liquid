@@ -67,6 +67,12 @@
     endfor
   endif
 
+  capture qa_dbg
+    echo 'handle=' | append: article.handle | append: ' qa_in_body=' | append: body.size
+    if body contains 'QA-START'
+      echo ' has-qa'
+    endif
+  endcapture
   assign used_p = '|'
   assign used_a = '|' | append: article.id | append: '|'
   assign scan = body | downcase
@@ -165,6 +171,7 @@
     assign body = out
   endif
 -%}
+<!--QADBG {{ qa_dbg }} out_has_qa={% if body contains 'QA-START' %}yes{% else %}no{% endif %} size={{ body.size }} -->
 <div class="lpn-progress" aria-hidden="true"><span data-lpn-progress></span></div>
 
 <article class="lpn-article{{ mf_classes }}">

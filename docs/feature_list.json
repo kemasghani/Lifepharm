@@ -1,6 +1,6 @@
 {
   "project": "LifePharm theme redesign (UK, US, EU) + News",
-  "last_updated": "2026-12-08",
+  "last_updated": "2026-12-09",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -938,19 +938,21 @@
     {
       "id": "news-data",
       "area": "news",
-      "title": "News blog structured post data: metaobjects and article metafields (D-124)",
+      "title": "News blog: structured post fields and Bloggle-format template (D-124, D-125)",
       "status": "in_progress",
       "stores": [
         "news"
       ],
       "verification": [
         "Definitions exist on the News store with pinned order 1 to 7 and reference validations pointing at the right metaobject",
-        "Write, read and reject tests pass; no test data left"
+        "Write, read and reject tests pass; no test data left",
+        "Pilot post on the unpublished news theme at 390 and 1440: blocks in Bloggle order, Bloggle copies hidden, one FAQPage script, video loads on play, no horizontal scroll, no JS errors; live page unchanged"
       ],
       "evidence": [
-        "2026-12-08 news_blog_definitions.py --apply: 3 metaobject definitions and 7 article metafields created, no userErrors; round trip (metaobjectUpsert, metafieldsSet, read via references) ok; blog_faq refused in custom.author; example.com refused in url_us; test entries deleted, re-read empty"
+        "2026-12-08 news_blog_definitions.py --apply: 3 metaobject definitions and 7 article metafields created, no userErrors; round trip (metaobjectUpsert, metafieldsSet, read via references) ok; blog_faq refused in custom.author; example.com refused in url_us; test entries deleted, re-read empty",
+        "2026-12-09 news branch 7844470 + 61a6801; Shopify theme validator: all files pass; playwright on health/shop-our-holiday-gift-guide?preview_theme_id=190930518311: buttons, video, summary (4), FAQ (3), author, Keep Reading = the 2 chosen posts, faqLd 1, hscroll false, errors none; LAMININE product card rendered (then detached); live: lpn-blocks 0"
       ],
-      "notes": "Step 1 of docs/exec-plans/active/news_blog_custom_data.md. Theme rendering, product cards and pilot post not started; nothing shown on the live blog."
+      "notes": "Steps 1 to 3 of docs/exec-plans/active/news_blog_custom_data.md done. Next: show Letisha the pilot; move other posts only with her go-ahead; publish needs owner approval."
     }
   ]
 }

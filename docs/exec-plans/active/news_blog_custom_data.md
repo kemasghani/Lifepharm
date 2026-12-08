@@ -1,6 +1,6 @@
-# News blog: structured post data (D-124)
+# News blog: structured post data, Bloggle replacement (D-124, D-125)
 
-Status: **step 1 done** (definitions created on the News store, 2026-12-08). Nothing renders on the live blog yet.
+Status: **steps 1 to 3 done** (2026-12-09): definitions on the News store, the `news` theme renders them, one pilot post filled. Nothing changes on the live blog: the live theme reads no article metafields. Goal (D-125): once the redesign is live, posts are written in Shopify's own editor and Bloggle is no longer needed.
 
 ## Problem
 
@@ -26,12 +26,12 @@ Scan of all 232 News articles (2026-12-08):
 | Repeated or shared content is a metaobject, referenced from many owners: one source of truth | a product card is made once and picked in any post; one author entry for every post they wrote |
 | Typed references, not text or ids typed by hand | `metaobject_reference` limited to one definition (`metaobject_definition_id`), `article_reference` for related posts, `file_reference` limited to images |
 | Validations at the definition | text `max`, `list.max`, shop links limited to their own domain (`allowed_domains`), required fields |
-| Do not store what lives elsewhere | no price on the product card (prices live on the shop and change); no reading time or table of contents (the theme computes them) |
+| Do not store what lives elsewhere | no price on the product card (prices live on the shop and change); no reading time or table of contents (the theme computes them); the video is a link, the player comes from YouTube |
 | Say it once | the health disclaimer is one theme setting, not a field on every post |
-| Rich text where the editor needs links or bold, plain text everywhere else | FAQ answer is `rich_text_field`; takeaways and names are plain text |
+| Rich text where the editor needs links or bold, plain text everywhere else | summary and FAQ answer are `rich_text_field` (bold labels, links); names and questions are plain text |
 | Capabilities only where they help | `publishable` on product cards and authors (retire one without deleting it); `translatable` on all three (the store is English only today, the theme has a language switch); no `onlineStore` pages (these are not pages) |
-| Least exposure | storefront API access left at NONE: Liquid reads metafields and metaobjects regardless; open it only if a headless client needs it |
-| Pinned in a fixed order so editors find them | pinned 1 to 7 in the order a post reads |
+| Readable where it is shown | storefront access PUBLIC_READ on every definition: with NONE the theme's Liquid gets blank values (L-091). The content is public blog content anyway |
+| Pinned in a fixed order so editors find them | pinned 1 to 9 in the order the blocks appear on the post |
 | Editor-facing names in title case, descriptions in plain British English | as created |
 | Repeatable setup | `tools/store-audit/news_blog_definitions.py`: dry run by default, `--apply` creates only what is missing |
 | Health content (YMYL): show who wrote and who reviewed it | `author`, `reviewed_by` with real credentials only |
@@ -44,25 +44,46 @@ Metaobjects:
 - **`blog_faq`** (Blog FAQ; display name `question`; translatable): `question` text required max 160, `answer` rich text required.
 - **`blog_author`** (Blog Author; display name `name`; publishable, translatable): `name` required max 80, `credentials` max 80, `bio` max 400, `photo` image file, `profile_url` URL.
 
-Article metafields (`custom`, pinned in this order):
+Article metafields (`custom`, pinned in this order, which is also the order on the post):
 
-1. `key_takeaways`: list of text, max 160 each, max 5
-2. `featured_products`: list of `blog_product`, max 6
-3. `faq`: list of `blog_faq`, max 10
-4. `sources`: list of links (citation text plus URL), max 30
-5. `related_articles`: list of articles, max 3 (empty: theme picks from the same blog)
-6. `author`: `blog_author`
-7. `reviewed_by`: `blog_author`
+1. `buttons`: list of links (text plus URL), max 3. Shop buttons after the text
+2. `video`: URL limited to YouTube. Shown after the buttons; the player loads only when pressed (youtube-nocookie)
+3. `summary`: rich text, "Summary of the Main Points" (a bulleted list, each point starting with a bold label)
+4. `faq`: list of `blog_faq`, max 10. Also output as FAQPage structured data
+5. `featured_products`: list of `blog_product`, max 6
+6. `sources`: list of links (citation text plus URL), max 30
+7. `related_articles`: list of articles, max 3. Feeds Keep Reading (empty: the theme picks from the same blog)
+8. `author`: `blog_author`. Author box at the end, and the byline under the title
+9. `reviewed_by`: `blog_author`
+
+Replaced: `key_takeaways` (list of text) became `summary` on 2026-12-09, because Bloggle's summary points carry a bold label.
+
+## Bloggle format and how it maps
+
+The 65 to 78 posts in the full Bloggle format all follow one order: table of contents, text sections, shop button, video, "Summary of the Main Points", FAQ, related posts, author box. Letisha uses "the faqs, related posts, and videos" (2026-12-09).
+
+| Bloggle block | Posts | New place |
+|---|---|---|
+| Table of contents | 78 | automatic, from the headings (already in the redesign) |
+| Shop button | 76 | `buttons` |
+| Video | 77 (one each) | `video`; a video inside the text still works with the editor's video button |
+| Summary of the Main Points | 76 | `summary` |
+| FAQ | 77 | `faq` |
+| Related posts | 78 | `related_articles` |
+| Author box | 78 | `author` |
+| Product blocks | 1 | `featured_products` |
+
+`tools/store-audit/news_bloggle_to_fields.py <handle>` copies these blocks from a Bloggle post into its fields, word for word, and never edits the body; `--clear` undoes it. A dry run over all Bloggle posts finds the blocks in 73 to 76 posts each; one post's summary count differs and needs a look by hand.
 
 Verified 2026-12-08: a FAQ entry written with `metaobjectUpsert`, attached with `metafieldsSet`, read back through `references`; a FAQ entry is refused in `author` (wrong definition); a non-LifePharm URL is refused in `url_us`; all test data deleted afterwards.
 
 ## Steps
 
-1. ~~Create the definitions on the News store.~~ Done 2026-12-08.
-2. Create the product cards once (about 15 products; images uploaded to the News store's Files), and the authors that are real (LifePharm Inc. plus the named writers).
-3. Theme (`news` branch, unpublished theme only): render the fields in `lpn-article.liquid` when present, with FAQPage JSON-LD built from `custom.faq`; posts without the fields keep their body as it is. Check on the preview at 390 and 1440.
-4. Pilot on one post (lamiderm-collection) with Letisha, then fill the Health posts that have FAQ or product links. Moving existing FAQ out of the body is a content edit: only with Letisha's go-ahead, post by post.
-5. Publish the theme change with the owner's approval.
+1. ~~Create the definitions on the News store.~~ Done 2026-12-08, revised 2026-12-09.
+2. ~~Theme (`news` branch, unpublished theme only): render the fields in `lpn-article.liquid`.~~ Done 2026-12-09 (snippets `lpn-video`, `lpn-faq`, `lpn-product-card`, `lpn-author-box`). A Bloggle post with a field filled hides its own copy of that block.
+3. ~~Pilot~~ on "Shop Our Holiday Gift Guide" (health): fields copied from its Bloggle blocks, checked on the preview at 390 and 1440. One product card exists (LAMININE); the other products follow when posts need them.
+4. Show Letisha the pilot on the preview and how to write a post with the fields. With her go-ahead, move the other Bloggle posts with the tool (content change, so not before).
+5. Publish the `news` theme with the owner's approval. After that, new posts are written without Bloggle; the app can be removed once no post depends on its scripts.
 
 ## Open questions
 

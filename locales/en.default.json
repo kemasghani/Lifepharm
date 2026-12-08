@@ -580,6 +580,8 @@
     "play_video": "Play video: {{ title }}",
     "watch_on_youtube": "Watch on YouTube",
     "view_product": "View Product",
+    "featured_product": "Featured Product",
+    "read_article": "Read Article",
     "written_by_label": "Written By",
     "reviewed_by": "Reviewed by {{ name }}",
     "view_profile": "View Profile"

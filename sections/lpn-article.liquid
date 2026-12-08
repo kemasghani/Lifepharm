@@ -19,6 +19,7 @@
   assign mf_video = mf.video.value
   assign mf_faq = mf.faq.value
   assign mf_products = mf.featured_products.value
+  assign mf_featured = mf.featured_articles.value
   assign mf_sources = mf.sources.value
   assign mf_related = mf.related_articles.value
   assign mf_author = mf.author.value
@@ -61,6 +62,104 @@
         assign body = body | append: ld_open | append: part
       endif
     endfor
+  endif
+
+  assign used_p = '|'
+  assign used_a = '|' | append: article.id | append: '|'
+  assign scan = body | downcase
+  if scan contains '[product' or scan contains '[article'
+    assign topics = blog.handle | append: ',news,health,beauty,business,products' | split: ','
+    assign chunks = body | replace: '[product&nbsp;', '[product ' | replace: '[article&nbsp;', '[article ' | replace: '[Product&nbsp;', '[Product ' | replace: '[Article&nbsp;', '[Article ' | split: '['
+    assign out = chunks.first
+    for chunk in chunks offset: 1
+      assign kind = chunk | slice: 0, 7 | downcase
+      assign after = chunk | slice: 7, 1
+      assign is_marker = false
+      if kind == 'product' or kind == 'article'
+        if after == ']' or after == ' '
+          assign is_marker = true
+        endif
+      endif
+      unless is_marker
+        assign out = out | append: '[' | append: chunk
+        continue
+      endunless
+      assign token = chunk | split: ']' | first
+      assign rest = chunk | remove_first: token | remove_first: ']'
+      assign key = token | slice: 7, 500 | strip_html | strip
+      assign pick = nil
+      assign card = ''
+      if kind == 'product'
+        if key == blank
+          for p in mf_products
+            assign pid = '|' | append: p.system.id | append: '|'
+            unless used_p contains pid
+              assign pick = p
+              break
+            endunless
+          endfor
+        else
+          assign wanted = key | handleize
+          assign pick = metaobjects.blog_product[wanted]
+          if pick == blank
+            for p in metaobjects.blog_product.values
+              assign name_handle = p.name.value | handleize
+              if name_handle == wanted
+                assign pick = p
+                break
+              endif
+            endfor
+          endif
+        endif
+        if pick != blank
+          assign used_p = used_p | append: pick.system.id | append: '|'
+          capture card
+            render 'lpn-inline-card', product: pick
+          endcapture
+        endif
+      else
+        if key == blank
+          for a in mf_featured
+            assign aid = '|' | append: a.id | append: '|'
+            unless used_a contains aid
+              assign pick = a
+              break
+            endunless
+          endfor
+        else
+          assign path = key | split: '?' | first | split: '#' | first
+          if path contains '/blogs/'
+            assign path = path | split: '/blogs/' | last
+          endif
+          assign path = path | split: '/' | join: '/'
+          if path contains '/'
+            assign pick = articles[path]
+          else
+            for topic in topics
+              assign try = topic | append: '/' | append: path
+              if articles[try] != blank
+                assign pick = articles[try]
+                break
+              endif
+            endfor
+          endif
+          if pick != blank
+            assign aid = '|' | append: pick.id | append: '|'
+            if used_a contains aid
+              assign pick = nil
+            endif
+          endif
+        endif
+        if pick != blank
+          assign used_a = used_a | append: pick.id | append: '|'
+          capture card
+            render 'lpn-inline-card', post: pick
+          endcapture
+        endif
+      endif
+      assign out = out | append: card | append: rest
+    endfor
+    assign body = out
   endif
 -%}
 <div class="lpn-progress" aria-hidden="true"><span data-lpn-progress></span></div>
@@ -109,6 +208,16 @@
     <div class="lpn-article__main">
     <div class="lpn-prose rte" data-lpn-prose>
       {{ body }}
+      {%- capture more_articles -%}
+        {%- for a in mf_featured -%}
+          {%- assign aid = '|' | append: a.id | append: '|' -%}
+          {%- unless used_a contains aid -%}
+            {%- assign used_a = used_a | append: a.id | append: '|' -%}
+            {%- render 'lpn-inline-card', post: a -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if more_articles != blank -%}<div class="lpn-inline-group">{{ more_articles }}</div>{%- endif -%}
     </div>
 
     <div class="lpn-blocks" data-lpn-blocks>
@@ -135,13 +244,21 @@
         {%- render 'lpn-faq', entries: mf_faq -%}
       {%- endif -%}
 
-      {%- if mf_products.count > 0 -%}
+      {%- assign left_p = 0 -%}
+      {%- capture product_cards -%}
+        {%- for card in mf_products -%}
+          {%- assign pid = '|' | append: card.system.id | append: '|' -%}
+          {%- unless used_p contains pid -%}
+            {%- assign left_p = left_p | plus: 1 -%}
+            {%- render 'lpn-product-card', card: card -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if left_p > 0 -%}
         <section class="lpn-block" aria-labelledby="lpn-products-title">
           <h2 class="lpn-block__title" id="lpn-products-title">{{ 'lpn.featured_title' | t }}</h2>
-          <ul class="lpn-pcards{% if mf_products.count == 1 %} lpn-pcards--single{% elsif mf_products.count > 2 %} lpn-pcards--rail{% endif %}" role="list" style="--lpn-pcols: {{ mf_products.count | at_most: 3 }}">
-            {%- for card in mf_products -%}
-              {%- render 'lpn-product-card', card: card -%}
-            {%- endfor -%}
+          <ul class="lpn-pcards{% if left_p == 1 %} lpn-pcards--single{% elsif left_p > 2 %} lpn-pcards--rail{% endif %}" role="list" style="--lpn-pcols: {{ left_p | at_most: 3 }}">
+            {{- product_cards -}}
           </ul>
         </section>
       {%- endif -%}
@@ -238,6 +355,8 @@
 {%- capture related -%}
   {%- if mf_related.count > 0 -%}
     {%- for item in mf_related -%}
+      {%- assign aid = '|' | append: item.id | append: '|' -%}
+      {%- if used_a contains aid -%}{%- continue -%}{%- endif -%}
       {%- if item.id != article.id and shown < 3 -%}
         {%- assign shown = shown | plus: 1 -%}
         <li>{%- render 'lpn-card', article: item -%}</li>
@@ -245,6 +364,8 @@
     {%- endfor -%}
   {%- else -%}
     {%- for item in blog.articles -%}
+      {%- assign aid = '|' | append: item.id | append: '|' -%}
+      {%- if used_a contains aid -%}{%- continue -%}{%- endif -%}
       {%- if item.id != article.id and shown < 3 -%}
         {%- assign shown = shown | plus: 1 -%}
         <li>{%- render 'lpn-card', article: item, show_topic: false -%}</li>
@@ -294,8 +415,8 @@
 .lpn-prose :is(h3, h4, .h3, .h4) { margin: 1.75em 0 .5em !important; font-family: var(--lpn-sans) !important; font-weight: 600 !important; font-size: 1.9rem !important; line-height: 1.35 !important; color: rgb(var(--lp-ink)) !important; }
 .lpn-prose :is(h1, h2, h3, h4, [id]) { scroll-margin-top: 11.2rem; }
 .lpn-prose strong, .lpn-prose b { font-weight: 600 !important; }
-.lpn-prose a:not(.bggle--anchor):not(.button):not(.bggle_blog-post-url) { color: rgb(var(--lp-ink)) !important; text-decoration: underline !important; text-decoration-color: rgb(var(--lp-amber)) !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 3px !important; }
-.lpn-prose a:hover { text-decoration-color: currentColor !important; }
+.lpn-prose a:not(.bggle--anchor):not(.button):not(.bggle_blog-post-url):not(.lpn-inline) { color: rgb(var(--lp-ink)) !important; text-decoration: underline !important; text-decoration-color: rgb(var(--lp-amber)) !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 3px !important; }
+.lpn-prose a:not(.lpn-inline):hover { text-decoration-color: currentColor !important; }
 .lpn-prose ul, .lpn-prose ol { margin: 0 0 1.5em !important; padding-inline-start: 1.25em !important; }
 .lpn-prose li { margin: 0 0 .5em !important; padding-inline-start: .25em; }
 .lpn-prose li::marker { color: rgb(var(--lp-amber)); }

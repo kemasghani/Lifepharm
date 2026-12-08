@@ -1,7 +1,7 @@
 """Structured blog data for the News store (D-124): metaobject and article metafield definitions.
 
 Replaces the blocks that Bloggle posts type by hand into the article body (buttons, video, summary, FAQ,
-product cards, related posts, author, sources) with fields the editor fills in and the theme lays out. Definitions only: nothing
+product and article cards, related posts, author, sources) with fields the editor fills in and the theme lays out. Definitions only: nothing
 renders until the `news` theme reads `article.metafields.custom.*` (plan: docs/exec-plans/active/news_blog_custom_data.md).
 
 Merchant-owned (namespace `custom`, types without `$app:`): the content belongs to the store, is edited in
@@ -88,7 +88,10 @@ ARTICLE_FIELDS = [
     {'key': 'faq', 'name': 'FAQ', 'type': 'list.metaobject_reference', 'ref': 'blog_faq',
      'validations': [lmax(10)], 'description': 'Questions and answers shown after the summary.'},
     {'key': 'featured_products', 'name': 'Featured Products', 'type': 'list.metaobject_reference', 'ref': 'blog_product',
-     'validations': [lmax(6)], 'description': 'Products this post talks about. Shown as cards with a link to the shop.'},
+     'validations': [lmax(6)],
+     'description': 'Product cards. Type [product] on its own line in the text to place the next one there; the rest show after the text. [product omega] places any card without picking it here.'},
+    {'key': 'featured_articles', 'name': 'Featured Articles', 'type': 'list.article_reference', 'validations': [lmax(6)],
+     'description': 'Posts shown as cards inside the text. Type [article] on its own line to place the next one there; the rest show at the end of the text.'},
     {'key': 'sources', 'name': 'Sources', 'type': 'list.link', 'validations': [lmax(30)],
      'description': 'Studies and references cited in the post: citation as the text, the study page as the link.'},
     {'key': 'related_articles', 'name': 'Related Articles', 'type': 'list.article_reference', 'validations': [lmax(3)],
@@ -103,10 +106,12 @@ ARTICLE_FIELDS = [
 RETIRED = ['key_takeaways']
 
 READ = '''{ metaobjectDefinitions(first:100){ nodes{ id type } }
-  metafieldDefinitions(first:100, ownerType:ARTICLE, namespace:"custom"){ nodes{ id key pinnedPosition metafieldsCount } } }'''
+  metafieldDefinitions(first:100, ownerType:ARTICLE, namespace:"custom"){ nodes{ id key name description pinnedPosition metafieldsCount } } }'''
 DELETE = '''mutation($id:ID!){ metafieldDefinitionDelete(id:$id, deleteAllAssociatedMetafields:false){ deletedDefinitionId userErrors{ message } } }'''
 PIN = '''mutation($id:ID!){ metafieldDefinitionPin(definitionId:$id){ userErrors{ message } } }'''
 UNPIN = '''mutation($id:ID!){ metafieldDefinitionUnpin(definitionId:$id){ userErrors{ message } } }'''
+MF_UPDATE = '''mutation($d: MetafieldDefinitionUpdateInput!){ metafieldDefinitionUpdate(definition:$d){
+  updatedDefinition{ id } userErrors{ field message } } }'''
 MO_CREATE = '''mutation($d: MetaobjectDefinitionCreateInput!){ metaobjectDefinitionCreate(definition:$d){
   metaobjectDefinition{ id type } userErrors{ field message code } } }'''
 MF_CREATE = '''mutation($d: MetafieldDefinitionInput!){ metafieldDefinitionCreate(definition:$d){
@@ -147,7 +152,15 @@ def main():
 
     for f in ARTICLE_FIELDS:
         if f['key'] in keys:
-            print('exists   article metafield custom.' + f['key'])
+            d = defs[f['key']]
+            if (d['name'], d['description']) == (f['name'], f['description']):
+                print('exists   article metafield custom.' + f['key'])
+            elif apply:
+                r = gql(store, MF_UPDATE, {'d': {'ownerType': 'ARTICLE', 'namespace': 'custom', 'key': f['key'],
+                                                'name': f['name'], 'description': f['description']}})['data']['metafieldDefinitionUpdate']
+                print('updated  article metafield custom.' + f['key'], r['userErrors'] or '')
+            else:
+                print('differs  article metafield custom.' + f['key'], '(name or description)')
             continue
         if not apply:
             print('missing  article metafield custom.' + f['key'])

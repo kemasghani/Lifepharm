@@ -31,7 +31,7 @@ Scan of all 232 News articles (2026-12-08):
 | Rich text where the editor needs links or bold, plain text everywhere else | summary and FAQ answer are `rich_text_field` (bold labels, links); names and questions are plain text |
 | Capabilities only where they help | `publishable` on product cards and authors (retire one without deleting it); `translatable` on all three (the store is English only today, the theme has a language switch); no `onlineStore` pages (these are not pages) |
 | Readable where it is shown | storefront access PUBLIC_READ on every definition: with NONE the theme's Liquid gets blank values (L-091). The content is public blog content anyway |
-| Pinned in a fixed order so editors find them | pinned 1 to 9 in the order the blocks appear on the post |
+| Pinned in a fixed order so editors find them | pinned 1 to 10 in the order the blocks appear on the post |
 | Editor-facing names in title case, descriptions in plain British English | as created |
 | Repeatable setup | `tools/store-audit/news_blog_definitions.py`: dry run by default, `--apply` creates only what is missing |
 | Health content (YMYL): show who wrote and who reviewed it | `author`, `reviewed_by` with real credentials only |
@@ -50,13 +50,27 @@ Article metafields (`custom`, pinned in this order, which is also the order on t
 2. `video`: URL limited to YouTube. Shown after the buttons; the player loads only when pressed (youtube-nocookie)
 3. `summary`: rich text, "Summary of the Main Points" (a bulleted list, each point starting with a bold label)
 4. `faq`: list of `blog_faq`, max 10. Also output as FAQPage structured data
-5. `featured_products`: list of `blog_product`, max 6
-6. `sources`: list of links (citation text plus URL), max 30
-7. `related_articles`: list of articles, max 3. Feeds Keep Reading (empty: the theme picks from the same blog)
-8. `author`: `blog_author`. Author box at the end, and the byline under the title
-9. `reviewed_by`: `blog_author`
+5. `featured_products`: list of `blog_product`, max 6. Placed in the text with `[product]`; the rest show after the text
+6. `featured_articles`: list of articles, max 6. Placed in the text with `[article]`; the rest show at the end of the text (D-126)
+7. `sources`: list of links (citation text plus URL), max 30
+8. `related_articles`: list of articles, max 3. Feeds Keep Reading (empty, or all already shown as cards: the theme picks from the same blog)
+9. `author`: `blog_author`. Author box at the end, and the byline under the title
+10. `reviewed_by`: `blog_author`
 
 Replaced: `key_takeaways` (list of text) became `summary` on 2026-12-09, because Bloggle's summary points carry a bold label.
+
+## Cards inside the text (D-126)
+
+Shopify's article editor has no custom blocks, so a card is placed with a marker typed on its own line:
+
+| Typed in the text | Shows |
+|---|---|
+| `[product]` | the next card from Featured Products |
+| `[product omega]` | that product card (its handle, or the product name: `[product OMEGA+++]`) |
+| `[article]` | the next post from Featured Articles |
+| `[article https://news.lifepharm.com/blogs/health/...]` | that post (a link, `blog/handle` or just the handle) |
+
+A marker that names nothing known disappears; other text in brackets (`[1]`) stays. The card library holds all published US products (`tools/store-audit/news_blog_product_library.py`, re-run to add new ones); short descriptions are empty until Letisha writes them.
 
 ## Bloggle format and how it maps
 
@@ -71,7 +85,7 @@ The 65 to 78 posts in the full Bloggle format all follow one order: table of con
 | FAQ | 77 | `faq` |
 | Related posts | 78 | `related_articles` |
 | Author box | 78 | `author` |
-| Product blocks | 1 | `featured_products` |
+| Product blocks | 1 | `featured_products`, or `[product]` anywhere in the text |
 
 `tools/store-audit/news_bloggle_to_fields.py <handle>` copies these blocks from a Bloggle post into its fields, word for word, and never edits the body; `--clear` undoes it. A dry run over all Bloggle posts finds the blocks in 73 to 76 posts each; one post's summary count differs and needs a look by hand.
 

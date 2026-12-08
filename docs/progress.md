@@ -4,7 +4,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ## Snapshot (overwrite each session)
 
-- **Active feature:** `news-data` steps 1 to 3 done (D-124, D-125: News posts render structured fields in the Bloggle format on the unpublished theme; pilot post filled); `geo-001` passing on the drafts (D-118: cross-store hreflang, store suggestion, footer Region row), goes live with the publish; `perf-001` still in progress (TD-039). Off-repo: `int-002` lpsync (private marketing repo).
+- **Active feature:** `news-data` steps 1 to 3 done (D-124, D-125: News posts render structured fields in the Bloggle format on the unpublished theme; pilot post filled; D-126: cards anywhere in the text); `geo-001` passing on the drafts (D-118: cross-store hreflang, store suggestion, footer Region row), goes live with the publish; `perf-001` still in progress (TD-039). Off-repo: `int-002` lpsync (private marketing repo).
 - **Theme state:** `staging` branch (from `us`): API-uploaded theme 193151959352 is **published on the staging store** (D-079), the only store where the redesign is live; `master` = UK draft 189821452674; `us`, `eu`, `uk` branches equal to master in design; US draft 193373995317, EU draft 168919728345; News redesign on `news` (unpublished 190930518311). Nothing published.
 - **Waiting on Letisha / owner:** owner fixes from the storefront QA (TD-023 to TD-031: the 0.00 jade roller, CELLNERGY WELLNESS 110V first on the UK and Europe, the UK footer Join Us link, which claims apply to skin care and devices, Stamped settings), apps Keep/Remove decisions (`apps-001`), News review (`news-001`), science hero artwork + video (`sci-002`), checkout extension deploy approval (`ref-002`), publish approval (`launch-001`), Impact 7.2.0 in a library (`ms-003`), which products Truemed accepts for the US HSA/FSA note (TD-016), Stamped review requests for the products with no reviews (TD-019), struck reference prices and the compare-at field (TD-022).
 - **Known risks:** see [tech-debt.md](tech-debt.md) (top: customer data in public CSVs).
@@ -23,6 +23,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 ```
 
 ---
+
+## 2026-12-09 · news-data · News: product and article cards anywhere in a post (D-126)
+- Done: the editor types `[product]` or `[article]` on its own line in Shopify's editor; the card appears there. Without a name the marker takes the next card from Featured Products or the new Featured Articles field; with a name (`[product omega]`, `[article <post link>]`) it places any card. Cards not placed show after the text. Card library filled with all 22 published US products (`news_blog_product_library.py`); short descriptions left for Letisha. Keep Reading skips posts already shown as cards.
+- Evidence: news 40c293f, f427deb, 15a4f00; preview checks at 390 and 1440 with temporary test markers (reverted) and test field values (removed); see feature_list `news-data`.
+- Decisions: D-126. Lessons: L-092 (`article.handle` includes the blog on this store).
+- Next: show Letisha the pilot and the marker guide; card short descriptions are hers to write.
 
 ## 2026-12-09 · news-data · News: Bloggle-format template from post fields (D-125)
 - Done: Letisha uses Bloggle for "the faqs, related posts, and videos". The `news` theme's article section now renders the post fields in the Bloggle order: shop buttons, YouTube video (loads on play), Summary of the Main Points, FAQ (+ FAQPage data), featured products, sources, author box; Keep Reading from `related_articles`. Fields revised: `summary` (rich text) replaced `key_takeaways`, new `buttons` and `video`, pin order = post order, storefront access PUBLIC_READ (L-091). `tools/store-audit/news_bloggle_to_fields.py` copies a Bloggle post's blocks into its fields word for word; pilot on health/shop-our-holiday-gift-guide. One product card (LAMININE) created.

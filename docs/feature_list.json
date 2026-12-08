@@ -938,7 +938,7 @@
     {
       "id": "news-data",
       "area": "news",
-      "title": "News blog: structured post fields and Bloggle-format template (D-124, D-125)",
+      "title": "News blog: structured post fields, Bloggle-format template, cards in the text (D-124, D-125, D-126)",
       "status": "in_progress",
       "stores": [
         "news"
@@ -951,7 +951,8 @@
       "evidence": [
         "2026-12-08 news_blog_definitions.py --apply: 3 metaobject definitions and 7 article metafields created, no userErrors; round trip (metaobjectUpsert, metafieldsSet, read via references) ok; blog_faq refused in custom.author; example.com refused in url_us; test entries deleted, re-read empty",
         "2026-12-09 news branch 7844470 + 61a6801; Shopify theme validator: all files pass; playwright on health/shop-our-holiday-gift-guide?preview_theme_id=190930518311: buttons, video, summary (4), FAQ (3), author, Keep Reading = the 2 chosen posts, faqLd 1, hscroll false, errors none; LAMININE product card rendered (then detached); live: lpn-blocks 0",
-        "2026-12-09 QA round 2, news 2c55647, f6a458a, 8027cf1: video poster 1280px (maxresdefault, falls back to hqdefault); keyboard: play button outline 3px, FAQ opens with Enter; reading bar and contents bar run to the end of the blocks; product cards checked with 1, 2 and 3 cards at 390/820/1440 (one = wide card, names and links aligned, 3+ scroll sideways on phones with the next card cut in half); posts without fields unchanged (Bloggle blocks shown, one FAQPage); hscroll false, errors none, no 4xx"
+        "2026-12-09 QA round 2, news 2c55647, f6a458a, 8027cf1: video poster 1280px (maxresdefault, falls back to hqdefault); keyboard: play button outline 3px, FAQ opens with Enter; reading bar and contents bar run to the end of the blocks; product cards checked with 1, 2 and 3 cards at 390/820/1440 (one = wide card, names and links aligned, 3+ scroll sideways on phones with the next card cut in half); posts without fields unchanged (Bloggle blocks shown, one FAQPage); hscroll false, errors none, no 4xx",
+        "2026-12-09 cards in the text, news 40c293f, f427deb, 15a4f00 (test commits reverted in 2ba85d5, 3266a58); validator passes; on the pilot with test markers at 390 and 1440: [product] -> LAMININE, [Product&nbsp;OMEGA+++] -> OMEGA+++, [article handle] and [article <link>] -> those posts, [article] -> next featured post, unknown marker -> nothing and no empty line, [1] and [productive] kept, leftover featured article at the end, leftover product DIGESTIVE+++ as the single card, Keep Reading skips shown posts and falls back to the blog, cards not underlined, hscroll false, errors none; test values removed afterwards. Card library: 22 blog_product entries, all photos READY"
       ],
       "notes": "Steps 1 to 3 of docs/exec-plans/active/news_blog_custom_data.md done. Next: show Letisha the pilot; move other posts only with her go-ahead; publish needs owner approval."
     }

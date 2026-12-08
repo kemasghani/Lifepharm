@@ -1,0 +1,44 @@
+{% doc %}
+  FAQ for a News post (article metafield custom.faq, a list of blog_faq metaobjects), with FAQPage structured data.
+
+  @param {object[]} entries - blog_faq metaobjects (question, answer)
+
+  @example
+  {% render 'lpn-faq', entries: article.metafields.custom.faq.value %}
+{% enddoc %}
+<section class="lpn-block lpn-faq" aria-labelledby="lpn-faq-title">
+  <h2 class="lpn-block__title" id="lpn-faq-title">{{ 'lpn.faq_title' | t }}</h2>
+  <div class="lpn-faq__list">
+    {%- for item in entries -%}
+      <details class="lpn-faq__item">
+        <summary class="lpn-faq__q">
+          <span>{{ item.question.value | escape }}</span>
+          <svg class="lpn-faq__icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg>
+        </summary>
+        <div class="lpn-faq__a">{{ item.answer | metafield_tag }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+<script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {%- for item in entries -%}
+      {"@type": "Question", "name": {{ item.question.value | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ item.answer | metafield_text | json }}}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]}
+</script>
+
+{% stylesheet %}
+.lpn-faq__list { border-top: 1px solid rgb(var(--lp-line)); }
+.lpn-faq__item { border-bottom: 1px solid rgb(var(--lp-line)); }
+.lpn-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; min-height: 56px; padding: 1.4rem 0; font-size: 1.7rem; font-weight: 600; line-height: 1.4; color: rgb(var(--lp-ink)); cursor: pointer; list-style: none; }
+.lpn-faq__q::-webkit-details-marker { display: none; }
+.lpn-faq__q:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; border-radius: .4rem; }
+.lpn-faq__icon { flex: none; color: rgb(var(--lp-amber)); transition: transform 200ms ease-out; }
+.lpn-faq__item[open] .lpn-faq__icon { transform: rotate(45deg); }
+.lpn-faq__a { padding: 0 0 2rem; font-size: 1.6rem; line-height: 1.7; color: rgb(var(--lp-ink)); }
+.lpn-faq__a p { margin: 0 0 1em; }
+.lpn-faq__a p:last-child { margin-bottom: 0; }
+.lpn-faq__a a { color: inherit; text-decoration: underline; text-decoration-color: rgb(var(--lp-amber)); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .lpn-faq__icon { transition: none; } }
+{% endstylesheet %}

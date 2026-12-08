@@ -1,0 +1,66 @@
+{% doc %}
+  YouTube video for a News post (article metafield custom.video).
+
+  Shows the video's own thumbnail with a play button; the YouTube player (privacy-enhanced domain) loads only
+  when the reader presses play, so the post stays light. Accepts watch, share (youtu.be), shorts, live and embed links.
+
+  @param {string} url - YouTube link
+  @param {string} title - Accessible name for the player, usually the post title
+
+  @example
+  {% render 'lpn-video', url: article.metafields.custom.video.value, title: article.title %}
+{% enddoc %}
+{%- liquid
+  assign u = url | append: ''
+  assign id = ''
+  if u contains 'youtu.be/'
+    assign id = u | split: 'youtu.be/' | last
+  elsif u contains 'v='
+    assign id = u | split: 'v=' | last
+  elsif u contains '/shorts/'
+    assign id = u | split: '/shorts/' | last
+  elsif u contains '/embed/'
+    assign id = u | split: '/embed/' | last
+  elsif u contains '/live/'
+    assign id = u | split: '/live/' | last
+  endif
+  assign id = id | split: '?' | first | split: '&' | first | split: '#' | first | split: '/' | first | strip
+-%}
+{%- if id.size == 11 -%}
+  <div class="lpn-video" data-lpn-video="{{ id | escape }}" data-lpn-video-title="{{ title | escape }}">
+    <button type="button" class="lpn-video__play" aria-label="{{ 'lpn.play_video' | t: title: title | escape }}">
+      <img class="lpn-video__poster" src="https://i.ytimg.com/vi/{{ id | escape }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+      <span class="lpn-video__icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      </span>
+    </button>
+    <noscript><a class="lpn-link" href="https://www.youtube.com/watch?v={{ id | escape }}">{{ 'lpn.watch_on_youtube' | t }}</a></noscript>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+.lpn-video { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--lpn-radius); background: rgb(var(--lp-ink)); }
+.lpn-video__play { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.lpn-video__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lpn-video__icon { position: relative; display: grid; place-items: center; width: 6.4rem; height: 6.4rem; border-radius: 50%; background: rgb(var(--lp-amber)); color: rgb(var(--lp-ink-deep)); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .6); transition: transform 200ms ease-out; }
+.lpn-video__play:hover .lpn-video__icon { transform: scale(1.06); }
+.lpn-video__play:focus-visible { outline: 3px solid rgb(var(--lp-amber)); outline-offset: -3px; }
+.lpn-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (prefers-reduced-motion: reduce) { .lpn-video__icon { transition: none; } }
+{% endstylesheet %}
+
+{% javascript %}
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.lpn-video__play');
+  if (!button) return;
+  const box = button.closest('[data-lpn-video]');
+  const frame = document.createElement('iframe');
+  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.lpnVideo)}?autoplay=1&rel=0`;
+  frame.title = box.dataset.lpnVideoTitle || 'YouTube video';
+  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.replaceChildren(frame);
+  frame.focus();
+});
+{% endjavascript %}

@@ -572,6 +572,16 @@
     "disclaimer": "These articles are for general information and are not medical advice. Please speak to your doctor before starting any supplement.",
     "in_article": "In This Article",
     "back_to_top": "Back to Top",
-    "latest_news": "Latest News"
+    "latest_news": "Latest News",
+    "summary_title": "Summary of the Main Points",
+    "faq_title": "Frequently Asked Questions",
+    "featured_title": "Featured in This Post",
+    "sources_title": "Sources",
+    "play_video": "Play video: {{ title }}",
+    "watch_on_youtube": "Watch on YouTube",
+    "view_product": "View Product",
+    "written_by_label": "Written By",
+    "reviewed_by": "Reviewed by {{ name }}",
+    "view_profile": "View Profile"
   }
 }

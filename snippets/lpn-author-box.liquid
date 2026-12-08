@@ -1,0 +1,42 @@
+{% doc %}
+  Author box at the end of a News post (blog_author metaobjects), with the reviewer when the post has one.
+
+  @param {object} author - blog_author metaobject (name, credentials, bio, photo, profile_url)
+  @param {object} [reviewer] - blog_author metaobject for the medical or expert reviewer
+
+  @example
+  {% render 'lpn-author-box', author: article.metafields.custom.author.value, reviewer: article.metafields.custom.reviewed_by.value %}
+{% enddoc %}
+{%- assign photo = author.photo.value -%}
+<section class="lpn-block lpn-author" aria-labelledby="lpn-author-name">
+  {%- if photo -%}
+    <span class="lpn-author__photo">{{ photo | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', width: 120, height: 120, alt: '' }}</span>
+  {%- endif -%}
+  <div class="lpn-author__body">
+    <p class="lpn-author__label">{{ 'lpn.written_by_label' | t }}</p>
+    <p class="lpn-author__name" id="lpn-author-name">
+      {{- author.name.value | escape -}}
+      {%- if author.credentials.value != blank -%}<span class="lpn-author__cred">, {{ author.credentials.value | escape }}</span>{%- endif -%}
+    </p>
+    {%- if author.bio.value != blank -%}<p class="lpn-author__bio">{{ author.bio.value | escape | newline_to_br }}</p>{%- endif -%}
+    {%- if reviewer != blank -%}
+      <p class="lpn-author__review">{{ 'lpn.reviewed_by' | t: name: reviewer.name.value | escape }}{%- if reviewer.credentials.value != blank -%}, {{ reviewer.credentials.value | escape }}{%- endif -%}</p>
+    {%- endif -%}
+    {%- if author.profile_url.value != blank -%}
+      <a class="lpn-link" href="{{ author.profile_url.value }}" target="_blank" rel="noopener">{{ 'lpn.view_profile' | t }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.lpn-author { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 2rem; padding: 2.4rem; border-radius: var(--lpn-radius); background: rgb(var(--lp-sand)); }
+.lpn-author__photo { display: block; overflow: hidden; width: 7.2rem; height: 7.2rem; border-radius: 50%; background: #fff; }
+.lpn-author__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lpn-author__body { display: grid; gap: .4rem; justify-items: start; }
+.lpn-author__label { margin: 0; font-size: 1.1rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-amber)); }
+.lpn-author__name { margin: 0; font-size: 1.8rem; font-weight: 600; line-height: 1.35; }
+.lpn-author__cred { font-weight: 400; color: rgb(var(--lp-muted)); }
+.lpn-author__bio, .lpn-author__review { margin: .4rem 0 0; font-size: 1.5rem; line-height: 1.6; color: rgb(var(--lp-ink)); }
+.lpn-author__review { color: rgb(var(--lp-muted)); }
+@media (max-width: 749px) { .lpn-author { grid-template-columns: minmax(0, 1fr); } }
+{% endstylesheet %}

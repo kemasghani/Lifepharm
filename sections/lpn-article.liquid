@@ -13,10 +13,59 @@
     endif
   endfor
   assign pool = pool | sort: 'published_at' | reverse
+
+  assign mf = article.metafields.custom
+  assign mf_buttons = mf.buttons.value
+  assign mf_video = mf.video.value
+  assign mf_faq = mf.faq.value
+  assign mf_products = mf.featured_products.value
+  assign mf_sources = mf.sources.value
+  assign mf_related = mf.related_articles.value
+  assign mf_author = mf.author.value
+  assign mf_reviewer = mf.reviewed_by.value
+
+  assign mf_classes = ''
+  if mf_buttons.size > 0
+    assign mf_classes = mf_classes | append: ' mf-buttons'
+  endif
+  if mf_video != blank
+    assign mf_classes = mf_classes | append: ' mf-video'
+  endif
+  if mf.summary != blank
+    assign mf_classes = mf_classes | append: ' mf-summary'
+  endif
+  if mf_faq.count > 0
+    assign mf_classes = mf_classes | append: ' mf-faq'
+  endif
+  if mf_products.count > 0
+    assign mf_classes = mf_classes | append: ' mf-products'
+  endif
+  if mf_related.count > 0
+    assign mf_classes = mf_classes | append: ' mf-related'
+  endif
+  if mf_author != blank
+    assign mf_classes = mf_classes | append: ' mf-author'
+  endif
+
+  assign body = article.content
+  if mf_faq.count > 0 and body contains 'FAQPage'
+    assign ld_open = '<script type="application/ld+json">'
+    assign parts = body | split: ld_open
+    assign body = parts.first
+    for part in parts offset: 1
+      assign ld = part | split: '</script>' | first
+      if ld contains 'FAQPage'
+        assign rest = part | remove_first: ld | remove_first: '</script>'
+        assign body = body | append: rest
+      else
+        assign body = body | append: ld_open | append: part
+      endif
+    endfor
+  endif
 -%}
 <div class="lpn-progress" aria-hidden="true"><span data-lpn-progress></span></div>
 
-<article class="lpn-article">
+<article class="lpn-article{{ mf_classes }}">
   <header class="lpn-wrap lpn-article__head">
     <nav class="lpn-crumbs" aria-label="Breadcrumb">
       <a href="{{ routes.root_url }}">{{ 'lpn.home' | t }}</a>
@@ -28,7 +77,12 @@
       <p class="lpn-article__dek">{{ article.excerpt | strip_html | strip | truncatewords: 40 }}</p>
     {%- endif -%}
     <p class="lpn-meta lpn-article__meta">
-      {%- if article.author != blank -%}<span>{{ 'lpn.written_by' | t: author: article.author }}</span>{%- endif -%}
+      {%- if mf_author != blank -%}
+        <span>{{ 'lpn.written_by' | t: author: mf_author.name.value | escape }}{%- if mf_author.credentials.value != blank -%}, {{ mf_author.credentials.value | escape }}{%- endif -%}</span>
+      {%- elsif article.author != blank -%}
+        <span>{{ 'lpn.written_by' | t: author: article.author }}</span>
+      {%- endif -%}
+      {%- if mf_reviewer != blank -%}<span>{{ 'lpn.reviewed_by' | t: name: mf_reviewer.name.value | escape }}</span>{%- endif -%}
       <span><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time></span>
       <span>{{ 'lpn.min_read' | t: count: minutes }}</span>
     </p>
@@ -54,7 +108,58 @@
 
     <div class="lpn-article__main">
     <div class="lpn-prose rte" data-lpn-prose>
-      {{ article.content }}
+      {{ body }}
+    </div>
+
+    <div class="lpn-blocks" data-lpn-blocks>
+      {%- if mf_buttons.size > 0 -%}
+        <div class="lpn-block lpn-buttons">
+          {%- for link in mf_buttons -%}
+            <a class="lpn-btn" href="{{ link.url }}">{{ link.text | escape }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if mf_video != blank -%}
+        <div class="lpn-block">{%- render 'lpn-video', url: mf_video, title: article.title -%}</div>
+      {%- endif -%}
+
+      {%- if mf.summary != blank -%}
+        <section class="lpn-block lpn-summary" aria-labelledby="lpn-summary-title">
+          <h2 class="lpn-block__title" id="lpn-summary-title">{{ 'lpn.summary_title' | t }}</h2>
+          <div class="lpn-summary__body">{{ mf.summary | metafield_tag }}</div>
+        </section>
+      {%- endif -%}
+
+      {%- if mf_faq.count > 0 -%}
+        {%- render 'lpn-faq', entries: mf_faq -%}
+      {%- endif -%}
+
+      {%- if mf_products.count > 0 -%}
+        <section class="lpn-block" aria-labelledby="lpn-products-title">
+          <h2 class="lpn-block__title" id="lpn-products-title">{{ 'lpn.featured_title' | t }}</h2>
+          <ul class="lpn-pcards" role="list">
+            {%- for card in mf_products -%}
+              {%- render 'lpn-product-card', card: card -%}
+            {%- endfor -%}
+          </ul>
+        </section>
+      {%- endif -%}
+
+      {%- if mf_sources.size > 0 -%}
+        <section class="lpn-block lpn-sources" aria-labelledby="lpn-sources-title">
+          <h2 class="lpn-block__title lpn-block__title--small" id="lpn-sources-title">{{ 'lpn.sources_title' | t }}</h2>
+          <ol class="lpn-sources__list">
+            {%- for link in mf_sources -%}
+              <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.text | escape }}</a></li>
+            {%- endfor -%}
+          </ol>
+        </section>
+      {%- endif -%}
+
+      {%- if mf_author != blank -%}
+        {%- render 'lpn-author-box', author: mf_author, reviewer: mf_reviewer -%}
+      {%- endif -%}
     </div>
 
     <footer class="lpn-article__foot">
@@ -131,12 +236,21 @@
 
 {%- assign shown = 0 -%}
 {%- capture related -%}
-  {%- for item in blog.articles -%}
-    {%- if item.id != article.id and shown < 3 -%}
-      {%- assign shown = shown | plus: 1 -%}
-      <li>{%- render 'lpn-card', article: item, show_topic: false -%}</li>
-    {%- endif -%}
-  {%- endfor -%}
+  {%- if mf_related.count > 0 -%}
+    {%- for item in mf_related -%}
+      {%- if item.id != article.id and shown < 3 -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li>{%- render 'lpn-card', article: item -%}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- for item in blog.articles -%}
+      {%- if item.id != article.id and shown < 3 -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li>{%- render 'lpn-card', article: item, show_topic: false -%}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
 {%- endcapture -%}
 {%- if shown > 0 -%}
   <section class="lpn-section lpn-related">
@@ -214,6 +328,33 @@
 .lpn-prose .bggle_author { padding: 2.4rem !important; border-radius: var(--lpn-radius) !important; background: rgb(var(--lp-sand)) !important; }
 .lpn-prose .bggle_reco_blog_posts .bggle_blog-post-title { font-family: var(--lpn-serif) !important; font-size: 1.8rem !important; }
 .lpn-prose iframe { max-width: 100%; border-radius: var(--lpn-radius); }
+.lpn-prose iframe:is([src*="youtube"], [src*="youtu.be"], [src*="vimeo"]) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 2em 0; border: 0; }
+
+/* Structured blocks from the post's metafields (D-125), in the Bloggle order: buttons, video, summary, FAQ, products, sources, author */
+.lpn-blocks { display: grid; gap: clamp(4rem, 5vw, 5.6rem); max-width: 67.2rem; margin: clamp(4rem, 5vw, 5.6rem) auto 0; }
+.lpn-blocks:empty { display: none; }
+.lpn-block__title { margin: 0 0 2rem; font-family: var(--lpn-serif); font-weight: 400; font-size: clamp(2.6rem, 2.6vw, 3.2rem); line-height: 1.2; letter-spacing: -.01em; color: rgb(var(--lp-ink)); scroll-margin-top: 11.2rem; }
+.lpn-block__title--small { font-size: 2.2rem; }
+.lpn-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+.lpn-summary__body { padding: clamp(2.4rem, 3vw, 3.2rem); border-radius: var(--lpn-radius); background: rgb(var(--lp-sand)); }
+.lpn-summary__body :is(ul, ol) { display: grid; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
+.lpn-summary__body li { position: relative; padding-inline-start: 3.6rem; font-size: 1.6rem; line-height: 1.65; }
+.lpn-summary__body li::before { content: ''; position: absolute; inset-inline-start: 0; top: .2rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: rgb(var(--lp-amber)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%231F1E20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E") center / 1.2rem no-repeat; }
+.lpn-summary__body p { margin: 0 0 1em; font-size: 1.6rem; line-height: 1.65; }
+.lpn-summary__body > :last-child, .lpn-summary__body p:last-child { margin-bottom: 0; }
+.lpn-summary__body strong { font-weight: 600; }
+.lpn-sources__list { display: grid; gap: .8rem; margin: 0; padding-inline-start: 2rem; font-size: 1.4rem; line-height: 1.55; color: rgb(var(--lp-muted)); }
+.lpn-sources__list a { color: inherit; text-decoration: underline; text-decoration-color: rgb(var(--lp-line)); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.lpn-sources__list a:hover { color: rgb(var(--lp-ink)); text-decoration-color: rgb(var(--lp-amber)); }
+
+/* An older Bloggle post that has the same block filled in its metafields shows only the structured one */
+.lpn-article.mf-buttons .lpn-prose .bggle_button,
+.lpn-article.mf-video .lpn-prose .bggle_video,
+.lpn-article.mf-summary .lpn-prose :is(.bggle_summary, .bggle_title:has(+ .bggle_summary)),
+.lpn-article.mf-faq .lpn-prose :is(.bggle_faq, .bggle_title:has(+ .bggle_faq)),
+.lpn-article.mf-products .lpn-prose :is(.bggle_product-grid, .bggle_product-slider, .bggle_product-with-text, .bggle_title:has(+ .bggle_product-grid)),
+.lpn-article.mf-related .lpn-prose :is(.bggle_reco_blog_posts, .bggle_title:has(+ .bggle_reco_blog_posts)),
+.lpn-article.mf-author .lpn-prose .bggle_author { display: none !important; }
 
 .lpn-article__foot { display: grid; justify-items: start; gap: 2.4rem; max-width: 67.2rem; margin: clamp(4rem, 5vw, 5.6rem) auto 0; padding-block-start: 3.2rem; border-top: 1px solid rgb(var(--lp-line)); }
 .lpn-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
@@ -358,13 +499,14 @@
     title: a.textContent.trim(),
     target: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))),
     child: a.classList.contains('bggle--child-link'),
-  })).filter((s) => s.title && s.target);
+  })).filter((s) => s.title && s.target && s.target.getClientRects().length);
   if (sections.length < 2) {
-    sections = [...prose.querySelectorAll('h2, h3')].filter((h) => h.textContent.trim() && !h.closest('.bggle_table-of-content, .bggle_faq')).map((h) => {
+    sections = [...prose.querySelectorAll('h2, h3')].filter((h) => h.textContent.trim() && h.getClientRects().length && !h.closest('.bggle_table-of-content, .bggle_faq')).map((h) => {
       if (!h.id) h.id = slug(h.textContent) || `section-${Math.random().toString(36).slice(2, 7)}`;
       return { title: h.textContent.trim(), target: h, child: h.tagName === 'H3' };
     });
   }
+  document.querySelectorAll('[data-lpn-blocks] .lpn-block__title').forEach((h) => sections.push({ title: h.textContent.trim(), target: h, child: false }));
   if (sections.length < 2) return;
 
   const build = (list) => {

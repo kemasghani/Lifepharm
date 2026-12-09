@@ -1,92 +1,51 @@
 {% doc %}
-  Draws one certification mark as an inline SVG (64 x 64 grid, ink on the caller's disc).
-  CE and FCC use the official artwork (public domain, proportions kept); PSE follows its legal circle form.
-  Marks whose official artwork may not be reused freely (UL, ISO, NSF, certifier seals) are set in type;
-  claims (Made in USA, Vegan, Gluten-Free and similar) use a simple line icon. Unknown keys get a tick.
+  Draws one certification mark. Marks the brand holds as files are images in assets/lp-cert-<key>.png: certifier
+  artwork in its own colours (Clean Label Project, Friend of the Sea, GOED, NSF, Halal, Dermatest, Monde Selection) and
+  the brand's orange ring set from the live site (CE, UL, PSE, RoHS, Patent Pending, cGMP), recoloured to --lp-amber.
+  Marks without a file are drawn in the same thick amber ring: FCC with its official artwork (public domain), and
+  lettering for ISO (its logo may not be used for certification claims), HACCP and Non-GMO, a glyph for Vegan and
+  Cruelty-Free. Unknown keys get a tick. Replace a drawn mark with the certifier's file once it is supplied.
 
-  @param {string} key - Normalised certification key, e.g. 'ce', 'iso9001', 'madeinusa'
+  @param {string} key - Normalised certification key, e.g. 'ce', 'iso9001', 'nsf'
 
   @example
   {% render 'lp-cert-mark', key: 'ce' %}
 {% enddoc %}
-<svg class="lp-ct__svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.18) translate(-32 -32)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+{%- liquid
+  assign files = ',ce,cgmp,cleanlabel,dermatest,fos,goed,halal,monde,nsf,patentpending,pse,rohs,ul,'
+  assign needle = ',' | append: key | append: ','
+-%}
+{%- if files contains needle -%}
+  {%- assign file = 'lp-cert-' | append: key | append: '.png' -%}
+  <img class="lp-ct__img" src="{{ file | asset_url }}" width="200" height="200" alt="" loading="lazy" decoding="async">
+{%- else -%}
+<svg class="lp-ct__svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="32" cy="32" r="29.6" stroke-width="3.1"/>
   {%- case key -%}
-    {%- when 'patentpending' -%}
-      <circle cx="32" cy="32" r="17" stroke-width="1.1"/>
-      <path class="lp-ct__tick" d="M24.5 32.5l5.5 5.5 10.5-11.5" stroke-width="3"/>
-    {%- when 'ce' -%}
-      <svg x="18" y="22" width="28" height="20" viewBox="0 0 280 200"><path fill="currentColor" stroke="none" d="M110 199.499A100 100 0 0 1 100 200a100 100 0 0 1 0-200 100 100 0 0 1 10 .501v30A70 70 0 0 0 100 30a70 70 0 0 0 0 140 70 70 0 0 0 10-.501zM280 199.499A100 100 0 0 1 270 200a100 100 0 0 1 0-200 100 100 0 0 1 10 .501v30A70 70 0 0 0 270 30a70 70 0 0 0-68.38 55H260v30h-58.38A70 70 0 0 0 270 170a70 70 0 0 0 10-.501z"/></svg>
     {%- when 'fcc' -%}
-      <svg x="17" y="19.5" width="30" height="25.2" viewBox="0 0 500 420"><path stroke="currentColor" stroke-width="40" stroke-linecap="butt" d="M403.762 263.297a92.5 92.5 0 1 1-1.029-107.241m70.528 155.687a177.218 177.218 0 1 1-1.973-205.46"/><path fill="currentColor" stroke="none" d="M134 190H51.78V57.47h97.51l30-40H11.78V400l40-26.7V230H134Z"/></svg>
-    {%- when 'pse' -%}
-      <circle cx="32" cy="32" r="14.5" stroke-width="1.2"/>
-      <text class="lp-ct__type lp-ct__type--light" x="32" y="31.2" font-size="10.5" text-anchor="middle" letter-spacing="-.2">PS</text>
-      <text class="lp-ct__type lp-ct__type--light" x="32" y="42.2" font-size="10.5" text-anchor="middle">E</text>
-    {%- when 'rohs' -%}
-      <path d="M26.5 22.5l4.5 4.5 8.5-9.5" stroke-width="2.6"/>
-      <text class="lp-ct__type" x="32" y="41.5" font-size="11" text-anchor="middle">RoHS</text>
-    {%- when 'ul' -%}
-      <text class="lp-ct__type" x="32" y="37" font-size="13.5" text-anchor="middle">UL</text>
+      <svg x="18.5" y="20.5" width="27" height="22.7" viewBox="0 0 500 420"><path stroke="currentColor" stroke-width="40" stroke-linecap="butt" d="M403.762 263.297a92.5 92.5 0 1 1-1.029-107.241m70.528 155.687a177.218 177.218 0 1 1-1.973-205.46"/><path fill="currentColor" stroke="none" d="M134 190H51.78V57.47h97.51l30-40H11.78V400l40-26.7V230H134Z"/></svg>
     {%- when 'iso9001' -%}
-      <text class="lp-ct__type lp-ct__type--kicker" x="32" y="28.5" font-size="7.5" text-anchor="middle">ISO</text>
-      <text class="lp-ct__type" x="32" y="42.5" font-size="12.5" text-anchor="middle">9001</text>
+      <text class="lp-ct__type lp-ct__type--kicker" x="32" y="27.5" font-size="8" text-anchor="middle">ISO</text>
+      <text class="lp-ct__type" x="32" y="41.5" font-size="12.5" text-anchor="middle">9001</text>
     {%- when 'iso14001' -%}
-      <text class="lp-ct__type lp-ct__type--kicker" x="32" y="28.5" font-size="7.5" text-anchor="middle">ISO</text>
-      <text class="lp-ct__type" x="32" y="42.5" font-size="11" text-anchor="middle">14001</text>
-    {%- when 'nsf' -%}
-      <text class="lp-ct__type" x="32" y="37" font-size="13.5" text-anchor="middle">NSF</text>
-    {%- when 'cgmp' -%}
-      <text class="lp-ct__type" x="32" y="36.5" font-size="12" text-anchor="middle">cGMP</text>
+      <text class="lp-ct__type lp-ct__type--kicker" x="32" y="27.5" font-size="8" text-anchor="middle">ISO</text>
+      <text class="lp-ct__type" x="32" y="41" font-size="11" text-anchor="middle">14001</text>
     {%- when 'haccp' -%}
-      <text class="lp-ct__type" x="32" y="36" font-size="9.5" text-anchor="middle">HACCP</text>
-    {%- when 'goed' -%}
-      <text class="lp-ct__type" x="32" y="36.5" font-size="12" text-anchor="middle">GOED</text>
-    {%- when 'halal' -%}
-      <text class="lp-ct__type" x="32" y="36" font-size="9.5" text-anchor="middle" letter-spacing=".4">HALAL</text>
-    {%- when '9s' -%}
-      <text class="lp-ct__type" x="32" y="37.5" font-size="15" text-anchor="middle">9S</text>
+      <text class="lp-ct__type" x="32" y="35.8" font-size="10.5" text-anchor="middle">HACCP</text>
     {%- when 'nongmo' -%}
-      <text class="lp-ct__type lp-ct__type--kicker" x="32" y="28.5" font-size="7.5" text-anchor="middle">NON</text>
-      <text class="lp-ct__type" x="32" y="42.5" font-size="12.5" text-anchor="middle">GMO</text>
-    {%- when 'cleanlabel' -%}
-      <text class="lp-ct__type lp-ct__type--kicker" x="32" y="28.5" font-size="7" text-anchor="middle">CLEAN</text>
-      <text class="lp-ct__type" x="32" y="41.5" font-size="10.5" text-anchor="middle">LABEL</text>
-    {%- when 'madeinusa' -%}
-      <rect x="19" y="22" width="26" height="19" rx="1.5"/>
-      <rect x="19" y="22" width="11" height="9" rx="1" fill="currentColor" stroke="none"/>
-      <path d="M30.5 26.5H45M30.5 31H45M19 35.5h26" stroke-width="1.5"/>
-    {%- when 'glutenfree' -%}
-      <path d="M32 46V22.5" stroke-width="1.5"/>
-      <path d="M32 22.4c-1.3-1.5-1.3-3.4 0-4.9 1.3 1.5 1.3 3.4 0 4.9zM32 28.5c-3.2-.6-5-2.8-5-5.6 3.2.6 5 2.8 5 5.6zm0 0c3.2-.6 5-2.8 5-5.6-3.2.6-5 2.8-5 5.6zM32 34.5c-3.2-.6-5-2.8-5-5.6 3.2.6 5 2.8 5 5.6zm0 0c3.2-.6 5-2.8 5-5.6-3.2.6-5 2.8-5 5.6zM32 40.5c-3.2-.6-5-2.8-5-5.6 3.2.6 5 2.8 5 5.6zm0 0c3.2-.6 5-2.8 5-5.6-3.2.6-5 2.8-5 5.6z" stroke-width="1.4"/>
-      <path d="M21 44.5 43 19.5"/>
+      <text class="lp-ct__type lp-ct__type--kicker" x="32" y="27.5" font-size="8" text-anchor="middle">NON</text>
+      <text class="lp-ct__type" x="32" y="41.5" font-size="13" text-anchor="middle">GMO</text>
     {%- when 'vegan' -%}
-      <path d="M21.5 43.5C21.5 30 30 21 43.5 21 43.5 34.5 34.5 43 21.5 43.5Z"/>
-      <path d="M21.5 43.5 35.5 29.5" stroke-width="1.5"/>
+      <path d="M24.5 33.5C24.5 24.5 30.2 18.5 39.5 18.5 39.5 27.5 33.5 33.2 24.5 33.5Z" stroke-width="2"/>
+      <path d="M24.5 33.5 33.8 24.2" stroke-width="1.6"/>
+      <text class="lp-ct__type" x="32" y="45" font-size="7.5" text-anchor="middle" letter-spacing=".6">VEGAN</text>
     {%- when 'crueltyfree' -%}
-      <path d="M28.2 30.6c-2.4-3-3.4-8.6-1.7-11.3 2.6.9 4 5.6 3.7 10.1M35.8 30.6c2.4-3 3.4-8.6 1.7-11.3-2.6.9-4 5.6-3.7 10.1"/>
-      <circle cx="32" cy="37" r="8"/>
-      <circle cx="29.2" cy="36" r=".9" fill="currentColor" stroke="none"/>
-      <circle cx="34.8" cy="36" r=".9" fill="currentColor" stroke="none"/>
-    {%- when 'clinicallystudied' -%}
-      <path d="M28 20h8M29.5 20v8.5L22.6 40.4A2.4 2.4 0 0 0 24.7 44h14.6a2.4 2.4 0 0 0 2.1-3.6L34.5 28.5V20"/>
-      <path d="M25.3 35.5h13.4" stroke-width="1.5"/>
-    {%- when 'hypoallergenic' -%}
-      <path d="M32 19.5c5.5 7 9 11.6 9 16.2a9 9 0 0 1-18 0c0-4.6 3.5-9.2 9-16.2z"/>
-      <path d="M28 36.2l3 3 5.2-5.7"/>
-    {%- when 'parabenfree', 'phthalatefree', 'sulfatefree' -%}
-      <path d="M32 19.5c5.5 7 9 11.6 9 16.2a9 9 0 0 1-18 0c0-4.6 3.5-9.2 9-16.2z"/>
-      <path d="M21.5 43.5 42.5 21.5"/>
-    {%- when 'fos' -%}
-      <path d="M16.5 32c4-5.5 9-8 14.5-8 5 0 8.5 3 10.5 8-2 5-5.5 8-10.5 8-5.5 0-10.5-2.5-14.5-8z"/>
-      <path d="M41.5 32l5.5-5.5v11z"/>
-      <circle cx="23.5" cy="30.5" r="1" fill="currentColor" stroke="none"/>
-    {%- when 'dermatest' -%}
-      <path d="M32 20.5l3.4 7 7.6 1.1-5.5 5.4 1.3 7.6L32 38l-6.8 3.6 1.3-7.6-5.5-5.4 7.6-1.1z"/>
-    {%- when 'monde', 'iim', 'asa' -%}
-      <path d="M27.2 30.5 23.8 20.5h5.4l2.8 6.6 2.8-6.6h5.4l-3.4 10"/>
-      <circle cx="32" cy="37" r="7.5"/>
-      <circle cx="32" cy="37" r="3.2" stroke-width="1.3"/>
+      <path d="M28.2 30.6c-2.4-3-3.4-8.6-1.7-11.3 2.6.9 4 5.6 3.7 10.1M35.8 30.6c2.4-3 3.4-8.6 1.7-11.3-2.6.9-4 5.6-3.7 10.1" stroke-width="2"/>
+      <circle cx="32" cy="37" r="8" stroke-width="2"/>
+      <circle cx="29.2" cy="36" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="34.8" cy="36" r="1" fill="currentColor" stroke="none"/>
     {%- else -%}
-      <path d="M24 32.5l5.5 5.5L40.5 26.5" stroke-width="2.4"/>
+      <path d="M22.5 32.5l6.5 6.5 12.5-13" stroke-width="3.6"/>
   {%- endcase -%}
 </g></svg>
+{%- endif -%}

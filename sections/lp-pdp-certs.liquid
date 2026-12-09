@@ -17,7 +17,7 @@
     <ul class="lp-ct__list" role="list" style="--lp-ct-count: {{ section.blocks.size }}">
       {%- for block in section.blocks -%}
         {%- capture mark -%}
-          <svg class="lp-ct__svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <svg class="lp-ct__svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.18) translate(-32 -32)">
             {%- case block.settings.mark -%}
               {%- when 'patent' -%}
                 <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="1.1"/>
@@ -44,7 +44,7 @@
               {%- when 'fcc' -%}
                 <text class="lp-ct__type" x="32" y="37" font-size="13.5" text-anchor="middle">FCC</text>
             {%- endcase -%}
-          </svg>
+          </g></svg>
         {%- endcapture -%}
         <li class="lp-ct__item" {{ block.shopify_attributes }}>
           {%- if block.settings.text != blank -%}
@@ -121,6 +121,8 @@ button.lp-ct__mark:hover .lp-ct__disc, .lp-ct__item:has(.lp-ct__pop:popover-open
   .lp-ct__mark { gap: .5rem; }
   .lp-ct__label { font-size: .8125rem; }
   .lp-ct__hint { text-align: start; }
+  .lp-ct__pop { padding: 1.25rem 1.25rem 1.375rem; gap: .875rem; }
+  .lp-ct__disc--sm { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lp-ct__pop, .lp-ct__pop::backdrop, .lp-ct__disc { transition: none; }

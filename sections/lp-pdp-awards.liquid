@@ -63,11 +63,11 @@
               <svg class="lp-aw__img lp-aw__patent" viewBox="0 0 120 120" role="img" aria-label="{{ patent_label | escape }}">
                 <defs><path id="lp-aw-ring-{{ block.id }}" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs>
                 <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                <circle cx="60" cy="60" r="29" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="60" cy="60" r="32" fill="none" stroke="currentColor" stroke-width="1"/>
                 <text class="lp-aw__patent-text" fill="currentColor"><textPath href="#lp-aw-ring-{{ block.id }}" textLength="254" lengthAdjust="spacing">PATENTED &#183; PATENTED &#183; PATENTED &#183;</textPath></text>
                 {%- if patent_no != blank -%}
-                  <text class="lp-aw__patent-no-label" x="60" y="53" text-anchor="middle" fill="currentColor">PATENT NO.</text>
-                  <text class="lp-aw__patent-no" x="60" y="68" text-anchor="middle">{{ patent_no | escape }}</text>
+                  <text class="lp-aw__patent-no-label" x="60" y="54.5" text-anchor="middle" fill="currentColor">PATENT NO.</text>
+                  <text class="lp-aw__patent-no" x="60" y="67.5" text-anchor="middle">{{ patent_no | escape }}</text>
                 {%- else -%}
                   <path class="lp-aw__patent-tick" d="M47 61l9 9 18-20" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
                 {%- endif -%}
@@ -109,8 +109,8 @@
 .lp-aw--mono .lp-aw__patent { color: rgb(var(--lp-ink)); }
 .lp-aw__patent-text { font-family: var(--lp-sans); font-size: 9.5px; font-weight: 800; letter-spacing: .12em; }
 .lp-aw__patent-tick { stroke: rgb(var(--lp-amber)); }
-.lp-aw__patent-no-label { font-family: var(--lp-sans); font-size: 5.5px; font-weight: 800; letter-spacing: .14em; }
-.lp-aw__patent-no { font-family: var(--lp-sans); font-size: 10.5px; font-weight: 700; letter-spacing: .01em; fill: rgb(var(--lp-amber)); font-variant-numeric: tabular-nums; }
+.lp-aw__patent-no-label { font-family: var(--lp-sans); font-size: 5px; font-weight: 800; letter-spacing: .14em; }
+.lp-aw__patent-no { font-family: var(--lp-sans); font-size: 8.75px; font-weight: 700; letter-spacing: .01em; fill: rgb(var(--lp-amber)); font-variant-numeric: tabular-nums; }
 /* One seal: a single row, seal beside its text, start-aligned under the buy box */
 .lp-aw--single .lp-aw__list { grid-auto-flow: row; max-width: 46rem; }
 .lp-aw--single .lp-aw__item { grid-template-columns: clamp(168px, 16vw, 208px) minmax(0, 1fr); grid-template-rows: none; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); text-align: start; }

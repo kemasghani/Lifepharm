@@ -1330,10 +1330,50 @@
         "q_how": "How do I take [product]?",
         "q_when": "When will I notice a difference?"
       }
+    },
+    "lp_awards": {
+      "type": "lp-pdp-awards",
+      "blocks": {
+        "seal_dermatest": {
+          "type": "seal",
+          "settings": {
+            "seal": "dermatest",
+            "title": "Rated Excellent by Dermatest",
+            "text": "Clinically tested by Dermatest GmbH and awarded its 5‑star seal."
+          }
+        },
+        "seal_monde": {
+          "type": "seal",
+          "settings": {
+            "seal": "monde",
+            "title": "Monde Selection Gold Award",
+            "text": "Gold Quality Award 2020 from the International Quality Institute in Brussels."
+          }
+        },
+        "seal_patent": {
+          "type": "seal",
+          "settings": {
+            "seal": "patent",
+            "title": "Patent Pending",
+            "text": "A proprietary formula with a patent application pending."
+          }
+        }
+      },
+      "block_order": [
+        "seal_dermatest",
+        "seal_monde",
+        "seal_patent"
+      ],
+      "settings": {
+        "eyebrow": "Awards and Seals",
+        "heading": "Quality You Can Verify",
+        "style": "mono"
+      }
     }
   },
   "order": [
     "main",
+    "lp_awards",
     "lp_pdp_highlights",
     "lp_pdp_timeline",
     "before_after_image_ieK6Jg",

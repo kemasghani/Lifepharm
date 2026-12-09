@@ -161,11 +161,10 @@
         },
         "collapsible_text_QcYtDR": {
           "type": "collapsible_text",
-          "disabled": true,
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "title": "Studies",
+            "title": "Scientific Studies",
             "content": "{{ product.metafields.custom.studies | metafield_tag }}",
             "page": ""
           }
@@ -337,7 +336,6 @@
         "quantity_selector",
         "text_VjR6WU",
         "description",
-        "collapsible_text_QcYtDR",
         "collapsible_text_PR3cy8",
         "collapsible_text_kaarby",
         "buy_buttons",
@@ -347,6 +345,7 @@
         "collapsible_text_KbRjKK",
         "collapsible_text_PDdyLw",
         "lp_specs",
+        "collapsible_text_QcYtDR",
         "collapsible_text_XwdWte",
         "text_qkxir3",
         "lp_ugc_title",

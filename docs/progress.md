@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-certification-marks · FOOTCHARGE certification marks (D-131)
+- Done: new section `lp-pdp-certs` on FOOTCHARGE: Patent Pending, CE, UL, ISO 9001, ISO 14001, PSE, RoHS, FCC as drawn SVG marks with an explanation popover each; replaces the single Patent Pending seal there. All branches, staging uploaded.
+- Evidence: UK draft 390/1440 screenshots; US, EU, staging render 8 marks, popover works, no errors.
+- Next: offer the same set for WELLNESS (CE, UL, ISO 9001, ISO 14001) if Letisha wants it.
+
 ## 2026-12-10 · pdp-cellnergy-content · FOOTCHARGE benefits and CELLNERGY studies back on the drafts (D-130)
 - Done: FOOTCHARGE Benefits dropdown lists the six modes; Scientific Studies dropdown on FOOTCHARGE, WELLNESS, Power Cream; WELLNESS specs complete. All branches, staging uploaded.
 - Evidence: audit of all metafield dropdowns and a live-vs-draft content check; UK draft 390/1440 verified; US, EU, staging render the fix.

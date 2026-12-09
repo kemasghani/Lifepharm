@@ -1024,6 +1024,27 @@
         "Audit of every enabled metafield dropdown on every online product (UK, US, EU, staging): only FOOTCHARGE Benefits was title-only; live-vs-draft metafield coverage check: other low scores are copy rewritten in the redesign"
       ],
       "notes": "The broken-character glyphs Rori/the owner saw are in the live themes only (US 19 templates, EU 1 page); drafts and metafields have none. One Stamped review on WELLNESS carries broken emoji in Stamped's own data."
+    },
+    {
+      "id": "pdp-certification-marks",
+      "area": "pdp",
+      "title": "FOOTCHARGE certification marks with explanations (D-131)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "8 marks render under the buy box, captions under each",
+        "Selecting a mark opens its explanation; Esc and tapping outside close it",
+        "No horizontal scroll, no JS errors at 390 and 1440"
+      ],
+      "evidence": [
+        "2026-12-10 master 0fe15e8 + 45928ad; us c5e34c4, eu df4f80c, uk ac6e68d, staging 64b8ca0 + API upload OK",
+        "UK draft 390 (4x2 grid) and 1440 (one row) screenshots checked; popover opens, closes with Esc; US, EU, staging: 8 marks, popover opens, no errors"
+      ]
     }
   ]
 }

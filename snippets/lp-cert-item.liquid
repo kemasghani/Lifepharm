@@ -1,0 +1,37 @@
+{% doc %}
+  One certification mark in the certifications list: the mark on its disc with a caption. With an explanation the mark
+  is a button that opens it in a native popover (no JS; Esc and tapping outside close it); without one it is plain.
+
+  @param {string} key - Normalised certification key for the drawn mark
+  @param {string} label - Caption under the mark
+  @param {string} [text] - Explanation shown in the popover
+  @param {string} uid - Unique id for the popover
+  @param {string} [attrs] - Theme editor attributes for the list item
+
+  @example
+  {% render 'lp-cert-item', key: 'ce', label: 'CE', text: 'Meets EU requirements.', uid: 'lp-ct-1' %}
+{% enddoc %}
+{%- capture mark -%}{% render 'lp-cert-mark', key: key %}{%- endcapture -%}
+<li class="lp-ct__item" {{ attrs }}>
+  {%- if text != blank -%}
+    <button type="button" class="lp-ct__mark" popovertarget="{{ uid }}">
+      <span class="lp-ct__disc">{{ mark }}</span>
+      <span class="lp-ct__label">{{ label | escape }}</span>
+    </button>
+    <div class="lp-ct__pop" id="{{ uid }}" popover role="dialog" aria-labelledby="{{ uid }}-t">
+      <span class="lp-ct__disc lp-ct__disc--sm">{{ mark }}</span>
+      <div class="lp-ct__pop-body">
+        <h3 class="lp-ct__pop-title" id="{{ uid }}-t">{{ label | escape }}</h3>
+        <p class="lp-ct__pop-text">{{ text | escape }}</p>
+      </div>
+      <button type="button" class="lp-ct__close" popovertarget="{{ uid }}" popovertargetaction="hide" aria-label="{{ 'general.accessibility.close' | t }}">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  {%- else -%}
+    <div class="lp-ct__mark">
+      <span class="lp-ct__disc">{{ mark }}</span>
+      <span class="lp-ct__label">{{ label | escape }}</span>
+    </div>
+  {%- endif -%}
+</li>

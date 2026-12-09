@@ -1,0 +1,150 @@
+{%- comment -%}
+  Awards and seals strip for the product page (Letisha, 2026-12-10: "highlight those logos so they stand out more").
+  Built-in seals ship as theme assets, so every store shows the same files. A block's image picker overrides the built-in seal.
+  Monochrome (default) uses the awarding bodies' own one-colour artwork; "Original colours" uses the full-colour seals.
+{%- endcomment -%}
+{%- liquid
+  assign mono = true
+  if section.settings.style == 'colour'
+    assign mono = false
+  endif
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<section class="lp-aw{% if mono %} lp-aw--mono{% endif %}">
+  <div class="container">
+    <header class="lp-aw__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow lp-aw__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="h2 lp-aw__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    </header>
+
+    <ul class="lp-aw__list" role="list" data-lp-reveal>
+      {%- for block in section.blocks -%}
+        {%- assign seal = block.settings.seal -%}
+        <li class="lp-aw__item lp-aw__item--{{ seal }}" {{ block.shopify_attributes }}>
+          <div class="lp-aw__stage">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width: 700px) 180px, 110px', widths: '160,240,320,480', class: 'lp-aw__img lp-aw__img--custom', alt: block.settings.image.alt | default: block.settings.title }}
+            {%- elsif seal == 'dermatest' -%}
+              {%- if mono -%}
+                <img class="lp-aw__img" src="{{ 'lp-seal-dermatest-mono.webp' | asset_url }}" width="300" height="153" loading="lazy" decoding="async" alt="Dermatest seal: Original, Excellent, 5 stars, clinically tested">
+              {%- else -%}
+                <img class="lp-aw__img" src="{{ 'lp-seal-dermatest.webp' | asset_url }}" width="441" height="226" loading="lazy" decoding="async" alt="Dermatest seal: Original, Excellent, 5 stars, clinically tested">
+              {%- endif -%}
+            {%- elsif seal == 'monde' -%}
+              {%- if mono -%}
+                <img class="lp-aw__img" src="{{ 'lp-seal-monde-mono.webp' | asset_url }}" width="292" height="499" loading="lazy" decoding="async" alt="Monde Selection Gold Quality Award 2020 seal">
+              {%- else -%}
+                <img class="lp-aw__img" src="{{ 'lp-seal-monde.webp' | asset_url }}" width="220" height="379" loading="lazy" decoding="async" alt="Monde Selection Gold Quality Award 2020 seal">
+              {%- endif -%}
+            {%- elsif seal == 'patent' -%}
+              <svg class="lp-aw__img lp-aw__patent" viewBox="0 0 120 120" role="img" aria-label="Patent pending seal">
+                <defs><path id="lp-aw-ring-{{ block.id }}" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs>
+                <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="60" cy="60" r="29" fill="none" stroke="currentColor" stroke-width="1"/>
+                <text class="lp-aw__patent-text" fill="currentColor"><textPath href="#lp-aw-ring-{{ block.id }}" textLength="254" lengthAdjust="spacing">PATENT PENDING &#183; PATENT PENDING &#183;</textPath></text>
+                <path class="lp-aw__patent-tick" d="M47 61l9 9 18-20" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="lp-aw__body">
+            {%- if block.settings.title != blank -%}<h3 class="lp-aw__name">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="lp-aw__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+/* Awards strip: white section, each seal on a small sand stage (sand only on small surfaces, D-120). Monochrome by default so three different seals read as one set. */
+.lp-aw { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: rgb(var(--lp-page)); color: rgb(var(--lp-ink)); }
+.lp-aw__head { display: grid; justify-items: center; gap: .875rem; max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3.25rem); text-align: center; }
+.lp-aw__title { margin: 0; color: rgb(var(--lp-ink)); letter-spacing: -.015em; text-wrap: balance; }
+.lp-aw__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 2rem); max-width: 68rem; margin: 0 auto; padding: 0; list-style: none; }
+.lp-aw__item { display: grid; grid-template-rows: auto 1fr; gap: 1.25rem; margin: 0; text-align: center; }
+.lp-aw__stage { display: grid; place-items: center; height: clamp(168px, 16vw, 208px); padding: 1.5rem; border-radius: var(--lp-radius); background: rgb(var(--lp-sand)); }
+.lp-aw__img { display: block; width: auto; height: auto; max-width: 100%; }
+.lp-aw__item--dermatest .lp-aw__img { width: clamp(150px, 13vw, 184px); }
+.lp-aw__item--monde .lp-aw__img { height: clamp(116px, 10.5vw, 148px); }
+.lp-aw__item--patent .lp-aw__img { width: clamp(104px, 9.5vw, 132px); height: auto; }
+.lp-aw__img--custom { max-height: 100%; object-fit: contain; }
+.lp-aw--mono .lp-aw__img:not(.lp-aw__patent) { mix-blend-mode: multiply; opacity: .9; }
+.lp-aw__patent { color: rgb(var(--lp-amber)); overflow: visible; }
+.lp-aw--mono .lp-aw__patent { color: rgb(var(--lp-ink)); }
+.lp-aw__patent-text { font-family: var(--lp-sans); font-size: 9.5px; font-weight: 800; letter-spacing: .12em; }
+.lp-aw__patent-tick { stroke: rgb(var(--lp-amber)); }
+.lp-aw__body { display: grid; align-content: start; gap: .375rem; padding-inline: .5rem; }
+.lp-aw__name { margin: 0; font-family: var(--lp-sans); font-size: 1rem; font-weight: 600; line-height: 1.35; color: rgb(var(--lp-ink)); text-wrap: balance; }
+.lp-aw__text { margin: 0 auto; max-width: 30ch; font-size: .9375rem; line-height: 1.55; color: rgb(var(--lp-muted)); text-wrap: pretty; }
+@media (max-width: 699px) {
+  .lp-aw__head { justify-items: start; text-align: start; margin-inline: 0; }
+  .lp-aw__list { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .lp-aw__item { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: none; align-items: center; gap: 1rem; text-align: start; }
+  .lp-aw__stage { height: 96px; padding: .75rem; border-radius: var(--lp-radius-sm); }
+  .lp-aw__item--dermatest .lp-aw__img { width: 92px; }
+  .lp-aw__item--monde .lp-aw__img { height: 72px; }
+  .lp-aw__item--patent .lp-aw__img { width: 70px; }
+  .lp-aw__body { padding-inline: 0; }
+  .lp-aw__text { margin: 0; font-size: .875rem; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP · PDP awards",
+  "tag": "div",
+  "class": "lp-pdp-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Independently Recognised" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Awarded, Tested and Patent Pending" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Seal style",
+      "options": [
+        { "value": "mono", "label": "Monochrome" },
+        { "value": "colour", "label": "Original colours" }
+      ],
+      "default": "mono"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "seal",
+      "name": "Seal",
+      "settings": [
+        {
+          "type": "select",
+          "id": "seal",
+          "label": "Seal",
+          "options": [
+            { "value": "dermatest", "label": "Dermatest 5-star" },
+            { "value": "monde", "label": "Monde Selection Gold 2020" },
+            { "value": "patent", "label": "Patent pending" },
+            { "value": "custom", "label": "Custom image" }
+          ],
+          "default": "dermatest"
+        },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Replaces the built-in seal. Use a transparent PNG or WebP." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "LP · PDP awards",
+      "blocks": [
+        { "type": "seal", "settings": { "seal": "dermatest", "title": "Rated Excellent by Dermatest", "text": "Clinically tested by Dermatest GmbH and awarded its 5-star seal." } },
+        { "type": "seal", "settings": { "seal": "monde", "title": "Monde Selection Gold Award", "text": "Gold Quality Award 2020 from the International Quality Institute in Brussels." } },
+        { "type": "seal", "settings": { "seal": "patent", "title": "Patent Pending", "text": "A proprietary formula with a patent application pending." } }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

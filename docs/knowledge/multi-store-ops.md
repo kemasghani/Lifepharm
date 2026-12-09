@@ -28,6 +28,8 @@ Worktrees: `~/Documents/Lifepharm-worktrees/<branch>`. Run `tools/store-audit/se
 
 When a market, product, collection or page is added or removed on any store: `python3 tools/seo/store_map.py` (rewrites `snippets/lp-store-map.liquid`, D-118), then copy that file to every store branch and upload it to staging. `--check` says whether the file is stale.
 
+Staging has no GitHub link: upload changed files with `python3 tools/store-audit/theme_upload.py staging 193151959352 <worktree> <files...>` (reads them back; JSON compared without app blocks, which Shopify drops for apps staging does not have).
+
 Code-only change: skip the full sync and check out just the changed files from master on each store branch (L-058). Working from a clone outside iCloud: `sync_branch.py <store> --root <worktree>` (L-059).
 
 ## Store differences to remember

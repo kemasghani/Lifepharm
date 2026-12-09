@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-awards · LAMIDERM APEX: seals section (D-127)
+- Done: `sections/lp-pdp-awards.liquid` (monochrome seals on sand stages, colour option, Patent Pending as SVG), `assets/lp-seal-*.webp`, section after the buy box on `product.lamiderm-apex` on master, us, eu, uk, staging. New `tools/store-audit/theme_upload.py` (themeFilesUpsert with read-back; refuses live themes except staging).
+- Evidence: ./init.sh --full 0 fail (theme check 13 = baseline); validate_theme OK; Playwright 390/1440 on all four previews, no horizontal scroll, no JS errors.
+- Decisions: D-127.
+- Next: Letisha's review. Open question for her: UK description says "patented", the seal says "Patent Pending".
+
 ## 2026-12-09 · news-data · News: product and article cards anywhere in a post (D-126)
 - Done: the editor types `[product]` or `[article]` on its own line in Shopify's editor; the card appears there. Without a name the marker takes the next card from Featured Products or the new Featured Articles field; with a name (`[product omega]`, `[article <post link>]`) it places any card. Cards not placed show after the text. Card library filled with all 22 published US products (`news_blog_product_library.py`); short descriptions left for Letisha. Keep Reading skips posts already shown as cards.
 - Evidence: news 40c293f, f427deb, 15a4f00; preview checks at 390 and 1440 with temporary test markers (reverted) and test field values (removed); see feature_list `news-data`.

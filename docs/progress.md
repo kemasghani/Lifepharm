@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-certifications-all · Official logos, certifications only (D-134)
+- Done: certification marks now use the brand's logo files (13 PNGs in assets); HACCP, Non-GMO, ISO, Vegan, Cruelty-Free and FCC drawn in the same ring; Gluten-Free, Made in USA, Clinically Studied, the free-from claims, 9S, Innovations in Medicine and American Society on Aging left out. All branches, staging uploaded.
+- Evidence: UK 8 products, US 6, EU 5, staging 4 at 390/1440; no broken images, no JS errors.
+- Next: certifier files for HACCP, Non-GMO, ISO, Vegan, Cruelty-Free if Letisha has them.
+
 ## 2026-12-10 · pdp-certifications-all · Certifications on every product (D-133); one section rhythm (D-132)
 - Done: `lp-pdp-certs` now reads each product's own list (`custom.value_5`, POWER CREAM `value_4`) and draws 27 certifications from one icon set with explanations; added after the buy box on every product template, all branches, staging uploaded. PDP section rhythm 64px mobile to 96px desktop on every product template.
 - Evidence: UK 11 products, US 6, EU 5, staging 4 checked at 390/1440; `./init.sh --full` 0 fail; no horizontal scroll.

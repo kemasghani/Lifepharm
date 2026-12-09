@@ -1070,7 +1070,7 @@
     {
       "id": "pdp-certifications-all",
       "area": "pdp",
-      "title": "Certifications on every product page from its own list (D-133)",
+      "title": "Certifications on every product page from its own list, official logos (D-133, D-134)",
       "status": "passing",
       "stores": [
         "uk",
@@ -1079,14 +1079,15 @@
         "staging"
       ],
       "verification": [
-        "Each product shows exactly the certifications in its custom.value_5 (POWER CREAM: value_4)",
-        "Every mark has a drawn icon; explanations open in a popover",
+        "Each product shows the certifications in its custom.value_5 (POWER CREAM: value_4), claims, awards and methods left out",
+        "Marks the brand holds as files use those logos; the rest are drawn in the same amber ring",
         "LAMIDERM APEX hides the three seals shown in its seals section",
-        "No 'translation missing', no horizontal scroll at 390 and 1440"
+        "No 'translation missing', no broken images, no horizontal scroll at 390 and 1440"
       ],
       "evidence": [
         "2026-12-10 master 42ccd09, f22d891, 6608467, 11421e1; us c73ce15, eu 8bbf6fc, uk e2e2ad5, staging 88d61b5 + API upload OK",
-        "UK draft: 11 products checked at 390 and 1440 (7 to 10 marks each, LAMIDERM 3, POWER CREAM 5, Hydration System none); US 6, EU 5, staging 4 products match their lists; no JS errors except the Stamped one on UK LAMIDERM (TD-046)"
+        "UK draft: 11 products checked at 390 and 1440 (7 to 10 marks each, LAMIDERM 3, POWER CREAM 5, Hydration System none); US 6, EU 5, staging 4 products match their lists; no JS errors except the Stamped one on UK LAMIDERM (TD-046)",
+        "2026-12-10 D-134: master 916fadd + 6b9fb4c; us d58c25d, eu 9335f5e, uk 88f6914, staging 15831bc + API upload OK; UK 8 products at 390/1440 (0 broken images, no JS errors), US 6, EU 5, staging 4 match"
       ]
     }
   ]

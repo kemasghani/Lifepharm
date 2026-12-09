@@ -657,84 +657,8 @@
     },
     "lp_certs": {
       "type": "lp-pdp-certs",
-      "blocks": {
-        "mark_patent": {
-          "type": "mark",
-          "settings": {
-            "mark": "patent",
-            "label": "Patent Pending",
-            "text": "A patent application for CELLNERGY FOOTCHARGE has been filed with the US Patent and Trademark Office and is awaiting a decision."
-          }
-        },
-        "mark_ce": {
-          "type": "mark",
-          "settings": {
-            "mark": "ce",
-            "label": "CE",
-            "text": "Meets the European Union requirements for health, safety and environmental protection that apply to products sold in the European Economic Area."
-          }
-        },
-        "mark_ul": {
-          "type": "mark",
-          "settings": {
-            "mark": "ul",
-            "label": "UL",
-            "text": "Tested and certified by UL Solutions, the independent safety science company, to its electrical safety standards, including protection from electric shock and fire."
-          }
-        },
-        "mark_iso9001": {
-          "type": "mark",
-          "settings": {
-            "mark": "iso9001",
-            "label": "ISO 9001",
-            "text": "Made under a quality management system certified to ISO 9001, the international standard for consistent product quality."
-          }
-        },
-        "mark_iso14001": {
-          "type": "mark",
-          "settings": {
-            "mark": "iso14001",
-            "label": "ISO 14001",
-            "text": "Made under an environmental management system certified to ISO 14001, the international standard for managing environmental impact."
-          }
-        },
-        "mark_pse": {
-          "type": "mark",
-          "settings": {
-            "mark": "pse",
-            "label": "PSE",
-            "text": "Meets the Japanese Electrical Appliance and Material Safety Law (PSE), the mandatory safety certification for electrical products sold in Japan."
-          }
-        },
-        "mark_rohs": {
-          "type": "mark",
-          "settings": {
-            "mark": "rohs",
-            "label": "RoHS",
-            "text": "Complies with the Restriction of Hazardous Substances directive, which limits lead, mercury, cadmium and other hazardous materials in electrical and electronic equipment."
-          }
-        },
-        "mark_fcc": {
-          "type": "mark",
-          "settings": {
-            "mark": "fcc",
-            "label": "FCC",
-            "text": "Complies with the US Federal Communications Commission rules that limit the electromagnetic interference an electronic device can emit."
-          }
-        }
-      },
-      "block_order": [
-        "mark_patent",
-        "mark_ce",
-        "mark_ul",
-        "mark_iso9001",
-        "mark_iso14001",
-        "mark_pse",
-        "mark_rohs",
-        "mark_fcc"
-      ],
       "settings": {
-        "eyebrow": "Safety and Standards",
+        "eyebrow": "Quality and Standards",
         "heading": "Certifications",
         "hint": "Select a mark to see what it means."
       }

@@ -1133,3 +1133,27 @@ a.lp-regions__item:hover:not(#lp-none) { border-color: rgb(var(--lp-ink) / .35);
   .lp-regions__list::-webkit-scrollbar { display: none; }
   .lp-regions__list > li { flex: none; scroll-snap-align: start; }
 }
+
+/* ==========================================================================
+   PDP section rhythm (D-132). One gap between sections on every product template, measured content to content:
+   64px on mobile rising to 96px on desktop (design-system norm: 48 to 64px mobile, 64 to 96px desktop). Every section below
+   the buy box adds the gap once, at its bottom, the same model Impact uses (no top padding when the ground does not change),
+   so LP sections, Impact sections and app sections all meet at one distance. Headings keep a smaller gap to their content
+   (proximity). The grey comparison panel is the only change of ground: it keeps the gap inside, and the next section opens
+   with the gap.
+   ========================================================================== */
+:root { --lp-pdp-gap: clamp(4rem, 2.4rem + 5vw, 6rem); }
+.lp-t-product .shopify-section--main-product ~ .shopify-section { --section-outer-spacing-block: var(--lp-pdp-gap); }
+.lp-t-product .shopify-section.lp-pdp-section > :first-child { padding-block: 0 var(--lp-pdp-gap); }
+.lp-t-product .shopify-section.lp-pdp-section > .lp-cmp { padding-block: var(--lp-pdp-gap); margin-block-end: var(--lp-pdp-gap); }
+.lp-t-product .shopify-section:has(> .lp-cmp) + .shopify-section > :first-child { padding-block-start: 0; }
+/* No stray margins at the edges: Impact sections on the white ground drop their top padding, the last element of an LP
+   section adds nothing below, and the Stamped reviews widget loses its own outer margins. */
+.lp-t-product .shopify-section--main-product ~ .shopify-section > .section.section-blends { padding-block-start: 0; }
+.lp-t-product .shopify-section.lp-pdp-section > :first-child > .container > :last-child { margin-block-end: 0; }
+.lp-t-product .shopify-section--apps #stamped-main-widget { margin-block: 0; }
+.lp-t-product .shopify-section--apps #stamped-main-widget .stamped-container:not(#lp-none) { margin-block: 0 !important; } /* Stamped sets 30px with !important */
+/* The buy box ends with the same gap, and the formula orbit's top node (half of it sits above the ring) gets room on
+   narrow screens so it does not reach into the section above. */
+.lp-t-product .shopify-section--main-product > .section { padding-block-end: var(--lp-pdp-gap); }
+@media (max-width: 999px) { .lp-t-product .lp-fx .lp-fx__visual { margin-block-start: 1.875rem; } }

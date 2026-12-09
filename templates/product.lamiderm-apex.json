@@ -1305,7 +1305,7 @@
           "settings": {
             "seal": "dermatest",
             "title": "Rated Excellent by Dermatest",
-            "text": "Clinically tested by Dermatest GmbH and awarded its 5-star seal."
+            "text": "Clinically tested by Dermatest GmbH and awarded its 5‑star seal."
           }
         },
         "seal_monde": {
@@ -1331,8 +1331,8 @@
         "seal_patent"
       ],
       "settings": {
-        "eyebrow": "Independently Recognised",
-        "heading": "Awarded, Tested and Patent Pending",
+        "eyebrow": "Awards and Seals",
+        "heading": "Quality You Can Verify",
         "style": "mono"
       }
     }

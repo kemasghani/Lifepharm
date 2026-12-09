@@ -981,7 +981,7 @@
       "id": "pdp-plan-confirm",
       "area": "pdp",
       "title": "Subscribe & Save or One-Time Purchase confirmation at Add to Cart (D-128)",
-      "status": "in_progress",
+      "status": "passing",
       "stores": [
         "uk",
         "us",
@@ -996,9 +996,10 @@
       ],
       "evidence": [
         "2026-12-10 master 809a7cf + 2f27cf9; us eaf60c6, eu 278022c, uk f0f3542, staging b01c25c; staging theme uploaded with theme_upload.py (read-back OK)",
-        "Playwright on the UK draft and staging, 390 and 1440: dialog opens, One-Time adds without a selling plan, Subscribe & Save adds the 4-week plan, opt-out stored and One-Time is the default after reload, no horizontal scroll, 0 page errors"
+        "Playwright on the UK draft and staging, 390 and 1440: dialog opens, One-Time adds without a selling plan, Subscribe & Save adds the 4-week plan, opt-out stored and One-Time is the default after reload, no horizontal scroll, 0 page errors",
+        "US and EU drafts 390/1440: dialog opens, One-Time posts cart/add with an empty selling_plan, Subscribe & Save posts the 4-week plan, opt-out remembered; staging: Escape closes without adding, focus on the question, choosing in the picker first skips the dialog. The only page error was Impact's cart.js refetch getting a 429 page from test traffic"
       ],
-      "notes": "US and EU drafts still to be clicked through once the stores' rate limit clears."
+      "notes": "Waiting on Letisha's look."
     }
   ]
 }

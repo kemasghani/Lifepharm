@@ -1353,9 +1353,10 @@
         "seal_patent": {
           "type": "seal",
           "settings": {
-            "seal": "patent",
-            "title": "Patent Pending",
-            "text": "A proprietary formula with a patent application pending."
+            "seal": "patented",
+            "title": "Patented",
+            "text": "LAMIDERM APEX is protected by patent No. 10,786,442.",
+            "number": "10,786,442"
           }
         }
       },

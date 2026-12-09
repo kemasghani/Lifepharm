@@ -2,21 +2,33 @@
   Awards and seals strip for the product page (Letisha, 2026-12-10: "highlight those logos so they stand out more").
   Built-in seals ship as theme assets, so every store shows the same files. A block's image picker overrides the built-in seal.
   Monochrome (default) uses the awarding bodies' own one-colour artwork; "Original colours" uses the full-colour seals.
+  One seal on its own (CELLNERGY: Patent Pending) is laid out as a single row, seal beside its text; with no section
+  heading, the seal's title becomes the heading.
 {%- endcomment -%}
 {%- liquid
   assign mono = true
   if section.settings.style == 'colour'
     assign mono = false
   endif
+  assign single = false
+  if section.blocks.size == 1
+    assign single = true
+  endif
+  assign has_head = false
+  if section.settings.eyebrow != blank or section.settings.heading != blank
+    assign has_head = true
+  endif
 -%}
 
 {%- if section.blocks.size > 0 -%}
-<section class="lp-aw{% if mono %} lp-aw--mono{% endif %}">
+<section class="lp-aw{% if mono %} lp-aw--mono{% endif %}{% if single %} lp-aw--single{% endif %}">
   <div class="container">
-    <header class="lp-aw__head">
-      {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow lp-aw__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-      {%- if section.settings.heading != blank -%}<h2 class="h2 lp-aw__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
-    </header>
+    {%- if has_head -%}
+      <header class="lp-aw__head">
+        {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow lp-aw__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h2 lp-aw__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      </header>
+    {%- endif -%}
 
     <ul class="lp-aw__list" role="list" data-lp-reveal>
       {%- for block in section.blocks -%}
@@ -45,10 +57,31 @@
                 <text class="lp-aw__patent-text" fill="currentColor"><textPath href="#lp-aw-ring-{{ block.id }}" textLength="254" lengthAdjust="spacing">PATENT PENDING &#183; PATENT PENDING &#183;</textPath></text>
                 <path class="lp-aw__patent-tick" d="M47 61l9 9 18-20" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
+            {%- elsif seal == 'patented' -%}
+              {%- assign patent_no = block.settings.number | strip -%}
+              {%- capture patent_label -%}Patented seal{% if patent_no != blank %}, patent number {{ patent_no }}{% endif %}{%- endcapture -%}
+              <svg class="lp-aw__img lp-aw__patent" viewBox="0 0 120 120" role="img" aria-label="{{ patent_label | escape }}">
+                <defs><path id="lp-aw-ring-{{ block.id }}" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs>
+                <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="60" cy="60" r="29" fill="none" stroke="currentColor" stroke-width="1"/>
+                <text class="lp-aw__patent-text" fill="currentColor"><textPath href="#lp-aw-ring-{{ block.id }}" textLength="254" lengthAdjust="spacing">PATENTED &#183; PATENTED &#183; PATENTED &#183;</textPath></text>
+                {%- if patent_no != blank -%}
+                  <text class="lp-aw__patent-no-label" x="60" y="53" text-anchor="middle" fill="currentColor">PATENT NO.</text>
+                  <text class="lp-aw__patent-no" x="60" y="68" text-anchor="middle">{{ patent_no | escape }}</text>
+                {%- else -%}
+                  <path class="lp-aw__patent-tick" d="M47 61l9 9 18-20" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                {%- endif -%}
+              </svg>
             {%- endif -%}
           </div>
           <div class="lp-aw__body">
-            {%- if block.settings.title != blank -%}<h3 class="lp-aw__name">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.title != blank -%}
+              {%- if single and has_head == false -%}
+                <h2 class="lp-aw__name">{{ block.settings.title | escape }}</h2>
+              {%- else -%}
+                <h3 class="lp-aw__name">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+            {%- endif -%}
             {%- if block.settings.text != blank -%}<p class="lp-aw__text">{{ block.settings.text | escape }}</p>{%- endif -%}
           </div>
         </li>
@@ -69,13 +102,21 @@
 .lp-aw__img { display: block; width: auto; height: auto; max-width: 100%; }
 .lp-aw__item--dermatest .lp-aw__img { width: clamp(150px, 13vw, 184px); }
 .lp-aw__item--monde .lp-aw__img { height: clamp(116px, 10.5vw, 148px); }
-.lp-aw__item--patent .lp-aw__img { width: clamp(104px, 9.5vw, 132px); height: auto; }
+.lp-aw__item:is(.lp-aw__item--patent, .lp-aw__item--patented) .lp-aw__img { width: clamp(104px, 9.5vw, 132px); height: auto; }
 .lp-aw__img--custom { max-height: 100%; object-fit: contain; }
 .lp-aw--mono .lp-aw__img:not(.lp-aw__patent) { mix-blend-mode: multiply; opacity: .9; }
 .lp-aw__patent { color: rgb(var(--lp-amber)); overflow: visible; }
 .lp-aw--mono .lp-aw__patent { color: rgb(var(--lp-ink)); }
 .lp-aw__patent-text { font-family: var(--lp-sans); font-size: 9.5px; font-weight: 800; letter-spacing: .12em; }
 .lp-aw__patent-tick { stroke: rgb(var(--lp-amber)); }
+.lp-aw__patent-no-label { font-family: var(--lp-sans); font-size: 5.5px; font-weight: 800; letter-spacing: .14em; }
+.lp-aw__patent-no { font-family: var(--lp-sans); font-size: 10.5px; font-weight: 700; letter-spacing: .01em; fill: rgb(var(--lp-amber)); font-variant-numeric: tabular-nums; }
+/* One seal: a single row, seal beside its text, start-aligned under the buy box */
+.lp-aw--single .lp-aw__list { grid-auto-flow: row; max-width: 46rem; }
+.lp-aw--single .lp-aw__item { grid-template-columns: clamp(168px, 16vw, 208px) minmax(0, 1fr); grid-template-rows: none; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); text-align: start; }
+.lp-aw--single .lp-aw__body { padding-inline: 0; gap: .5rem; }
+.lp-aw--single h2.lp-aw__name { font-family: var(--lp-serif); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.2; letter-spacing: -.01em; }
+.lp-aw--single .lp-aw__text { margin: 0; max-width: 44ch; font-size: 1rem; }
 .lp-aw__body { display: grid; align-content: start; gap: .375rem; padding-inline: .5rem; }
 .lp-aw__name { margin: 0; font-family: var(--lp-sans); font-size: 1rem; font-weight: 600; line-height: 1.35; color: rgb(var(--lp-ink)); text-wrap: balance; }
 .lp-aw__text { margin: 0 auto; max-width: 30ch; font-size: .9375rem; line-height: 1.55; color: rgb(var(--lp-muted)); text-wrap: pretty; }
@@ -86,7 +127,10 @@
   .lp-aw__stage { height: 96px; padding: .75rem; border-radius: var(--lp-radius-sm); }
   .lp-aw__item--dermatest .lp-aw__img { width: 92px; }
   .lp-aw__item--monde .lp-aw__img { height: 72px; }
-  .lp-aw__item--patent .lp-aw__img { width: 70px; }
+  .lp-aw__item:is(.lp-aw__item--patent, .lp-aw__item--patented) .lp-aw__img { width: 70px; }
+  .lp-aw--single .lp-aw__item { grid-template-columns: 112px minmax(0, 1fr); gap: 1rem; }
+  .lp-aw--single h2.lp-aw__name { font-size: 1.375rem; }
+  .lp-aw--single .lp-aw__text { font-size: .875rem; }
   .lp-aw__body { padding-inline: 0; }
   .lp-aw__text { margin: 0; font-size: .875rem; }
 }
@@ -124,10 +168,12 @@
             { "value": "dermatest", "label": "Dermatest 5-star" },
             { "value": "monde", "label": "Monde Selection Gold 2020" },
             { "value": "patent", "label": "Patent pending" },
+            { "value": "patented", "label": "Patented" },
             { "value": "custom", "label": "Custom image" }
           ],
           "default": "dermatest"
         },
+        { "type": "text", "id": "number", "label": "Patent number", "info": "Patented seal only: shown in the centre of the seal." },
         { "type": "image_picker", "id": "image", "label": "Image", "info": "Replaces the built-in seal. Use a transparent PNG or WebP." },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "textarea", "id": "text", "label": "Text" }

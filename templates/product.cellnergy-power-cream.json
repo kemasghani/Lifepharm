@@ -576,10 +576,19 @@
         "background_gradient": "",
         "text_color": ""
       }
+    },
+    "lp_certs": {
+      "type": "lp-pdp-certs",
+      "settings": {
+        "eyebrow": "Quality and Standards",
+        "heading": "Certifications",
+        "hint": "Select a mark to see what it means."
+      }
     }
   },
   "order": [
     "main",
+    "lp_certs",
     "lp_overview",
     "lp_tech",
     "lp_timeline",

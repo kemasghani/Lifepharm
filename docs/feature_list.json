@@ -1,6 +1,6 @@
 {
   "project": "LifePharm theme redesign (UK, US, EU) + News",
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -976,6 +976,29 @@
         "Playwright 390/1440 on UK, US, EU drafts and staging: scrollWidth = clientWidth, 0 page errors, 3 seals rendered (Dermatest 184px, Monde 148px tall, SVG 132px at 1440)"
       ],
       "notes": "Waiting on Letisha's look. UK product description says 'the only patented' serum while the seal says Patent Pending; her call which is right."
+    },
+    {
+      "id": "pdp-plan-confirm",
+      "area": "pdp",
+      "title": "Subscribe & Save or One-Time Purchase confirmation at Add to Cart (D-128)",
+      "status": "in_progress",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Add to Cart without touching the picker opens the dialog; each choice adds the matching selling plan",
+        "Touching the picker first: no dialog",
+        "Don't ask me again: no dialog on later visits and the stored choice is the default",
+        "390 and 1440: no horizontal scroll, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-10 master 809a7cf + 2f27cf9; us eaf60c6, eu 278022c, uk f0f3542, staging b01c25c; staging theme uploaded with theme_upload.py (read-back OK)",
+        "Playwright on the UK draft and staging, 390 and 1440: dialog opens, One-Time adds without a selling plan, Subscribe & Save adds the 4-week plan, opt-out stored and One-Time is the default after reload, no horizontal scroll, 0 page errors"
+      ],
+      "notes": "US and EU drafts still to be clicked through once the stores' rate limit clears."
     }
   ]
 }

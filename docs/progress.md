@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-plan-confirm · Subscribe & Save confirmation at Add to Cart (D-128)
+- Done: `snippets/lp-plan-confirm.liquid` (dialog, two option cards with live prices, "Don't ask me again"), `initPlanConfirm` in `assets/lp-premium.js`, rendered from `sections/main-product.liquid`, strings under `lp.plan_confirm`. On master, us, eu, uk, staging (theme uploaded).
+- Evidence: ./init.sh --full 0 fail (theme check 13 = baseline); validate_theme OK; Playwright 390/1440 on the UK draft and staging (both choices add the right plan, opt-out remembered, no horizontal scroll, no JS errors).
+- Decisions: D-128.
+- Next: click through US and EU drafts when their rate limit clears, then set `pdp-plan-confirm` to passing.
+
 ## 2026-12-10 · pdp-awards · LAMIDERM APEX: seals section (D-127)
 - Done: `sections/lp-pdp-awards.liquid` (monochrome seals on sand stages, colour option, Patent Pending as SVG), `assets/lp-seal-*.webp`, section after the buy box on `product.lamiderm-apex` on master, us, eu, uk, staging. New `tools/store-audit/theme_upload.py` (themeFilesUpsert with read-back; refuses live themes except staging).
 - Evidence: ./init.sh --full 0 fail (theme check 13 = baseline); validate_theme OK; Playwright 390/1440 on all four previews, no horizontal scroll, no JS errors.

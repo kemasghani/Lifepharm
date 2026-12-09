@@ -103,11 +103,10 @@
         },
         "collapsible_text_QcYtDR": {
           "type": "collapsible_text",
-          "disabled": true,
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "title": "Studies",
+            "title": "Scientific Studies",
             "content": "{{ product.metafields.custom.studies | metafield_tag }}",
             "page": ""
           }
@@ -246,7 +245,7 @@
             "icon_width": 20,
             "page": "",
             "title": "Specifications",
-            "content": "<ul><li><strong>Certifications:</strong> Patent-pending, CE, UL, ISO 9001, ISO 14001, 9S Methodology</li><li><strong>Power:</strong> 110–127V or 220–240V, 50/60Hz, 900W input</li><li><strong>Warranty:</strong> One year from the date of purchase</li></ul>"
+            "content": "<ul><li><strong>Certifications:</strong> Patent-pending, CE, UL, ISO 9001, ISO 14001, 9S Methodology, Innovations in Medicine, American Society on Aging</li><li><strong>Power:</strong> 110–127V or 220–240V, 50/60Hz, 900W input</li><li><strong>Noise level:</strong> 80dB</li><li><strong>Warranty:</strong> One year from the date of purchase</li></ul>"
           }
         }
       },
@@ -263,7 +262,6 @@
         "quantity_selector",
         "text_VjR6WU",
         "description",
-        "collapsible_text_QcYtDR",
         "collapsible_text_PR3cy8",
         "collapsible_text_kaarby",
         "buy_buttons",
@@ -272,6 +270,7 @@
         "collapsible_text_KbRjKK",
         "collapsible_text_PDdyLw",
         "lp_specs",
+        "collapsible_text_QcYtDR",
         "collapsible_text_XwdWte",
         "text_qkxir3",
         "tolstoy_shoppable_video_ugc_stories_block_hnKrMy",

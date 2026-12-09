@@ -573,31 +573,18 @@
         "text_color": ""
       }
     },
-    "lp_patent": {
-      "type": "lp-pdp-awards",
-      "blocks": {
-        "seal_patent": {
-          "type": "seal",
-          "settings": {
-            "seal": "patent",
-            "title": "Patent Pending",
-            "text": "A patent application has been filed for CELLNERGY WELLNESS."
-          }
-        }
-      },
-      "block_order": [
-        "seal_patent"
-      ],
+    "lp_certs": {
+      "type": "lp-pdp-certs",
       "settings": {
-        "eyebrow": "",
-        "heading": "",
-        "style": "mono"
+        "eyebrow": "Quality and Standards",
+        "heading": "Certifications",
+        "hint": "Select a mark to see what it means."
       }
     }
   },
   "order": [
     "main",
-    "lp_patent",
+    "lp_certs",
     "lp_overview",
     "lp_tech",
     "lp_benefits",

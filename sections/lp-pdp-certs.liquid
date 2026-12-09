@@ -1,12 +1,100 @@
 {%- comment -%}
-  Certification marks for the product page (Letisha, 2026-12-10: "add icons for all these certifications for the footcharge").
-  Every mark is an inline SVG in ink on a small sand disc. CE and FCC use the official artwork (public domain, proportions
-  kept); PSE follows the legal circle form for non-specified products. UL, ISO, RoHS and Patent Pending are type only:
-  UL artwork may only be used as supplied by UL Solutions, ISO forbids its logo for certification claims, and RoHS and
-  patents have no official mark. Replace a type mark with the official artwork once the manufacturer supplies it.
-  Each mark is a button that opens a short explanation in a native popover (no JS; Esc and tapping outside close it).
+  Certifications for the product page (Letisha, 2026-12-10: "add all the icons for the certifications for all the products;
+  the correct ones are listed on each product page already").
+  Source: the product's own list in custom.value_5 (comma separated), so every product shows only its own certifications.
+  When value_5 is empty, custom.value_4 is used if every entry in it is a known certification (CELLNERGY POWER CREAM keeps
+  its list there; other products use value_4 for usage tips, which never match). Blocks, when added, replace the list.
+  "Hide" takes names to leave out, e.g. seals already shown in the awards section.
+  Marks and wording: snippets/lp-cert-mark.liquid and lp.certs in the locale (label and explanation per key).
 {%- endcomment -%}
-{%- if section.blocks.size > 0 -%}
+{%- liquid
+  assign no_text = ',9s,iim,asa,'
+  assign known = ',patentpending,ce,ul,iso9001,iso14001,pse,rohs,fcc,9s,iim,asa,cleanlabel,haccp,glutenfree,nsf,cgmp,nongmo,madeinusa,clinicallystudied,vegan,halal,fos,goed,crueltyfree,hypoallergenic,parabenfree,phthalatefree,sulfatefree,dermatest,monde,'
+
+  capture hide
+    echo ','
+    assign hide_list = section.settings.hide | split: ','
+    for h in hide_list
+      assign hk = h | strip | downcase | remove: ' ' | remove: ' ' | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
+      echo hk | append: ','
+    endfor
+  endcapture
+
+  assign raw = product.metafields.custom.value_5.value | default: '' | strip
+  if raw == blank
+    assign alt = product.metafields.custom.value_4.value | default: '' | strip
+    if alt != blank
+      assign all_known = true
+      assign alt_list = alt | split: ','
+      for t in alt_list
+        assign k = t | strip | downcase | remove: ' ' | remove: ' ' | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
+        assign needle = ',' | append: k | append: ','
+        unless known contains needle
+          assign all_known = false
+        endunless
+      endfor
+      if all_known
+        assign raw = alt
+      endif
+    endif
+  endif
+
+  capture items
+    if section.blocks.size > 0
+      for block in section.blocks
+        assign uid = 'lp-ct-' | append: block.id
+        render 'lp-cert-item', key: block.settings.mark, label: block.settings.label, text: block.settings.text, uid: uid, attrs: block.shopify_attributes
+      endfor
+    else
+      assign tokens = raw | split: ','
+      for t in tokens
+        assign label = t | remove: ' ' | remove: ' ' | strip
+        if label == blank
+          continue
+        endif
+        assign k = label | downcase | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
+        assign raw_needle = ',' | append: k | append: ','
+        if hide contains raw_needle
+          continue
+        endif
+        case k
+          when 'haacp'
+            assign k = 'haccp'
+          when 'friendoftheseas', 'friendofthesea'
+            assign k = 'fos'
+          when '5stardermatestaward', 'dermatestaward', '5stardermatest'
+            assign k = 'dermatest'
+          when 'mondeaward', 'mondeselection'
+            assign k = 'monde'
+          when '9smethodology'
+            assign k = '9s'
+          when 'innovationsinmedicine'
+            assign k = 'iim'
+          when 'americansocietyonaging'
+            assign k = 'asa'
+          when 'patented'
+            assign k = 'patentpending'
+        endcase
+        assign needle = ',' | append: k | append: ','
+        if hide contains needle
+          continue
+        endif
+        assign text = ''
+        if known contains needle
+          assign lk = 'lp.certs.' | append: k | append: '_label'
+          assign label = lk | t
+          unless no_text contains needle
+            assign tk = 'lp.certs.' | append: k | append: '_text'
+            assign text = tk | t
+          endunless
+        endif
+        assign uid = 'lp-ct-' | append: section.id | append: '-' | append: forloop.index
+        render 'lp-cert-item', key: k, label: label, text: text, uid: uid, attrs: ''
+      endfor
+    endif
+  endcapture
+-%}
+{%- if items != blank -%}
 <section class="lp-ct">
   <div class="container">
     {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
@@ -15,63 +103,7 @@
         {%- if section.settings.heading != blank -%}<h2 class="h2 lp-ct__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
       </header>
     {%- endif -%}
-
-    <ul class="lp-ct__list" role="list" style="--lp-ct-count: {{ section.blocks.size }}">
-      {%- for block in section.blocks -%}
-        {%- capture mark -%}
-          <svg class="lp-ct__svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.18) translate(-32 -32)">
-            {%- case block.settings.mark -%}
-              {%- when 'patent' -%}
-                <circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="1.1"/>
-                <path class="lp-ct__tick" d="M24.5 32.5l5.5 5.5 10.5-11.5" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              {%- when 'ce' -%}
-                <svg x="18" y="22" width="28" height="20" viewBox="0 0 280 200"><path fill="currentColor" d="M110 199.499A100 100 0 0 1 100 200a100 100 0 0 1 0-200 100 100 0 0 1 10 .501v30A70 70 0 0 0 100 30a70 70 0 0 0 0 140 70 70 0 0 0 10-.501zM280 199.499A100 100 0 0 1 270 200a100 100 0 0 1 0-200 100 100 0 0 1 10 .501v30A70 70 0 0 0 270 30a70 70 0 0 0-68.38 55H260v30h-58.38A70 70 0 0 0 270 170a70 70 0 0 0 10-.501z"/></svg>
-              {%- when 'ul' -%}
-                <text class="lp-ct__type" x="32" y="37" font-size="13.5" text-anchor="middle">UL</text>
-              {%- when 'iso9001' -%}
-                <text class="lp-ct__type lp-ct__type--kicker" x="32" y="28.5" font-size="7.5" text-anchor="middle">ISO</text>
-                <text class="lp-ct__type" x="32" y="42.5" font-size="12.5" text-anchor="middle">9001</text>
-              {%- when 'iso14001' -%}
-                <text class="lp-ct__type lp-ct__type--kicker" x="32" y="28.5" font-size="7.5" text-anchor="middle">ISO</text>
-                <text class="lp-ct__type" x="32" y="42.5" font-size="11" text-anchor="middle">14001</text>
-              {%- when 'pse' -%}
-                <circle cx="32" cy="32" r="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                <text class="lp-ct__type lp-ct__type--light" x="32" y="31.2" font-size="10.5" text-anchor="middle" letter-spacing="-.2">PS</text>
-                <text class="lp-ct__type lp-ct__type--light" x="32" y="42.2" font-size="10.5" text-anchor="middle">E</text>
-              {%- when 'rohs' -%}
-                <path d="M26.5 22.5l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <text class="lp-ct__type" x="32" y="41.5" font-size="11" text-anchor="middle">RoHS</text>
-              {%- when 'fcc' -%}
-                <svg x="17" y="19.5" width="30" height="25.2" viewBox="0 0 500 420"><path fill="none" stroke="currentColor" stroke-width="40" d="M403.762 263.297a92.5 92.5 0 1 1-1.029-107.241m70.528 155.687a177.218 177.218 0 1 1-1.973-205.46"/><path fill="currentColor" d="M134 190H51.78V57.47h97.51l30-40H11.78V400l40-26.7V230H134Z"/></svg>
-            {%- endcase -%}
-          </g></svg>
-        {%- endcapture -%}
-        <li class="lp-ct__item" {{ block.shopify_attributes }}>
-          {%- if block.settings.text != blank -%}
-            <button type="button" class="lp-ct__mark" popovertarget="lp-ct-{{ block.id }}">
-              <span class="lp-ct__disc">{{ mark }}</span>
-              <span class="lp-ct__label">{{ block.settings.label | escape }}</span>
-            </button>
-            <div class="lp-ct__pop" id="lp-ct-{{ block.id }}" popover role="dialog" aria-labelledby="lp-ct-{{ block.id }}-t">
-              <span class="lp-ct__disc lp-ct__disc--sm">{{ mark }}</span>
-              <div class="lp-ct__pop-body">
-                <h3 class="lp-ct__pop-title" id="lp-ct-{{ block.id }}-t">{{ block.settings.label | escape }}</h3>
-                <p class="lp-ct__pop-text">{{ block.settings.text | escape }}</p>
-              </div>
-              <button type="button" class="lp-ct__close" popovertarget="lp-ct-{{ block.id }}" popovertargetaction="hide" aria-label="{{ 'general.accessibility.close' | t }}">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              </button>
-            </div>
-          {%- else -%}
-            <div class="lp-ct__mark">
-              <span class="lp-ct__disc">{{ mark }}</span>
-              <span class="lp-ct__label">{{ block.settings.label | escape }}</span>
-            </div>
-          {%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ul>
-
+    <ul class="lp-ct__list" role="list">{{ items }}</ul>
     {%- if section.settings.hint != blank -%}<p class="lp-ct__hint">{{ section.settings.hint | escape }}</p>{%- endif -%}
   </div>
 </section>
@@ -82,17 +114,17 @@
 .lp-ct { padding-block: clamp(3rem, 5vw, 4.5rem); background: rgb(var(--lp-page)); color: rgb(var(--lp-ink)); }
 .lp-ct__head { display: grid; justify-items: center; gap: .75rem; max-width: 40rem; margin: 0 auto clamp(1.75rem, 3.5vw, 2.75rem); text-align: center; }
 .lp-ct__title { margin: 0; color: rgb(var(--lp-ink)); letter-spacing: -.015em; text-wrap: balance; }
-.lp-ct__list { display: grid; grid-template-columns: repeat(var(--lp-ct-count), minmax(0, 1fr)); gap: 1.5rem clamp(.5rem, 1.6vw, 1.5rem); max-width: 64rem; margin: 0 auto; padding: 0; list-style: none; }
-.lp-ct__item { display: flex; justify-content: center; margin: 0; }
-.lp-ct__mark { display: grid; justify-items: center; gap: .75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; }
+.lp-ct__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem 0; max-width: 76rem; margin: 0 auto; padding: 0; list-style: none; }
+.lp-ct__item { display: flex; justify-content: center; align-items: flex-start; flex: 0 0 7.5rem; margin: 0; padding-inline: .25rem; }
+.lp-ct__mark { display: grid; justify-items: center; align-content: start; gap: .75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; }
 button.lp-ct__mark { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lp-ct__disc { display: grid; place-items: center; width: clamp(64px, 6.4vw, 84px); aspect-ratio: 1; border-radius: 50%; background: rgb(var(--lp-sand)); box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .06); color: rgb(var(--lp-ink)); transition: box-shadow var(--lp-dur-2, .2s) var(--lp-ease, ease), background-color var(--lp-dur-2, .2s) var(--lp-ease, ease); }
 .lp-ct__svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.lp-ct__type { font-family: var(--lp-sans); font-weight: 800; fill: currentColor; letter-spacing: .01em; }
+.lp-ct__type { font-family: var(--lp-sans); font-weight: 800; fill: currentColor; stroke: none; letter-spacing: .01em; }
 .lp-ct__type--light { font-weight: 600; }
 .lp-ct__type--kicker { letter-spacing: .22em; }
 .lp-ct__tick { stroke: rgb(var(--lp-amber)); }
-.lp-ct__label { font-size: .875rem; font-weight: 600; line-height: 1.3; color: rgb(var(--lp-ink)); white-space: nowrap; }
+.lp-ct__label { max-width: 7rem; text-align: center; font-size: .875rem; font-weight: 600; line-height: 1.3; color: rgb(var(--lp-ink)); text-wrap: balance; }
 button.lp-ct__mark:hover .lp-ct__disc, .lp-ct__item:has(.lp-ct__pop:popover-open) > .lp-ct__mark .lp-ct__disc { background: #fff; box-shadow: inset 0 0 0 1.5px rgb(var(--lp-amber)); }
 .lp-ct__mark:focus-visible { outline: none; }
 .lp-ct__mark:focus-visible .lp-ct__disc { outline: 2px solid rgb(var(--lp-amber-deep, 166 90 0)); outline-offset: 3px; }
@@ -115,7 +147,8 @@ button.lp-ct__mark:hover .lp-ct__disc, .lp-ct__item:has(.lp-ct__pop:popover-open
 
 @media (max-width: 699px) {
   .lp-ct__head { justify-items: start; text-align: start; margin-inline: 0; }
-  .lp-ct__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem .5rem; }
+  .lp-ct__list { gap: 1.25rem 0; }
+  .lp-ct__item { flex-basis: 25%; padding-inline: .125rem; }
   .lp-ct__disc { width: 60px; }
   .lp-ct__mark { gap: .5rem; }
   .lp-ct__label { font-size: .8125rem; }
@@ -134,9 +167,11 @@ button.lp-ct__mark:hover .lp-ct__disc, .lp-ct__item:has(.lp-ct__pop:popover-open
   "tag": "div",
   "class": "lp-pdp-section",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Safety and Standards" },
+    { "type": "paragraph", "content": "Lists the product's certifications from its metafield (custom.value_5). Add blocks only to replace that list." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Quality and Standards" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Certifications" },
-    { "type": "text", "id": "hint", "label": "Hint below the marks", "default": "Select a mark to see what it means." }
+    { "type": "text", "id": "hint", "label": "Hint below the marks", "default": "Select a mark to see what it means." },
+    { "type": "text", "id": "hide", "label": "Hide", "info": "Comma separated names to leave out, e.g. seals shown in the awards section." }
   ],
   "blocks": [
     {
@@ -148,7 +183,7 @@ button.lp-ct__mark:hover .lp-ct__disc, .lp-ct__item:has(.lp-ct__pop:popover-open
           "id": "mark",
           "label": "Mark",
           "options": [
-            { "value": "patent", "label": "Patent pending" },
+            { "value": "patentpending", "label": "Patent pending" },
             { "value": "ce", "label": "CE" },
             { "value": "ul", "label": "UL" },
             { "value": "iso9001", "label": "ISO 9001" },
@@ -166,14 +201,7 @@ button.lp-ct__mark:hover .lp-ct__disc, .lp-ct__item:has(.lp-ct__pop:popover-open
   ],
   "max_blocks": 10,
   "presets": [
-    {
-      "name": "LP · PDP certifications",
-      "blocks": [
-        { "type": "mark", "settings": { "mark": "ce", "label": "CE" } },
-        { "type": "mark", "settings": { "mark": "ul", "label": "UL" } },
-        { "type": "mark", "settings": { "mark": "rohs", "label": "RoHS" } }
-      ]
-    }
+    { "name": "LP · PDP certifications" }
   ],
   "enabled_on": { "templates": ["product"] }
 }

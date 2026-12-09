@@ -156,6 +156,11 @@
   </product-rerender>
 {%- endif -%}
 
+{%- comment -%}LP: asks Subscribe & Save or One-Time Purchase at Add to Cart when the shopper has not chosen (D-128).{%- endcomment -%}
+{%- if buy_buttons_block != blank -%}
+  {%- render 'lp-plan-confirm', product: product, form_id: product_form_id -%}
+{%- endif -%}
+
 {%- comment -%}
 IMPLEMENTATION NOTE: Shopify does not currently allows to render a given section within the context of a given product. However,
 when rendering the quick buy popovers, we want to be able to re-use the merchant's choices (such as the selector type). This

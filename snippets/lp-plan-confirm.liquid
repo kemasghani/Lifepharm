@@ -1,0 +1,105 @@
+{% doc %}
+  Purchase choice at Add to Cart (Letisha, 2026-12-10, D-128). Subscribe & Save stays the default in the plan picker,
+  so the lower price is what shoppers see first. If Add to Cart is pressed before the shopper has touched the picker,
+  this dialog asks once: Subscribe & Save or One-Time Purchase, both with their price, so every subscription is a
+  clear choice (UK/EU consumer rules, fewer chargebacks). "Don't ask me again" remembers the choice as the default.
+  Prices, frequency and titles come from the Skio picker at the moment the dialog opens. Logic: initPlanConfirm in
+  assets/lp-premium.js. Rendered only for products with a Skio plan that can also be bought once.
+
+  @param {object} product - The product on the page
+  @param {string} form_id - The id of the product form the picker writes to
+
+  @example
+  {% render 'lp-plan-confirm', product: product, form_id: product_form_id %}
+{% enddoc %}
+{%- liquid
+  assign lp_skio_groups = product.selling_plan_groups | where: 'app_id', 'SKIO'
+-%}
+{%- if lp_skio_groups.size > 0 and product.requires_selling_plan == false -%}
+<dialog class="lp-planq" data-lp-planq data-form="{{ form_id }}" aria-labelledby="lp-planq-title">
+  <button type="button" class="lp-planq__close" data-lp-planq-close aria-label="{{ 'general.accessibility.close' | t | escape }}">
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+
+  <p class="lp-planq__eyebrow">{{ 'lp.plan_confirm.eyebrow' | t }}</p>
+  <h2 class="lp-planq__title" id="lp-planq-title" tabindex="-1">{{ 'lp.plan_confirm.title' | t }}</h2>
+  <p class="lp-planq__item" data-lp-planq-item></p>
+
+  <div class="lp-planq__options" role="group" aria-labelledby="lp-planq-title">
+    <button type="button" class="lp-planq__option" data-lp-planq-choice="subscription">
+      <span class="lp-planq__head">
+        <span class="lp-planq__name" data-lp-planq-sub-title>{{ 'lp.plan_confirm.subscribe' | t }}</span>
+        <span class="lp-planq__save" data-lp-planq-save hidden></span>
+      </span>
+      <span class="lp-planq__price">
+        <span class="lp-planq__now" data-lp-planq-sub-price></span>
+        <s class="lp-planq__was" data-lp-planq-sub-was></s>
+      </span>
+      <span class="lp-planq__detail" data-lp-planq-sub-detail></span>
+    </button>
+
+    <button type="button" class="lp-planq__option" data-lp-planq-choice="onetime">
+      <span class="lp-planq__head">
+        <span class="lp-planq__name" data-lp-planq-one-title>{{ 'lp.plan_confirm.one_time' | t }}</span>
+      </span>
+      <span class="lp-planq__price">
+        <span class="lp-planq__now" data-lp-planq-one-price></span>
+      </span>
+      <span class="lp-planq__detail">{{ 'lp.plan_confirm.one_time_detail' | t }}</span>
+    </button>
+  </div>
+
+  <label class="lp-planq__never">
+    <input type="checkbox" data-lp-planq-never>
+    <span class="lp-planq__box" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="m2 6.5 2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span>{{ 'lp.plan_confirm.never' | t }}</span>
+  </label>
+
+  <template data-lp-planq-strings>
+    <span data-key="every">{{ 'lp.plan_confirm.every' | t }}</span>
+    <span data-key="save">{{ 'lp.plan_confirm.save' | t }}</span>
+  </template>
+</dialog>
+{%- endif -%}
+
+{% stylesheet %}
+/* Purchase choice at Add to Cart: same family as the referral question (lp-refq), two equal option cards. */
+.lp-planq { width: min(28rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 2rem 1.5rem 1.25rem; border: 0; border-radius: 24px; background: #fff; color: rgb(var(--lp-ink)); text-align: center; box-shadow: 0 30px 80px -24px rgb(var(--lp-ink) / .45); overflow: auto; overscroll-behavior: contain; }
+.lp-planq::backdrop { background: rgb(var(--lp-ink) / .45); backdrop-filter: blur(2px); }
+.lp-planq[open] { animation: lp-planq-in 320ms cubic-bezier(.16, 1, .3, 1); }
+.lp-planq[open]::backdrop { animation: lp-planq-fade 240ms ease-out; }
+@keyframes lp-planq-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes lp-planq-fade { from { opacity: 0; } to { opacity: 1; } }
+.lp-planq__close { position: absolute; top: .875rem; right: .875rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgb(var(--lp-ink) / .12); background: #fff; color: rgb(var(--lp-ink)); cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; }
+@media (hover: hover) { .lp-planq__close:hover { background: rgb(var(--lp-sand)); border-color: transparent; } }
+.lp-planq__eyebrow { margin: .25rem 0 .5rem; font-size: .6875rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-amber)); }
+h2.lp-planq__title { margin: 0 2.5rem .375rem; font-family: var(--lp-serif); font-weight: 400; font-size: 1.625rem; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; outline: none; }
+.lp-planq__item { margin: 0 0 1.25rem; font-size: .875rem; line-height: 1.45; color: rgb(var(--lp-muted)); }
+.lp-planq__item:empty { display: none; }
+.lp-planq__options { display: grid; gap: .625rem; }
+button.lp-planq__option:not(#lp-none) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head price" "detail detail"; align-items: center; gap: .25rem 1rem; width: 100%; min-height: 76px; padding: 1rem 1.125rem; border: 0; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .16); color: rgb(var(--lp-ink)); font: inherit; text-align: start; cursor: pointer; transition: box-shadow 160ms ease-out, background-color 160ms ease-out; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { button.lp-planq__option:not(#lp-none):hover { background: rgb(var(--lp-sand) / .55); box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)); } }
+button.lp-planq__option:not(#lp-none):active { background: rgb(var(--lp-sand)); }
+button.lp-planq__option:not(#lp-none)[aria-busy="true"] { box-shadow: inset 0 0 0 1.5px rgb(var(--lp-amber)); background: rgb(var(--lp-sand) / .55); cursor: progress; }
+.lp-planq__head { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .5rem; min-width: 0; }
+.lp-planq__name { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.lp-planq__save { display: inline-flex; align-items: center; min-height: 22px; padding: 0 .5rem; border-radius: 999px; background: rgb(var(--lp-amber)); color: #1f1e20; font-size: .6875rem; font-weight: 800; letter-spacing: .04em; line-height: 1; white-space: nowrap; }
+.lp-planq__save[hidden] { display: none; }
+.lp-planq__price { grid-area: price; display: grid; justify-items: end; gap: .125rem; font-variant-numeric: tabular-nums; }
+.lp-planq__now { font-size: 1.0625rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.lp-planq__was { font-size: .8125rem; line-height: 1.2; color: rgb(var(--lp-muted)); white-space: nowrap; }
+.lp-planq__was:empty { display: none; }
+.lp-planq__detail { grid-area: detail; font-size: .8125rem; line-height: 1.45; color: rgb(var(--lp-muted)); }
+.lp-planq__never { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: .75rem; font-size: .8125rem; color: rgb(var(--lp-muted)); cursor: pointer; user-select: none; }
+.lp-planq__never input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lp-planq__box { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgb(var(--lp-ink) / .35); background: #fff; color: transparent; transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out; }
+.lp-planq__never input:checked + .lp-planq__box { background: rgb(var(--lp-ink)); border-color: rgb(var(--lp-ink)); color: #fff; }
+.lp-planq__never input:focus-visible + .lp-planq__box { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
+.lp-planq :is(.lp-planq__close, .lp-planq__option):focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .lp-planq { width: 100vw; max-width: 100vw; margin: auto 0 0; padding: 1.75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; }
+  .lp-planq[open] { animation-name: lp-planq-up; }
+  @keyframes lp-planq-up { from { transform: translateY(100%); } to { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .lp-planq[open], .lp-planq[open]::backdrop { animation: none; } }
+{% endstylesheet %}

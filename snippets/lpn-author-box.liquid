@@ -10,7 +10,7 @@
 {%- assign photo = author.photo.value -%}
 <section class="lpn-block lpn-author" aria-labelledby="lpn-author-name">
   {%- if photo -%}
-    <span class="lpn-author__photo">{{ photo | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '88px', alt: '' }}</span>
+    <span class="lpn-author__photo">{{ photo | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '88px', alt: photo.alt | default: author.name.value }}</span>
   {%- endif -%}
   <div class="lpn-author__body">
     <p class="lpn-author__label">{{ 'lpn.written_by_label' | t }}</p>

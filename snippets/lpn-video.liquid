@@ -29,7 +29,7 @@
 {%- if id.size == 11 -%}
   <div class="lpn-video" data-lpn-video="{{ id | escape }}" data-lpn-video-title="{{ title | escape }}">
     <button type="button" class="lpn-video__play" aria-label="{{ 'lpn.play_video' | t: title: title | escape }}">
-      <img class="lpn-video__poster" src="https://i.ytimg.com/vi/{{ id | escape }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+      <img class="lpn-video__poster" src="https://i.ytimg.com/vi/{{ id | escape }}/hqdefault.jpg" alt="{{ title | default: 'Video' | escape }}" loading="lazy" width="480" height="360">
       <span class="lpn-video__icon" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
       </span>

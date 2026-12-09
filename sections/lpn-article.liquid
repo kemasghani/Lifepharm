@@ -317,7 +317,7 @@
               <li>
                 <a class="lpn-mini__item" href="{{ item.url }}">
                   <span class="lpn-mini__media">
-                    {%- if item.image -%}{{ item.image | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', width: 120, height: 120, alt: '' }}{%- endif -%}
+                    {%- if item.image -%}{{ item.image | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', width: 120, height: 120, alt: item.image.alt | default: item.title }}{%- endif -%}
                   </span>
                   <span class="lpn-mini__body">
                     {%- if item_topic != blank -%}<span class="lpn-mini__topic">{{ item_topic.title | escape }}</span>{%- endif -%}

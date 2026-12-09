@@ -14,7 +14,7 @@
           <li {{ block.shopify_attributes }}>
             <a class="lpn-topic" href="{{ topic.url }}">
               <span class="lpn-topic__media">
-                {%- if image -%}{{ image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, (min-width: 750px) 30vw, 44vw', widths: '300, 450, 600, 800', alt: '' }}{%- endif -%}
+                {%- if image -%}{{ image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, (min-width: 750px) 30vw, 44vw', widths: '300, 450, 600, 800', alt: image.alt | default: topic.title }}{%- endif -%}
               </span>
               <span class="lpn-topic__name">{{ topic.title | escape }}</span>
               <span class="lpn-topic__count">{{ 'lpn.articles_count' | t: count: topic.articles_count }}</span>

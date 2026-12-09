@@ -959,7 +959,7 @@
     {
       "id": "pdp-awards",
       "area": "pdp",
-      "title": "LAMIDERM APEX awards section: Dermatest, Monde Selection, Patent Pending seals (D-127)",
+      "title": "Product seals: LAMIDERM APEX (Dermatest, Monde Selection, Patented No. 10,786,442); Patent Pending on CELLNERGY FOOTCHARGE and WELLNESS (D-127, D-129)",
       "status": "passing",
       "stores": [
         "uk",
@@ -973,9 +973,10 @@
       ],
       "evidence": [
         "2026-12-10 master 4e50f7e + copy fix; us c261ee6, eu 11671d5, uk fda949e, staging 554e0bc; staging theme uploaded with tools/store-audit/theme_upload.py (read-back OK)",
-        "Playwright 390/1440 on UK, US, EU drafts and staging: scrollWidth = clientWidth, 0 page errors, 3 seals rendered (Dermatest 184px, Monde 148px tall, SVG 132px at 1440)"
+        "Playwright 390/1440 on UK, US, EU drafts and staging: scrollWidth = clientWidth, 0 page errors, 3 seals rendered (Dermatest 184px, Monde 148px tall, SVG 132px at 1440)",
+        "2026-12-10 D-129: master cc99c96 + bbddc3d; us c63806a/699b19b, eu c498c8d/4e6eb6d, uk 7b667fd/332997b, staging 8fca16b/78d12c4; staging theme uploaded (read-back OK). UK draft 390/1440: three pages render the seals, no horizontal scroll, 0 page errors; patent number inside the inner ring (max radius 26.5 of 32, measured with getBBox)"
       ],
-      "notes": "Waiting on Letisha's look. UK product description says 'the only patented' serum while the seal says Patent Pending; her call which is right."
+      "notes": "Patent question settled by Letisha (patented, D-129). Waiting on her look."
     },
     {
       "id": "pdp-plan-confirm",

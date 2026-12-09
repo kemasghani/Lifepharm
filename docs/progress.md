@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-awards · LAMIDERM APEX patented; CELLNERGY patent pending (D-129)
+- Done: `patented` seal type (number in the centre), single-seal row layout in `sections/lp-pdp-awards.liquid`; LAMIDERM APEX seal switched to Patented No. 10,786,442; Patent Pending section after the buy box on `product.cellnergy-footcharge` and `product.one-time-purchase` (CELLNERGY WELLNESS only). All branches, staging uploaded.
+- Evidence: ./init.sh --full 0 fail (theme check 13 = baseline); validate_theme OK; UK draft 390/1440 screenshots, no horizontal scroll, no JS errors.
+- Decisions: D-129.
+- Next: Letisha's look. Parked: Rori's QA item 4 (legacy custom-liquid referral block on /cart conflicts with the referral dialog), findings reported, decision pending.
+
 ## 2026-12-10 · pdp-plan-confirm · Subscribe & Save confirmation at Add to Cart (D-128)
 - Done: `snippets/lp-plan-confirm.liquid` (dialog, two option cards with live prices, "Don't ask me again"), `initPlanConfirm` in `assets/lp-premium.js`, rendered from `sections/main-product.liquid`, strings under `lp.plan_confirm`. On master, us, eu, uk, staging (theme uploaded).
 - Evidence: ./init.sh --full 0 fail (theme check 13 = baseline); validate_theme OK; Playwright 390/1440 on the UK draft and staging (both choices add the right plan, opt-out remembered, no horizontal scroll, no JS errors).

@@ -540,6 +540,16 @@
         "other": "[count] countries"
       }
     },
+    "plan_confirm": {
+      "eyebrow": "One Quick Choice",
+      "title": "How Would You Like to Buy?",
+      "subscribe": "Subscribe & Save",
+      "one_time": "One-Time Purchase",
+      "one_time_detail": "A single order, no subscription.",
+      "every": "Delivered every [frequency]. Skip or cancel any time.",
+      "save": "Save [percent]%",
+      "never": "Don't ask me again"
+    },
     "referral": {
       "eyebrow": "Before You Check Out",
       "title": "Were You Referred by Someone?",

@@ -15,7 +15,7 @@
     echo ','
     assign hide_list = section.settings.hide | split: ','
     for h in hide_list
-      assign hk = h | strip | downcase | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
+      assign hk = h | strip | downcase | remove: ' ' | remove: ' ' | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
       echo hk | append: ','
     endfor
   endcapture
@@ -27,7 +27,7 @@
       assign all_known = true
       assign alt_list = alt | split: ','
       for t in alt_list
-        assign k = t | strip | downcase | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
+        assign k = t | strip | downcase | remove: ' ' | remove: ' ' | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
         assign needle = ',' | append: k | append: ','
         unless known contains needle
           assign all_known = false
@@ -48,11 +48,15 @@
     else
       assign tokens = raw | split: ','
       for t in tokens
-        assign label = t | strip
+        assign label = t | remove: ' ' | remove: ' ' | strip
         if label == blank
           continue
         endif
         assign k = label | downcase | remove: ' ' | remove: '-' | remove: '_' | remove: '.'
+        assign raw_needle = ',' | append: k | append: ','
+        if hide contains raw_needle
+          continue
+        endif
         case k
           when 'haacp'
             assign k = 'haccp'

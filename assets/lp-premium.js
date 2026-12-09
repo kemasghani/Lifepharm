@@ -1043,6 +1043,151 @@
   document.addEventListener('shopify:section:load', initEdgeBg);
 })();
 
+/* Purchase choice at Add to Cart (snippets/lp-plan-confirm.liquid, D-128). Subscribe & Save stays the picker's default.
+   If Add to Cart is pressed before the shopper has touched the plan picker, the submit is held and the dialog asks
+   Subscribe & Save or One-Time Purchase; the choice is set on the picker, then the same form is submitted again, so
+   Impact's own add-to-cart flow (drawer, sticky bar, errors) runs unchanged. "Don't ask me again" stores the choice
+   (localStorage lp-plan-ask = off, lp-plan-pref = subscription | onetime) and applies it as the default on later visits. */
+(() => {
+  const initPlanConfirm = () => {
+    const dialog = document.querySelector('[data-lp-planq]');
+    // Looked up each time: Impact can re-render the buy box (and the picker in it) on a variant change.
+    const pickerNow = () => document.querySelector('.shopify-section--main-product skio-plan-picker');
+    if (!dialog || !pickerNow() || dialog.dataset.lpReady) return;
+    dialog.dataset.lpReady = '1';
+    const ASK = 'lp-plan-ask', PREF = 'lp-plan-pref';
+    const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    const strings = {};
+    (dialog.querySelector('[data-lp-planq-strings]')?.content.querySelectorAll('[data-key]') || []).forEach((el) => { strings[el.dataset.key] = el.textContent.trim(); });
+    const formOf = () => pickerNow()?.querySelector('input[name="selling_plan"]')?.form || document.getElementById(dialog.dataset.form);
+    const groups = () => pickerNow()?.availableSellingPlanGroups || [];
+    const canChoose = () => {
+      const picker = pickerNow();
+      if (!picker) return false;
+      const variant = picker.selectedVariant;
+      return groups().length > 0 && !(picker.product && picker.product.requires_selling_plan) && variant && (variant.selling_plan_allocations || []).length > 0;
+    };
+    let chosen = false, touched = false, bypass = false, pendingSubmitter = null, lastGroup = null;
+
+    // Remember the last subscription group, so choosing Subscribe & Save after One-Time restores the same frequency.
+    document.addEventListener('skio::update-selling-plan', () => {
+      const picker = pickerNow();
+      if (!picker) return;
+      if (picker.selectedSellingPlanGroup) lastGroup = picker.selectedSellingPlanGroup;
+      if (touched && read(ASK) === 'off') write(PREF, picker.selectedSellingPlan ? 'subscription' : 'onetime');
+    });
+    // Any real click or key press inside the picker is the shopper's own choice: no question at Add to Cart.
+    const markChosen = (event) => {
+      if (event.isTrusted && event.target instanceof Element && event.target.closest('.shopify-section--main-product skio-plan-picker')) { chosen = true; touched = true; }
+    };
+    document.addEventListener('click', markChosen, true);
+    document.addEventListener('keydown', markChosen, true);
+
+    // Returning shopper who ticked "Don't ask me again" and chose One-Time: start on One-Time Purchase.
+    if (read(ASK) === 'off' && read(PREF) === 'onetime') {
+      let applied = false;
+      const applyOneTime = () => {
+        const picker = pickerNow();
+        if (applied || touched || !canChoose() || !picker.selectedSellingPlan) return;
+        applied = true;
+        picker.selectSellingPlanGroup(null);
+      };
+      document.addEventListener('skio::update-selling-plan', applyOneTime);
+      customElements.whenDefined('skio-plan-picker').then(() => pickerNow()?.updateComplete).then(applyOneTime);
+    }
+
+    const fill = () => {
+      const picker = pickerNow();
+      const current = groups();
+      const group = picker.selectedSellingPlanGroup || (lastGroup && current.find((g) => g.id === lastGroup.id)) || current[0];
+      const plan = group && (group.selected_selling_plan || (group.selling_plans || [])[0]);
+      const variant = picker.selectedVariant;
+      const money = (cents) => (typeof picker.money === 'function' ? picker.money(cents) : '');
+      const subPrice = plan && typeof picker.price === 'function' ? picker.price(plan) : '';
+      const oneTime = money(variant.price);
+      const percent = plan && typeof picker.discount === 'function' ? Math.round(picker.discount(plan).percent || 0) : 0;
+      const options = picker.options || {};
+      const title = (picker.product && picker.product.title) || '';
+      dialog.querySelector('[data-lp-planq-item]').textContent = variant.title && variant.title !== 'Default Title' ? `${title} · ${variant.title.replace(/ \/ /g, ' · ')}` : title;
+      if (options.subscription_title) dialog.querySelector('[data-lp-planq-sub-title]').textContent = options.subscription_title;
+      if (options.onetime_title) dialog.querySelector('[data-lp-planq-one-title]').textContent = options.onetime_title;
+      dialog.querySelector('[data-lp-planq-sub-price]').textContent = subPrice;
+      dialog.querySelector('[data-lp-planq-sub-was]').textContent = percent > 0 ? oneTime : '';
+      dialog.querySelector('[data-lp-planq-one-price]').textContent = oneTime;
+      const save = dialog.querySelector('[data-lp-planq-save]');
+      save.hidden = !(percent > 0);
+      save.textContent = (strings.save || 'Save [percent]%').replace('[percent]', percent);
+      const frequency = plan ? plan.name.toLowerCase() : '';
+      dialog.querySelector('[data-lp-planq-sub-detail]').textContent = (strings.every || '').replace('[frequency]', frequency);
+      return group;
+    };
+
+    let subGroup = null, returnFocus = null;
+    const open = () => {
+      subGroup = fill();
+      dialog.querySelector('[data-lp-planq-never]').checked = false;
+      dialog.querySelectorAll('[data-lp-planq-choice]').forEach((b) => b.removeAttribute('aria-busy'));
+      returnFocus = document.activeElement;
+      dialog.showModal();
+      // Focus the question, not an option, so neither answer is pre-selected for keyboard and screen reader users.
+      dialog.querySelector('#lp-planq-title').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (dialog.open) dialog.close();
+      if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus({ preventScroll: true });
+    };
+
+    document.addEventListener('submit', (event) => {
+      const form = formOf();
+      if (bypass || !form || event.target !== form) return;
+      if (chosen || read(ASK) === 'off' || !canChoose()) return;
+      // Hold this submit before Impact's product-form handler sees it.
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      pendingSubmitter = event.submitter || null;
+      open();
+    }, true);
+
+    dialog.addEventListener('click', async (event) => {
+      // A click on the backdrop lands on the dialog itself, outside its box; a click on the card's padding does not close it.
+      const box = dialog.getBoundingClientRect();
+      const outside = event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+      if (outside || event.target.closest('[data-lp-planq-close]')) { close(); return; }
+      const button = event.target.closest('[data-lp-planq-choice]');
+      if (!button || button.getAttribute('aria-busy') === 'true') return;
+      button.setAttribute('aria-busy', 'true');
+      const kind = button.dataset.lpPlanqChoice;
+      const picker = pickerNow();
+      if (!picker) { close(); return; }
+      if (kind === 'subscription') {
+        if (!picker.selectedSellingPlan && subGroup) picker.selectSellingPlanGroup(subGroup);
+      } else if (picker.selectedSellingPlan) {
+        picker.selectSellingPlanGroup(null);
+      }
+      await picker.updateComplete;
+      if (typeof picker.updateForm === 'function') picker.updateForm();
+      chosen = true;
+      if (dialog.querySelector('[data-lp-planq-never]').checked) { write(ASK, 'off'); write(PREF, kind); }
+      close();
+      const form = formOf();
+      if (!form) return;
+      bypass = true;
+      try {
+        if (pendingSubmitter && pendingSubmitter.form === form) form.requestSubmit(pendingSubmitter);
+        else form.requestSubmit();
+      } finally {
+        bypass = false;
+        pendingSubmitter = null;
+      }
+    });
+    dialog.addEventListener('cancel', () => { pendingSubmitter = null; });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPlanConfirm, { once: true });
+  else initPlanConfirm();
+  document.addEventListener('shopify:section:load', initPlanConfirm);
+})();
+
 /* Quantity stepper (snippets/lp-qty-stepper.liquid, cart drawer and cart page): +/- update the theme's quantity input and fire 'change', so Impact's line-item-quantity does the cart update. Delegated, because the drawer and the cart page re-render their lines. */
 (() => {
   document.addEventListener('click', (event) => {

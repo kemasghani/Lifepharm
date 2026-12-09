@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-cellnergy-content · FOOTCHARGE benefits and CELLNERGY studies back on the drafts (D-130)
+- Done: FOOTCHARGE Benefits dropdown lists the six modes; Scientific Studies dropdown on FOOTCHARGE, WELLNESS, Power Cream; WELLNESS specs complete. All branches, staging uploaded.
+- Evidence: audit of all metafield dropdowns and a live-vs-draft content check; UK draft 390/1440 verified; US, EU, staging render the fix.
+- Found: broken characters (U+FFFD) only in the live themes (US 19 templates, EU 1 page), none in drafts or metafields; a Stamped review on WELLNESS has broken emoji in Stamped's data. Live fix waits for the owner's approval.
+- Lessons: L-094 (richtext settings refuse <small>; GitHub sync drops the file silently).
+
 ## 2026-12-10 · pdp-awards · LAMIDERM APEX patented; CELLNERGY patent pending (D-129)
 - Done: `patented` seal type (number in the centre), single-seal row layout in `sections/lp-pdp-awards.liquid`; LAMIDERM APEX seal switched to Patented No. 10,786,442; Patent Pending section after the buy box on `product.cellnergy-footcharge` and `product.one-time-purchase` (CELLNERGY WELLNESS only). All branches, staging uploaded.
 - Evidence: ./init.sh --full 0 fail (theme check 13 = baseline); validate_theme OK; UK draft 390/1440 screenshots, no horizontal scroll, no JS errors.

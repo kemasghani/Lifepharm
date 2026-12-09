@@ -1045,6 +1045,49 @@
         "2026-12-10 master 0fe15e8 + 45928ad; us c5e34c4, eu df4f80c, uk ac6e68d, staging 64b8ca0 + API upload OK",
         "UK draft 390 (4x2 grid) and 1440 (one row) screenshots checked; popover opens, closes with Esc; US, EU, staging: 8 marks, popover opens, no errors"
       ]
+    },
+    {
+      "id": "pdp-rhythm",
+      "area": "pdp",
+      "title": "One section rhythm on every product page, 64px mobile to 96px desktop (D-132)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Content-to-content gap between product page sections is 64px at 390 and 96px at 1440",
+        "Buy box to first section uses the same gap",
+        "No horizontal scroll, no new JS errors at 390 and 1440"
+      ],
+      "evidence": [
+        "2026-12-10 master 7396b85, 047b760, 77b5c67, 2903e92; us c73ce15, eu 8bbf6fc, uk e2e2ad5, staging 88d61b5 + API upload OK",
+        "UK draft LAMININE, FOOTCHARGE, LAMIDERM APEX measured: 64 (390) and 96 (1440) between sections; modes card set 72 at 390; transitions buy box to Certifications and Before/After to Formula checked on screenshots"
+      ]
+    },
+    {
+      "id": "pdp-certifications-all",
+      "area": "pdp",
+      "title": "Certifications on every product page from its own list (D-133)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Each product shows exactly the certifications in its custom.value_5 (POWER CREAM: value_4)",
+        "Every mark has a drawn icon; explanations open in a popover",
+        "LAMIDERM APEX hides the three seals shown in its seals section",
+        "No 'translation missing', no horizontal scroll at 390 and 1440"
+      ],
+      "evidence": [
+        "2026-12-10 master 42ccd09, f22d891, 6608467, 11421e1; us c73ce15, eu 8bbf6fc, uk e2e2ad5, staging 88d61b5 + API upload OK",
+        "UK draft: 11 products checked at 390 and 1440 (7 to 10 marks each, LAMIDERM 3, POWER CREAM 5, Hydration System none); US 6, EU 5, staging 4 products match their lists; no JS errors except the Stamped one on UK LAMIDERM (TD-046)"
+      ]
     }
   ]
 }

@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-certifications-all · Certifications on every product (D-133); one section rhythm (D-132)
+- Done: `lp-pdp-certs` now reads each product's own list (`custom.value_5`, POWER CREAM `value_4`) and draws 27 certifications from one icon set with explanations; added after the buy box on every product template, all branches, staging uploaded. PDP section rhythm 64px mobile to 96px desktop on every product template.
+- Evidence: UK 11 products, US 6, EU 5, staging 4 checked at 390/1440; `./init.sh --full` 0 fail; no horizontal scroll.
+- Decisions: D-132, D-133. Tech debt: TD-046 (Stamped error on UK draft LAMIDERM).
+- Next: explanations for 9S Methodology, Innovations in Medicine and American Society on Aging if Letisha supplies them; official seal artwork (NSF, Clean Label, Non-GMO, Halal, Friend of the Sea, UL) if the certifiers' files are supplied.
+
 ## 2026-12-10 · pdp-certification-marks · FOOTCHARGE certification marks (D-131)
 - Done: new section `lp-pdp-certs` on FOOTCHARGE: Patent Pending, CE, UL, ISO 9001, ISO 14001, PSE, RoHS, FCC as drawn SVG marks with an explanation popover each; replaces the single Patent Pending seal there. All branches, staging uploaded.
 - Evidence: UK draft 390/1440 screenshots; US, EU, staging render 8 marks, popover works, no errors.

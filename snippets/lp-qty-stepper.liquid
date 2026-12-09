@@ -1,0 +1,27 @@
+{% doc %}
+  Pill quantity stepper (− / number / +) for one cart line. Used by the cart drawer (lp-cart-line) and the cart page
+  (main-cart, line-item), so both look and behave the same. Goes inside the theme's line-item-quantity element:
+  the buttons change the quantity-input and fire 'change' (assets/lp-premium.js), and Impact's cart JS does the update.
+
+  @param {object} line_item - The cart line item
+
+  @example
+  <line-item-quantity>{% render 'lp-qty-stepper', line_item: line_item %}</line-item-quantity>
+{% enddoc %}
+{%- liquid
+  assign max_quantity = nil
+  if line_item.variant.quantity_rule.max != nil
+    assign max_quantity = 999999 | at_most: line_item.variant.quantity_rule.max
+  endif
+  assign min_quantity = line_item.variant.quantity_rule.min | default: 1
+  assign step = line_item.variant.quantity_rule.increment | default: 1
+-%}
+<div class="lp-qty">
+  <button type="button" class="lp-qty__btn lp-qty__btn--minus" aria-label="{{ 'cart.order.decrease_quantity' | t | escape }}" {% if line_item.quantity <= min_quantity %}disabled{% endif %}>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <input class="quantity-input lp-qty__input" type="number" is="quantity-input" inputmode="numeric" min="{{ min_quantity }}" step="{{ step }}" {% if max_quantity != nil %}max="{{ max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+  <button type="button" class="lp-qty__btn lp-qty__btn--plus" aria-label="{{ 'cart.order.increase_quantity' | t | escape }}" {% if max_quantity != nil and line_item.quantity >= max_quantity %}disabled{% endif %}>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+</div>

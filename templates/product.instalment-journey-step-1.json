@@ -252,11 +252,20 @@
         "background_gradient": "",
         "text_color": ""
       }
+    },
+    "lp_certs": {
+      "type": "lp-pdp-certs",
+      "settings": {
+        "eyebrow": "Quality and Standards",
+        "heading": "Certifications",
+        "hint": "Select a mark to see what it means."
+      }
     }
   },
   "order": [
     "banner",
     "main",
+    "lp_certs",
     "added_to_cart",
     "cart_page",
     "checkout_page",

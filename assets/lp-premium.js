@@ -1043,7 +1043,7 @@
   document.addEventListener('shopify:section:load', initEdgeBg);
 })();
 
-/* Cart drawer quantity stepper: +/- update the theme's quantity input and fire 'change', so Impact's line-item-quantity does the cart update. Delegated, because the drawer re-renders its lines. */
+/* Quantity stepper (snippets/lp-qty-stepper.liquid, cart drawer and cart page): +/- update the theme's quantity input and fire 'change', so Impact's line-item-quantity does the cart update. Delegated, because the drawer and the cart page re-render their lines. */
 (() => {
   document.addEventListener('click', (event) => {
     const button = event.target.closest('.lp-qty__btn');

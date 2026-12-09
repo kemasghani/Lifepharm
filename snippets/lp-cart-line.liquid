@@ -9,12 +9,6 @@
   {% render 'lp-cart-line', line_item: line_item %}
 {% enddoc %}
 {%- liquid
-  assign max_quantity = nil
-  if line_item.variant.quantity_rule.max != nil
-    assign max_quantity = 999999 | at_most: line_item.variant.quantity_rule.max
-  endif
-  assign min_quantity = line_item.variant.quantity_rule.min | default: 1
-  assign step = line_item.variant.quantity_rule.increment | default: 1
   assign title = line_item.product.title | default: line_item.title
 -%}
 <line-item class="line-item lp-cline">
@@ -74,15 +68,7 @@
 
     {%- if line_item.url_to_remove -%}
       <line-item-quantity class="lp-cline__actions">
-        <div class="lp-qty">
-          <button type="button" class="lp-qty__btn lp-qty__btn--minus" aria-label="{{ 'cart.order.decrease_quantity' | t | escape }}" {% if line_item.quantity <= min_quantity %}disabled{% endif %}>
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </button>
-          <input class="quantity-input lp-qty__input" type="number" is="quantity-input" inputmode="numeric" min="{{ min_quantity }}" step="{{ step }}" {% if max_quantity != nil %}max="{{ max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
-          <button type="button" class="lp-qty__btn lp-qty__btn--plus" aria-label="{{ 'cart.order.increase_quantity' | t | escape }}" {% if max_quantity != nil and line_item.quantity >= max_quantity %}disabled{% endif %}>
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </button>
-        </div>
+        {%- render 'lp-qty-stepper', line_item: line_item -%}
         <a href="{{ line_item.url_to_remove }}" class="lp-cline__remove" aria-label="{{ 'cart.order.remove_with_title' | t: title: title | escape }}">{{- 'cart.order.remove' | t -}}</a>
       </line-item-quantity>
     {%- else -%}

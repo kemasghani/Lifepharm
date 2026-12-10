@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · pdp-certifications-all · One colour for every mark, official shapes 1:1 (D-135)
+- Done: all certification marks recoloured to --lp-amber with shapes unchanged; NSF from the official artwork; CE and FCC as official marks without rings. All branches, staging uploaded (the old lp-cert-ce.png is still in the staging theme, unused).
+- Evidence: UK 4 products at 390/1440, no broken images.
+- Next: certifier files for HACCP, Non-GMO, ISO, Vegan, Cruelty-Free if LifePharm holds them.
+
 ## 2026-12-10 · pdp-certifications-all · Official logos, certifications only (D-134)
 - Done: certification marks now use the brand's logo files (13 PNGs in assets); HACCP, Non-GMO, ISO, Vegan, Cruelty-Free and FCC drawn in the same ring; Gluten-Free, Made in USA, Clinically Studied, the free-from claims, 9S, Innovations in Medicine and American Society on Aging left out. All branches, staging uploaded.
 - Evidence: UK 8 products, US 6, EU 5, staging 4 at 390/1440; no broken images, no JS errors.

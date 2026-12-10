@@ -207,6 +207,24 @@ html.lp-scrolled .header__wrapper { box-shadow: 0 10px 30px -18px rgb(var(--lp-i
 }
 .product-card .stamped-product-reviews-badge, .product-card .rating-with-text { font-size: .8125rem; color: rgb(var(--lp-muted)); }
 .product-card .stamped-fa-star, .product-card .stamped-fa-star-half-o { color: rgb(var(--lp-amber)) !important; }
+/* Card text sits inside the frame (D-136). Impact's "blends" cards drop the side and bottom padding because they have no
+   frame; ours have a hairline and rounded corners, so the title, price and stars touched the edge. One inset on all sides,
+   title then price close together (one unit), the stars a step below; long names wrap evenly and stop at three lines. */
+.product-card--blends .product-card__info { padding: 1rem 1.125rem 1.25rem; }
+.product-card__info > .v-stack { gap: .25rem; }
+.product-card__title { text-wrap: balance; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.product-card .stamped-product-reviews-badge { margin-block-start: .25rem; }
+.product-card .stamped-badge { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .375rem; }
+.product-card .stamped-badge-starrating { display: inline-flex; gap: 1px; margin: 0 !important; }
+@media (max-width: 699px) {
+  /* Even grid on phones: 12px between columns, 16px between rows (Impact: 8px and 32px) */
+  :is(.lp-t-collection, .lp-t-search) .product-list { --product-list-gap: 1rem .75rem; }
+  .product-card__info, .product-card--blends .product-card__info { padding: .75rem .875rem 1rem; }
+  .product-card__title { font-size: 1rem; line-height: 1.25; }
+  .product-card .price-list { font-size: .875rem; }
+  .product-card .stamped-product-reviews-badge { font-size: .75rem; }
+  .product-card .stamped-badge-starrating { font-size: .6875rem; }
+}
 
 .badge {
   border-radius: 999px;

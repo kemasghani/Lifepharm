@@ -128,6 +128,7 @@ Standing rules that follow from these decisions live in [CLAUDE.md](../CLAUDE.md
 - **D-053** · 2026-11-12 · Slide-in restored. · owner · Supersedes D-052.
 - **D-054** · 2026-11-18 · Referral becomes a confirmation dialog when Checkout is pressed, with "Don't show this again". · developer · Supersedes D-053.
 - **D-055** · 2026-11-19 · No referral dialog or menu entry for logged-in existing Exigo customers. · developer · Verified in Exigo that their orders always credit the existing enroller (L-042).
+- **D-137** · 2026-12-10 · "Not referred" never removes a saved referrer. When Teqnavi already holds an IBO (from a `?ref=` link or an earlier choice) and the shopper ticks "I was not referred by anyone", the IBO link stays on the order. · Letisha ("no we should keep the IBO link", relayed by Rori 2026-12-11) · Answers the "not referred" question in TD-045. It matches what Teqnavi does today (Rori's EU preview: the referrer stays after ticking), and our checkout dialog never asks when a referrer is set (D-054). Still open: the old /cart box (`custom_liquid_E3qpCr` in `templates/cart.json`) writes the cart attribute `refId=retaildirect` on that tick while Teqnavi's `Referral` keeps the IBO, and which of the two Exigo credits is not confirmed.
 
 ## Analytics and integrations
 

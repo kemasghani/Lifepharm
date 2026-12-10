@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-11 · referral · Letisha: "not referred" keeps the IBO link (D-137)
+- Done: decision recorded (D-137), TD-045 updated. No theme change: Teqnavi already keeps the referrer and our dialog does not ask when one is set.
+- Evidence: Letisha's answer relayed by Rori in Teams; the old /cart box's script read in `templates/cart.json` (ticking writes `refId=retaildirect`, never touches `Referral`).
+- Next: owner decides whether the old /cart box hides "I was not referred by anyone" (or skips the `refId` write) while Teqnavi holds a referrer; confirm which attribute Exigo credits.
+
 ## 2026-12-10 · collection-card-spacing · Product card text inside the frame (D-136)
 - Done: card info padding restored on Impact's blends cards, phone grid 12/16px, titles balanced and capped at three lines, smaller Stamped stars on one line. All branches, staging uploaded.
 - Evidence: /collections/all on all four stores at 390/1440; screenshots checked.

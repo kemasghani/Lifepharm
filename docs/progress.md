@@ -24,6 +24,13 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-11 · referral · Old /cart box keeps a saved Teqnavi referrer (D-138)
+- Done: `custom_liquid_E3qpCr` in `templates/cart.json` on master, us, eu, uk and staging (identical block, one script `fix_cart_ref.py` applied to each): with a saved referrer (cart attribute `Referral`, or the Teqnavi banner, re-read from `/cart.js` after load) "I was not referred by anyone" is hidden, ticking it never writes `refId=retaildirect`, and the box's checkout guard lets the shopper through. `Referral=retaildirect` counts as none. Existing `refId` values are not cleared.
+- Evidence: master f2f0eb0, us 810ea40, eu 94666ba, uk 228f470, staging c8371ac (same block hash on all five). `./init.sh --full` READY, 0 fail, 3 warn, theme check 13 (baseline 13); `validate_theme` on `templates/cart.json` passes (the block's old blocking Handlebars `<script>` is flagged, unchanged). UK draft as a guest (curl, cookie jar): no referrer and `retaildirect` render the box; `Referral=TestIBO` renders it hidden. Script run in a draft /cart tab with `fetch` stubbed: banner referrer (Mike Braden) → hidden, tick undone, 0 writes, checkout allowed; none → shown, blocked until ticked, writes `retaildirect`; `Referral` saved after render → hidden, 0 writes; `retaildirect` → shown.
+- Decisions: D-138 (Rori approved; Exigo credits the new customer's enroller, which follows `Referral`). TD-045 updated.
+- Next: upload `templates/cart.json` to the staging theme 193151959352 with `tools/store-audit/theme_upload.py` (this checkout has no `.env` with the store keys); Jake to confirm from the connector code that `refId` is unused.
+- Blockers: none
+
 ## 2026-12-11 · referral · Letisha: "not referred" keeps the IBO link (D-137)
 - Done: decision recorded (D-137), TD-045 updated. No theme change: Teqnavi already keeps the referrer and our dialog does not ask when one is set.
 - Evidence: Letisha's answer relayed by Rori in Teams; the old /cart box's script read in `templates/cart.json` (ticking writes `refId=retaildirect`, never touches `Referral`).

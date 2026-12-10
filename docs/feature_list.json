@@ -1090,6 +1090,27 @@
         "2026-12-10 D-134: master 916fadd + 6b9fb4c; us d58c25d, eu 9335f5e, uk 88f6914, staging 15831bc + API upload OK; UK 8 products at 390/1440 (0 broken images, no JS errors), US 6, EU 5, staging 4 match",
         "2026-12-10 D-135: master a161ac0; us ab85172, eu b1fd9be, uk 2ce866f, staging d50b44f + API upload OK (8 files); UK FOOTCHARGE, OMEGA, LAMININE, IMMUNE at 390/1440: 0 broken images, no horizontal scroll; one intermittent Microsoft Clarity error (third party)"
       ]
+    },
+    {
+      "id": "collection-card-spacing",
+      "area": "collection",
+      "title": "Product card text inside the frame, even phone grid (D-136)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Card info padding 12/14/16px at 390 and 16/18/20px at 1440",
+        "Phone grid 12px columns, 16px rows",
+        "No title overflow, no horizontal scroll, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-10 master bd47270 + eccb1e7; us c8741a2, eu 7921c96, uk 188853d, staging e6f9c3f + API upload OK",
+        "/collections/all on UK, US, EU drafts and staging at 390/1440: padding, gaps as specified, 0 overflowing titles; UK search grid: no title within 10px of the edge"
+      ]
     }
   ]
 }

@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-10 · collection-card-spacing · Product card text inside the frame (D-136)
+- Done: card info padding restored on Impact's blends cards, phone grid 12/16px, titles balanced and capped at three lines, smaller Stamped stars on one line. All branches, staging uploaded.
+- Evidence: /collections/all on all four stores at 390/1440; screenshots checked.
+- Next: none.
+
 ## 2026-12-10 · pdp-certifications-all · One colour for every mark, official shapes 1:1 (D-135)
 - Done: all certification marks recoloured to --lp-amber with shapes unchanged; NSF from the official artwork; CE and FCC as official marks without rings. All branches, staging uploaded (the old lp-cert-ce.png is still in the staging theme, unused).
 - Evidence: UK 4 products at 390/1440, no broken images.

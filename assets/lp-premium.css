@@ -216,6 +216,7 @@ html.lp-scrolled .header__wrapper { box-shadow: 0 10px 30px -18px rgb(var(--lp-i
 .product-card .stamped-product-reviews-badge { margin-block-start: .25rem; }
 .product-card .stamped-badge { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .375rem; }
 .product-card .stamped-badge-starrating { display: inline-flex; gap: 1px; margin: 0 !important; }
+.product-card .stamped-badge-starrating .stamped-fa::before { font-size: 14px !important; width: 14px !important; } /* Stamped draws its stars at 18px in ::before */
 @media (max-width: 699px) {
   /* Even grid on phones: 12px between columns, 16px between rows (Impact: 8px and 32px) */
   :is(.lp-t-collection, .lp-t-search) .product-list { --product-list-gap: 1rem .75rem; }
@@ -223,7 +224,7 @@ html.lp-scrolled .header__wrapper { box-shadow: 0 10px 30px -18px rgb(var(--lp-i
   .product-card__title { font-size: 1rem; line-height: 1.25; }
   .product-card .price-list { font-size: .875rem; }
   .product-card .stamped-product-reviews-badge { font-size: .75rem; }
-  .product-card .stamped-badge-starrating { font-size: .6875rem; }
+  .product-card .stamped-badge-starrating .stamped-fa::before { font-size: 13px !important; width: 13px !important; }
 }
 
 .badge {

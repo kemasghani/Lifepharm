@@ -706,12 +706,33 @@
     const never = () => { try { return localStorage.getItem(NEVER) === '1'; } catch (e) { return false; } };
     const setNever = () => { try { localStorage.setItem(NEVER, '1'); } catch (e) { /* storage unavailable */ } };
     const appButton = () => document.querySelector('.referral-banner__name--clickable');
+    /* The cart's saved referrer. The app's banner shows no name when it cannot resolve the web alias (UK, ?ref=jeans,
+       2026-12-11) while the alias is on the cart and the old /cart box shows the name, so the dialog reads the cart too.
+       These web aliases mean "no referral" (Teqnavi, 2026-11-25). */
+    const NO_REFERRAL = ['retaildirect', 'corporphan', 'corporateshopifyretail'];
+    const cartRef = { alias: (dialog.dataset.lpRefAlias || '').trim(), name: (dialog.dataset.lpRefName || '').trim() };
+    const refreshCartRef = () => fetch((window.Shopify?.routes?.root || '/') + 'cart.js', { headers: { Accept: 'application/json' } })
+      .then((res) => res.json())
+      .then((cart) => {
+        const a = (cart && cart.attributes) || {};
+        cartRef.alias = String(a.Referral || '').trim();
+        cartRef.name = String(a.referrer_name || a['Referrer Name'] || '').trim();
+      })
+      .catch(() => {});
+    const legacyName = () => {
+      const el = document.querySelector('#enrollerInfo strong') || document.getElementById('enrollerInfo');
+      const text = el ? el.textContent.replace(/\(#\d+\)/, '').replace(/\s+/g, ' ').trim() : '';
+      return /no referral/i.test(text) ? '' : text;
+    };
     const referrer = () => {
       const title = document.querySelector('.referral-banner__title');
       const button = appButton();
-      if (!button || !title || getComputedStyle(title).display === 'none') return '';
-      return button.textContent.trim();
+      if (button && title && getComputedStyle(title).display !== 'none') return button.textContent.trim();
+      if (cartRef.alias && !NO_REFERRAL.includes(cartRef.alias.toLowerCase())) return cartRef.name || legacyName() || cartRef.alias;
+      return '';
     };
+    // "I was not referred by anyone" ticked in the old /cart box (templates/cart.json) already answers the question
+    const answeredNo = () => { const box = document.getElementById('noReferralCheckbox'); return !!(box && box.checked) && !referrer(); };
     const appModalOpen = () => [...document.querySelectorAll('.referral-banner__modal')].some((m) => {
       const cs = getComputedStyle(m);
       return cs.display !== 'none' && cs.visibility !== 'hidden' && m.getBoundingClientRect().height > 0;
@@ -758,13 +779,16 @@
       // After the app's reload there is no paused submit: the cart (and its Referral attribute) is already saved, so go straight to checkout
       if (!form || !form.isConnected) { window.location.href = (window.Shopify?.routes?.root || '/') + 'checkout'; return; }
       bypass = true;
-      if (form && form.requestSubmit) {
-        form.requestSubmit(submitter && submitter.isConnected && submitter.form === form ? submitter : form.querySelector('[name="checkout"]') || undefined);
-      } else {
+      const button = submitter && submitter.isConnected && submitter.form === form ? submitter : form.querySelector('[name="checkout"]');
+      // Click the same button again, so apps that handle the checkout click themselves (Easify Product Options on the US) still run
+      if (button && button.click) button.click();
+      else if (form.requestSubmit) form.requestSubmit();
+      else {
         const input = Object.assign(document.createElement('input'), { type: 'hidden', name: 'checkout', value: '1' });
         form.appendChild(input); form.submit();
       }
-      setTimeout(() => { bypass = false; }, 0);
+      // Long enough for an app's own async step before it submits; reset so a later press asks again
+      setTimeout(() => { bypass = false; }, 4000);
     };
 
     /* Store the referrer's display name on the cart, so the checkout "Referred by" block can show it
@@ -834,15 +858,28 @@
       }, 250);
     };
 
-    document.addEventListener('submit', (event) => {
-      if (bypass) return;
-      const submitter = event.submitter;
-      if (!submitter || submitter.name !== 'checkout') return;
-      if (never() || !appButton()) return;
-      event.preventDefault();
-      pending = { form: event.target, submitter };
+    const shouldAsk = () => !bypass && !never() && !!appButton() && !answeredNo();
+    const ask = (form, submitter) => {
+      pending = { form, submitter };
       checkbox.checked = false;
       show(referrer() ? 'done' : 'ask');
+      // The app may have saved the referrer after this page was rendered
+      refreshCartRef().then(() => { if (dialog.open && !dialog.classList.contains('is-done') && referrer()) show('done'); });
+    };
+    /* Capture phase on the document runs before listeners on the button itself. Some apps (Easify Product Options on
+       the US) handle the Checkout click and go to checkout without a submit event, so the click is caught here too. */
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest && event.target.closest('button[name="checkout"], input[type="submit"][name="checkout"]');
+      if (!button || !button.form || button.disabled || !shouldAsk()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      ask(button.form, button);
+    }, true);
+    document.addEventListener('submit', (event) => {
+      const submitter = event.submitter;
+      if (!submitter || submitter.name !== 'checkout' || !shouldAsk()) return;
+      event.preventDefault();
+      ask(event.target, submitter);
     }, true);
 
     dialog.addEventListener('click', (event) => {
@@ -869,6 +906,7 @@
     const waitForApp = () => {
       if (appButton()) {
         syncRow();
+        refreshCartRef().then(syncRow);
         const resume = getResume();
         if (resume && Date.now() - resume.t < 10 * 60 * 1000) {
           setResume(null);

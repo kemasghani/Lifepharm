@@ -372,8 +372,12 @@ a.lp-proof .lp-proof__text { text-decoration: underline; text-decoration-color: 
 /* Scoped to the block that holds the heading or the stories themselves. Without the block type, the rule also
    matched the "Pairs Well With" block once its quick-add drawer had loaded another product's buy box (which
    carries the same heading), and the whole block vanished after the drawer was closed (L-064). */
-.shopify-section--main-product .product-info__block-item[data-block-type="liquid"]:has(.lp-pdp-subhead:not(.is-ready)),
-.shopify-section--main-product .product-info__block-item[data-block-type="@app"]:has(tolstoy-stories:not(.lp-ready)) { display: none; }
+/* D-141: the stories block is no longer display:none until Tolstoy renders. Tolstoy now loads only once its element is
+   on screen, so a hidden block never loaded (the videos were missing on every draft). The block keeps its place with a
+   quiet placeholder; lp-premium.js (watchUgc) hides it and its heading with .lp-ugc-off when no story arrives. A heading
+   whose next block is not a stories block (Tolstoy disabled on that template) never shows. */
+.shopify-section--main-product .product-info__block-item[data-block-type="liquid"]:has(.lp-pdp-subhead):not(:has(+ .product-info__block-item[data-block-type="@app"] tolstoy-stories)),
+.shopify-section--main-product .product-info__block-item.lp-ugc-off { display: none; }
 .lp-pdp-subhead { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--lp-muted)); }
 .lp-pdp-proof { padding: 1rem 1.1rem; border-radius: var(--lp-radius-sm); background: rgb(var(--lp-sand) / .7); }
 
@@ -1216,3 +1220,31 @@ button.lp-volt__switch { display: inline-flex; align-items: center; min-height: 
 @keyframes lp-volt-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .lp-volt.is-invalid .lp-volt__error { padding-bottom: .5rem; }
 @media (prefers-reduced-motion: reduce) { .lp-volt, .lp-volt *, .lp-volt__box svg { transition: none !important; animation: none !important; } }
+
+/* Customer videos (Tolstoy stories, D-141). Tolstoy keeps the layout, tile size and paging (set in its dashboard,
+   Design > Widget); the theme gives the tiles the brand finish: soft corners, a hairline, a frosted play button that
+   turns amber on hover, round arrows. Its tile names are internal labels, so they stay hidden. */
+.shopify-section--main-product tolstoy-stories { display: block; }
+.shopify-section--main-product tolstoy-stories:not(.lp-ready) { position: relative; height: 144px; overflow: hidden; }
+.shopify-section--main-product tolstoy-stories:not(.lp-ready)::before { content: ""; position: absolute; top: 0; inset-inline-start: 0; width: 110px; height: 140px; border-radius: 14px; background: rgb(var(--lp-sand)); box-shadow: 125px 0 0 rgb(var(--lp-sand)), 250px 0 0 rgb(var(--lp-sand)), 375px 0 0 rgb(var(--lp-sand)), 500px 0 0 rgb(var(--lp-sand)), 625px 0 0 rgb(var(--lp-sand)); }
+[dir="rtl"] .shopify-section--main-product tolstoy-stories:not(.lp-ready)::before { box-shadow: -125px 0 0 rgb(var(--lp-sand)), -250px 0 0 rgb(var(--lp-sand)), -375px 0 0 rgb(var(--lp-sand)), -500px 0 0 rgb(var(--lp-sand)), -625px 0 0 rgb(var(--lp-sand)); }
+tolstoy-stories .tolstoy-stories-tile { cursor: pointer; }
+tolstoy-stories .storyVideoImage { position: relative; border-radius: 14px !important; overflow: hidden; background: rgb(var(--lp-sand)); isolation: isolate; }
+tolstoy-stories .storyVideoImage::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .08); background: linear-gradient(180deg, transparent 55%, rgb(31 30 32 / .22)); pointer-events: none; }
+tolstoy-stories .tolstoy-stories-story-video { border-radius: 14px !important; transition: transform 480ms var(--lp-ease); }
+tolstoy-stories .tolstoy-stories-play-button-container { opacity: 1 !important; width: 40px !important; height: 40px !important; border-radius: 999px !important; background: rgb(255 255 255 / .9) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 4px 14px rgb(31 30 32 / .18) !important; z-index: 1; transition: background-color var(--lp-dur-1) ease-out, transform var(--lp-dur-2) var(--lp-ease); }
+tolstoy-stories .tolstoy-stories-play-button-container svg { width: 14px !important; height: 14px !important; margin-inline-start: 2px; }
+tolstoy-stories .tolstoy-stories-play-button-container svg path { fill: rgb(var(--lp-ink)) !important; }
+tolstoy-stories .tolstoy-stories-tile-name { display: none !important; }
+@media (hover: hover) {
+  tolstoy-stories .tolstoy-stories-tile:hover .tolstoy-stories-story-video { transform: scale(1.04); }
+  tolstoy-stories .tolstoy-stories-tile:hover .tolstoy-stories-play-button-container { background: rgb(var(--lp-amber)) !important; transform: scale(1.06); }
+  tolstoy-stories .tolstoy-stories-tile:hover .tolstoy-stories-play-button-container svg path { fill: #1F1E20 !important; }
+}
+tolstoy-stories .tolstoy-stories-tile:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 3px; border-radius: 16px; }
+tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-button) { top: 50% !important; width: 36px !important; height: 36px !important; margin-top: -20px; padding: 0 !important; border-radius: 999px !important; background: #fff !important; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .12), 0 4px 12px rgb(31 30 32 / .12) !important; color: rgb(var(--lp-ink)) !important; z-index: 2; transition: box-shadow var(--lp-dur-1) ease-out; }
+tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-button) svg { width: 14px !important; height: 14px !important; }
+tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-button) svg path { stroke: currentColor; }
+@media (hover: hover) { tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-button):hover { box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)), 0 4px 12px rgb(31 30 32 / .12) !important; } }
+tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-button):focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { tolstoy-stories .tolstoy-stories-story-video, tolstoy-stories .tolstoy-stories-play-button-container { transition: none !important; transform: none !important; } }

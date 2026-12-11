@@ -728,9 +728,16 @@
     const referrer = () => {
       const title = document.querySelector('.referral-banner__title');
       const button = appButton();
-      if (button && title && getComputedStyle(title).display !== 'none') return button.textContent.trim();
+      const noneAlias = !!cartRef.alias && NO_REFERRAL.includes(cartRef.alias.toLowerCase());
+      if (button && title && getComputedStyle(title).display !== 'none') {
+        const shown = button.textContent.trim();
+        // The app names the store default as a referrer (Europe: CorpOrphan as "Company Account"); that is no referral.
+        // A different name means the shopper just picked someone and the cart has not been re-read yet.
+        if (noneAlias && (!cartRef.appName || shown === cartRef.appName)) return '';
+        return shown;
+      }
       // Name order: the app's own (US/EU), the old /cart box (it resolves the alias), ours from an earlier visit, the alias
-      if (cartRef.alias && !NO_REFERRAL.includes(cartRef.alias.toLowerCase())) return cartRef.appName || legacyName() || cartRef.ownName || cartRef.alias;
+      if (cartRef.alias && !noneAlias) return cartRef.appName || legacyName() || cartRef.ownName || cartRef.alias;
       return '';
     };
     // "I was not referred by anyone" ticked in the old /cart box (templates/cart.json) already answers the question

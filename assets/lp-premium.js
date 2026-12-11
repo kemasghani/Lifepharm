@@ -756,17 +756,37 @@
       }
       return looked[key].then((name) => { if (lc(cartRef.alias) === key) cartRef.lookName = name || ''; });
     };
-    const refreshCartRef = () => fetch((window.Shopify?.routes?.root || '/') + 'cart.js', { headers: { Accept: 'application/json' } })
+    /* Without the Sync Engine (UK) lpshopify's exigoscript.js keeps the referral in its cookie and copies it to the cart's
+       Referral once, on page load. On a first visit that write races Weglot's while no cart exists yet, and one of them is
+       lost (TD-048). So once the cart has items, a missing Referral is filled from the same cookie, as setEnroller() does. */
+    const exigoReferral = () => {
+      const settings = window.Exigo && window.Exigo.Settings;
+      if (!settings || (window.SyncEngineSettings && window.SyncEngineSettings.enable_sync)) return '';
+      const prefix = (settings.ReferralCookieName || 'refid') + '=';
+      const entry = document.cookie.split(';').map((c) => c.trim()).find((c) => c.indexOf(prefix) === 0);
+      const value = entry ? decodeURIComponent(entry.slice(prefix.length)).trim() : '';
+      return value === 'null' ? '' : value;
+    };
+    const root = window.Shopify?.routes?.root || '/';
+    const applyCart = (cart) => {
+      const a = (cart && cart.attributes) || {};
+      const missing = cart && cart.item_count > 0 && !String(a.Referral || '').trim() && exigoReferral();
+      if (missing) {
+        return fetch(root + 'cart/update.js', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ attributes: { Referral: missing } })
+        }).then((res) => res.json()).then(applyCart);
+      }
+      const alias = String(a.Referral || '').trim();
+      if (lc(alias) !== lc(cartRef.alias)) cartRef.lookName = '';
+      cartRef.alias = alias;
+      cartRef.appName = String(a.referrer_name || '').trim();
+      cartRef.ownName = String(a['Referrer Name'] || '').trim();
+      return lookupName();
+    };
+    const refreshCartRef = () => fetch(root + 'cart.js', { headers: { Accept: 'application/json' } })
       .then((res) => res.json())
-      .then((cart) => {
-        const a = (cart && cart.attributes) || {};
-        const alias = String(a.Referral || '').trim();
-        if (lc(alias) !== lc(cartRef.alias)) cartRef.lookName = '';
-        cartRef.alias = alias;
-        cartRef.appName = String(a.referrer_name || '').trim();
-        cartRef.ownName = String(a['Referrer Name'] || '').trim();
-      })
-      .then(lookupName)
+      .then(applyCart)
       .catch(() => {});
     const legacyName = () => {
       const el = document.querySelector('#enrollerInfo strong') || document.getElementById('enrollerInfo');
@@ -780,11 +800,9 @@
       // The banner can name an older referrer than the one on the cart; the cart's is the one credited, so it wins
       const stale = !picking && !!cartRef.alias && !noneAlias && !!storedAlias() && lc(storedAlias()) !== lc(cartRef.alias);
       if (button && title && !stale && getComputedStyle(title).display !== 'none') {
-        const shown = button.textContent.trim();
-        // The app names the store default as a referrer (Europe: CorpOrphan as "Company Account"); that is no referral.
-        // A different name means the shopper just picked someone and the cart has not been re-read yet.
-        if (noneAlias && (!cartRef.appName || shown === cartRef.appName)) return '';
-        return shown;
+        // The banner names the referrer the app saved, and the app saves the store default too (Europe: CorpOrphan as
+        // "Company Account"); that is no referral, whether or not the cart has been read yet
+        return NO_REFERRAL.includes(lc(storedAlias() || cartRef.alias)) ? '' : button.textContent.trim();
       }
       // Name order: the app's own (US/EU), the app's lookup (UK), the old /cart box, ours from an earlier visit, the alias
       if (cartRef.alias && !noneAlias) return cartRef.appName || cartRef.lookName || legacyName() || cartRef.ownName || cartRef.alias;
@@ -845,7 +863,7 @@
       const submitter = pending && pending.submitter;
       pending = null;
       // After the app's reload there is no paused submit: the cart (and its Referral attribute) is already saved, so go straight to checkout
-      if (!form || !form.isConnected) { window.location.href = (window.Shopify?.routes?.root || '/') + 'checkout'; return; }
+      if (!form || !form.isConnected) { window.location.href = root + 'checkout'; return; }
       bypass = true;
       const button = submitter && submitter.isConnected && submitter.form === form ? submitter : form.querySelector('[name="checkout"]');
       // Click the same button again, so apps that handle the checkout click themselves (Easify Product Options on the US) still run
@@ -868,7 +886,7 @@
       // Never store the bare web alias as the display name: the checkout block shows the alias by itself
       if (!name || name === last || name === cartRef.alias) return nameWrite;
       try { sessionStorage.setItem('lp-ref-name', name); } catch (e) {}
-      nameWrite = fetch((window.Shopify?.routes?.root || '/') + 'cart/update.js', {
+      nameWrite = fetch(root + 'cart/update.js', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ attributes: { 'Referrer Name': name } })
       }).catch(() => { try { sessionStorage.removeItem('lp-ref-name'); } catch (e) {} });
@@ -990,6 +1008,11 @@
     let rowQueued = false;
     const queueRow = () => { if (rowQueued) return; rowQueued = true; requestAnimationFrame(() => { rowQueued = false; syncRow(); }); };
     if (drawer) new MutationObserver(queueRow).observe(drawer, { childList: true, subtree: true });
+    // The theme sends the new cart after every add or quantity change: the page's own copy is stale from then on
+    document.addEventListener('cart:change', (event) => {
+      const cart = event.detail && event.detail.cart;
+      Promise.resolve(cart ? applyCart(cart) : refreshCartRef()).catch(() => {}).then(syncRow);
+    });
     let tries = 0;
     const waitForApp = () => {
       if (appButton()) {

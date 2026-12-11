@@ -24,11 +24,19 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-11 · referral · Rori's QA: dialog on the US, UK name, old /cart search (D-139)
+- Done (every branch: master, us, eu, uk, staging; files identical): `assets/lp-premium.js` dialog catches the Checkout click in the capture phase (Easify Product Options skipped it on the US) and continues by clicking the same button; reads the cart's `Referral` when the banner shows no name (UK); store defaults count as no referral (Europe's "Company Account"); ticked "not referred" answers it and "No, Continue" ticks it. `snippets/lp-referral-nudge.liquid` carries the cart's referrer for the first paint. `templates/cart.json` old box hides its search with a referrer and fills "Your enroller is".
+- Evidence: master 39d8f1d, c2a50a0, bbbe997, f8b5e35 (same on us/eu/uk/staging, file hashes equal). `validate_theme` valid; `./init.sh --full` READY, theme check 13 (baseline). Guest headless Chromium on the three drafts, 1440px: without a referral the dialog asks and "No, Continue" reaches checkout; with `?ref=jeans` it shows "Your Order Is Referred By Jean Standard" and Continue reaches checkout (US through Easify); old search and "not referred" hidden with a referrer; no page errors. 390px on the US: same results.
+- Rori's three notes: (1) real, but `lp-refq` was on the page: Easify handled the click; (2) real: Teqnavi's UK banner cannot name `jeans` and the UK theme lacks the Sync Engine embed; (3) real, fixed.
+- Lessons: L-095. Decisions: D-139.
+- Next: upload `templates/cart.json`, `assets/lp-premium.js`, `snippets/lp-referral-nudge.liquid` to the staging theme (no `.env` here); ask Teqnavi whether the UK should get the Sync Engine and Enrollment Handler embeds; Jake on `refId`.
+- Blockers: none
+
 ## 2026-12-11 · referral · Old /cart box keeps a saved Teqnavi referrer (D-138)
 - Done: `custom_liquid_E3qpCr` in `templates/cart.json` on master, us, eu, uk and staging (identical block, one script `fix_cart_ref.py` applied to each): with a saved referrer (cart attribute `Referral`, or the Teqnavi banner, re-read from `/cart.js` after load) "I was not referred by anyone" is hidden, ticking it never writes `refId=retaildirect`, and the box's checkout guard lets the shopper through. `Referral=retaildirect` counts as none. Existing `refId` values are not cleared.
 - Evidence: master f2f0eb0, us 810ea40, eu 94666ba, uk 228f470, staging c8371ac (same block hash on all five). `./init.sh --full` READY, 0 fail, 3 warn, theme check 13 (baseline 13); `validate_theme` on `templates/cart.json` passes (the block's old blocking Handlebars `<script>` is flagged, unchanged). UK draft as a guest (curl, cookie jar): no referrer and `retaildirect` render the box; `Referral=TestIBO` renders it hidden. Script run in a draft /cart tab with `fetch` stubbed: banner referrer (Mike Braden) → hidden, tick undone, 0 writes, checkout allowed; none → shown, blocked until ticked, writes `retaildirect`; `Referral` saved after render → hidden, 0 writes; `retaildirect` → shown.
 - Decisions: D-138 (Rori approved; Exigo credits the new customer's enroller, which follows `Referral`). TD-045 updated.
-- Next: upload `templates/cart.json` to the staging theme 193151959352 with `tools/store-audit/theme_upload.py` (this checkout has no `.env` with the store keys); Jake to confirm from the connector code that `refId` is unused.
+- Next: see the D-139 entry above.
 - Blockers: none
 
 ## 2026-12-11 · referral · Letisha: "not referred" keeps the IBO link (D-137)

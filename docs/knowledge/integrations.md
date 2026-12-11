@@ -26,6 +26,9 @@ Business rules and system boundaries verified on the stores. Access details (hos
   - **What it means for the referral dialog:** once the fix is live, an existing customer who is still unplaced is moved when their order carries a real referral. D-055 hides the dialog from every logged-in Exigo customer, which will then be too strict for unplaced ones. `Exigo.Referral` holds the customer's enroller web alias (Teqnavi), so the theme can tell an unplaced customer from a placed one. Do not change the theme until Teqnavi confirms the fix is deployed; then check with a test order that the move happens before the order is credited.
   - `Exigo.Referral` is written on all three stores; Europe and the UK only lack the metafield definition, so it shows under unstructured metafields.
 - US and EU live themes run the Teqnavi Sync Engine and Enrollment Handler embeds; the UK live theme has neither and writes only `Referral`. Keep these embeds on every branch sync (L-008).
+  - Effect seen 2026-12-11 (UK draft, guest, `?ref=jeans`): the cart gets `Referral=jeans` but no `referrer_webalias` / `referrer_name`, and Teqnavi's banner shows no name, while the old /cart box (lpshopify) resolves it to Jean Standard (#1003959). On the US and EU the same link gives `Referral=Jeans` and `referrer_name=Jean Standard`. The theme copes (D-139); whether the UK should get the two embeds is for Teqnavi and the owner.
+  - Store defaults written when there is no referral: UK `retaildirect`, US `RetailDirect` ("Corporate Retail Direct"), Europe `CorpOrphan` ("Company Account").
+- Referral storage is the **cart attribute** `Referral` (plus our `Referrer Name`): the connector, our dialog, the old /cart box and the checkout "Referred by" block all read attributes. The customer metafield `Exigo.Referral` is written by the connector after the order. Do not switch the app's storage method to metafield without Teqnavi confirming the connector reads it.
 
 ### Storefront middleware
 

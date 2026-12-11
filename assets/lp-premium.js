@@ -893,8 +893,19 @@
       return nameWrite;
     };
 
-    /* Referred-by line in the cart drawer */
+    // Came through an IBO link and the cart carries that same referrer (and the app's saved one agrees): nothing to ask
+    const linkConfirmed = () => {
+      const cart = lc(cartRef.alias);
+      if (!cart || NO_REFERRAL.includes(cart) || lc(linkAlias()) !== cart) return false;
+      const stored = lc(storedAlias());
+      return !stored || stored === cart;
+    };
+
+    /* Referred-by line in the cart drawer. A referrer from the IBO's link is final (D-144): the page carries
+       data-lp-ref-locked and the styles hide every control that would change it (drawer Change, /cart Reset referral). */
     const syncRow = () => {
+      const locked = linkConfirmed();
+      if (document.documentElement.hasAttribute('data-lp-ref-locked') !== locked) document.documentElement.toggleAttribute('data-lp-ref-locked', locked);
       const row = document.querySelector('#cart-drawer [data-lp-ref-row]');
       if (!row) return;
       const name = referrer();
@@ -948,13 +959,6 @@
     };
 
     const shouldAsk = () => !bypass && !never() && !!appButton() && !answeredNo();
-    // Came through an IBO link and the cart carries that same referrer (and the app's saved one agrees): nothing to ask
-    const linkConfirmed = () => {
-      const cart = lc(cartRef.alias);
-      if (!cart || NO_REFERRAL.includes(cart) || lc(linkAlias()) !== cart) return false;
-      const stored = lc(storedAlias());
-      return !stored || stored === cart;
-    };
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     let deciding = false;
     const ask = (form, submitter) => {

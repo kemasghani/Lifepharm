@@ -42,6 +42,7 @@ Business rules and system boundaries verified on the stores. Access details (hos
 - Subscriptions: **Skio** on UK/US/EU (Recharge referenced but loads nothing). Skio renewals never fire a GA4 purchase (no browser).
 - Reviews: Stamped. Translations: Weglot (JS integration). Chat: Gorgias (`9gtb.com` = Gorgias Convert loader, idle). Consent: Pandectes (keep its Clarity integration off).
 - Black Friday automatic discounts: Regios Discounts.
+- Easify Product Options (US, staging): only the CELLNERGY WELLNESS voltage confirmation; takes over the Checkout click (L-095, TD-047).
 - Idle or broken: Intelligems, Koala, Cartbot, Instafeed, Tolstoy (empty on home/PDP/cart), Magefan (500). Replo and Triple Whale uninstalled 2026-11-18.
 - Detect apps from three sources together: live theme JSON, storefront network requests, order/line custom attributes (`_lb-product` Selleasy, `_chub` C-Hub, `igId` Intelligems).
 

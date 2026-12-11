@@ -24,6 +24,13 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-12 · referral · Claude in Chrome QA: UK first-visit race found (TD-048, L-098)
+- Developer's Claude in Chrome QA (fresh state, real clicks) on the three drafts: US and EU A/B/C pass; UK B and C pass on behaviour, UK A fails (no `Referral` on the cart, no drawer row, dialog asks) and UK B has no `retaildirect`.
+- Cause, reproduced twice in a real Chrome: on the first page view lpshopify's `setEnroller()` and Weglot write cart attributes at the same moment while no cart exists; one of the two is lost. Same on the live UK. Not caused by D-142, which only made it visible.
+- Decision: fix at the source (developer, 2026-12-12). Theme unchanged. Message for Jake drafted, not sent.
+- Lessons: L-098. Debt: TD-048.
+- Blockers: Jake (lpshopify) or Teqnavi (Sync Engine on the UK)
+
 ## 2026-12-12 · referral · IBO link skips the checkout question; live flow compared (D-142)
 - Done (every branch, files identical; staging by API upload): `assets/lp-premium.js` `initReferralCheckout` remembers the last `?ref=` and, when it equals the cart's real `Referral` and the app's saved referrer agrees, continues to checkout without the dialog; the cart's referrer wins over an older banner name; UK name from the app's `by-webalias` lookup.
 - Live flow checked on all three stores and written to `docs/knowledge/integrations.md` (old /cart box, drawer bypass, US/EU box search leaving `Referral` unchanged, UK banner ignoring `?ref=`).

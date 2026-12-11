@@ -30,8 +30,12 @@ READ = """query Read($id: ID!, $names: [String!]!) { theme(id: $id) { files(file
 
 
 def _json(text):
-    """Parsed template without app blocks: Shopify drops blocks of apps the store does not have installed."""
+    """Parsed template or settings without app blocks and embeds: Shopify drops those of apps the store does not have installed."""
     data = json.loads(re.sub(r"^\s*/\*.*?\*/", "", text, flags=re.S))
+    # settings_data.json: app embeds of apps the store does not have are dropped the same way.
+    current = data.get("current") if isinstance(data.get("current"), dict) else None
+    if current and isinstance(current.get("blocks"), dict):
+        current["blocks"] = {k: b for k, b in current["blocks"].items() if not str(b.get("type", "")).startswith("shopify://apps/")}
     for section in (data.get("sections") or {}).values():
         blocks = section.get("blocks") or {}
         apps = [k for k, b in blocks.items() if str(b.get("type", "")).startswith("shopify://apps/")]

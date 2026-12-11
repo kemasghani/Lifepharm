@@ -1111,6 +1111,30 @@
         "2026-12-10 master bd47270 + eccb1e7; us c8741a2, eu 7921c96, uk 188853d, staging e6f9c3f + API upload OK",
         "/collections/all on UK, US, EU drafts and staging at 390/1440: padding, gaps as specified, 0 overflowing titles; UK search grid: no title within 10px of the edge"
       ]
+    },
+    {
+      "id": "voltage-001",
+      "area": "pdp",
+      "title": "Own voltage confirmation above Add to Cart, replacing Easify (D-140)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Card names the selected voltage and the country hint",
+        "Add to Cart and the sticky bar add nothing without the tick and show the inline message",
+        "Switch selects the suggested voltage and focuses the tick",
+        "Ticked adds the line property Voltage Confirmed",
+        "Products without a voltage option unchanged",
+        "No horizontal scroll at 390, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-11 master 9fbfa6d + follow-ups; us 48d0408, eu 679d5ab, uk 0115999, staging eae8a4d + API upload OK",
+        "Guest headless runs on the UK, US and EU drafts at 1440 and 390: all checks pass; Easify off on the US draft (0 requests); US referral dialog unchanged"
+      ]
     }
   ]
 }

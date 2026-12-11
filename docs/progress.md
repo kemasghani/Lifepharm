@@ -24,6 +24,13 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-12 · referral · UK lost Referral fixed in the theme, EU default no longer named (D-143)
+- Developer asked why wait for Jake: the theme now repeats lpshopify's own cookie-to-cart write once the cart has items and before Checkout (only when `Referral` is empty, Sync Engine off). TD-048 closed.
+- EU: the banner's "Company Account" counts as no referral when the app saved `CorpOrphan`, so the drawer row and `Referrer Name` stay empty.
+- QA expectation corrected: a UK visit without `?ref=` has no `refId` cookie and no `Referral` (lpshopify, live too), not `retaildirect`.
+- Verified in a real Chrome (UK A, UK B, EU B); every branch pushed, staging uploaded.
+- Open for Teqnavi/Jake (no TD row yet, questions only): Sync Engine on the UK; does the connector read the old box's `refId` attribute.
+
 ## 2026-12-12 · referral · Claude in Chrome QA: UK first-visit race found (TD-048, L-098)
 - Developer's Claude in Chrome QA (fresh state, real clicks) on the three drafts: US and EU A/B/C pass; UK B and C pass on behaviour, UK A fails (no `Referral` on the cart, no drawer row, dialog asks) and UK B has no `retaildirect`.
 - Cause, reproduced twice in a real Chrome: on the first page view lpshopify's `setEnroller()` and Weglot write cart attributes at the same moment while no cart exists; one of the two is lost. Same on the live UK. Not caused by D-142, which only made it visible.

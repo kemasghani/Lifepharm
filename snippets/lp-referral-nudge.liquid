@@ -20,7 +20,7 @@
   endif
 -%}
 {%- unless request.design_mode or lp_has_enroller -%}
-<dialog class="lp-refq" data-lp-refq aria-labelledby="lp-refq-title" aria-describedby="lp-refq-text">
+<dialog class="lp-refq" data-lp-refq data-lp-ref-alias="{{ cart.attributes.Referral | escape }}" data-lp-ref-name="{{ cart.attributes.referrer_name | default: cart.attributes['Referrer Name'] | escape }}" aria-labelledby="lp-refq-title" aria-describedby="lp-refq-text">
   <button type="button" class="lp-refq__close" data-lp-refq-close aria-label="{{ 'general.accessibility.close' | t | escape }}">
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
   </button>

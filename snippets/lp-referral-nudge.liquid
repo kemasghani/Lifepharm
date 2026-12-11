@@ -115,6 +115,9 @@ button.lp-refq__change:not(#lp-none) { min-height: 44px; padding: 0 .25rem; bord
 .lp-csum__ref svg { flex: none; color: rgb(var(--lp-amber)); }
 .lp-csum__ref strong { color: rgb(var(--lp-ink)); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 button.lp-csum__ref-change:not(#lp-none) { margin-inline-start: auto; min-height: 32px; padding: 0; border: 0; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* D-144: a referrer that came with the IBO's own link is final: no Change (drawer) and no Reset referral (old /cart box) */
+html[data-lp-ref-locked] button.lp-csum__ref-change:not(#lp-none),
+html[data-lp-ref-locked] #enrollerSearch [data-role="reset-referral"] { display: none; }
 @media (prefers-reduced-motion: reduce) { .lp-refq__tick, .lp-refq.is-done .lp-refq__state--done { animation: none; } }
 @media (max-width: 480px) {
   .lp-refq { width: 100vw; max-width: 100vw; margin: auto 0 0; padding: 1.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; }

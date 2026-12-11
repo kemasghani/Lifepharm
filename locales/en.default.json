@@ -456,6 +456,15 @@
     "buy": {
       "not_sold_separately": "Not Sold Separately"
     },
+    "voltage": {
+      "label": "Voltage",
+      "match": "Matches the power supply in {{ country }}.",
+      "mismatch": "In {{ country }} you will usually need {{ voltage }}.",
+      "switch": "Switch to {{ voltage }}",
+      "confirm": "I confirm {{ voltage }} is the right voltage for where I will use it.",
+      "error": "Please confirm the voltage to add this to your cart.",
+      "choose": "Choose Voltage"
+    },
     "seo": {
       "collection_description": "Shop {{ title }} from LifePharm, with a 60-day money-back guarantee on every order.",
       "home_description": "LifePharm is the home of LAMININE: science-led supplements that support your body's natural renewal, with a 60-day money-back guarantee.",

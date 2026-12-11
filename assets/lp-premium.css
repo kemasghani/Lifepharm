@@ -1176,3 +1176,37 @@ a.lp-regions__item:hover:not(#lp-none) { border-color: rgb(var(--lp-ink) / .35);
    narrow screens so it does not reach into the section above. */
 .lp-t-product .shopify-section--main-product > .section { padding-block-end: var(--lp-pdp-gap); }
 @media (max-width: 999px) { .lp-t-product .lp-fx .lp-fx__visual { margin-block-start: 1.875rem; } }
+
+/* Voltage confirmation above Add to Cart (snippets/lp-voltage-confirm.liquid, D-140). One quiet card: the selected voltage,
+   a country hint, and the required tick. Amber marks the icon and the tick only; text stays ink or muted for AA. */
+.lp-volt { grid-column: 1 / -1; display: grid; gap: .75rem; margin-bottom: .25rem; padding: 1rem 1rem .5rem; border-radius: var(--lp-radius-sm); background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--lp-stone)); transition: box-shadow var(--lp-dur-1) ease-out; }
+.lp-volt__head { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.lp-volt__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: rgb(var(--lp-sand)); color: rgb(var(--lp-amber)); }
+.lp-volt__value { display: grid; gap: .125rem; margin: 0; min-width: 0; }
+.lp-volt__eyebrow { font-size: .6875rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-muted)); }
+.lp-volt__chosen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; font-size: 1rem; line-height: 1.3; color: rgb(var(--lp-ink)); }
+.lp-volt__chosen strong { font-weight: 700; }
+.lp-volt__region { color: rgb(var(--lp-muted)); }
+.lp-volt__region::before { content: "\00B7"; margin-inline-end: .5rem; }
+.lp-volt__hint { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 0; font-size: .875rem; line-height: 1.45; color: rgb(var(--lp-ink)); }
+.lp-volt__hint > svg { flex: none; color: rgb(var(--lp-amber)); }
+.lp-volt__hint > span { flex: 1 1 12rem; min-width: 0; }
+.lp-volt__hint--mismatch { padding: .625rem .75rem; border-radius: 10px; background: rgb(var(--lp-sand)); }
+button.lp-volt__switch { flex: none; display: inline-flex; align-items: center; min-height: 44px; margin: -.375rem 0; padding: 0 .875rem; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .2); color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer; transition: box-shadow var(--lp-dur-1) ease-out; }
+@media (hover: hover) { button.lp-volt__switch:hover { box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)); } }
+.lp-volt__confirm { position: relative; display: flex; align-items: center; gap: .75rem; min-height: 48px; margin: 0 -.25rem; padding: .25rem; border-top: 1px solid var(--lp-hairline); font-size: .875rem; line-height: 1.45; color: rgb(var(--lp-ink)); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.lp-volt__input { position: absolute; inset-inline-start: .25rem; top: 50%; width: 22px; height: 22px; margin: -11px 0 0; opacity: 0; cursor: pointer; }
+.lp-volt__box { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink) / .4); color: #1F1E20; transition: background-color var(--lp-dur-1) ease-out, box-shadow var(--lp-dur-1) ease-out; }
+.lp-volt__box svg { stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 220ms var(--lp-ease) 40ms; }
+.lp-volt__input:checked + .lp-volt__box { background: rgb(var(--lp-amber)); box-shadow: inset 0 0 0 1.5px rgb(var(--lp-amber)); }
+.lp-volt__input:checked + .lp-volt__box svg { stroke-dashoffset: 0; }
+@media (hover: hover) { .lp-volt__confirm:hover .lp-volt__input:not(:checked) + .lp-volt__box { box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)); } }
+.lp-volt__input:focus-visible + .lp-volt__box, button.lp-volt__switch:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
+.lp-volt__error { margin: -.5rem 0 0; font-size: .8125rem; font-weight: 600; line-height: 1.4; color: #B42318; }
+.lp-volt__error:empty { display: none; }
+.lp-volt.is-invalid { box-shadow: inset 0 0 0 1.5px #B42318; }
+.lp-volt.is-invalid .lp-volt__box { box-shadow: inset 0 0 0 1.5px #B42318; }
+.lp-volt.is-invalid .lp-volt__error { animation: lp-volt-in 200ms var(--lp-ease); }
+@keyframes lp-volt-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.lp-volt.is-invalid .lp-volt__error { padding-bottom: .5rem; }
+@media (prefers-reduced-motion: reduce) { .lp-volt, .lp-volt *, .lp-volt__box svg { transition: none !important; animation: none !important; } }

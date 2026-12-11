@@ -1648,3 +1648,85 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   const begin = () => setTimeout(start, test ? 300 : 1800);
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 })();
+
+/* Voltage confirmation (snippets/lp-voltage-confirm.liquid, D-140). The tick is a native required checkbox in the product
+   form, so the browser holds every submit of that form (main button, sticky bar, quick buy) until it is ticked. Here the
+   browser's bubble is replaced with the card's own message, the card is brought into view (the sticky bar can be pressed
+   far below it), and "Switch to 220V" selects that variant. Impact re-renders the card on a variant change, so all
+   listeners sit on the document. */
+(() => {
+  if (window.__lpVoltReady) return;
+  window.__lpVoltReady = true;
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let focusAfterSwitch = null;
+
+  const setInvalid = (card, invalid) => {
+    const input = card.querySelector('[data-lp-volt-check]');
+    const error = card.querySelector('[data-lp-volt-error]');
+    card.classList.toggle('is-invalid', invalid);
+    if (input) { if (invalid) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+    if (error) error.textContent = invalid ? error.dataset.message : '';
+  };
+
+  document.addEventListener('invalid', (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.matches('[data-lp-volt-check]')) return;
+    const card = input.closest('[data-lp-volt]');
+    if (!card) return;
+    event.preventDefault();
+    // Re-announce on a second press: clear first, then write the message again.
+    setInvalid(card, false);
+    requestAnimationFrame(() => {
+      setInvalid(card, true);
+      const box = card.getBoundingClientRect();
+      const sticky = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lp-sticky-h')) || 0;
+      if (box.top < 80 || box.bottom > window.innerHeight - sticky) card.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+      input.focus({ preventScroll: true });
+    });
+  }, true);
+
+  document.addEventListener('change', (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.matches('[data-lp-volt-check]')) return;
+    const card = input.closest('[data-lp-volt]');
+    if (card && input.checked) setInvalid(card, false);
+  });
+
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element && event.target.closest('[data-lp-volt-switch]');
+    if (!button) return;
+    const card = button.closest('[data-lp-volt]');
+    const formId = card && card.dataset.form;
+    const form = formId && document.getElementById(formId);
+    if (!form) return;
+    // The variant picker's inputs belong to the form through form="…", or sit inside it.
+    const radios = [...document.querySelectorAll(`input[type="radio"][form="${CSS.escape(formId)}"]`), ...form.querySelectorAll('input[type="radio"]')];
+    const radio = radios.find((r) => r.value === button.dataset.lpVoltSwitch);
+    if (radio) {
+      if (radio.checked) return;
+      focusAfterSwitch = formId;
+      radio.click();
+      return;
+    }
+    // A dropdown picker: choose the option by its label.
+    const select = [...document.querySelectorAll(`select[form="${CSS.escape(formId)}"]`), ...form.querySelectorAll('select')]
+      .find((s) => [...s.options].some((o) => o.value === button.dataset.lpVoltSwitch || o.textContent.trim() === button.dataset.lpVoltName));
+    if (!select) return;
+    const option = [...select.options].find((o) => o.value === button.dataset.lpVoltSwitch || o.textContent.trim() === button.dataset.lpVoltName);
+    focusAfterSwitch = formId;
+    select.value = option.value;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  // After the switch the card is re-rendered for the new voltage: put focus on its tick, ready to confirm.
+  document.addEventListener('variant:change', (event) => {
+    if (!focusAfterSwitch || !event.detail || event.detail.formId !== focusAfterSwitch) return;
+    const formId = focusAfterSwitch;
+    focusAfterSwitch = null;
+    requestAnimationFrame(() => {
+      const card = document.querySelector(`[data-lp-volt][data-form="${CSS.escape(formId)}"]`);
+      const input = card && card.querySelector('[data-lp-volt-check]');
+      if (input) input.focus({ preventScroll: true });
+    });
+  });
+})();

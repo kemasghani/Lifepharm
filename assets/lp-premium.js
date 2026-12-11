@@ -257,7 +257,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ownReviewThumbs, { once: true });
   else ownReviewThumbs();
   /* Customer videos (D-141). The block keeps its place (lp-premium.css draws a placeholder) because Tolstoy loads only once
-     its element is on screen. Revealed when the first story tile arrives; if none has arrived 12s after the block came on
+     its element is on screen. Revealed when the first story tile arrives; if none has arrived 15s after the block came on
      screen (no videos for this product, the app blocked or down), the block and its heading are hidden. */
   const watchUgc = () => document.querySelectorAll('.shopify-section--main-product tolstoy-stories').forEach((stories) => {
     if (stories.dataset.lpWatch) return;
@@ -266,17 +266,20 @@
     const headItem = item && item.previousElementSibling && item.previousElementSibling.querySelector('.lp-pdp-subhead') ? item.previousElementSibling : null;
     const tiles = () => stories.querySelector('.tolstoy-stories-tile') || (stories.shadowRoot && stories.shadowRoot.querySelector('.tolstoy-stories-tile'));
     let timer = null;
-    const done = (ok) => {
+    const show = () => {
       clearTimeout(timer); mo.disconnect(); io.disconnect();
-      if (ok) { stories.classList.add('lp-ready'); if (headItem) headItem.querySelector('.lp-pdp-subhead').classList.add('is-ready'); return; }
-      [item, headItem].forEach((el) => el && el.classList.add('lp-ugc-off'));
+      stories.classList.add('lp-ready');
+      [item, headItem].forEach((el) => el && el.classList.remove('lp-ugc-off'));
+      if (headItem) headItem.querySelector('.lp-pdp-subhead').classList.add('is-ready');
     };
-    const mo = new MutationObserver(() => { if (tiles()) done(true); });
+    // Hidden after the wait, but still watched: a slow Tolstoy (seen on the Europe store) brings the block back.
+    const hide = () => { if (!tiles()) [item, headItem].forEach((el) => el && el.classList.add('lp-ugc-off')); };
+    const mo = new MutationObserver(() => { if (tiles()) show(); });
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting) || timer) return;
-      timer = setTimeout(() => done(!!tiles()), 12000);
+      timer = setTimeout(hide, 15000);
     }, { rootMargin: '200px 0px' });
-    if (tiles()) return done(true);
+    if (tiles()) return show();
     mo.observe(stories, { childList: true, subtree: true });
     io.observe(stories);
   });

@@ -1157,6 +1157,28 @@
         "2026-12-11 master 7209ff3, e2bb7e6 + late-render fix; us 979c8fc, eu 6b9fc58, uk dfcef5c, staging 8984723 + API upload OK",
         "Real Chrome: UK 7 tiles, EU 8 tiles, US renders; Playwright (webdriver hidden): UK 390/1440, US LAMININE/OMEGA 390"
       ]
+    },
+    {
+      "id": "referral-link-001",
+      "area": "cart",
+      "title": "Referral dialog skipped when the IBO link's referrer is the cart's (D-142)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "?ref=<IBO> then Checkout from /cart and drawer: no dialog, checkout reached",
+        "No referral: dialog asks",
+        "Older saved referrer differing from the cart: dialog asks and names the cart's",
+        "UK drawer and dialog show the name, not the alias"
+      ],
+      "evidence": [
+        "2026-12-12 master cfbb19c; us 67adfe6, eu d132b49, uk fba22c7, staging cbbec00 + API upload OK",
+        "Headless guest on the three drafts at 1440, US also at 390"
+      ]
     }
   ]
 }

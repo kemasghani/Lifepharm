@@ -24,6 +24,14 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-12 · referral · IBO link skips the checkout question; live flow compared (D-142)
+- Done (every branch, files identical; staging by API upload): `assets/lp-premium.js` `initReferralCheckout` remembers the last `?ref=` and, when it equals the cart's real `Referral` and the app's saved referrer agrees, continues to checkout without the dialog; the cart's referrer wins over an older banner name; UK name from the app's `by-webalias` lookup.
+- Live flow checked on all three stores and written to `docs/knowledge/integrations.md` (old /cart box, drawer bypass, US/EU box search leaving `Referral` unchanged, UK banner ignoring `?ref=`).
+- Evidence: master cfbb19c; us 67adfe6, eu d132b49, uk fba22c7, staging cbbec00 + upload OK. Drafts, guest headless, 1440: with `?ref=jeans` no dialog and checkout reached from /cart and the drawer on UK, US, EU, drawer row "Referred by Jean Standard" on all three (UK included); without a referral the dialog asks and "No, Continue" reaches checkout; UK with an older saved referrer the dialog names Jean Standard (the cart's) and Continue reaches checkout. US at 390: same. No page errors from the theme (a `sequence` error comes from the checkout page).
+- Next: owner decision on the old /cart box search on US/EU (still leaves `Referral` unchanged); Jake to confirm whether the connector reads `refId`.
+- Lessons: none new. Decisions: D-142.
+- Blockers: none
+
 ## 2026-12-11 · ugc-001 · Customer videos (Tolstoy) load again, brand finish (D-141)
 - Done (every branch, files identical; staging by API upload): `assets/lp-premium.css` stories block keeps its place with a placeholder, heading hidden only when no stories block follows, Tolstoy tiles restyled; `assets/lp-premium.js` `watchUgc` reveals on the first tile, hides after 15s, comes back on a late render.
 - Cause: our 2026-11-10 rule hid the block until Tolstoy rendered, and Tolstoy now waits for its element to be on screen, so no draft showed the videos (live has no such rule).

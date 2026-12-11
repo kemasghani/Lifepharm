@@ -1135,6 +1135,28 @@
         "2026-12-11 master 9fbfa6d + follow-ups; us 48d0408, eu 679d5ab, uk 0115999, staging eae8a4d + API upload OK",
         "Guest headless runs on the UK, US and EU drafts at 1440 and 390: all checks pass; Easify off on the US draft (0 requests); US referral dialog unchanged"
       ]
+    },
+    {
+      "id": "ugc-001",
+      "area": "pdp",
+      "title": "Customer videos (Tolstoy stories) load on the drafts with the brand finish (D-141)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Stories render once on screen",
+        "Placeholder reserves the space; block and heading hidden when no stories",
+        "Tiles: 14px corners, hairline, opaque play button, round arrows",
+        "No horizontal scroll at 390, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-11 master 7209ff3, e2bb7e6 + late-render fix; us 979c8fc, eu 6b9fc58, uk dfcef5c, staging 8984723 + API upload OK",
+        "Real Chrome: UK 7 tiles, EU 8 tiles, US renders; Playwright (webdriver hidden): UK 390/1440, US LAMININE/OMEGA 390"
+      ]
     }
   ]
 }

@@ -28,6 +28,13 @@ Business rules and system boundaries verified on the stores. Access details (hos
 - US and EU live themes run the Teqnavi Sync Engine and Enrollment Handler embeds; the UK live theme has neither and writes only `Referral`. Keep these embeds on every branch sync (L-008).
   - Effect seen 2026-12-11 (UK draft, guest, `?ref=jeans`): the cart gets `Referral=jeans` but no `referrer_webalias` / `referrer_name`, and Teqnavi's banner shows no name, while the old /cart box (lpshopify) resolves it to Jean Standard (#1003959). On the US and EU the same link gives `Referral=Jeans` and `referrer_name=Jean Standard`. The theme copes (D-139); whether the UK should get the two embeds is for Teqnavi and the owner.
   - Store defaults written when there is no referral: UK `retaildirect`, US `RetailDirect` ("Corporate Retail Direct"), Europe `CorpOrphan` ("Company Account").
+- **Live flow, checked 2026-12-12 (guest, headless, live themes, no order placed):**
+  - UK: the banner never names the referrer. Visiting /cart writes `Referral=retaildirect` (lpshopify `exigoscript.js`, cookie `refId`). The old /cart box blocks Checkout until an IBO is picked or "not referred" is ticked. A pick reloads `/cart?ref=<alias>` and sets `Referral` correctly.
+  - US: Teqnavi adds `?ref=RetailDirect` to every link. The old box asks even with a referrer, and does not block Checkout (Easify takes the click).
+  - EU: the default shows as "You are enrolling with Company Account". The old box asks even with a referrer and blocks Checkout until "not referred" is ticked.
+  - US and EU, old box search: the result link keeps the default `?ref=`, because the box replaces the `refId` cookie in the URL and the Sync Engine keeps the referrer in localStorage, not in that cookie. `Referral` stays the default and only `refId=<customer id>` is added. On EU the box then shows an empty "Your enroller is" and blocks Checkout. Same on the US/EU drafts.
+  - "Not referred" writes `refId=retaildirect`. Whether the connector reads `refId` at all is unconfirmed (Jake).
+  - All stores: Checkout in the cart drawer skips the old box entirely. Only the EU checkout shows a "Referral … Change" block.
 - Referral storage is the **cart attribute** `Referral` (plus our `Referrer Name`): the connector, our dialog, the old /cart box and the checkout "Referred by" block all read attributes. The customer metafield `Exigo.Referral` is written by the connector after the order. Do not switch the app's storage method to metafield without Teqnavi confirming the connector reads it.
 
 ### Storefront middleware

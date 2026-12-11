@@ -716,10 +716,19 @@
        - referrer set     -> "Your Order Is Referred By <name>" (Continue to Checkout / Change)
      Add My Referrer / Change open the app's own enroller search. When the shopper picks someone, the dialog comes back
      in the confirmed state with the name ticked; if they close the search, it comes back as it was.
-     The cart drawer shows a "Referred by <name> · Change" line whenever a referrer is set. */
+     The cart drawer shows a "Referred by <name> · Change" line whenever a referrer is set.
+     A shopper who came through an IBO link (?ref=<webalias>) is not asked when that web alias is the cart's Referral and
+     not a store default, and the app's saved referrer (if any) is the same one: Checkout goes straight on (D-142). */
   const initReferralCheckout = () => {
     const dialog = document.querySelector('[data-lp-refq]');
     if (!dialog) return;
+    const lc = (v) => String(v || '').trim().toLowerCase();
+    // The last ?ref= this store saw. The apps also add ?ref=<current referrer> to internal links, so it follows a change too.
+    const LINK = 'lp-ref-link';
+    try { const r = new URLSearchParams(location.search).get('ref'); if (r && r.trim() && r !== 'null') localStorage.setItem(LINK, r.trim()); } catch (e) {}
+    const linkAlias = () => { try { return localStorage.getItem(LINK) || ''; } catch (e) { return ''; } };
+    // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
+    const storedAlias = () => { try { return String((JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '').trim(); } catch (e) { return ''; } };
     const NEVER = 'lp-ref-optout';
     const never = () => { try { return localStorage.getItem(NEVER) === '1'; } catch (e) { return false; } };
     const setNever = () => { try { localStorage.setItem(NEVER, '1'); } catch (e) { /* storage unavailable */ } };
@@ -728,15 +737,36 @@
        2026-12-11) while the alias is on the cart and the old /cart box shows the name, so the dialog reads the cart too.
        These web aliases mean "no referral" (Teqnavi, 2026-11-25). */
     const NO_REFERRAL = ['retaildirect', 'corporphan', 'corporateshopifyretail'];
-    const cartRef = { alias: (dialog.dataset.lpRefAlias || '').trim(), appName: (dialog.dataset.lpRefAppName || '').trim(), ownName: (dialog.dataset.lpRefName || '').trim() };
+    const cartRef = { alias: (dialog.dataset.lpRefAlias || '').trim(), appName: (dialog.dataset.lpRefAppName || '').trim(), ownName: (dialog.dataset.lpRefName || '').trim(), lookName: '' };
+    /* The UK has no Sync Engine, so its cart carries the web alias without a name: ask the app's own lookup (the one its
+       banner uses, same origin through the app proxy) for the name. */
+    let picking = false; // the app's search is open: its banner runs ahead of the cart until the reload
+    const looked = {};
+    const lookupName = () => {
+      const alias = cartRef.alias;
+      if (!alias || cartRef.appName || NO_REFERRAL.includes(lc(alias))) return Promise.resolve();
+      const key = lc(alias);
+      if (!(key in looked)) {
+        const settings = window.SyncEngineSettings || {};
+        const url = (settings.app_proxy_path || '/apps/teqnavi') + '/referral/by-webalias?webalias=' + encodeURIComponent(alias) + '&shop=' + encodeURIComponent(settings.shop_domain || location.hostname);
+        looked[key] = fetch(url, { headers: { Accept: 'application/json' } })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((d) => (d && lc(d.webalias) === key ? [d.firstName, d.lastName].filter(Boolean).join(' ').trim() : ''))
+          .catch(() => '');
+      }
+      return looked[key].then((name) => { if (lc(cartRef.alias) === key) cartRef.lookName = name || ''; });
+    };
     const refreshCartRef = () => fetch((window.Shopify?.routes?.root || '/') + 'cart.js', { headers: { Accept: 'application/json' } })
       .then((res) => res.json())
       .then((cart) => {
         const a = (cart && cart.attributes) || {};
-        cartRef.alias = String(a.Referral || '').trim();
+        const alias = String(a.Referral || '').trim();
+        if (lc(alias) !== lc(cartRef.alias)) cartRef.lookName = '';
+        cartRef.alias = alias;
         cartRef.appName = String(a.referrer_name || '').trim();
         cartRef.ownName = String(a['Referrer Name'] || '').trim();
       })
+      .then(lookupName)
       .catch(() => {});
     const legacyName = () => {
       const el = document.querySelector('#enrollerInfo strong') || document.getElementById('enrollerInfo');
@@ -747,15 +777,17 @@
       const title = document.querySelector('.referral-banner__title');
       const button = appButton();
       const noneAlias = !!cartRef.alias && NO_REFERRAL.includes(cartRef.alias.toLowerCase());
-      if (button && title && getComputedStyle(title).display !== 'none') {
+      // The banner can name an older referrer than the one on the cart; the cart's is the one credited, so it wins
+      const stale = !picking && !!cartRef.alias && !noneAlias && !!storedAlias() && lc(storedAlias()) !== lc(cartRef.alias);
+      if (button && title && !stale && getComputedStyle(title).display !== 'none') {
         const shown = button.textContent.trim();
         // The app names the store default as a referrer (Europe: CorpOrphan as "Company Account"); that is no referral.
         // A different name means the shopper just picked someone and the cart has not been re-read yet.
         if (noneAlias && (!cartRef.appName || shown === cartRef.appName)) return '';
         return shown;
       }
-      // Name order: the app's own (US/EU), the old /cart box (it resolves the alias), ours from an earlier visit, the alias
-      if (cartRef.alias && !noneAlias) return cartRef.appName || legacyName() || cartRef.ownName || cartRef.alias;
+      // Name order: the app's own (US/EU), the app's lookup (UK), the old /cart box, ours from an earlier visit, the alias
+      if (cartRef.alias && !noneAlias) return cartRef.appName || cartRef.lookName || legacyName() || cartRef.ownName || cartRef.alias;
       return '';
     };
     // "I was not referred by anyone" ticked in the old /cart box (templates/cart.json) already answers the question
@@ -867,6 +899,7 @@
       const button = appButton();
       if (!button) return;
       const before = referrer();
+      picking = true;
       setResume({ t: Date.now(), dialog: !!backToDialog, before });
       const returnState = dialog.classList.contains('is-done') ? 'done' : 'ask';
       if (dialog.open) dialog.close();
@@ -887,6 +920,7 @@
           // The app closes its search and then reloads the page after a pick: wait a beat before treating it as "closed"
           setTimeout(() => {
             if (unloading) return;
+            picking = false;
             setResume(null);
             syncRow();
             if (backToDialog) show(referrer() ? 'done' : returnState);
@@ -896,12 +930,29 @@
     };
 
     const shouldAsk = () => !bypass && !never() && !!appButton() && !answeredNo();
+    // Came through an IBO link and the cart carries that same referrer (and the app's saved one agrees): nothing to ask
+    const linkConfirmed = () => {
+      const cart = lc(cartRef.alias);
+      if (!cart || NO_REFERRAL.includes(cart) || lc(linkAlias()) !== cart) return false;
+      const stored = lc(storedAlias());
+      return !stored || stored === cart;
+    };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let deciding = false;
     const ask = (form, submitter) => {
       pending = { form, submitter };
       checkbox.checked = false;
-      show(referrer() ? 'done' : 'ask');
-      // The app may have saved the referrer after this page was rendered
-      refreshCartRef().then(() => { if (dialog.open && !dialog.classList.contains('is-done') && referrer()) show('done'); });
+      deciding = true;
+      // Read the cart first: the app may have saved the referrer after this page was rendered
+      Promise.race([refreshCartRef(), wait(1500)]).then(() => {
+        deciding = false;
+        if (!pending) return;
+        if (linkConfirmed()) {
+          Promise.race([writeName(referrer()), wait(1500)]).then(continueCheckout);
+          return;
+        }
+        show(referrer() ? 'done' : 'ask');
+      });
     };
     /* Capture phase on the document runs before listeners on the button itself. Some apps (Easify Product Options on
        the US) handle the Checkout click and go to checkout without a submit event, so the click is caught here too. */
@@ -910,13 +961,13 @@
       if (!button || !button.form || button.disabled || !shouldAsk()) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      ask(button.form, button);
+      if (!deciding) ask(button.form, button);
     }, true);
     document.addEventListener('submit', (event) => {
       const submitter = event.submitter;
       if (!submitter || submitter.name !== 'checkout' || !shouldAsk()) return;
       event.preventDefault();
-      ask(event.target, submitter);
+      if (!deciding) ask(event.target, submitter);
     }, true);
 
     dialog.addEventListener('click', (event) => {

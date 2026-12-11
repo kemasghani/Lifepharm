@@ -1720,7 +1720,9 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
 
   // After the switch the card is re-rendered for the new voltage: put focus on its tick, ready to confirm.
   document.addEventListener('variant:change', (event) => {
-    if (!focusAfterSwitch || !event.detail || event.detail.formId !== focusAfterSwitch) return;
+    // Impact's detail.formId is form.id, which the form's own <input name="id"> shadows: read the attribute instead.
+    const target = event.target instanceof Element ? event.target : null;
+    if (!focusAfterSwitch || !target || target.getAttribute('id') !== focusAfterSwitch) return;
     const formId = focusAfterSwitch;
     focusAfterSwitch = null;
     requestAnimationFrame(() => {

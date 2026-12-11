@@ -741,6 +741,15 @@
       return '';
     };
     // "I was not referred by anyone" ticked in the old /cart box (templates/cart.json) already answers the question
+    // "No, Continue to Checkout" is the same answer as the old box's tick; without it that box's guard blocks checkout (Europe)
+    const answerNoInOldBox = () => {
+      const box = document.getElementById('noReferralCheckbox');
+      if (!box || box.checked || !box.getClientRects().length) return;
+      box.checked = true;
+      box.dispatchEvent(new Event('change', { bubbles: true }));
+      const error = document.getElementById('referralError');
+      if (error) error.style.display = 'none';
+    };
     const answeredNo = () => { const box = document.getElementById('noReferralCheckbox'); return !!(box && box.checked) && !referrer(); };
     const appModalOpen = () => [...document.querySelectorAll('.referral-banner__modal')].some((m) => {
       const cs = getComputedStyle(m);
@@ -893,7 +902,7 @@
     }, true);
 
     dialog.addEventListener('click', (event) => {
-      if (event.target.closest('[data-lp-refq-skip]')) { remember(); dialog.close(); continueCheckout(); return; }
+      if (event.target.closest('[data-lp-refq-skip]')) { remember(); answerNoInOldBox(); dialog.close(); continueCheckout(); return; }
       if (event.target.closest('[data-lp-refq-continue]')) {
         remember(); dialog.close();
         const name = referrer();

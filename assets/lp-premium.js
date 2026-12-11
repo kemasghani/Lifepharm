@@ -710,13 +710,14 @@
        2026-12-11) while the alias is on the cart and the old /cart box shows the name, so the dialog reads the cart too.
        These web aliases mean "no referral" (Teqnavi, 2026-11-25). */
     const NO_REFERRAL = ['retaildirect', 'corporphan', 'corporateshopifyretail'];
-    const cartRef = { alias: (dialog.dataset.lpRefAlias || '').trim(), name: (dialog.dataset.lpRefName || '').trim() };
+    const cartRef = { alias: (dialog.dataset.lpRefAlias || '').trim(), appName: (dialog.dataset.lpRefAppName || '').trim(), ownName: (dialog.dataset.lpRefName || '').trim() };
     const refreshCartRef = () => fetch((window.Shopify?.routes?.root || '/') + 'cart.js', { headers: { Accept: 'application/json' } })
       .then((res) => res.json())
       .then((cart) => {
         const a = (cart && cart.attributes) || {};
         cartRef.alias = String(a.Referral || '').trim();
-        cartRef.name = String(a.referrer_name || a['Referrer Name'] || '').trim();
+        cartRef.appName = String(a.referrer_name || '').trim();
+        cartRef.ownName = String(a['Referrer Name'] || '').trim();
       })
       .catch(() => {});
     const legacyName = () => {
@@ -728,7 +729,8 @@
       const title = document.querySelector('.referral-banner__title');
       const button = appButton();
       if (button && title && getComputedStyle(title).display !== 'none') return button.textContent.trim();
-      if (cartRef.alias && !NO_REFERRAL.includes(cartRef.alias.toLowerCase())) return cartRef.name || legacyName() || cartRef.alias;
+      // Name order: the app's own (US/EU), the old /cart box (it resolves the alias), ours from an earlier visit, the alias
+      if (cartRef.alias && !NO_REFERRAL.includes(cartRef.alias.toLowerCase())) return cartRef.appName || legacyName() || cartRef.ownName || cartRef.alias;
       return '';
     };
     // "I was not referred by anyone" ticked in the old /cart box (templates/cart.json) already answers the question
@@ -797,7 +799,8 @@
     const writeName = (name) => {
       let last = '';
       try { last = sessionStorage.getItem('lp-ref-name') || ''; } catch (e) {}
-      if (!name || name === last) return nameWrite;
+      // Never store the bare web alias as the display name: the checkout block shows the alias by itself
+      if (!name || name === last || name === cartRef.alias) return nameWrite;
       try { sessionStorage.setItem('lp-ref-name', name); } catch (e) {}
       nameWrite = fetch((window.Shopify?.routes?.root || '/') + 'cart/update.js', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

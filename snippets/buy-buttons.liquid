@@ -111,6 +111,8 @@ Supported variables
     {%- endif -%}
 
     <buy-buttons class="buy-buttons {% if show_payment_button %}buy-buttons--multiple{% endif %}" template="{{ product.template_suffix | escape }}" form="{{ form_id }}">
+      {%- comment -%}LP: a voltage option (CELLNERGY WELLNESS) asks for a required confirmation first (D-140).{%- endcomment -%}
+      {%- unless button_disabled -%}{%- render 'lp-voltage-confirm', product: product, variant: product.selected_or_first_available_variant, form_id: form_id -%}{%- endunless -%}
       {%- render 'button', content: button_content, type: 'submit', size: button_size, disabled: button_disabled, secondary: show_payment_button, subdued: button_disabled, background: atc_button_background, text_color: atc_button_text_color -%}
 
       {%- if show_payment_button -%}

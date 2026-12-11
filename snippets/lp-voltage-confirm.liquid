@@ -1,0 +1,120 @@
+{% doc %}
+  Voltage confirmation above Add to Cart, for a product with a voltage option (CELLNERGY WELLNESS: 110V North America,
+  220V Rest of the World). Replaces Easify Product Options (TD-047, D-140). It names the selected voltage, says whether it
+  suits the shopper's country (Shopify's localization country) with a one-tap switch when it does not, and asks for a
+  required tick. The tick is a native required checkbox in the product form, so the main button, the sticky bar and the
+  quick buy drawer are all held until it is ticked; lp-premium.js (initVoltageConfirm) replaces the browser's bubble with
+  the inline message. The ticked value is saved on the line item as "Voltage Confirmed".
+
+  Rendered inside <buy-buttons>, so Impact re-renders it on every variant change: the label always names the selected
+  voltage and a new voltage asks for a new tick.
+
+  @param {product} product - The product in the form
+  @param {object} variant - The selected variant
+  @param {string} form_id - ID of the product form
+
+  @example
+  {% render 'lp-voltage-confirm', product: product, variant: product.selected_or_first_available_variant, form_id: form_id %}
+{% enddoc %}
+{%- liquid
+  assign volt_option = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'volt'
+      assign volt_option = option
+      break
+    endif
+  endfor
+-%}
+{%- if volt_option != nil and variant != blank -%}
+  {%- liquid
+    assign volt_index = volt_option.position | minus: 1
+    assign current = variant.options[volt_index] | strip
+    assign current_short = current | split: ' - ' | first | strip
+    assign current_region = current | remove_first: current_short | remove_first: '-' | strip
+
+    # 100 to 127V countries the 110V version is made for; countries where neither version is a clear fit get no hint.
+    assign na_countries = 'US,CA,MX,PR' | split: ','
+    assign unclear_countries = 'JP,TW,BR,SA,CO,EC,VE,GT,HN,SV,NI,CR,PA,CU,DO,HT,JM,BS,BZ,BM,KY,TT,AW,CW,LR' | split: ','
+    assign country = localization.country
+    assign iso = country.iso_code | default: ''
+    assign expected = ''
+    if iso != blank
+      if na_countries contains iso
+        assign expected = '110'
+      elsif unclear_countries contains iso
+        assign expected = ''
+      else
+        assign expected = '220'
+      endif
+    endif
+
+    assign hint = ''
+    assign target = nil
+    if expected != blank
+      if current contains expected
+        assign hint = 'match'
+      else
+        for value in volt_option.values
+          if value.name contains expected
+            assign target = value
+            break
+          endif
+        endfor
+        if target != nil
+          assign hint = 'mismatch'
+        endif
+      endif
+    endif
+
+    assign country_name = country.name | default: ''
+    assign needs_the = false
+    assign first_word = country_name | split: ' ' | first
+    if first_word == 'United'
+      assign needs_the = true
+    endif
+    assign with_the = 'Netherlands,Philippines,Czech Republic,Bahamas,Dominican Republic,Maldives' | split: ','
+    if with_the contains country_name
+      assign needs_the = true
+    endif
+    if needs_the
+      assign country_phrase = 'the ' | append: country_name
+    else
+      assign country_phrase = country_name
+    endif
+
+    assign uid = 'lp-volt-' | append: form_id
+  -%}
+  <div class="lp-volt" data-lp-volt data-form="{{ form_id }}">
+    <div class="lp-volt__head">
+      <span class="lp-volt__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6.5 7h11v4a5.5 5.5 0 0 1-11 0V7Z"/><path d="M12 16.5V22"/><path d="m12.6 9.2-1.6 2.4h2l-1.6 2.4"/></svg>
+      </span>
+      <p class="lp-volt__value">
+        <span class="lp-volt__eyebrow">{{ 'lp.voltage.label' | t }}</span>
+        <span class="lp-volt__chosen"><strong>{{ current_short | escape }}</strong>{% if current_region != blank %}<span class="lp-volt__region">{{ current_region | escape }}</span>{% endif %}</span>
+      </p>
+    </div>
+
+    {%- if hint == 'match' -%}
+      <p class="lp-volt__hint lp-volt__hint--match">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.4 2.9 2.8 6.1-6.4"/></svg>
+        <span>{{ 'lp.voltage.match' | t: country: country_phrase }}</span>
+      </p>
+    {%- elsif hint == 'mismatch' -%}
+      {%- assign target_short = target.name | split: ' - ' | first | strip -%}
+      <div class="lp-volt__hint lp-volt__hint--mismatch">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.9v3.6"/><path d="M8 11.1h.01" stroke-width="2.2"/></svg>
+        <span>{{ 'lp.voltage.mismatch' | t: country: country_phrase, voltage: target_short }}</span>
+        <button type="button" class="lp-volt__switch" data-lp-volt-switch="{{ target.id }}" data-lp-volt-name="{{ target.name | escape }}">{{ 'lp.voltage.switch' | t: voltage: target_short }}</button>
+      </div>
+    {%- endif -%}
+
+    <label class="lp-volt__confirm" for="{{ uid }}">
+      <input class="lp-volt__input" type="checkbox" id="{{ uid }}" name="properties[Voltage Confirmed]" value="{{ current | escape }}" required aria-describedby="{{ uid }}-error" data-lp-volt-check>
+      <span class="lp-volt__box" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.4 2.9 2.8 6.1-6.4"/></svg></span>
+      <span class="lp-volt__text">{{ 'lp.voltage.confirm' | t: voltage: current_short }}</span>
+    </label>
+    <p class="lp-volt__error" id="{{ uid }}-error" role="alert" data-lp-volt-error data-message="{{ 'lp.voltage.error' | t | escape }}"></p>
+  </div>
+{%- endif -%}

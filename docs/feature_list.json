@@ -1161,7 +1161,7 @@
     {
       "id": "referral-link-001",
       "area": "cart",
-      "title": "Referral dialog skipped when the IBO link's referrer is the cart's (D-142, D-143)",
+      "title": "Referral from the IBO's link: no checkout question, no Change or Reset (D-142, D-143, D-144)",
       "status": "passing",
       "stores": [
         "uk",
@@ -1175,13 +1175,17 @@
         "Older saved referrer differing from the cart: dialog asks and names the cart's",
         "UK drawer and dialog show the name, not the alias",
         "UK fresh browser, real Add to Cart, drawer Checkout, no reload: Referral on the cart, drawer names the referrer",
-        "EU without ?ref: no \"Referred by Company Account\", no Referrer Name, dialog asks"
+        "EU without ?ref: no \"Referred by Company Account\", no Referrer Name, dialog asks",
+        "IBO link: drawer shows \"Referred by <name>\" without Change; /cart shows the enroller without Reset referral",
+        "Referrer not from the link: Change and Reset referral still shown"
       ],
       "evidence": [
         "2026-12-12 master cfbb19c; us 67adfe6, eu d132b49, uk fba22c7, staging cbbec00 + API upload OK",
         "Headless guest on the three drafts at 1440, US also at 390",
         "2026-12-12 D-143: master bd6ad36; us c72e1af, eu bc8cdd6, uk 78aca37, staging f91e7fe + API upload OK",
-        "Real Chrome 1512px, fresh storage: UK ?ref=jeans with the lost write reproduced, after Add to Cart Referral=jeans, Referrer Name Jean Standard, drawer row shown, Checkout went straight to /checkouts; UK no ref (race seen on landing): no refId cookie, no Referral, dialog asked; EU no ref: no drawer row, no Referrer Name, dialog asked"
+        "Real Chrome 1512px, fresh storage: UK ?ref=jeans with the lost write reproduced, after Add to Cart Referral=jeans, Referrer Name Jean Standard, drawer row shown, Checkout went straight to /checkouts; UK no ref (race seen on landing): no refId cookie, no Referral, dialog asked; EU no ref: no drawer row, no Referrer Name, dialog asked",
+        "2026-12-12 D-144: master a9838c4; us ba91fd8, eu 5250fdb, uk 1ce6cf3, staging e808072 + API upload OK (both files)",
+        "Real Chrome 1485px UK draft, fresh storage, ?ref=jeans (landing race seen, Referral refilled): drawer \"Referred by Jean Standard\" with Change display none; /cart \"Your enroller is Jean Standard (#1003959)\" with Reset referral display none; after removing the link record both shown again"
       ]
     }
   ]

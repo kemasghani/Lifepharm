@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-12 · referral · Rori's review: IBO-link referrer is final (D-144)
+- Drawer "Referred by" has no Change and /cart has no "Reset referral" when the referrer came from the IBO's link; other referrers keep both.
+- Verified on the UK draft in a real Chrome (both states); every branch pushed, staging uploaded. US and EU carry the same files, not re-clicked.
+- Developer asked to tell Letisha the review passed and ask whether to go live: message drafted, not sent; live deploy waits for her answer.
+
 ## 2026-12-12 · referral · UK lost Referral fixed in the theme, EU default no longer named (D-143)
 - Developer asked why wait for Jake: the theme now repeats lpshopify's own cookie-to-cart write once the cart has items and before Checkout (only when `Referral` is empty, Sync Engine off). TD-048 closed.
 - EU: the banner's "Company Account" counts as no referral when the app saved `CorpOrphan`, so the drawer row and `Referrer Name` stay empty.

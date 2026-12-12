@@ -1,0 +1,102 @@
+{%- comment -%}
+  Homepage B (A/B test): what is in LAMININE, why it is different and how we know, beside the formula photo and its
+  caption. Replaces "Three Steps" and the science panel of the A homepage. One reveal, on the photo only.
+{%- endcomment -%}
+<section class="lp-mech" aria-labelledby="lp-mech-title-{{ section.id }}">
+  <div class="container lp-mech__grid">
+    <figure class="lp-mech__figure">
+      <div class="lp-mech__media" data-lp-reveal>
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 1000px) 42vw, (min-resolution: 3dppx) 67vw, 100vw', widths: '480,560,640,720,800,900,1000,1100,1200,1320,1440,1600', class: 'lp-mech__img' }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'lp-mech__img' }}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.caption != blank -%}<figcaption class="lp-mech__caption">{{ section.settings.caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+
+    <div class="lp-mech__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="lp-mech-title-{{ section.id }}" class="h1 lp-mech__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="lp-mech__lead">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ol class="lp-mech__list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="lp-mech__item" {{ block.shopify_attributes }}>
+              <span class="lp-mech__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <div class="lp-mech__body">
+                <h3 class="lp-mech__item-title">{{ block.settings.title | escape }}</h3>
+                <div class="lp-mech__item-text">{{ block.settings.text }}</div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_url }}" class="lp-mech__link">
+          <span>{{ section.settings.button_label | escape }}</span>
+          {% render 'lp-icon', name: 'arrow', size: 18 %}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.disclaimer != blank -%}<p class="lp-mech__disclaimer">{{ section.settings.disclaimer | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.lp-mech { padding-block: var(--lp-section-gap); background: rgb(var(--lp-page)); }
+.lp-mech__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: center; }
+@media (min-width: 1000px) { .lp-mech__grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); } }
+.lp-mech__figure { margin: 0; display: grid; gap: .75rem; }
+.lp-mech__media { border-radius: var(--lp-radius-lg); overflow: hidden; aspect-ratio: 4 / 4.4; background: rgb(var(--lp-sand)); }
+@media (max-width: 699px) { .lp-mech__media { aspect-ratio: 4 / 3; } }
+.lp-mech__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp-mech__caption { font-size: .8125rem; color: rgb(var(--lp-muted)); text-align: center; }
+.lp-mech__copy { display: grid; gap: 1rem; justify-items: start; max-width: 34rem; }
+.lp-mech__copy > * { margin: 0; }
+.lp-mech__title em { font-style: normal; color: rgb(var(--lp-amber)); }
+.lp-mech__lead { font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.6; color: rgb(var(--lp-ink) / .78); }
+.lp-mech__lead p { margin: 0; }
+.lp-mech__list { display: grid; width: 100%; margin: .5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--lp-hairline); }
+.lp-mech__item { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--lp-hairline); }
+.lp-mech__num { font-size: .75rem; font-weight: 800; letter-spacing: .1em; color: rgb(var(--lp-amber)); padding-block-start: .2rem; }
+.lp-mech__body { display: grid; gap: .35rem; }
+.lp-mech h3.lp-mech__item-title { margin: 0; font-family: var(--text-font-family); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: rgb(var(--lp-ink)); }
+.lp-mech__item-text { font-size: .9375rem; line-height: 1.6; color: rgb(var(--lp-ink) / .75); }
+.lp-mech__item-text p { margin: 0; }
+.lp-mech__link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; color: rgb(var(--lp-ink)); text-decoration: underline; text-underline-offset: 4px; }
+.lp-mech__link svg { color: rgb(var(--lp-amber)); transition: transform var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-mech__link:hover svg { transform: translateX(4px); } }
+.lp-mech__link:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 4px; border-radius: 4px; }
+.lp-mech__disclaimer { font-size: .75rem; line-height: 1.5; color: rgb(var(--lp-muted)); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP Home mechanism",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "caption", "label": "Image caption" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in <em> to colour it.", "default": "What makes LAMININE <em>different</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Link label" },
+    { "type": "url", "id": "button_url", "label": "Link" },
+    { "type": "text", "id": "disclaimer", "label": "Disclaimer" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "What's inside" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "LP Home mechanism" }]
+}
+{% endschema %}

@@ -52,20 +52,22 @@
         "mobile_image": "shopify://shop_images/lp-home-hero-family-mobile.jpg",
         "eyebrow": "Science-led wellbeing",
         "heading": "Feel good at <em>every age</em>",
-        "rating_text": "<strong>[reviews]+</strong> verified LAMININE reviews",
+        "rating_text": "<strong>[rating]</strong> out of 5 · [reviews]+ verified LAMININE reviews",
         "text": "",
         "button_label": "Shop best sellers",
         "button_url": "/collections/all?sort_by=best-selling",
-        "secondary_label": "Discover LAMININE",
+        "secondary_label": "",
         "secondary_url": "shopify://products/laminine",
         "product": "laminine",
         "card_image": "shopify://shop_images/laminine-duo-cutout.png",
         "card_label": "Our best seller",
-        "price_prefix": "From",
+        "price_prefix": "",
         "benefit_1": "Made with Fertilized Avian Egg Extract",
         "benefit_2": "Supports your body's natural renewal*",
         "benefit_3": "Clinically studied and fully NSF tested",
-        "secondary_style": "link"
+        "secondary_style": "link",
+        "rating_below": true,
+        "price_suffix": "with Subscribe & Save"
       }
     },
     "logo_list_cGNNLB": {
@@ -126,194 +128,6 @@
         "label": "As featured in"
       }
     },
-    "lp_home_cats": {
-      "type": "lp-home-cats",
-      "blocks": {
-        "k1": {
-          "type": "category",
-          "settings": {
-            "product": "laminine",
-            "image": "shopify://shop_images/lp-cat-laminine.jpg",
-            "title": "LAMININE",
-            "caption": "Our best seller",
-            "badge": "Save 25%"
-          }
-        },
-        "k2": {
-          "type": "category",
-          "settings": {
-            "collection": "nutritionals",
-            "image": "shopify://shop_images/lp-cat-nutritionals.jpg",
-            "title": "Nutritionals"
-          }
-        },
-        "k3": {
-          "type": "category",
-          "settings": {
-            "collection": "skin-health",
-            "image": "shopify://shop_images/lp-cat-skin-lamiderm.jpg",
-            "title": "Skin Health"
-          }
-        },
-        "k4": {
-          "type": "category",
-          "settings": {
-            "collection": "frequency-regeneration",
-            "image": "shopify://shop_images/lp-cat-frequency.jpg",
-            "title": "Frequency"
-          }
-        },
-        "k5": {
-          "type": "category",
-          "settings": {
-            "collection": "all",
-            "image": "shopify://shop_images/lp-cat-shop-all.jpg",
-            "title": "Shop All"
-          }
-        }
-      },
-      "block_order": [
-        "k1",
-        "k2",
-        "k3",
-        "k4",
-        "k5"
-      ],
-      "settings": {
-        "eyebrow": "Our range",
-        "heading": "Shop by <em>category</em>",
-        "count_label": "products"
-      }
-    },
-    "lp_home_promos": {
-      "type": "lp-home-promos",
-      "blocks": {
-        "pr1": {
-          "type": "promo",
-          "settings": {
-            "style": "light",
-            "tag": "Subscribe & save",
-            "heading": "Save 25% on <em>LAMININE</em>",
-            "text": "Our best seller, delivered every 4, 8, 12 or 26 weeks.",
-            "button_label": "Shop LAMININE",
-            "url": "shopify://products/laminine",
-            "image": "shopify://shop_images/lp-kive-laminine-duo-eggs.jpg"
-          }
-        },
-        "pr2": {
-          "type": "promo",
-          "settings": {
-            "style": "light",
-            "tag": "Most added to LAMININE",
-            "heading": "Complete your <em>routine</em>",
-            "text": "OMEGA+++, IMMUNE+++ and DIGESTIVE+++ are the products customers pair with LAMININE most often.",
-            "button_label": "Shop nutritionals",
-            "url": "shopify://collections/nutritionals",
-            "image": "shopify://shop_images/lp-kive-laminine-omega-bedside.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "pr1",
-        "pr2"
-      ],
-      "settings": {}
-    },
-    "lp_tabs": {
-      "type": "lp-product-tabs",
-      "blocks": {
-        "tab_skin": {
-          "type": "tab",
-          "settings": {
-            "collection": "skin-health",
-            "label": "Skin Health"
-          }
-        },
-        "tab_freq": {
-          "type": "tab",
-          "settings": {
-            "collection": "frequency-regeneration",
-            "label": "Frequency"
-          }
-        }
-      },
-      "block_order": [
-        "tab_skin",
-        "tab_freq"
-      ],
-      "settings": {
-        "heading": "Our <em>products</em>",
-        "collection": "all",
-        "limit": 4,
-        "all_label": "Best Sellers",
-        "add_label": "Add to cart",
-        "view_all_label": "View all products",
-        "products": [
-          "laminine",
-          "cellnergy-wellness",
-          "immune",
-          "cellnergy-footcharge"
-        ]
-      }
-    },
-    "lp_science": {
-      "type": "lp-science",
-      "blocks": {
-        "s1": {
-          "type": "stat",
-          "settings": {
-            "value": "[reviews]",
-            "suffix": "+",
-            "label": "Verified LAMININE Reviews"
-          }
-        },
-        "s2": {
-          "type": "stat",
-          "settings": {
-            "value": "60",
-            "suffix": "days",
-            "label": "Money-Back Guarantee"
-          }
-        },
-        "s3": {
-          "type": "stat",
-          "settings": {
-            "value": "100",
-            "suffix": "%",
-            "label": "NSF-Tested Nutritionals"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/lp-kive-laminine-egg-flatlay.jpg",
-        "caption": "LAMININE, made with Fertilized Avian Egg Extract",
-        "image_position": "object-position: 50% 50%",
-        "eyebrow": "The science",
-        "heading": "Powered by nature's <em>growth factors</em>",
-        "text": "<p>Your body is constantly working to repair itself, but as we age that process slows down. Our Fertilized Avian Egg Extract is harvested at peak activity and delivers growth factors, cellular factors and amino acids: the building blocks your body uses to renew.*</p>",
-        "button_label": "View published studies",
-        "button_url": "shopify://pages/our-studies",
-        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent disease."
-      }
-    },
-    "lp_home_cta": {
-      "type": "lp-home-cta",
-      "settings": {
-        "product": "laminine",
-        "image": "shopify://shop_images/laminine-duo-cutout.png",
-        "eyebrow": "Our best seller",
-        "heading": "Meet <em>LAMININE</em>, loved in the UK, US and Europe",
-        "price_text": "From [price] with Subscribe & Save. Backed by our 60-day money-back guarantee.",
-        "button_label": "Shop LAMININE",
-        "button_url": ""
-      },
-      "disabled": true
-    },
     "rich_text_arFn6i": {
       "type": "rich-text",
       "blocks": {
@@ -366,22 +180,116 @@
         "text_color": ""
       }
     },
-    "lp_guarantee": {
-      "type": "lp-guarantee",
+    "lp_home_mechanism": {
+      "type": "lp-home-mechanism",
+      "blocks": {
+        "m1": {
+          "type": "point",
+          "settings": {
+            "title": "What's Inside",
+            "text": "<p>Fertilized Avian Egg Extract, exclusive to LifePharm, with marine protein and pea protein: a whole-food blend with a full spectrum of amino acids, rather than isolated ones.</p>"
+          }
+        },
+        "m2": {
+          "type": "point",
+          "settings": {
+            "title": "Why It's Different",
+            "text": "<p>The extract carries naturally occurring growth factors such as FGF-2. These are the signals your body uses to renew tissue, which is why LAMININE supports your own renewal rather than replacing it.*</p>"
+          }
+        },
+        "m3": {
+          "type": "point",
+          "settings": {
+            "title": "How We Know",
+            "text": "<p>LAMININE is clinically studied as the finished formula, fully NSF tested and made in the USA. Every study is published for you to read.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
       "settings": {
-        "seal_value": "60",
-        "seal_text": "60-day guarantee · risk free · ",
-        "heading": "Try it risk free <em>for 60 days</em>",
-        "text": "<p>We stand behind every product we make. If it isn't right for you, let us know within 60 days of delivery and we'll refund you in full.</p>",
-        "button_label": "Shop best sellers",
-        "button_url": "/collections/all?sort_by=best-selling",
-        "link_label": "Read our refund policy",
-        "link_url": "/policies/refund-policy",
-        "image": "shopify://shop_images/lp-hf-couple-walk.jpg",
-        "caption": "",
-        "rating_text": "<strong>[reviews]+</strong> verified LAMININE reviews",
-        "show_payment_icons": true,
-        "payment_label": "Accepted payment methods"
+        "image": "shopify://shop_images/lp-kive-laminine-egg-flatlay.jpg",
+        "caption": "LAMININE, made with Fertilized Avian Egg Extract",
+        "eyebrow": "Inside LAMININE",
+        "heading": "What makes LAMININE <em>different</em>",
+        "text": "<p>One ingredient sits at the heart of every LAMININE capsule, and it is one you will not find anywhere else.</p>",
+        "button_label": "Read the published studies",
+        "button_url": "shopify://pages/our-studies",
+        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent disease."
+      }
+    },
+    "lp_tabs": {
+      "type": "lp-product-tabs",
+      "blocks": {
+        "tab_skin": {
+          "type": "tab",
+          "settings": {
+            "collection": "skin-health",
+            "label": "Skin Health"
+          }
+        },
+        "tab_freq": {
+          "type": "tab",
+          "settings": {
+            "collection": "frequency-regeneration",
+            "label": "Frequency"
+          }
+        }
+      },
+      "block_order": [
+        "tab_skin",
+        "tab_freq"
+      ],
+      "settings": {
+        "heading": "Our <em>products</em>",
+        "collection": "all",
+        "limit": 4,
+        "all_label": "Best Sellers",
+        "add_label": "Add to cart",
+        "view_all_label": "View all products",
+        "products": [
+          "laminine",
+          "omega",
+          "immune",
+          "digestive"
+        ]
+      }
+    },
+    "lp_home_routine": {
+      "type": "lp-home-routine",
+      "blocks": {
+        "r1": {
+          "type": "product",
+          "settings": {
+            "product": "laminine",
+            "text": "Supports your body's own renewal, every day.",
+            "accent": "#FF8F00"
+          }
+        },
+        "r2": {
+          "type": "product",
+          "settings": {
+            "product": "omega",
+            "text": "Omega-3, 6 and 9 with CoQ10 for heart and circulation.",
+            "accent": "#E1251B"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2"
+      ],
+      "settings": {
+        "eyebrow": "Where to start",
+        "heading": "Your starter <em>routine</em>",
+        "text": "<p>Most customers start with LAMININE, and OMEGA+++ is one of the products they add most often. Get both, delivered every 4 weeks, and save 25% on each.</p>",
+        "total_label": "Both, every 4 weeks",
+        "plan_note": "Subscribe & Save: 25% off every delivery.",
+        "button_label": "Add both to cart",
+        "footnote": "Covered by our 60-day money-back guarantee."
       }
     },
     "lp_home_faq": {
@@ -447,489 +355,34 @@
         "help_url": "/pages/contact"
       }
     },
-    "lp_home_offer": {
-      "type": "lp-home-offer",
+    "lp_guarantee": {
+      "type": "lp-guarantee",
       "settings": {
-        "product": "laminine",
-        "anchor": "lp-offer",
-        "eyebrow": "Choose your supply",
-        "heading": "Subscribe and <em>save 25%</em>",
-        "text": "<p>Pick a size, then choose a delivery every 4, 8, 12 or 26 weeks on the next page. Prefer a one-off order? You can choose that there too.</p>",
-        "best_label": "Best value",
-        "free_label": "Free UK delivery",
-        "free_delivery_threshold": 150,
-        "sub_label": "With Subscribe & Save",
-        "oneoff_label": "One-off purchase",
-        "unit_label": "per capsule",
-        "button_label": "Choose",
-        "footnote": "Every order is covered by our <strong>60-day money-back guarantee</strong>."
-      },
-      "disabled": true
-    },
-    "lp_home_pairs": {
-      "type": "lp-home-pairs",
-      "blocks": {
-        "p1": {
-          "type": "product",
-          "settings": {
-            "product": "omega",
-            "text": "Omega-3 support for heart and circulation.",
-            "accent": "#E1251B"
-          }
-        },
-        "p2": {
-          "type": "product",
-          "settings": {
-            "product": "immune",
-            "text": "Everyday support for your immune system.",
-            "accent": "#F2CD00"
-          }
-        },
-        "p3": {
-          "type": "product",
-          "settings": {
-            "product": "digestive",
-            "text": "Probiotics, prebiotics and enzymes for digestion.",
-            "accent": "#3DAE2B"
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3"
-      ],
-      "settings": {
-        "eyebrow": "Complete your routine",
-        "heading": "Often bought <em>with LAMININE</em>",
-        "text": "<p>These are the products our customers add to their LAMININE order most often.</p>",
-        "price_prefix": "From"
-      },
-      "disabled": true
-    },
-    "lp_hero": {
-      "type": "lp-hero",
-      "blocks": {
-        "chip_usa": {
-          "type": "chip",
-          "settings": {
-            "icon": "flag",
-            "text": "Made in the USA"
-          }
-        },
-        "chip_nsf": {
-          "type": "chip",
-          "settings": {
-            "icon": "badge",
-            "text": "Fully NSF tested"
-          }
-        },
-        "chip_study": {
-          "type": "chip",
-          "settings": {
-            "icon": "flask",
-            "text": "Clinically studied"
-          }
-        }
-      },
-      "block_order": [
-        "chip_usa",
-        "chip_nsf",
-        "chip_study"
-      ],
-      "settings": {
-        "layout": "media-right",
-        "min_height": 75,
-        "eyebrow": "",
-        "heading": "Activate your body's <em>natural renewal</em>",
-        "text": "<p>Premium nutritionals and skincare powered by Fertilized Avian Egg Extract, rich in growth factors that support your body's own repair process.*</p>",
-        "button_label": "Shop bestsellers",
-        "button_url": "shopify://collections/all",
-        "secondary_label": "Explore the science",
-        "secondary_url": "shopify://pages/science",
+        "seal_value": "60",
+        "seal_text": "60-day guarantee · risk free · ",
+        "heading": "Try it risk free <em>for 60 days</em>",
+        "text": "<p>We stand behind every product we make. If it isn't right for you, let us know within 60 days of delivery and we'll refund you in full.</p>",
+        "button_label": "Shop best sellers",
+        "button_url": "/collections/all?sort_by=best-selling",
+        "link_label": "Read our refund policy",
+        "link_url": "/policies/refund-policy",
+        "image": "shopify://shop_images/lp-hf-couple-walk.jpg",
+        "caption": "",
         "rating_text": "<strong>[reviews]+</strong> verified LAMININE reviews",
-        "image": "shopify://shop_images/cellnergy_sqaure.jpg",
-        "float_1": "60-day guarantee",
-        "float_2": "Clinically studied"
-      },
-      "disabled": true
-    },
-    "lp_goals": {
-      "type": "lp-shop-by-goal",
-      "blocks": {
-        "g1": {
-          "type": "goal",
-          "settings": {
-            "collection": "nutritionals",
-            "image": "shopify://shop_images/Supplements-Orange-bg_web.jpg",
-            "title": "Nutritionals",
-            "text": "Daily foundations for energy, immunity, digestion and recovery.",
-            "cta": "Shop nutritionals"
-          }
-        },
-        "g2": {
-          "type": "goal",
-          "settings": {
-            "collection": "skin-health",
-            "image": "shopify://shop_images/Skincare-Blue-bg_web.jpg",
-            "title": "Skin Health",
-            "text": "Growth-factor skincare for visibly smoother, firmer-looking skin.",
-            "cta": "Shop skin health"
-          }
-        },
-        "g3": {
-          "type": "goal",
-          "settings": {
-            "collection": "frequency-regeneration",
-            "image": "shopify://shop_images/test_sqaure_08a86950-61d0-4e60-8977-5156471baea5.jpg",
-            "title": "Frequency Regeneration",
-            "text": "Advanced Cellnergy technology for whole-body wellbeing.",
-            "cta": "Discover Cellnergy"
-          }
-        }
-      },
-      "block_order": [
-        "g1",
-        "g2",
-        "g3"
-      ],
-      "settings": {
-        "eyebrow": "",
-        "heading": "Shop by category",
-        "cta": "Explore"
-      },
-      "disabled": true
-    },
-    "lp_system": {
-      "type": "lp-system",
-      "blocks": {
-        "p1": {
-          "type": "point",
-          "settings": {
-            "text": "Backed by clinical studies, not just marketing claims"
-          }
-        },
-        "p2": {
-          "type": "point",
-          "settings": {
-            "text": "Made in the USA and fully NSF tested"
-          }
-        },
-        "p3": {
-          "type": "point",
-          "settings": {
-            "text": "Every order backed by a 60-day money-back guarantee"
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3"
-      ],
-      "settings": {
-        "heading": "A full system, not just a supplement",
-        "text": "<p>From nutritionals to skin health to frequency regeneration, our products work together to support your whole body, not just one symptom.</p>",
-        "button_label": "Shop with confidence",
-        "button_url": "shopify://collections/all"
-      },
-      "disabled": true
-    },
-    "rich_text_Jhh874": {
-      "type": "rich-text",
-      "blocks": {
-        "image_XhCg6B": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/cellnergy_sqaure.jpg",
-            "width_mode": "full_width",
-            "max_width": 600,
-            "mobile_max_width": 400
-          }
-        },
-        "divider_yah6tg": {
-          "type": "divider",
-          "settings": {}
-        },
-        "icon_NTE8FU": {
-          "type": "icon",
-          "disabled": true,
-          "settings": {
-            "icon": "picto-coupon",
-            "custom_icon": "shopify://shop_images/new_arrival.png",
-            "icon_width": 72,
-            "icon_background_type": "none",
-            "icon_background": "#f2f2f2",
-            "icon_color": ""
-          }
-        },
-        "liquid_AwGcGX": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "<h2>Cellnergy <em>Power Cream</em></h2>"
-          }
-        },
-        "richtext_YpqUXt": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>The world’s first topical solution for degenerative disorder. Now available for purchase!</p>"
-          }
-        },
-        "button_wagET7": {
-          "type": "button",
-          "settings": {
-            "style": "fill",
-            "size": "lg",
-            "text": "Buy Now",
-            "url": "shopify://products/cellnergy-power-cream",
-            "background": "",
-            "text_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "image_XhCg6B",
-        "divider_yah6tg",
-        "icon_NTE8FU",
-        "liquid_AwGcGX",
-        "richtext_YpqUXt",
-        "button_wagET7"
-      ],
-      "custom_css": [
-        ".split-rich-text {align-items: center !important;}",
-        ".prose * + :is(p, div, ul, ol) {margin-block-start: var(--spacing-4); max-width: 550px;}"
-      ],
-      "settings": {
-        "full_width": false,
-        "content_width": "small",
-        "text_position": "center",
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      },
-      "disabled": true
-    },
-    "image_with_text_overlay_gD4YMa": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "heading_GqYDfK": {
-          "type": "heading",
-          "settings": {
-            "text": "Our mission is to make optimal well-being inclusive for all.",
-            "heading_tag": "h2"
-          }
-        }
-      },
-      "block_order": [
-        "heading_GqYDfK"
-      ],
-      "custom_css": [
-        ".content-over-media > :not(img, video, iframe, svg, video-media, picture) {text-align: center; padding: 46px;}",
-        ".h2,.prose h2:not(.h0, .h1, .h2, .h3, .h4, .h5, .h6) {font-size: var(--text-h3);}"
-      ],
-      "settings": {
-        "full_width": true,
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "image_size": "sm",
-        "image": "shopify://shop_images/home_page_lifepharm_web_quality.jpg",
-        "mobile_image": "shopify://shop_images/home_lifepharm_mobile.jpg",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center-end sm:text-end",
-        "text_color": "#181818",
-        "overlay_color": "#000000",
-        "overlay_opacity": 5
-      },
-      "disabled": true
-    },
-    "image_with_text_overlay_BGEPpd": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "heading_dbLyjF": {
-          "type": "heading",
-          "settings": {
-            "text": "Unsure Where to Begin?",
-            "heading_tag": "h2"
-          }
-        },
-        "liquid_CtPHyq": {
-          "type": "liquid",
-          "disabled": true,
-          "settings": {
-            "liquid": "<h2>Unsure Where to <em>Begin?</em></h2>"
-          }
-        },
-        "richtext_P7yapz": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>We're here and ready to help with advice</p>"
-          }
-        },
-        "button_hVCnGK": {
-          "type": "button",
-          "settings": {
-            "style": "fill",
-            "size": "lg",
-            "text": "<a onclick=\"GorgiasChat.open();\">Chat with our team</a>",
-            "url": "",
-            "background": "#ff8f00",
-            "text_color": "#414042"
-          }
-        }
-      },
-      "block_order": [
-        "heading_dbLyjF",
-        "liquid_CtPHyq",
-        "richtext_P7yapz",
-        "button_hVCnGK"
-      ],
-      "custom_css": [],
-      "settings": {
-        "full_width": true,
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "image_size": "sm",
-        "image": "shopify://shop_images/home_page_2_lifepharm_copy.jpg",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center-start sm:text-start",
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 25
-      },
-      "disabled": true
-    },
-    "lp_home_steps": {
-      "type": "lp-home-steps",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/lp-home-step-choose-range.jpg",
-            "title": "Choose Your Routine",
-            "text": "<p>Build a routine across nutritionals, skincare and Cellnergy devices. Subscribe and save 25%.</p>"
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/lp-home-step-daily.jpg",
-            "video": "shopify://files/videos/lp-home-step-daily.mp4",
-            "title": "Take It Daily",
-            "text": "<p>Your order arrives at your door, with free UK delivery over £150. Take it each day with a glass of water.</p>"
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/lp-home-step-feel.jpg",
-            "video": "shopify://files/videos/lp-home-step-feel.mp4",
-            "title": "Feel the Difference",
-            "text": "<p>Give it time to work. If it is not right for you, our 60-day money-back guarantee has you covered.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "Three steps to <em>feeling good</em>",
-        "step_label": "Step",
-        "button_label": "",
-        "note": ""
-      }
-    },
-    "lp_home_life": {
-      "type": "lp-home-life",
-      "blocks": {
-        "p1": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lp-life-laminine-omega-basket.jpg",
-            "product": "laminine",
-            "caption": "Along for the morning ride"
-          }
-        },
-        "p2": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lp-life-omega-padel.jpg",
-            "product": "omega",
-            "caption": "Courtside, between games"
-          }
-        },
-        "p3": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lp-life-immune-desk.jpg",
-            "product": "immune",
-            "caption": "On your desk while you work"
-          }
-        },
-        "p4": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lp-life-extrim-kitchen.jpg",
-            "product": "extrim-shape",
-            "caption": "With breakfast at home"
-          }
-        },
-        "p5": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lp-life-lamiderm-flowers.jpg",
-            "product": "lamiderm-apex-smart-serum",
-            "title": "LAMIDERM APEX",
-            "caption": "Part of your morning skincare"
-          }
-        },
-        "p6": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/lp-life-omnia-seaside.jpg",
-            "product": "omnia",
-            "caption": "Easy to take wherever you go"
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6"
-      ],
-      "settings": {
-        "eyebrow": "In daily life",
-        "heading": "Wherever your <em>day takes you</em>",
-        "link_label": "View product"
+        "show_payment_icons": true,
+        "payment_label": "Accepted payment methods"
       }
     }
   },
   "order": [
     "lp_home_hero",
     "logo_list_cGNNLB",
-    "lp_home_steps",
-    "lp_tabs",
-    "lp_science",
-    "lp_home_life",
     "rich_text_arFn6i",
     "17175461316e8d66c7",
-    "lp_home_cats",
-    "lp_home_promos",
+    "lp_home_mechanism",
+    "lp_tabs",
+    "lp_home_routine",
     "lp_home_faq",
-    "lp_guarantee",
-    "lp_home_cta",
-    "lp_home_offer",
-    "lp_home_pairs",
-    "lp_hero",
-    "lp_goals",
-    "lp_system",
-    "rich_text_Jhh874",
-    "image_with_text_overlay_gD4YMa",
-    "image_with_text_overlay_BGEPpd"
+    "lp_guarantee"
   ]
 }

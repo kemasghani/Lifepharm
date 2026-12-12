@@ -1,0 +1,215 @@
+{%- comment -%}
+  Homepage B (A/B test): the starter routine most customers begin with (LAMININE, then OMEGA+++), added to the cart
+  together on Subscribe & Save. Each product's first available variant and the first selling plan its own Subscribe &
+  Save offers; a product without one is added as a one-off purchase. Prices come from the products, never typed.
+  Adding uses the theme's own cart flow (bundled drawer section, variant:add, cart:change), so the drawer opens as it
+  does from a product page.
+{%- endcomment -%}
+{%- liquid
+  assign plan_total = 0
+  assign full_total = 0
+  assign all_on_plan = true
+  assign shown = 0
+  for block in section.blocks
+    assign p = block.settings.product
+    if p == blank
+      continue
+    endif
+    assign v = p.selected_or_first_available_variant
+    assign alloc = v.selling_plan_allocations | first
+    assign full_total = full_total | plus: v.price
+    if alloc != blank
+      assign plan_total = plan_total | plus: alloc.price
+    else
+      assign plan_total = plan_total | plus: v.price
+      assign all_on_plan = false
+    endif
+    assign shown = shown | plus: 1
+  endfor
+  assign saving = full_total | minus: plan_total
+-%}
+{%- if shown > 0 -%}
+<section class="lp-rtn" aria-labelledby="lp-rtn-title-{{ section.id }}">
+  <div class="container">
+    <header class="lp-rtn__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="lp-rtn-title-{{ section.id }}" class="h1 lp-rtn__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="lp-rtn__lead">{{ section.settings.text }}</div>{%- endif -%}
+    </header>
+
+    <div class="lp-rtn__panel">
+      <ul class="lp-rtn__items" role="list" data-lp-reveal>
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign v = p.selected_or_first_available_variant -%}
+          {%- assign alloc = v.selling_plan_allocations | first -%}
+          <li class="lp-rtn__item" style="--lp-accent: {{ block.settings.accent | default: '#FF8F00' }}" {{ block.shopify_attributes }}>
+            <a href="{{ p.url }}" class="lp-rtn__media" tabindex="-1" aria-hidden="true">
+              {%- assign img = block.settings.image | default: p.featured_image -%}
+              {%- if img != blank -%}
+                {{ img | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,320,400,480,560,640', sizes: '(min-width: 1000px) 200px, 40vw', class: 'lp-rtn__img', alt: '' }}
+              {%- endif -%}
+            </a>
+            <div class="lp-rtn__info">
+              <h3 class="lp-rtn__name"><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>
+              {%- if block.settings.text != blank -%}<p class="lp-rtn__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+              <p class="lp-rtn__price">
+                {%- if alloc != blank -%}
+                  <strong>{{ alloc.price | money }}</strong>
+                  {%- if alloc.compare_at_price > alloc.price -%}<s>{{ alloc.compare_at_price | money }}</s>{%- endif -%}
+                {%- else -%}
+                  <strong>{{ v.price | money }}</strong>
+                {%- endif -%}
+                <span class="lp-rtn__variant">{{ v.title | escape }}</span>
+              </p>
+            </div>
+          </li>
+          {%- unless forloop.last -%}<li class="lp-rtn__plus" aria-hidden="true">+</li>{%- endunless -%}
+        {%- endfor -%}
+      </ul>
+
+      <div class="lp-rtn__summary">
+        <p class="lp-rtn__total-label">{{ section.settings.total_label | escape }}</p>
+        <p class="lp-rtn__total">
+          <strong>{{ plan_total | money }}</strong>
+          {%- if saving > 0 -%}<s>{{ full_total | money }}</s>{%- endif -%}
+        </p>
+        {%- if all_on_plan and section.settings.plan_note != blank -%}<p class="lp-rtn__note">{{ section.settings.plan_note | escape }}</p>{%- endif -%}
+
+        <lp-routine-add class="lp-rtn__add">
+          <script type="application/json" data-lp-rtn-items>
+            [
+              {%- assign first = true -%}
+              {%- for block in section.blocks -%}
+                {%- assign p = block.settings.product -%}
+                {%- if p == blank -%}{%- continue -%}{%- endif -%}
+                {%- assign v = p.selected_or_first_available_variant -%}
+                {%- assign alloc = v.selling_plan_allocations | first -%}
+                {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+                {"id": {{ v.id | json }}, "quantity": 1{% if alloc != blank %}, "selling_plan": {{ alloc.selling_plan.id | json }}{% endif %}}
+              {%- endfor -%}
+            ]
+          </script>
+          <button type="button" class="button button--xl lp-rtn__button" data-lp-rtn-add>
+            <span>{{ section.settings.button_label | escape }}</span>
+            {% render 'lp-icon', name: 'arrow', size: 18 %}
+          </button>
+          <p class="lp-rtn__error" role="alert" hidden></p>
+        </lp-routine-add>
+        {%- if section.settings.footnote != blank -%}<p class="lp-rtn__foot">{{ section.settings.footnote | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% javascript %}
+  if (!customElements.get('lp-routine-add')) {
+    customElements.define('lp-routine-add', class extends HTMLElement {
+      connectedCallback() {
+        this.button = this.querySelector('[data-lp-rtn-add]');
+        this.error = this.querySelector('.lp-rtn__error');
+        this.button.addEventListener('click', () => this.add());
+      }
+      async add() {
+        if (this.button.getAttribute('aria-busy') === 'true') return;
+        const items = JSON.parse(this.querySelector('[data-lp-rtn-items]').textContent);
+        const root = window.Shopify?.routes?.root || '/';
+        const sections = [];
+        document.documentElement.dispatchEvent(new CustomEvent('cart:prepare-bundled-sections', { bubbles: true, detail: { sections } }));
+        this.button.setAttribute('aria-busy', 'true');
+        this.error.hidden = true;
+        try {
+          const response = await fetch(root + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify({ items, sections: sections.join(',') })
+          });
+          const added = await response.json();
+          if (!response.ok) throw new Error(added.description || added.message || '');
+          const cart = await (await fetch(root + 'cart.js')).json();
+          cart.sections = added.sections;
+          this.dispatchEvent(new CustomEvent('variant:add', { bubbles: true, detail: { items: added.items || [], cart } }));
+          document.documentElement.dispatchEvent(new CustomEvent('cart:change', { bubbles: true, detail: { baseEvent: 'variant:add', cart } }));
+        } catch (error) {
+          this.error.textContent = error.message || this.dataset.errorText || 'Something went wrong. Please try again.';
+          this.error.hidden = false;
+        } finally {
+          this.button.removeAttribute('aria-busy');
+        }
+      }
+    });
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+.lp-rtn { padding-block: var(--lp-section-gap); background: rgb(var(--lp-page)); }
+.lp-rtn__head { display: grid; gap: .75rem; justify-items: center; max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3rem); text-align: center; }
+.lp-rtn__head > * { margin: 0; }
+.lp-rtn__title em { font-style: normal; color: rgb(var(--lp-amber)); }
+.lp-rtn__lead { font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.6; color: rgb(var(--lp-ink) / .75); }
+.lp-rtn__lead p { margin: 0; }
+.lp-rtn__panel { display: grid; gap: 1.25rem; max-width: 68rem; margin-inline: auto; }
+@media (min-width: 1000px) { .lp-rtn__panel { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; } }
+.lp-rtn__items { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 700px) { .lp-rtn__items { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; } }
+.lp-rtn__item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1rem; border-radius: var(--lp-radius); background: #fff; box-shadow: 0 0 0 1px var(--lp-hairline); }
+@media (min-width: 700px) { .lp-rtn__item { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1.25rem; } }
+.lp-rtn__media { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--lp-radius-sm); background: rgb(var(--lp-sand)); overflow: hidden; }
+.lp-rtn__img { width: 86%; height: 86%; object-fit: contain; }
+.lp-rtn__info { display: grid; gap: .35rem; min-width: 0; }
+.lp-rtn h3.lp-rtn__name { margin: 0; font-family: var(--text-font-family); font-size: 1rem; font-weight: 700; letter-spacing: .02em; text-transform: none; }
+.lp-rtn__name a { color: rgb(var(--lp-ink)); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+.lp-rtn__name a::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lp-accent); }
+.lp-rtn__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lp-rtn__text { margin: 0; font-size: .875rem; line-height: 1.5; color: rgb(var(--lp-ink) / .72); }
+.lp-rtn__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; margin: .15rem 0 0; font-size: .9375rem; }
+.lp-rtn__price strong { color: rgb(var(--lp-ink)); }
+.lp-rtn__price s, .lp-rtn__total s { color: rgb(var(--lp-muted)); font-size: .875em; }
+.lp-rtn__variant { font-size: .8125rem; color: rgb(var(--lp-muted)); }
+.lp-rtn__plus { display: grid; place-items: center; justify-self: center; width: 36px; height: 36px; border-radius: 50%; background: rgb(var(--lp-sand)); font-size: 1.125rem; font-weight: 600; color: rgb(var(--lp-ink)); align-self: center; }
+@media (max-width: 699px) { .lp-rtn__plus { margin-block: -.25rem; } }
+.lp-rtn__summary { display: grid; gap: .5rem; align-content: center; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--lp-radius); background: rgb(var(--lp-sand)); }
+.lp-rtn__summary > p { margin: 0; }
+.lp-rtn__total-label { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-ink)); }
+.lp-rtn__total { display: flex; align-items: baseline; gap: .6rem; }
+.lp-rtn__total strong { font-family: var(--heading-font-family); font-weight: 400; font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.1; color: rgb(var(--lp-ink)); }
+.lp-rtn__note { font-size: .875rem; color: rgb(var(--lp-ink) / .75); }
+.lp-rtn__add { display: grid; gap: .5rem; margin-block-start: .5rem; }
+.lp-rtn__button { width: 100%; justify-content: center; }
+.lp-rtn__button svg { transition: transform var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-rtn__button:hover svg { transform: translateX(4px); } }
+.lp-rtn__button[aria-busy="true"] { opacity: .7; cursor: progress; }
+.lp-rtn__error { margin: 0; font-size: .8125rem; color: #B42318; }
+.lp-rtn__foot { font-size: .75rem; color: rgb(var(--lp-muted)); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP Home routine",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in <em> to colour it.", "default": "Your starter <em>routine</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "total_label", "label": "Total label", "default": "Both, every 4 weeks" },
+    { "type": "text", "id": "plan_note", "label": "Subscription note", "default": "Subscribe & Save. Skip or cancel any time." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add both to cart" },
+    { "type": "text", "id": "footnote", "label": "Footnote" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. The product's first photo is used when empty." },
+        { "type": "text", "id": "text", "label": "Short line" },
+        { "type": "color", "id": "accent", "label": "Product colour", "default": "#FF8F00" }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [{ "name": "LP Home routine" }]
+}
+{% endschema %}

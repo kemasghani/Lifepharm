@@ -97,7 +97,7 @@
           <span class="lp-hh__card-body">
             <span class="lp-hh__card-label">{{ section.settings.card_label | escape }}</span>
             <span class="lp-hh__card-name">{{ product.title | escape }}</span>
-            <span class="lp-hh__card-price">{{ section.settings.price_prefix | escape }} <strong>{{ from_price | money }}</strong></span>
+            <span class="lp-hh__card-price">{{ section.settings.price_prefix | escape }} <strong>{{ from_price | money }}</strong>{% if section.settings.price_suffix != blank %} {{ section.settings.price_suffix | escape }}{% endif %}</span>
           </span>
           <span class="lp-hh__card-go" aria-hidden="true">{% render 'lp-icon', name: 'arrow', size: 18 %}</span>
         </a>
@@ -114,17 +114,25 @@
         capture lp_reviews
           render 'lp-review-count', live: true
         endcapture
-        assign rating_text = section.settings.rating_text | replace: '[reviews]', lp_reviews
+        assign lp_rating_source = all_products['laminine']
+        assign lp_rating = lp_rating_source.metafields.stamped.reviews_average.value | default: lp_rating_source.metafields.stamped.reviews_average | times: 1.0 | times: 10 | floor | divided_by: 10.0
+        assign rating_text = section.settings.rating_text | replace: '[reviews]', lp_reviews | replace: '[rating]', lp_rating
         if section.settings.rating_text contains '[reviews]' and lp_reviews == blank
           assign rating_text = blank
         endif
+        if section.settings.rating_text contains '[rating]' and lp_rating <= 0
+          assign rating_text = blank
+        endif
       -%}
-      {%- if rating_text != blank -%}
-        <p class="lp-hh__rating">
-          <span class="lp-hh__stars" aria-hidden="true">{%- for i in (1..5) -%}{% render 'lp-icon', name: 'star', size: 16 %}{%- endfor -%}</span>
-          <span>{{ rating_text }}</span>
-        </p>
-      {%- endif -%}
+      {%- capture rating_row -%}
+        {%- if rating_text != blank -%}
+          <p class="lp-hh__rating{% if section.settings.rating_below %} lp-hh__rating--below{% endif %}">
+            <span class="lp-hh__stars" aria-hidden="true">{%- for i in (1..5) -%}{% render 'lp-icon', name: 'star', size: 16 %}{%- endfor -%}</span>
+            <span>{{ rating_text }}</span>
+          </p>
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- unless section.settings.rating_below -%}{{ rating_row }}{%- endunless -%}
 
       {%- if section.blocks.size > 0 -%}
         <ul class="lp-hh__chips" role="list">
@@ -164,6 +172,7 @@
           {%- endif -%}
         {%- endif -%}
       </div>
+      {%- if section.settings.rating_below -%}{{ rating_row }}{%- endif -%}
     </div>
   </div>
 </section>
@@ -195,6 +204,7 @@
 .lp-hh h1.lp-hh__title { font-size: clamp(2rem, 3.6vw, 3.5rem); }
 .lp-hh__title em { font-style: normal; color: rgb(var(--lp-amber)); }
 .lp-hh__rating { display: inline-flex; align-items: center; gap: .6rem; font-size: .875rem; color: rgb(var(--lp-ink) / .8); }
+.lp-hh__rating--below { margin-block-start: -.125rem; font-size: .8125rem; }
 .lp-hh__stars { display: inline-flex; gap: 1px; color: rgb(var(--lp-amber)); }
 .lp-hh__stars svg { fill: currentColor; }
 .lp-hh__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
@@ -232,7 +242,8 @@
     { "type": "image_picker", "id": "mobile_image", "label": "Image (mobile)" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in <em> to colour it.", "default": "Feel good at <em>every age</em>" },
-    { "type": "inline_richtext", "id": "rating_text", "label": "Rating text" },
+    { "type": "inline_richtext", "id": "rating_text", "label": "Rating text", "info": "[reviews] is the live LAMININE review count, [rating] its live average." },
+    { "type": "checkbox", "id": "rating_below", "label": "Show the rating under the button", "default": false },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "inline_richtext", "id": "benefit_1", "label": "Benefit 1" },
     { "type": "inline_richtext", "id": "benefit_2", "label": "Benefit 2" },
@@ -246,7 +257,8 @@
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "image_picker", "id": "card_image", "label": "Card image", "info": "Transparent PNG works best." },
     { "type": "text", "id": "card_label", "label": "Card label", "default": "Our best seller" },
-    { "type": "text", "id": "price_prefix", "label": "Price prefix", "default": "From" }
+    { "type": "text", "id": "price_prefix", "label": "Price prefix", "default": "From" },
+    { "type": "text", "id": "price_suffix", "label": "Price suffix" }
   ],
   "blocks": [
     {

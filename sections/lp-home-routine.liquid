@@ -157,6 +157,7 @@
 .lp-rtn__item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1rem; border-radius: var(--lp-radius); background: #fff; box-shadow: 0 0 0 1px var(--lp-hairline); }
 @media (min-width: 700px) { .lp-rtn__item { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1.25rem; } }
 .lp-rtn__media { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--lp-radius-sm); background: rgb(var(--lp-sand)); overflow: hidden; }
+@media (min-width: 700px) { .lp-rtn__media { aspect-ratio: 4 / 3; } }
 .lp-rtn__img { width: 86%; height: 86%; object-fit: contain; }
 .lp-rtn__info { display: grid; gap: .35rem; min-width: 0; }
 .lp-rtn h3.lp-rtn__name { margin: 0; font-family: var(--text-font-family); font-size: 1rem; font-weight: 700; letter-spacing: .02em; text-transform: none; }

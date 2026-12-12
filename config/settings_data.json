@@ -37,6 +37,7 @@
     "primary_button_text_color": "#1f1e20",
     "secondary_button_background": "#ff8f00",
     "secondary_button_text_color": "#1f1e20",
+    "product_card_background": "#ffffff",
     "product_card_text_color": "#414042",
     "product_rating_color": "#ff8f00",
     "product_on_sale_accent": "#b4321f",
@@ -52,6 +53,7 @@
     "text_font_letter_spacing": 0,
     "currency_code_enabled": false,
     "zoom_image_on_hover": true,
+    "stagger_products_apparition": true,
     "reduce_drawer_animation": false,
     "heading_apparition": "split_clip",
     "color_swatch_style": "rectangle",
@@ -115,11 +117,6 @@
           "cards_border_color": "rgba(0,0,0,0)"
         }
       },
-      "6770548097779500122": {
-        "type": "shopify://apps/koala-free-gift/blocks/gifts-embed/baf92dc5-8ffa-40c0-967e-57b74cddc9e3",
-        "disabled": false,
-        "settings": {}
-      },
       "13416097264177121472": {
         "type": "shopify://apps/design-packs/blocks/design_packs/1efa8e58-6fa1-4c9a-9c0a-e71446c20785",
         "disabled": false,
@@ -134,10 +131,13 @@
         "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": false,
         "settings": {}
+      },
+      "9302711784250474406": {
+        "type": "shopify://apps/skio-subscriptions-yc-s20/blocks/account-widget-hub/de50f7a4-0bb0-4d4c-84e2-c03dce83436d",
+        "disabled": false,
+        "settings": {}
       }
-    },
-    "product_card_background": "#ffffff",
-    "stagger_products_apparition": true
+    }
   },
   "presets": {
     "Impact": {
@@ -247,7 +247,7 @@
       ".break-all {overflow-wrap: normal !important;}",
       " /* ---- HOME PAGE ---- */ /* Home Page - Media with text */@media screen and (min-width: 700px) {.content-over-media > :not(img, video, iframe, svg, video-media, picture) {max-width: 550px; position: relative; text-align: center; margin-right: 50px; }}",
       " /* press quote */@media screen and (min-width: 700px) {.press {max-width: 580px; margin-left: 54%; }}",
-      ".prose h4:not(.h0,.h1,.h2,.h3,.h4,.h5,.h6) {font-family: 'Lato';}"
+      ".prose h4:not(.h0, .h1, .h2, .h3, .h4, .h5, .h6) {font-family: \"Lato\";}"
     ]
   }
 }

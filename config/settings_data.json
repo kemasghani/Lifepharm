@@ -134,7 +134,7 @@
       },
       "9302711784250474406": {
         "type": "shopify://apps/skio-subscriptions-yc-s20/blocks/account-widget-hub/de50f7a4-0bb0-4d4c-84e2-c03dce83436d",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       }
     }

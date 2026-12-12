@@ -8,15 +8,14 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {
-    "main": {
-      "type": "lpn-blog",
-      "settings": {
-        "menu": "main-menu"
-      }
-    }
-  },
-  "order": [
-    "main"
-  ]
-}
+                "sections": {
+                  "blog": {
+                    "type": "main-bloggle-blog",
+                    "settings": {
+                    }
+                  }
+                },
+                "order": [
+                  "blog"
+                ]
+              }

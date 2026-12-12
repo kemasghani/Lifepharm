@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-12 · launch · Redesign live on the UK and News (D-145)
+- Rori approved; Letisha asked for the UK and News first. Read-only pre-flight (templates, app embeds and blocks, draft equals branch) passed; the owner published both themes in the admin.
+- Live checks passed on both stores (see golive-001). UK live is connected to `master` and News to `news`: pushes now go live (TD-049, CLAUDE.md section 1 updated).
+- Next: US and Europe when Letisha asks; a UK draft theme before the next UK change.
+
 ## 2026-12-12 · referral · Rori's review: IBO-link referrer is final (D-144)
 - Drawer "Referred by" has no Change and /cart has no "Reset referral" when the referrer came from the IBO's link; other referrers keep both.
 - Verified on the UK draft in a real Chrome (both states); every branch pushed, staging uploaded. US and EU carry the same files, not re-clicked.

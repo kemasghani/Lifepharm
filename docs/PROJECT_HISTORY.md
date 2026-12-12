@@ -85,3 +85,7 @@ How the LifePharm redesign got to where it is, day by day. Reconstructed on 2026
 - Exigo to Klaviyo service (lpsync) built and reviewed in the private marketing repo; Klaviyo flows kept as drafts.
 - Teqnavi Sync Engine and Enrollment Handler embeds copied into the US and EU branches to match live.
 - **Harness adopted** (this document set, `init.sh`, `tools/harness/`), following walkinglabs/learn-harness-engineering.
+
+## Milestone: UK and News live (2026-12-12)
+
+The redesign went live on uk.lifepharm.com and news.lifepharm.com after Rori's review and Letisha's go-ahead ("the UK and news site first"). The owner published "Lifepharm/master" on the UK and "Lifepharm/news" on News; the previous live themes are kept for rollback. US and Europe stay on their drafts for now (D-145).

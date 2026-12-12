@@ -6,11 +6,11 @@ The design spec is [../multi-store/ARCHITECTURE.md](../multi-store/ARCHITECTURE.
 
 | Branch | Store | Connected theme | Notes |
 |---|---|---|---|
-| `master` | UK | "Lifepharm/master" 189821452674 (draft) | Shared code; still the UK draft until cutover (`ms-002`) |
+| `master` | UK | "Lifepharm/master" 189821452674 (**live since 2026-12-12**, D-145) | Shared code; a push goes live on the UK (TD-049) |
 | `uk` | UK | none yet | Identical to master |
 | `us` | US | "Lifepharm/us" 193373995317 (draft) | Header menu `main-menu-redesign`; own `koala-free-gift` embed; Teqnavi embeds |
 | `eu` | EU | "Lifepharm/eu" 168919728345 (draft) | Teqnavi embeds |
-| `news` | News | "Lifepharm/news" 190930518311 (draft) | Dawn redesign, see [news-store.md](news-store.md) |
+| `news` | News | "Lifepharm/news" 190930518311 (**live since 2026-12-12**, D-145) | Dawn redesign, see [news-store.md](news-store.md) |
 | `news-dawn` | News | none | History only |
 | `staging` | Staging (staging.lifepharm.com) | "Lifepharm/staging (redesign draft)" 193151959352 (**live on staging** since 2026-11-24, API upload; previous live theme "LifePharm 1.1" 185720635704 kept) | Starts from `us`; Files copied from the US; not connected to GitHub yet (TD-032) |
 

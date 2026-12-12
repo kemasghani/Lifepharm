@@ -1187,6 +1187,28 @@
         "2026-12-12 D-144: master a9838c4; us ba91fd8, eu 5250fdb, uk 1ce6cf3, staging e808072 + API upload OK (both files)",
         "Real Chrome 1485px UK draft, fresh storage, ?ref=jeans (landing race seen, Referral refilled): drawer \"Referred by Jean Standard\" with Change display none; /cart \"Your enroller is Jean Standard (#1003959)\" with Reset referral display none; after removing the link record both shown again"
       ]
+    },
+    {
+      "id": "golive-001",
+      "area": "launch",
+      "title": "Redesign live on the UK and News stores (D-145)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "news"
+      ],
+      "verification": [
+        "Live theme is the redesign (Shopify.theme.id, role main)",
+        "Key pages 200 at 390 and 1440, no horizontal scroll, no JS errors",
+        "UK shopper flow: IBO link, Subscribe & Save add, drawer, checkout",
+        "News: home, blog, Bloggle articles render"
+      ],
+      "evidence": [
+        "2026-12-12 Admin API: UK MAIN 189821452674 Lifepharm/master, News MAIN 190930518311 Lifepharm/news; old live themes unpublished",
+        "Playwright live, 390 and 1440: UK /, /products/laminine, /collections/all, /cart, /pages/science, /pages/company, /pages/join-us-1724800657, /search?q=omega; News /, /blogs/health, three articles, /search: all 200, theme main, no horizontal scroll, no page errors",
+        "Real Chrome 1485px live UK, fresh storage: ?ref=jeans (landing race seen, Referral refilled), Subscribe & Save 4 weeks £37.50 in cart, drawer \"Referred by Jean Standard\" without Change, checkout opened directly showing £37.50 every 4 weeks (not paid); /cart enroller shown without Reset referral; cart cleared after",
+        "Real Chrome News Bloggle article: 1333 words, 11 images, sidebar, no console errors"
+      ]
     }
   ]
 }

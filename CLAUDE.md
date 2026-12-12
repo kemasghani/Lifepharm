@@ -12,9 +12,9 @@ The repo is the system of record; the map is `docs/README.md`. The GitHub repo i
 
 ## 1. Workflow and safety
 
-- This repo syncs through GitHub to the **draft theme "Lifepharm/master" (ID 189821452674)**. Pushing to `master` updates the draft only.
-- **Never publish the theme, and never touch the live theme** ("Updated copy of Skio Go live", ID 188195209602), without the owner's explicit approval in chat.
-- Preview: `https://uk.lifepharm.com/?preview_theme_id=189821452674`. For curl, use a cookie jar (`-c/-b`), otherwise the live theme is served.
+- **Live since 2026-12-12 (D-145):** the UK live theme is **"Lifepharm/master" (ID 189821452674), connected to `master`: a push to `master` goes live on the UK at once.** The News live theme is "Lifepharm/news" (190930518311), connected to `news`: a push to `news` goes live on News. US (`us`) and EU (`eu`) are still drafts. Verify a UK or News change on a draft theme before it reaches those branches (TD-049).
+- **Never publish a theme or change which theme is live** without the owner's explicit approval in chat. Rollback themes (unpublished, keep them): UK "Updated copy of Skio Go live" (188195209602), News "Updates to homepage - Dawn" (190813503783).
+- UK and News: the storefront is the theme (no preview needed). US/EU drafts: `?preview_theme_id=<id>`; for curl use a cookie jar (`-c/-b`), otherwise the live theme is served.
 - JSON templates: **25 sections at most**, otherwise Shopify silently rejects the file. Validate JSON before pushing.
 - In `config/settings_data.json`, edit only the `"current"` block, never the presets.
 - `.env` holds an admin token for the **US** store. It is read-only for reference and never committed.

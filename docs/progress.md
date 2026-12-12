@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-12 · home-b · UK homepage B ready for the A/B test (D-146)
+- Branch `uk-home-b` (2 commits); the live UK theme was duplicated by Admin API into the unpublished theme 190162272642 and the B files were uploaded there. Live (`master`) untouched.
+- New sections `lp-home-mechanism` and `lp-home-routine`; `lp-home-hero` gained `[rating]`, `rating_below` and `price_suffix` (defaults keep A). Shopify validate passed; `./init.sh --full` READY.
+- Preview checks, 390 and 1440: section order as planned, one CTA, "4.8 out of 5 · 980+ verified reviews", "£37.50 with Subscribe & Save", chips in the first view, no horizontal scroll, no JS errors. Add Both to Cart: LAMININE + OMEGA+++ 30 Count on 4 weeks, £75.00, drawer opens.
+- Next: the developer sets up the A/B test app with A = live theme 189821452674 and B = 190162272642. If B wins, merge `uk-home-b` into `master` and port to the other stores.
+
 ## 2026-12-12 · launch · Redesign live on the UK and News (D-145)
 - Rori approved; Letisha asked for the UK and News first. Read-only pre-flight (templates, app embeds and blocks, draft equals branch) passed; the owner published both themes in the admin.
 - Live checks passed on both stores (see golive-001). UK live is connected to `master` and News to `news`: pushes now go live (TD-049, CLAUDE.md section 1 updated).

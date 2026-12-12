@@ -1,6 +1,6 @@
 {
   "project": "LifePharm theme redesign (UK, US, EU) + News",
-  "last_updated": "2026-12-10",
+  "last_updated": "2026-12-12",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -22,6 +22,26 @@
     "Title-case sweep on changed pages (LESSONS L-030)"
   ],
   "features": [
+    {
+      "id": "home-b-001",
+      "area": "homepage",
+      "title": "UK homepage B for the A/B test (D-146)",
+      "status": "passing",
+      "stores": [
+        "uk"
+      ],
+      "verification": [
+        "Unpublished duplicate theme carries B; live theme unchanged",
+        "390 and 1440: no horizontal scroll, no JS errors, chips in the first view",
+        "Rating and prices come from live data",
+        "Add Both to Cart adds both products on Subscribe & Save and opens the drawer"
+      ],
+      "evidence": [
+        "2026-12-12 Admin API themeDuplicate: 190162272642 'Lifepharm/master Home B (A/B test)' UNPUBLISHED; B files uploaded (branch uk-home-b 1659752)",
+        "Playwright preview 390/1440: order hero, press, UGC, mechanism, products, routine, FAQ, guarantee; rating '4.8 out of 5 · 980+ verified reviews'; card '£37.50 with Subscribe & Save'; one CTA; hscroll false; no page errors",
+        "Add Both to Cart (fresh cart): OMEGA+++ and LAMININE 30 Count, 4 weeks, £37.50 each, total £75.00, drawer open with 2 lines"
+      ]
+    },
     {
       "id": "harness-001",
       "area": "process",

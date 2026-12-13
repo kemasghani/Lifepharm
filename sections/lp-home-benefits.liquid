@@ -1,7 +1,7 @@
 {%- comment -%}
   Homepage B (A/B test): what LAMININE supports over time, after its own usage guide (Month 1, Month 2, Month 3 and
-  beyond). Heading beside the stages on desktop; on mobile the stages scroll sideways with the next one cut. One reveal,
-  on the stage cards only.
+  beyond). Heading beside the stages on desktop, a two-by-two grid on mobile, after Seed. One reveal, on the stage
+  cards only.
 {%- endcomment -%}
 <section class="lp-ben" aria-labelledby="lp-ben-title-{{ section.id }}">
   <div class="container">
@@ -33,28 +33,25 @@
 {% stylesheet %}
 .lp-ben { padding-block: var(--lp-section-gap); background: rgb(var(--lp-page)); }
 .lp-ben__grid { display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); align-items: center; }
-@media (min-width: 1000px) {
-  .lp-ben__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(2.5rem, 4vw, 4rem); }
-  .lp-ben__head { max-width: 30rem; }
-  .lp-ben .lp-ben__title { font-size: clamp(2.25rem, 3.1vw, 3rem); line-height: 1.12; }
-}
-.lp-ben__head { display: grid; gap: .875rem; }
+.lp-ben__head { display: grid; gap: .875rem; max-width: 30rem; }
 .lp-ben__head > * { margin: 0; }
+.lp-ben .lp-ben__title { font-size: clamp(2rem, 3vw, 2.875rem); line-height: 1.12; text-wrap: balance; }
 .lp-ben__title em { font-style: normal; color: rgb(var(--lp-amber)); }
 .lp-ben__lead { font-size: 1rem; line-height: 1.6; color: rgb(var(--lp-ink) / .75); }
-.lp-ben__list { display: grid; grid-template-columns: repeat(var(--lp-ben-n), minmax(0, 1fr)); gap: .875rem; margin: 0; padding: 0; list-style: none; }
-.lp-ben__card { display: grid; align-content: start; gap: .5rem; min-height: 100%; padding: clamp(1.5rem, 2.2vw, 2rem); border-radius: var(--lp-radius); background: rgb(var(--lp-sand)); }
-.lp-ben__icon { display: block; width: 3.25rem; height: 3.25rem; margin-block-end: clamp(1.5rem, 2.5vw, 2.5rem); }
-.lp-ben__when { margin: 0; font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--lp-muted)); }
-.lp-ben h3.lp-ben__what { margin: 0; font-family: var(--text-font-family); font-size: clamp(1.0625rem, 1.35vw, 1.25rem); font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; color: rgb(var(--lp-ink)); text-wrap: balance; }
-.lp-ben__disclaimer { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; font-size: .75rem; line-height: 1.5; text-align: center; color: rgb(var(--lp-muted)); }
-@media (max-width: 999px) {
-  .lp-ben__head { max-width: 34rem; }
-  .lp-ben__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; margin: 0 calc(-1 * var(--container-gutter, 20px)); padding: 0 var(--container-gutter, 20px) .25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--container-gutter, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
-  .lp-ben__list::-webkit-scrollbar { display: none; }
-  .lp-ben__card { scroll-snap-align: start; }
+.lp-ben__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; margin: 0; padding: 0; list-style: none; }
+.lp-ben__card { display: flex; flex-direction: column; gap: .3rem; padding: 1.25rem 1.125rem 1.375rem; border-radius: var(--lp-radius); background: rgb(var(--lp-sand)); }
+.lp-ben__icon { display: block; width: 2.5rem; height: 2.5rem; margin-block-end: 1.5rem; }
+.lp-ben__when { margin: 0; font-size: .875rem; line-height: 1.4; color: rgb(var(--lp-ink) / .72); }
+.lp-ben h3.lp-ben__what { margin: 0; font-family: var(--text-font-family); font-size: 1.0625rem; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; color: rgb(var(--lp-ink)); text-wrap: balance; }
+.lp-ben__disclaimer { margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; font-size: .75rem; line-height: 1.5; text-align: center; color: rgb(var(--lp-muted)); }
+@media (min-width: 700px) { .lp-ben__list { grid-template-columns: repeat(var(--lp-ben-n), minmax(0, 1fr)); gap: .75rem; } }
+@media (min-width: 1000px) {
+  .lp-ben__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(2.5rem, 4vw, 4.5rem); }
+  .lp-ben__card { padding: 1.75rem 1.5rem 2rem; }
+  .lp-ben__icon { width: 2.75rem; height: 2.75rem; margin-block-end: 2rem; }
+  .lp-ben__when { font-size: .9375rem; }
+  .lp-ben h3.lp-ben__what { font-size: 1.1875rem; }
 }
-@media (min-width: 700px) and (max-width: 999px) { .lp-ben__list { grid-auto-columns: 42%; } }
 {% endstylesheet %}
 
 {% schema %}

@@ -480,7 +480,7 @@
           "settings": {
             "icon": "energy",
             "label": "Month 1",
-            "text": "Supports everyday energy as your body adjusts"
+            "text": "Supports everyday energy"
           }
         },
         "s2": {
@@ -488,28 +488,37 @@
           "settings": {
             "icon": "sleep",
             "label": "Month 2",
-            "text": "Steadier energy through the day and more restful sleep"
+            "text": "More restful sleep"
           }
         },
         "s3": {
           "type": "stage",
           "settings": {
             "icon": "brain",
-            "label": "Month 3 and Beyond",
-            "text": "Sharper mental clarity and overall wellbeing"
+            "label": "Month 3",
+            "text": "Sharper mental clarity"
+          }
+        },
+        "s4": {
+          "type": "stage",
+          "settings": {
+            "icon": "healthy-aging",
+            "label": "Ongoing",
+            "text": "Supports healthy ageing"
           }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4"
       ],
       "settings": {
-        "eyebrow": "What to Expect",
+        "eyebrow": "",
         "heading": "LAMININE Benefits That Build <em>Month by Month</em>",
-        "text": "Start with four capsules a day for the first month, then one to three a day.",
-        "disclaimer": "Based on the LAMININE usage guide. Individual results may vary."
+        "text": "",
+        "disclaimer": "Individual results may vary."
       }
     }
   },

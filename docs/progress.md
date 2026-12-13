@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Benefit lines and Shop Now on homepage B (D-148)
+- Per-product benefit lines chosen from Google Trends UK and Google AI Overview, limited to claims each product page already makes; cards link to the product page with Shop Now; no price on the card.
+- Rows stay level on every tab: square image box for portrait photos, invisible pill space for products without reviews (overrides the theme's `[hidden]` rule on this layout only).
+- Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY; 390 and 1440, three tabs: no horizontal scroll, no JS errors, media, pills and buttons at equal heights per row.
+
 ## 2026-12-13 · home-b · Floating product layout on homepage B (D-147)
 - `lp-product-tabs` gained `style` (cards | float) and `plan_label`; the tab card shows the Subscribe & Save price when `plan_label` is set. Only B uses them; A unchanged.
 - Uploaded to the B theme 190162272642; branch `uk-home-b`. Shopify validate passed, `./init.sh --full` READY. Preview 390 and 1440, all three tabs: no horizontal scroll, no JS errors, buttons aligned per row.

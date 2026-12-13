@@ -40,7 +40,8 @@
         "2026-12-12 Admin API themeDuplicate: 190162272642 'Lifepharm/master Home B (A/B test)' UNPUBLISHED; B files uploaded (branch uk-home-b 1659752)",
         "Playwright preview 390/1440: order hero, press, UGC, mechanism, products, routine, FAQ, guarantee; rating '4.8 out of 5 · 980+ verified reviews'; card '£37.50 with Subscribe & Save'; one CTA; hscroll false; no page errors",
         "Add Both to Cart (fresh cart): OMEGA+++ and LAMININE 30 Count, 4 weeks, £37.50 each, total £75.00, drawer open with 2 lines",
-        "2026-12-13 D-147 floating product layout: preview 390/1440, Best Sellers, Skin Health, Frequency tabs; hscroll false; no page errors; button tops equal per row; 'or £37.50 with Subscribe & Save' from the selling plan"
+        "2026-12-13 D-147 floating product layout: preview 390/1440, Best Sellers, Skin Health, Frequency tabs; hscroll false; no page errors; button tops equal per row; 'or £37.50 with Subscribe & Save' from the selling plan",
+        "2026-12-13 D-148: 12 cards show their own benefit line and a Shop Now link to /products/<handle>, no price; measured per tab at 1440: media 309px each, pill and button tops equal per row; 390 and 1440 hscroll false, no page errors"
       ]
     },
     {

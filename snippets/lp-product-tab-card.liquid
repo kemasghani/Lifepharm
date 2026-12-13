@@ -6,6 +6,8 @@
   @param {product} product - The product to show
   @param {string} add_label - Label of the add to cart button
   @param {boolean} [extra] - True when the product is outside the first tab's collection, so it starts hidden
+  @param {string} [line] - Short benefit shown instead of the product description
+  @param {string} [link_label] - When set, the card has no price and its button is a link to the product page with this label
   @param {string} [plan_label] - Line under the price for a product with Subscribe & Save; [price] is replaced by the subscription price
 
   @example
@@ -34,7 +36,14 @@
     </p>
     <span class="stamped-product-reviews-badge" data-id="{{ product.id }}" data-product-sku="{{ product.handle }}" data-product-title="{{ product.title | escape }}" data-product-type="{{ product.type | escape }}" hidden></span>
     <h3 class="lp-pt__name"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
-    {%- if summary != blank -%}<p class="lp-pt__text">{{ summary }}</p>{%- endif -%}
+    {%- if line != blank -%}
+      <p class="lp-pt__line">{{ line | escape }}</p>
+    {%- elsif summary != blank -%}
+      <p class="lp-pt__text">{{ summary }}</p>
+    {%- endif -%}
+    {%- if link_label != blank -%}
+      <a class="button lp-pt__add lp-pt__add--link" href="{{ product.url }}" aria-label="{{ link_label | escape }}: {{ product.title | escape }}">{{ link_label | escape }}</a>
+    {%- else -%}
     <p class="lp-pt__price">
       {%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif -%}
       <span>{{ variant.price | money }}</span>
@@ -55,6 +64,7 @@
       </button>
     {%- else -%}
       <button type="button" class="button lp-pt__add" disabled>{{ 'product.general.sold_out_button' | t }}</button>
+    {%- endif -%}
     {%- endif -%}
   </div>
 </li>

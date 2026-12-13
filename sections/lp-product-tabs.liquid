@@ -1,4 +1,8 @@
 {%- liquid
+  assign link_label = blank
+  if section.settings.card_action == 'link'
+    assign link_label = section.settings.link_label | default: 'Shop Now'
+  endif
   assign source = section.settings.collection
   if source == blank
     assign source = collections['all']
@@ -9,11 +13,12 @@
   <div class="container">
     <header class="lp-pt__head">
       {%- if section.settings.heading != blank -%}<h2 class="h1 lp-pt__title">{{ section.settings.heading }}</h2>{%- endif -%}
-      {%- if section.blocks.size > 0 -%}
+      {%- assign tab_blocks = section.blocks | where: 'type', 'tab' -%}
+      {%- if tab_blocks.size > 0 -%}
         <div class="lp-pt__tabs" role="tablist" aria-label="{{ section.settings.heading | strip_html | escape }}">
           <button type="button" role="tab" class="lp-pt__tab" aria-selected="true" data-lp-tab="all">{{ section.settings.all_label | escape }}</button>
           {%- for block in section.blocks -%}
-            {%- if block.settings.collection != blank -%}
+            {%- if block.type == 'tab' and block.settings.collection != blank -%}
               <button type="button" role="tab" class="lp-pt__tab" aria-selected="false" data-lp-tab="{{ block.settings.collection.handle }}" {{ block.shopify_attributes }}>{{ block.settings.label | default: block.settings.collection.title | escape }}</button>
             {%- endif -%}
           {%- endfor -%}
@@ -30,21 +35,48 @@
       {%- if section.settings.products != blank -%}
         {%- for product in section.settings.products -%}
           {%- assign seen = seen | append: product.id | append: ',' -%}
-          {%- render 'lp-product-tab-card', product: product, add_label: section.settings.add_label, plan_label: section.settings.plan_label -%}
+          {%- liquid
+            assign line = blank
+            for b in section.blocks
+              if b.type == 'line' and b.settings.product.id == product.id
+                assign line = b.settings.text
+                break
+              endif
+            endfor
+          -%}
+          {%- render 'lp-product-tab-card', product: product, add_label: section.settings.add_label, plan_label: section.settings.plan_label, line: line, link_label: link_label -%}
         {%- endfor -%}
       {%- else -%}
         {%- for product in source.products limit: section.settings.limit -%}
           {%- assign seen = seen | append: product.id | append: ',' -%}
-          {%- render 'lp-product-tab-card', product: product, add_label: section.settings.add_label, plan_label: section.settings.plan_label -%}
+          {%- liquid
+            assign line = blank
+            for b in section.blocks
+              if b.type == 'line' and b.settings.product.id == product.id
+                assign line = b.settings.text
+                break
+              endif
+            endfor
+          -%}
+          {%- render 'lp-product-tab-card', product: product, add_label: section.settings.add_label, plan_label: section.settings.plan_label, line: line, link_label: link_label -%}
         {%- endfor -%}
       {%- endif -%}
       {%- for block in section.blocks -%}
-        {%- if block.settings.collection != blank -%}
+        {%- if block.type == 'tab' and block.settings.collection != blank -%}
           {%- for product in block.settings.collection.products limit: 12 -%}
             {%- assign needle = ',' | append: product.id | append: ',' -%}
             {%- unless seen contains needle -%}
               {%- assign seen = seen | append: product.id | append: ',' -%}
-              {%- render 'lp-product-tab-card', product: product, add_label: section.settings.add_label, plan_label: section.settings.plan_label, extra: true -%}
+              {%- liquid
+                assign line = blank
+                for b in section.blocks
+                  if b.type == 'line' and b.settings.product.id == product.id
+                    assign line = b.settings.text
+                    break
+                  endif
+                endfor
+              -%}
+              {%- render 'lp-product-tab-card', product: product, add_label: section.settings.add_label, plan_label: section.settings.plan_label, line: line, link_label: link_label, extra: true -%}
             {%- endunless -%}
           {%- endfor -%}
         {%- endif -%}
@@ -118,17 +150,20 @@
 @media (min-width: 1000px) { .lp-pt--float .lp-pt__card { flex-basis: calc((100% - 3 * clamp(.75rem, 2.5vw, 2.5rem)) / 4); } }
 .lp-pt--float .lp-pt__card[hidden] { display: none; }
 .lp-pt--float .lp-pt__card:hover { border-color: transparent; box-shadow: none; }
-.lp-pt--float .lp-pt__media { padding: 0; background: transparent; }
-.lp-pt--float .lp-pt__media img { width: 88%; height: 88%; mix-blend-mode: multiply; transition: transform 600ms cubic-bezier(.16, 1, .3, 1); }
+.lp-pt--float .lp-pt__media { position: relative; padding: 0; background: transparent; }
+.lp-pt--float .lp-pt__media img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; mix-blend-mode: multiply; transition: transform 600ms cubic-bezier(.16, 1, .3, 1); }
 @media (hover: hover) { .lp-pt--float .lp-pt__card:hover .lp-pt__media img { transform: translateY(-6px); } }
 .lp-pt--float .lp-pt__body { gap: .5rem; padding: clamp(.75rem, 1.5vw, 1.25rem) 0 0; }
 .lp-pt--float .lp-pt__rating { gap: .25rem; padding: .25rem .7rem; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .2); font-size: .75rem; color: rgb(var(--lp-ink) / .82); }
-.lp-pt--float .lp-pt__rating[hidden] { display: inline-flex; visibility: hidden; }
+/* A product without reviews keeps the pill's space (invisible), so names and lines stay level across the row */
+.lp-pt--float .lp-pt__rating[hidden] { display: inline-flex !important; visibility: hidden; }
 .lp-pt--float .lp-pt__name { font-size: clamp(1.0625rem, 1.5vw, 1.375rem); font-weight: 600; letter-spacing: .02em; }
 .lp-pt--float .lp-pt__text { max-width: 28ch; -webkit-line-clamp: 2; font-size: clamp(.8125rem, 1vw, .9375rem); color: rgb(var(--lp-ink) / .72); }
 .lp-pt--float .lp-pt__price { flex-direction: column; align-items: center; gap: .1rem; margin: auto 0 0; padding-block-start: .25rem; font-size: 1rem; font-weight: 600; }
 .lp-pt__plan { font-size: .75rem; font-weight: 400; color: rgb(var(--lp-muted)); text-wrap: balance; }
 .lp-pt--float .lp-pt__text { text-wrap: balance; }
+.lp-pt--float .lp-pt__line { max-width: 24ch; margin: 0 0 .75rem; font-size: clamp(.875rem, 1.1vw, 1rem); font-weight: 600; line-height: 1.4; color: rgb(var(--lp-ink) / .85); text-wrap: balance; }
+.lp-pt--float .lp-pt__add.lp-pt__add--link { margin-block-start: auto; }
 .lp-pt--float .lp-pt__add { width: auto; min-width: 10rem; margin-block-start: .5rem; padding-inline: 1.75rem; }
 @media (max-width: 699px) {
   .lp-pt--float .lp-pt__add { min-width: 0; padding-inline: 1.125rem; font-size: .8125rem; }
@@ -149,6 +184,8 @@
     { "type": "text", "id": "all_label", "label": "First tab label", "default": "Shop all" },
     { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add to cart" },
     { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all products" },
+    { "type": "select", "id": "card_action", "label": "Card button", "default": "add", "options": [{ "value": "add", "label": "Price and Add to cart" }, { "value": "link", "label": "Shop Now link to the product page" }] },
+    { "type": "text", "id": "link_label", "label": "Shop Now label", "default": "Shop Now" },
     { "type": "select", "id": "style", "label": "Layout", "default": "cards", "options": [{ "value": "cards", "label": "Cards in a row" }, { "value": "float", "label": "Floating products" }] },
     { "type": "text", "id": "plan_label", "label": "Subscription price line", "info": "Shown under the price when the product has Subscribe & Save. [price] is the subscription price, e.g. \"or [price] with Subscribe & Save\"." }
   ],
@@ -160,6 +197,14 @@
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "text", "id": "label", "label": "Label" }
+      ]
+    },
+    {
+      "type": "line",
+      "name": "Benefit line",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "text", "label": "Short benefit", "info": "A few words, shown instead of the product description." }
       ]
     }
   ],

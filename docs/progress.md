@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Benefits over time on homepage B (D-149)
+- New section `lp-home-benefits` (eyebrow, heading, lead, disclaimer; up to four stage blocks with a brand icon, when and benefit), placed after the mechanism on B only.
+- Validate passed, `./init.sh --full` READY, uploaded to theme 190162272642, branch `uk-home-b`. 1440: three cards 277px wide, equal height; 390: cards scroll with the next cut; no horizontal page scroll, no JS errors.
+
 ## 2026-12-13 · home-b · Benefit lines and Shop Now on homepage B (D-148)
 - Per-product benefit lines chosen from Google Trends UK and Google AI Overview, limited to claims each product page already makes; cards link to the product page with Shop Now; no price on the card.
 - Rows stay level on every tab: square image box for portrait photos, invisible pill space for products without reviews (overrides the theme's `[hidden]` rule on this layout only).

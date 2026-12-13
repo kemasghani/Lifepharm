@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Floating product layout on homepage B (D-147)
+- `lp-product-tabs` gained `style` (cards | float) and `plan_label`; the tab card shows the Subscribe & Save price when `plan_label` is set. Only B uses them; A unchanged.
+- Uploaded to the B theme 190162272642; branch `uk-home-b`. Shopify validate passed, `./init.sh --full` READY. Preview 390 and 1440, all three tabs: no horizontal scroll, no JS errors, buttons aligned per row.
+
 ## 2026-12-12 · home-b · UK homepage B ready for the A/B test (D-146)
 - Branch `uk-home-b` (2 commits); the live UK theme was duplicated by Admin API into the unpublished theme 190162272642 and the B files were uploaded there. Live (`master`) untouched.
 - New sections `lp-home-mechanism` and `lp-home-routine`; `lp-home-hero` gained `[rating]`, `rating_below` and `price_suffix` (defaults keep A). Shopify validate passed; `./init.sh --full` READY.

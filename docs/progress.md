@@ -24,6 +24,9 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Simpler benefits section on homepage B (D-150)
+- Heading and four compact cards; 2×2 on mobile. Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY; 1440 four cards 212px in one row; 390 two by two, 170px; no horizontal scroll, no JS errors.
+
 ## 2026-12-13 · home-b · Benefits over time on homepage B (D-149)
 - New section `lp-home-benefits` (eyebrow, heading, lead, disclaimer; up to four stage blocks with a brand icon, when and benefit), placed after the mechanism on B only.
 - Validate passed, `./init.sh --full` READY, uploaded to theme 190162272642, branch `uk-home-b`. 1440: three cards 277px wide, equal height; 390: cards scroll with the next cut; no horizontal page scroll, no JS errors.

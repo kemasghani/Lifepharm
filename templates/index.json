@@ -128,58 +128,6 @@
         "label": "As featured in"
       }
     },
-    "rich_text_arFn6i": {
-      "type": "rich-text",
-      "blocks": {
-        "liquid_EEHxxN": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{%- assign lp_rv = all_products['laminine'].metafields.stamped.reviews_count.value | default: all_products['laminine'].metafields.stamped.reviews_count | plus: 0 | divided_by: 10 | times: 10 -%}<p class=\"lp-eyebrow\">{% if lp_rv > 0 %}<span data-lp-reviews>{{ lp_rv }}</span>+ verified LAMININE reviews{% else %}Verified reviews{% endif %}</p><h2>Hear it from <em>our customers</em></h2>"
-          }
-        }
-      },
-      "block_order": [
-        "liquid_EEHxxN"
-      ],
-      "custom_css": [
-        "{margin-bottom: -40px;}"
-      ],
-      "settings": {
-        "full_width": false,
-        "content_width": "small",
-        "text_position": "center",
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
-    "17175461316e8d66c7": {
-      "type": "apps",
-      "blocks": {
-        "tolstoy_shoppable_video_ugc_carousel_block_pzP3CD": {
-          "type": "shopify://apps/tolstoy/blocks/carousel-block/06fa8282-42ff-403e-b67c-1936776aed11",
-          "settings": {
-            "publishId": "frv9afb0xww6h"
-          }
-        }
-      },
-      "block_order": [
-        "tolstoy_shoppable_video_ugc_carousel_block_pzP3CD"
-      ],
-      "custom_css": [
-        ".tolstoy-carousel {margin: 0px !important; width: 100% !important;}",
-        "._carouselContainer_1y5mc_1 {width: 100% !important; justify-content: center; margin: 0px auto; direction: ;}",
-        "._previousButtonContainer_1y5mc_23 {background: #f2f2f2; min-height: 50px; min-width: 50px;}"
-      ],
-      "settings": {
-        "full_width": false,
-        "remove_vertical_spacing": false,
-        "remove_horizontal_spacing": false,
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
     "lp_home_mechanism": {
       "type": "lp-home-mechanism",
       "blocks": {
@@ -520,14 +468,34 @@
         "text": "",
         "disclaimer": "Individual results may vary."
       }
+    },
+    "lp_home_voices": {
+      "type": "lp-home-voices",
+      "blocks": {
+        "tolstoy_shoppable_video_ugc_carousel_block_pzP3CD": {
+          "type": "shopify://apps/tolstoy/blocks/carousel-block/06fa8282-42ff-403e-b67c-1936776aed11",
+          "settings": {
+            "publishId": "frv9afb0xww6h"
+          }
+        }
+      },
+      "block_order": [
+        "tolstoy_shoppable_video_ugc_carousel_block_pzP3CD"
+      ],
+      "settings": {
+        "eyebrow": "[reviews]+ Verified LAMININE Reviews",
+        "eyebrow_fallback": "Verified Reviews",
+        "heading": "Hear It From <em>Our Customers</em>",
+        "link_label": "Read All Reviews",
+        "link_url": "/products/laminine#stamped-main-widget"
+      }
     }
   },
   "order": [
     "lp_home_hero",
     "lp_home_benefits",
     "logo_list_cGNNLB",
-    "rich_text_arFn6i",
-    "17175461316e8d66c7",
+    "lp_home_voices",
     "lp_home_mechanism",
     "lp_tabs",
     "lp_home_routine",

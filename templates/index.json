@@ -250,6 +250,8 @@
         "all_label": "Best Sellers",
         "add_label": "Add to cart",
         "view_all_label": "View all products",
+        "style": "float",
+        "plan_label": "or [price] with Subscribe & Save",
         "products": [
           "laminine",
           "omega",

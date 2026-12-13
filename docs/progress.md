@@ -24,6 +24,9 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Benefits under the hero on homepage B (D-152)
+- Order: hero, benefits, As Featured In, rest unchanged. Uploaded to theme 190162272642, branch `uk-home-b`; `./init.sh --full` READY; 390 and 1440: trust chips still in the first viewport, no horizontal scroll, no JS errors.
+
 ## 2026-12-13 · home-b · Clearer benefit icons on homepage B (D-151)
 - Amber discs with dark Lucide icons per stage. Validate passed, `./init.sh --full` READY, uploaded to theme 190162272642, branch `uk-home-b`; 390 and 1440: no horizontal scroll, no JS errors.
 

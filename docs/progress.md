@@ -24,6 +24,9 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Clearer benefit icons on homepage B (D-151)
+- Amber discs with dark Lucide icons per stage. Validate passed, `./init.sh --full` READY, uploaded to theme 190162272642, branch `uk-home-b`; 390 and 1440: no horizontal scroll, no JS errors.
+
 ## 2026-12-13 · home-b · Simpler benefits section on homepage B (D-150)
 - Heading and four compact cards; 2×2 on mobile. Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY; 1440 four cards 212px in one row; 390 two by two, 170px; no horizontal scroll, no JS errors.
 

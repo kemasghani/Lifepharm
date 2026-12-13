@@ -494,7 +494,7 @@
         "s3": {
           "type": "stage",
           "settings": {
-            "icon": "brain",
+            "icon": "clarity",
             "label": "Month 3",
             "text": "Sharper mental clarity"
           }
@@ -502,7 +502,7 @@
         "s4": {
           "type": "stage",
           "settings": {
-            "icon": "healthy-aging",
+            "icon": "vitality",
             "label": "Ongoing",
             "text": "Supports healthy ageing"
           }

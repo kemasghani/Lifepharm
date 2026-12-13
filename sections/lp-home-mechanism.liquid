@@ -1,6 +1,6 @@
 {%- comment -%}
-  Homepage B (A/B test): what makes LAMININE different, read at a glance: a short lead, a flow of three steps (icon,
-  two-word title, one short line) and one proof line with the link to the studies, beside the formula photo and its
+  Homepage B (A/B test): what makes LAMININE different, read at a glance: a short lead, a vertical flow of steps (icon
+  disc, title, one sentence, joined by a dotted line) and one proof line with the link to the studies, beside the formula photo and its
   caption. Trust facts the hero already shows are not repeated. One reveal, on the photo only.
 {%- endcomment -%}
 <section class="lp-mech" aria-labelledby="lp-mech-title-{{ section.id }}">
@@ -22,12 +22,14 @@
       {%- if section.settings.text != blank -%}<div class="lp-mech__lead">{{ section.settings.text }}</div>{%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
-        <ol class="lp-mech__flow" role="list" style="--lp-mech-n: {{ section.blocks.size }}">
+        <ol class="lp-mech__flow" role="list">
           {%- for block in section.blocks -%}
             <li class="lp-mech__step" {{ block.shopify_attributes }}>
               <span class="lp-mech__disc">{%- render 'lp-line-icon', name: block.settings.icon -%}</span>
-              <h3 class="lp-mech__step-title">{{ block.settings.title | escape }}</h3>
-              {%- if block.settings.text != blank -%}<p class="lp-mech__step-text">{{ block.settings.text | escape }}</p>{%- endif -%}
+              <div class="lp-mech__step-body">
+                <h3 class="lp-mech__step-title">{{ block.settings.title | escape }}</h3>
+                {%- if block.settings.text != blank -%}<p class="lp-mech__step-text">{{ block.settings.text | escape }}</p>{%- endif -%}
+              </div>
             </li>
           {%- endfor -%}
         </ol>
@@ -66,13 +68,14 @@
 .lp-mech__title em { font-style: normal; color: rgb(var(--lp-amber)); }
 .lp-mech__lead { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; color: rgb(var(--lp-ink) / .8); }
 .lp-mech__lead p { margin: 0; }
-.lp-mech__flow { --lp-disc: 3.25rem; --lp-flow-gap: .75rem; display: grid; grid-template-columns: repeat(var(--lp-mech-n), minmax(0, 1fr)); gap: var(--lp-flow-gap); width: 100%; margin: clamp(.75rem, 1.5vw, 1.25rem) 0 0; padding: 0; list-style: none; }
-.lp-mech__step { position: relative; display: grid; justify-items: center; align-content: start; gap: .3rem; text-align: center; }
-.lp-mech__step:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--lp-disc) / 2); left: calc(50% + var(--lp-disc) / 2 + .5rem); right: calc(-50% - var(--lp-flow-gap) + var(--lp-disc) / 2 + .5rem); border-top: 2px dotted rgb(var(--lp-amber)); }
-.lp-mech__disc { display: grid; place-items: center; width: var(--lp-disc); height: var(--lp-disc); margin-block-end: .6rem; border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; box-shadow: 0 10px 22px -10px rgb(var(--lp-amber) / .75), inset 0 1px 0 rgb(255 255 255 / .35); }
-.lp-mech__disc svg { width: 1.6rem; height: 1.6rem; }
-.lp-mech h3.lp-mech__step-title { margin: 0; font-family: var(--text-font-family); font-size: clamp(.9375rem, 1.2vw, 1.0625rem); font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: rgb(var(--lp-ink)); text-wrap: balance; }
-.lp-mech__step-text { margin: 0; font-size: .8125rem; line-height: 1.4; color: rgb(var(--lp-ink) / .7); text-wrap: balance; }
+.lp-mech__flow { --lp-disc: 3rem; --lp-flow-gap: 1.375rem; display: grid; gap: var(--lp-flow-gap); width: 100%; margin: clamp(.5rem, 1vw, .75rem) 0 0; padding: 0; list-style: none; }
+.lp-mech__step { position: relative; display: grid; grid-template-columns: var(--lp-disc) minmax(0, 1fr); align-items: start; column-gap: 1.125rem; }
+.lp-mech__step:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--lp-disc) / 2 - 1px); top: calc(var(--lp-disc) + .4rem); bottom: calc(-1 * var(--lp-flow-gap) + .4rem); border-left: 2px dotted rgb(var(--lp-amber)); }
+.lp-mech__disc { display: grid; place-items: center; width: var(--lp-disc); height: var(--lp-disc); border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; box-shadow: 0 10px 22px -10px rgb(var(--lp-amber) / .75), inset 0 1px 0 rgb(255 255 255 / .35); }
+.lp-mech__disc svg { width: 1.45rem; height: 1.45rem; }
+.lp-mech__step-body { display: grid; gap: .2rem; padding-block-start: .3rem; }
+.lp-mech h3.lp-mech__step-title { margin: 0; font-family: var(--text-font-family); font-size: clamp(1rem, 1.2vw, 1.0625rem); font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: rgb(var(--lp-ink)); }
+.lp-mech__step-text { margin: 0; font-size: .9375rem; line-height: 1.5; color: rgb(var(--lp-ink) / .72); max-width: 32rem; }
 .lp-mech__proof { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .25rem .875rem; width: 100%; margin-block-start: clamp(.75rem, 1.5vw, 1.25rem); padding: 1rem 1.25rem; border-radius: var(--lp-radius); background: rgb(var(--lp-sand)); }
 .lp-mech__proof-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; color: rgb(var(--lp-ink)); grid-row: span 2; }
 .lp-mech__proof-icon svg { width: 1.25rem; height: 1.25rem; }
@@ -84,10 +87,9 @@
 .lp-mech__link:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 4px; border-radius: 4px; }
 .lp-mech__disclaimer { margin: clamp(2rem, 3.5vw, 3rem) auto 0; font-size: .75rem; line-height: 1.5; text-align: center; color: rgb(var(--lp-muted)); text-wrap: balance; }
 @media (max-width: 699px) {
-  .lp-mech__flow { --lp-disc: 3rem; --lp-flow-gap: .5rem; }
-  .lp-mech__disc svg { width: 1.45rem; height: 1.45rem; }
-  .lp-mech h3.lp-mech__step-title { font-size: .875rem; }
-  .lp-mech__step-text { font-size: .75rem; }
+  .lp-mech__flow { --lp-disc: 2.75rem; --lp-flow-gap: 1.125rem; }
+  .lp-mech__step { column-gap: .875rem; }
+  .lp-mech__disc svg { width: 1.3rem; height: 1.3rem; }
 }
 {% endstylesheet %}
 
@@ -111,8 +113,8 @@
       "name": "Step",
       "settings": [
         { "type": "select", "id": "icon", "label": "Icon", "default": "egg", "options": [{"value": "energy", "label": "Energy"}, {"value": "sleep", "label": "Sleep"}, {"value": "clarity", "label": "Clarity"}, {"value": "vitality", "label": "Vitality"}, {"value": "immunity", "label": "Immunity"}, {"value": "daylight", "label": "Daylight"}, {"value": "egg", "label": "Egg"}, {"value": "dna", "label": "Dna"}, {"value": "sprout", "label": "Sprout"}, {"value": "flask", "label": "Flask"}] },
-        { "type": "text", "id": "title", "label": "Title", "info": "Two or three words.", "default": "Egg Extract" },
-        { "type": "text", "id": "text", "label": "Short line", "default": "Exclusive to LifePharm" }
+        { "type": "text", "id": "title", "label": "Title", "default": "Egg Extract" },
+        { "type": "text", "id": "text", "label": "One sentence", "default": "Fertilized Avian Egg Extract, exclusive to LifePharm." }
       ]
     }
   ],

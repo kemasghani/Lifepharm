@@ -135,24 +135,24 @@
           "type": "step",
           "settings": {
             "icon": "egg",
-            "title": "Egg Extract",
-            "text": "Exclusive to LifePharm"
+            "title": "Exclusive Egg Extract",
+            "text": "Fertilized Avian Egg Extract, found only at LifePharm, with pea and marine protein."
           }
         },
         "m2": {
           "type": "step",
           "settings": {
             "icon": "dna",
-            "title": "Growth Factors",
-            "text": "Such as FGF-2"
+            "title": "Natural Growth Factors",
+            "text": "Rich in growth factors such as FGF-2, the signals your body uses to renew."
           }
         },
         "m3": {
           "type": "step",
           "settings": {
             "icon": "sprout",
-            "title": "Your Renewal",
-            "text": "Supported from within*"
+            "title": "Your Own Renewal",
+            "text": "Helps support your body's own renewal, rather than replacing it.*"
           }
         }
       },
@@ -166,11 +166,11 @@
         "caption": "Egg extract, pea protein and marine protein",
         "eyebrow": "Inside LAMININE",
         "heading": "What makes LAMININE <em>different</em>",
-        "text": "<p>One ingredient you won't find anywhere else.</p>",
+        "text": "<p>One ingredient sits at the heart of every capsule, and you won't find it anywhere else.</p>",
         "button_label": "Read the Studies",
         "button_url": "shopify://pages/our-studies",
         "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent disease.",
-        "proof": "<strong>Clinically studied</strong> as the finished formula"
+        "proof": "<strong>Clinically studied</strong> as the finished formula, with every study published"
       }
     },
     "lp_tabs": {

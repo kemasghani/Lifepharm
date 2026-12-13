@@ -24,6 +24,9 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Medium-length mechanism on homepage B (D-155)
+- Vertical icon flow with one sentence per step. Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY; 390 and 1440: no horizontal scroll, no JS errors.
+
 ## 2026-12-13 · home-b · Glanceable mechanism section on homepage B (D-154)
 - `lp-home-mechanism` now renders step blocks as a three-step flow and a proof panel; `snippets/lp-line-icon.liquid` holds the line icons for it and `lp-home-benefits`. Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY; 390 and 1440: 37 words of copy, no horizontal scroll, no JS errors, disclaimer on one line at 1440.
 

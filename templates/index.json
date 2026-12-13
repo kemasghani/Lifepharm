@@ -471,6 +471,46 @@
         "show_payment_icons": true,
         "payment_label": "Accepted payment methods"
       }
+    },
+    "lp_home_benefits": {
+      "type": "lp-home-benefits",
+      "blocks": {
+        "s1": {
+          "type": "stage",
+          "settings": {
+            "icon": "energy",
+            "label": "Month 1",
+            "text": "Supports everyday energy as your body adjusts"
+          }
+        },
+        "s2": {
+          "type": "stage",
+          "settings": {
+            "icon": "sleep",
+            "label": "Month 2",
+            "text": "Steadier energy through the day and more restful sleep"
+          }
+        },
+        "s3": {
+          "type": "stage",
+          "settings": {
+            "icon": "brain",
+            "label": "Month 3 and Beyond",
+            "text": "Sharper mental clarity and overall wellbeing"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "What to Expect",
+        "heading": "LAMININE Benefits That Build <em>Month by Month</em>",
+        "text": "Start with four capsules a day for the first month, then one to three a day.",
+        "disclaimer": "Based on the LAMININE usage guide. Individual results may vary."
+      }
     }
   },
   "order": [
@@ -479,6 +519,7 @@
     "rich_text_arFn6i",
     "17175461316e8d66c7",
     "lp_home_mechanism",
+    "lp_home_benefits",
     "lp_tabs",
     "lp_home_routine",
     "lp_home_faq",

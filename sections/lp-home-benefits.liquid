@@ -41,7 +41,9 @@
 </section>
 
 {% stylesheet %}
-.lp-ben { padding-block: var(--lp-section-gap); background: rgb(var(--lp-page)); }
+/* Sits right under the hero, whose own bottom padding is the space above it (as on Seed) */
+.lp-ben { padding-block: .75rem clamp(2rem, 3vw, 2.5rem); background: rgb(var(--lp-page)); }
+@media (min-width: 1000px) { .lp-ben { padding-block-start: 0; } }
 .lp-ben__grid { display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); align-items: center; }
 .lp-ben__head { display: grid; gap: .875rem; max-width: 30rem; }
 .lp-ben__head > * { margin: 0; }
@@ -54,7 +56,7 @@
 .lp-ben__icon svg { display: block; width: 1.5rem; height: 1.5rem; }
 .lp-ben__when { margin: 0; font-size: .875rem; line-height: 1.4; color: rgb(var(--lp-ink) / .72); }
 .lp-ben h3.lp-ben__what { margin: 0; font-family: var(--text-font-family); font-size: 1.0625rem; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; color: rgb(var(--lp-ink)); text-wrap: balance; }
-.lp-ben__disclaimer { margin: clamp(1.25rem, 2.5vw, 2rem) 0 0; font-size: .75rem; line-height: 1.5; text-align: center; color: rgb(var(--lp-muted)); }
+.lp-ben__disclaimer { margin: 1rem 0 0; font-size: .75rem; line-height: 1.5; text-align: center; color: rgb(var(--lp-muted)); }
 @media (min-width: 700px) { .lp-ben__list { grid-template-columns: repeat(var(--lp-ben-n), minmax(0, 1fr)); gap: .75rem; } }
 @media (min-width: 1000px) {
   .lp-ben__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(2.5rem, 4vw, 4.5rem); }

@@ -46,7 +46,8 @@
         "2026-12-13 D-150: benefits section 1440 one row of four 212px cards, 390 2x2 grid of 170px cards; hscroll false, no page errors",
         "2026-12-13 D-151: benefit icons on amber discs; 1440 four cards 212x220, 390 2x2 170px; hscroll false, no page errors",
         "2026-12-13 D-152: benefits after hero; gaps hero->benefits 52/72px, cards->As Featured In 50/74px (390/1440); chips in first viewport; hscroll false; no page errors",
-        "2026-12-13 D-153: lp-home-voices; 1440 heading->videos 36px, cards 199x353; 390 heading->videos 24px, cards 203x361, track to 390px; player opens on tap; reviews anchor present; hscroll false; no page errors"
+        "2026-12-13 D-153: lp-home-voices; 1440 heading->videos 36px, cards 199x353; 390 heading->videos 24px, cards 203x361, track to 390px; player opens on tap; reviews anchor present; hscroll false; no page errors",
+        "2026-12-13 D-154: mechanism copy 37 words (was ~110); flow of 3 steps with icons; proof panel; hscroll false 390/1440; no page errors"
       ]
     },
     {

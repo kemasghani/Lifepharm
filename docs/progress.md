@@ -24,6 +24,9 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-13 · home-b · Glanceable mechanism section on homepage B (D-154)
+- `lp-home-mechanism` now renders step blocks as a three-step flow and a proof panel; `snippets/lp-line-icon.liquid` holds the line icons for it and `lp-home-benefits`. Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY; 390 and 1440: 37 words of copy, no horizontal scroll, no JS errors, disclaimer on one line at 1440.
+
 ## 2026-12-13 · home-b · Customer videos revamp on homepage B (D-153)
 - New `lp-home-voices` section with the Tolstoy app block; old rich-text and Apps sections removed from B's template only. Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY. 390 and 1440: no horizontal scroll, no JS errors; tapping a video opens the Tolstoy player; Read All Reviews reaches `#stamped-main-widget`.
 - Note for checks: Tolstoy renders nothing under the default headless user agent; use a normal Chrome or Safari UA in Playwright.

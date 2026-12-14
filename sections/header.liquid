@@ -76,7 +76,7 @@ the underlying logic of the menu.
 </style>
 
 <height-observer variable="header">
-  <store-header class="header" {% if section.settings.hide_on_scroll %}hide-on-scroll="100"{% endif %} {% if section.settings.enable_sticky %}sticky{% endif %}>
+  <store-header class="header" {% if section.settings.hide_on_scroll and section.settings.enable_sticky %}data-lp-headroom{% endif %} {% if section.settings.enable_sticky %}sticky{% endif %}>
     <div class="header__wrapper">
       {%- comment -%}
       --------------------------------------------------------------------------------------------------------------------
@@ -320,6 +320,7 @@ the underlying logic of the menu.
       "type": "checkbox",
       "id": "hide_on_scroll",
       "label": "Hide on scroll",
+      "info": "Slides away while scrolling down and returns on scroll up. Needs the sticky header.",
       "default": false
     },
     {

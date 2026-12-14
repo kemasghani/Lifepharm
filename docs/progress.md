@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-14 · pdp-compare-001 · Per-product comparison tables on every PDP (D-156)
+- Done (every branch: master, us, eu, uk, staging, plus `uk-home-b`): `sections/lp-pdp-compare.liquid` (setup block, product picker, typical-brands tick, footnotes, certifications-fallback switch); 7 product templates merged per branch by `tools/store-audit/pdp_compare.py`. Staging theme 193151959352 and B theme 190162272642 by API upload (8 files OK).
+- Evidence: master 971205d (live UK), us 21b6f8b, eu d79e83d, uk 3ea3db6, staging be1fa16, uk-home-b 6ea596c. `validate_theme` valid; `./init.sh --full` READY, theme check 13 (baseline). Playwright, live UK 390 and 1440: all 10 products show their own heading, column name, rows (7 to 10), footnotes; OMNIA and LAMIDERM APEX one grey tick each; CELLNERGY POWER CREAM no table; no horizontal scroll, no page errors. US draft (7 products), EU draft (IMMUNE+++, FOOTCHARGE) and staging (OMEGA+++, Extrim Shape) at 390 the same.
+- Next: Letisha to confirm the device rows (60-day guarantee on CELLNERGY devices) and whether the FDA line should stay under the table where the benefits section also shows it.
+
 ## 2026-12-13 · home-b · Medium-length mechanism on homepage B (D-155)
 - Vertical icon flow with one sentence per step. Uploaded to theme 190162272642, branch `uk-home-b`. Validate passed, `./init.sh --full` READY; 390 and 1440: no horizontal scroll, no JS errors.
 

@@ -1238,6 +1238,26 @@
         "Real Chrome 1485px live UK, fresh storage: ?ref=jeans (landing race seen, Referral refilled), Subscribe & Save 4 weeks £37.50 in cart, drawer \"Referred by Jean Standard\" without Change, checkout opened directly showing £37.50 every 4 weeks (not paid); /cart enroller shown without Reset referral; cart cleared after",
         "Real Chrome News Bloggle article: 1333 words, 11 images, sidebar, no console errors"
       ]
+    },
+    {
+      "id": "pdp-compare-001",
+      "area": "pdp",
+      "title": "Per-product comparison tables from Letisha's sheet on every PDP (D-156)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Each product with a sheet tab shows its own heading, column name, rows and footnotes",
+        "Shared product.json shows only the current product's rows",
+        "390 and 1440: no horizontal scroll, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-14 Playwright live UK 390/1440: 10 products correct, POWER CREAM none, hscroll false, no page errors; US draft, EU draft, staging spot checks the same; master 971205d"
+      ]
     }
   ]
 }

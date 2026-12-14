@@ -1,32 +1,73 @@
+{%- comment -%}
+  One template can serve several products (product.json carries DIGESTIVE+++, IMMUNE+++, OMNIA and Extrim Shape).
+  A "Product setup" or "Row" block with a product picked shows only on that product's page; one with no product
+  shows on every product that uses the template. With no matching rows, rows come from the Certifications metafield.
+{%- endcomment -%}
 {%- liquid
   assign mf = product.metafields.custom
   assign certs = mf.value_5.value | split: ','
+  assign setup = nil
+  assign row_count = 0
+  for block in section.blocks
+    assign for_this = false
+    if block.settings.product == blank or block.settings.product.id == product.id
+      assign for_this = true
+    endif
+    if for_this
+      if block.type == 'setup' and setup == nil
+        assign setup = block
+      elsif block.type == 'row'
+        assign row_count = row_count | plus: 1
+      endif
+    endif
+  endfor
+  assign label = product.title | split: ' ' | first
+  if setup.settings.label != blank
+    assign label = setup.settings.label
+  endif
   assign heading = section.settings.heading | default: product.title
+  if setup.settings.label != blank
+    assign heading = setup.settings.label
+  endif
+  assign show = false
+  if row_count > 0
+    assign show = true
+  elsif certs.size > 0 and section.settings.cert_fallback
+    assign show = true
+  endif
 -%}
 
-{%- if certs.size > 0 or section.blocks.size > 0 -%}
+{%- if show -%}
 <section class="lp-cmp">
   <div class="container">
     <div class="lp-cmp__grid">
       <div class="lp-cmp__intro">
         {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow lp-cmp__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
         <h2 class="h1 lp-cmp__title">{{ section.settings.prefix | escape }} <em>{{ heading }}</em> {{ section.settings.suffix | escape }}</h2>
-        {%- if section.settings.text != blank -%}<div class="lp-cmp__text">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if setup.settings.context != blank -%}
+          <p class="lp-cmp__text">{{ setup.settings.context | escape }}</p>
+        {%- elsif section.settings.text != blank -%}
+          <div class="lp-cmp__text">{{ section.settings.text }}</div>
+        {%- endif -%}
       </div>
 
-      <div class="lp-cmp__table" role="table" aria-label="{{ section.settings.prefix | escape }} {{ product.title | escape }}">
+      <div class="lp-cmp__table" role="table" aria-label="{{ section.settings.prefix | escape }} {{ heading | strip_html | escape }} {{ section.settings.suffix | escape }}">
         <div class="lp-cmp__row lp-cmp__row--head" role="row">
           <span role="columnheader" class="lp-cmp__feat"><span class="sr-only">{{ section.settings.feature_label | escape }}</span></span>
-          <span role="columnheader" class="lp-cmp__us"><span class="lp-cmp__label lp-cmp__label--us">{{ product.title | split: ' ' | first | escape }}</span></span>
+          <span role="columnheader" class="lp-cmp__us"><span class="lp-cmp__label lp-cmp__label--us">{{ label | escape }}</span></span>
           <span role="columnheader" class="lp-cmp__them"><span class="lp-cmp__label">{{ section.settings.other_label | escape }}</span></span>
         </div>
-        {%- if section.blocks.size > 0 -%}
+        {%- if row_count > 0 -%}
           {%- for block in section.blocks -%}
+            {%- if block.type != 'row' -%}{%- continue -%}{%- endif -%}
+            {%- if block.settings.product != blank and block.settings.product.id != product.id -%}{%- continue -%}{%- endif -%}
             <div class="lp-cmp__row" role="row" {{ block.shopify_attributes }}>
               <span role="cell" class="lp-cmp__feat">{{ block.settings.feature | escape }}</span>
               <span role="cell" class="lp-cmp__us"><span class="lp-cmp__yes">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">Yes</span></span></span>
               <span role="cell" class="lp-cmp__them">
-                {%- if block.settings.other != blank -%}
+                {%- if block.settings.other_yes -%}
+                  <span class="lp-cmp__yes lp-cmp__yes--them">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">Yes</span></span>
+                {%- elsif block.settings.other != blank -%}
                   <span class="lp-cmp__them-text">{{ block.settings.other | escape }}</span>
                 {%- else -%}
                   <span class="lp-cmp__no" aria-hidden="true"></span><span class="sr-only">{{ section.settings.other_value | escape }}</span>
@@ -51,6 +92,10 @@
           {%- endif -%}
         {%- endif -%}
       </div>
+
+      {%- if setup.settings.notes != blank -%}
+        <div class="lp-cmp__notes" {{ setup.shopify_attributes }}>{{ setup.settings.notes }}</div>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -78,18 +123,23 @@
 .lp-cmp__them-text { font-size: .8125rem; line-height: 1.3; color: rgb(var(--lp-cmp-fg)); text-wrap: balance; }
 .lp-cmp__yes { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgb(var(--lp-amber)); color: #1f1e20; }
 .lp-cmp__yes .lp-icon { stroke-width: 2.6; }
+.lp-cmp__yes--them { background: rgb(var(--lp-cmp-fg) / .14); color: rgb(var(--lp-cmp-fg)); }
+.lp-cmp__notes { display: grid; gap: .5rem; max-width: 62rem; margin-inline: auto; text-align: center; font-size: .75rem; line-height: 1.55; color: rgb(var(--lp-cmp-fg) / .72); text-wrap: pretty; }
+.lp-cmp__notes p { margin: 0; }
+.lp-cmp__notes strong { font-weight: 600; color: rgb(var(--lp-cmp-fg) / .8); }
 .lp-cmp__no { position: relative; display: inline-block; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--lp-cmp-fg) / .4); }
 .lp-cmp__no::before, .lp-cmp__no::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 11px; height: 1.5px; border-radius: 1px; background: rgb(var(--lp-cmp-fg) / .7); transform: translate(-50%, -50%) rotate(45deg); }
 .lp-cmp__no::after { transform: translate(-50%, -50%) rotate(-45deg); }
 @media (max-width: 699px) {
-  .lp-cmp__table { --lp-cmp-pad: 1rem; --lp-cmp-pad: .875rem; --lp-cmp-us: 64px; --lp-cmp-them: 80px; padding-block: .25rem; }
+  .lp-cmp__table { --lp-cmp-pad: 1rem; --lp-cmp-pad: .875rem; --lp-cmp-us: 84px; --lp-cmp-them: 76px; padding-block: .25rem; }
   .lp-cmp__them-text { font-size: .75rem; color: rgb(var(--lp-cmp-fg) / .8); }
   .lp-cmp__feat { text-wrap: balance; }
   .lp-cmp__yes, .lp-cmp__no { width: 24px; height: 24px; }
   .lp-cmp__row > span { min-height: 50px; }
   .lp-cmp__row--head > span { min-height: 48px; }
   .lp-cmp__feat { font-size: .875rem; padding-inline-end: .75rem; }
-  .lp-cmp__label { font-size: .625rem; letter-spacing: .08em; }
+  .lp-cmp__label { font-size: .625rem; letter-spacing: .06em; }
+  .lp-cmp__notes { text-align: start; }
 }
 {% endstylesheet %}
 
@@ -99,7 +149,8 @@
   "tag": "div",
   "class": "lp-pdp-section",
   "settings": [
-    { "type": "paragraph", "content": "Rows are built from the product's Certifications metafield. Add blocks to write custom rows instead." },
+    { "type": "paragraph", "content": "Add a Product setup block and Row blocks per product. A block with a product picked shows only on that product's page; with no product it shows on every product using this template. With no rows, rows come from the Certifications metafield." },
+    { "type": "checkbox", "id": "cert_fallback", "label": "Use certifications when a product has no rows", "default": true },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A higher standard" },
     { "type": "text", "id": "prefix", "label": "Heading before product name", "default": "How" },
     { "type": "inline_richtext", "id": "heading", "label": "Product name override" },
@@ -112,11 +163,23 @@
   ],
   "blocks": [
     {
+      "type": "setup",
+      "name": "Product setup",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Leave empty to use it for every product on this template." },
+        { "type": "text", "id": "label", "label": "Product name", "info": "Shown in the heading and above the product column, in brand capitals." },
+        { "type": "text", "id": "context", "label": "Compared with", "info": "Replaces the section text for this product." },
+        { "type": "richtext", "id": "notes", "label": "Footnotes", "info": "Study notes for rows marked with *, shown under the table." }
+      ]
+    },
+    {
       "type": "row",
       "name": "Row",
       "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Leave empty to show this row for every product on this template." },
         { "type": "text", "id": "feature", "label": "Feature" },
-        { "type": "text", "id": "other", "label": "Comparison value" }
+        { "type": "text", "id": "other", "label": "Comparison value", "info": "Leave empty for a cross." },
+        { "type": "checkbox", "id": "other_yes", "label": "Typical brands also have this", "default": false }
       ]
     }
   ],

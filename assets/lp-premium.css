@@ -139,6 +139,12 @@ h2 span[style*="#FF8F00"] { color: rgb(var(--lp-amber)) !important; font-style: 
 /* ---------- Header ---------- */
 .header__wrapper { border-bottom: 1px solid var(--lp-hairline); transition: box-shadow var(--lp-dur-2) var(--lp-ease), background var(--lp-dur-2) var(--lp-ease); }
 html.lp-scrolled .header__wrapper { box-shadow: 0 10px 30px -18px rgb(var(--lp-ink) / .25); }
+/* Hide-and-return header (D-158, lp-premium.js initHeadroom). It returns with the brand ease-out and leaves with a
+   quicker accelerate curve; the extra 24px also carries the shadow off screen. Transform only, so it stays on the
+   compositor. --lp-header-offset is the space the header takes while shown, for sticky page elements below it. */
+:root { --lp-header-offset: calc(var(--header-is-visible, 1) * var(--sticky-area-height, 0px)); --lp-headroom-ease: cubic-bezier(.16, 1, .3, 1); }
+.shopify-section--header.lp-headroom { transition: transform 320ms var(--lp-headroom-ease); }
+.shopify-section--header.lp-head--hidden { transform: translateY(calc(-100% - 24px)); transition: transform 220ms cubic-bezier(.4, 0, 1, 1); }
 .header__primary-nav-item > a, .header__link-list a {
   font-size: .8125rem;
   font-weight: 500;
@@ -343,7 +349,7 @@ a.lp-proof .lp-proof__text { text-decoration: underline; text-decoration-color: 
 .lp-media-col__extras > .product-info__block-item { margin: 0; }
 /* Both PDP columns are sticky on desktop; the top offset is set per column in sections/main-product.liquid so the shorter one ends level with the taller one */
 @media (min-width: 1000px) {
-  .shopify-section--main-product .lp-media-col, .shopify-section--main-product .product > .product-info { position: sticky; top: var(--lp-sticky-top, calc(var(--sticky-area-height, 0px) + 20px)); align-self: start; }
+  .shopify-section--main-product .lp-media-col, .shopify-section--main-product .product > .product-info { position: sticky; top: min(calc(var(--lp-header-offset, 0px) + 20px), var(--lp-sticky-fit, 100vh)); align-self: start; transition: top 320ms var(--lp-headroom-ease); }
 }
 @media (max-width: 999px) {
   .shopify-section--main-product .product-gallery__thumbnail-list-wrapper { display: none; }

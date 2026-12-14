@@ -1320,80 +1320,98 @@
         "guarantee_row": "60-Day Money-Back Guarantee"
       },
       "blocks": {
-        "r1": {
-          "type": "row",
+        "laminine_setup": {
+          "type": "setup",
           "settings": {
-            "feature": "Fertilized Avian Egg Extract (exclusive to LifePharm)",
-            "other": ""
+            "label": "LAMININE",
+            "context": "Compared with typical amino acid and protein supplements.",
+            "notes": "<p>* Cortisol: 28 adults; average cortisol normalised 23.7% within the normal range.</p><p>* Telomerase: 8 adults over 90 days; half showed increased telomerase activity. The study measured enzyme activity, not telomere length.</p><p>* Blood sugar: 12-week pilot study of 11 adults; a significant HbA1c improvement was seen in adults with higher-than-normal levels who were not on medication.</p><p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
           }
         },
-        "r2": {
+        "laminine_r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Exclusive egg extract (only from LifePharm)",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "laminine_r2": {
           "type": "row",
           "settings": {
             "feature": "Naturally occurring growth factors (FGF-2)",
-            "other": ""
+            "other": "",
+            "other_yes": false
           }
         },
-        "r3": {
+        "laminine_r3": {
           "type": "row",
           "settings": {
-            "feature": "Whole-food protein blend: egg extract + marine cartilage + pea protein",
-            "other": "Usually isolated amino acids"
+            "feature": "Protein blend: egg extract + marine cartilage + pea protein",
+            "other": "Usually isolated amino acids",
+            "other_yes": false
           }
         },
-        "r4": {
+        "laminine_r4": {
           "type": "row",
           "settings": {
             "feature": "Studied in humans as the finished formula",
-            "other": "Rarely"
+            "other": "Rarely",
+            "other_yes": false
           }
         },
-        "r5": {
+        "laminine_r5": {
           "type": "row",
           "settings": {
             "feature": "Supports healthy cortisol levels*",
-            "other": "Rarely"
+            "other": "Rarely",
+            "other_yes": false
           }
         },
-        "r6": {
+        "laminine_r6": {
           "type": "row",
           "settings": {
             "feature": "Studied for telomerase activity, the enzyme that maintains telomeres*",
-            "other": ""
+            "other": "",
+            "other_yes": false
           }
         },
-        "r7": {
+        "laminine_r7": {
           "type": "row",
           "settings": {
-            "feature": "Studied to help regulate blood sugar levels*",
-            "other": ""
+            "feature": "Studied for maintaining healthy blood sugar levels*",
+            "other": "",
+            "other_yes": false
           }
         },
-        "r8": {
+        "laminine_r8": {
           "type": "row",
           "settings": {
             "feature": "Full spectrum amino acid profile",
-            "other": "Varies"
+            "other": "Varies",
+            "other_yes": false
           }
         },
-        "r9": {
+        "laminine_r9": {
           "type": "row",
           "settings": {
             "feature": "60-day money-back guarantee",
-            "other": ""
+            "other": "",
+            "other_yes": false
           }
         }
       },
       "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6",
-        "r7",
-        "r8",
-        "r9"
+        "laminine_setup",
+        "laminine_r1",
+        "laminine_r2",
+        "laminine_r3",
+        "laminine_r4",
+        "laminine_r5",
+        "laminine_r6",
+        "laminine_r7",
+        "laminine_r8",
+        "laminine_r9"
       ]
     },
     "lp_pdp_faq": {

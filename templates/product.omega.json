@@ -1231,7 +1231,101 @@
         "other_label": "Typical brands",
         "other_value": "Not always",
         "guarantee_row": "60-Day Money-Back Guarantee"
-      }
+      },
+      "blocks": {
+        "omega_setup": {
+          "type": "setup",
+          "settings": {
+            "label": "OMEGA+++",
+            "context": "Compared with typical fish oil and krill oil supplements.",
+            "notes": "<p>* 12-week double-blind, placebo-controlled study of 15 adults: at 8 weeks, total cholesterol down 9.8% and LDL down 19.6%, within healthy ranges.</p><p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "omega_r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Omega 3, 6 and 9 in one softgel",
+            "other": "Usually omega-3 only",
+            "other_yes": false
+          }
+        },
+        "omega_r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Contains omegas from a rare South American fish and Mediterranean plants",
+            "other": "Standard fish or krill oil",
+            "other_yes": false
+          }
+        },
+        "omega_r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Contains CoQ10, extended release over 24 hours",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "omega_r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Contains Vitamin K2 (MK-7) from natto",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omega_r5": {
+          "type": "row",
+          "settings": {
+            "feature": "Exclusive egg extract with growth factors",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "omega_r6": {
+          "type": "row",
+          "settings": {
+            "feature": "Studied in humans as the finished formula",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omega_r7": {
+          "type": "row",
+          "settings": {
+            "feature": "Supports healthy cholesterol levels*",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omega_r8": {
+          "type": "row",
+          "settings": {
+            "feature": "Friend of the Sea certified",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "omega_r9": {
+          "type": "row",
+          "settings": {
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        }
+      },
+      "block_order": [
+        "omega_setup",
+        "omega_r1",
+        "omega_r2",
+        "omega_r3",
+        "omega_r4",
+        "omega_r5",
+        "omega_r6",
+        "omega_r7",
+        "omega_r8",
+        "omega_r9"
+      ]
     },
     "lp_pdp_faq": {
       "type": "lp-pdp-faq",

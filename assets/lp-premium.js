@@ -420,6 +420,58 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileMenu, { once: true });
   else initMobileMenu();
 
+  /* Hide-and-return header (D-158): the sticky header slides away while the shopper reads down the page and comes back
+     as soon as they scroll up. It waits for a few pixels of steady travel each way so small trackpad or thumb wobbles do
+     not make it flicker, always shows near the top of the page, ignores the elastic bounce past either end, and stays
+     put while a menu or drawer is open, while the pointer rests on it or while keyboard focus is inside it. With reduced
+     motion it simply stays sticky. --header-is-visible lets sticky page elements move up into the freed space. */
+  const initHeadroom = () => {
+    const header = document.querySelector('store-header[data-lp-headroom]');
+    const section = header && header.closest('.shopify-section');
+    if (!section || reduceMotion) return;
+    const HIDE_AFTER = 16;
+    const SHOW_AFTER = 8;
+    let lastY = Math.max(0, window.scrollY);
+    let travel = 0;
+    let hidden = false;
+    let hovered = false;
+    let frame = 0;
+
+    const cssPx = (name) => parseFloat(getComputedStyle(doc).getPropertyValue(name)) || 0;
+    const topZone = () => cssPx('--announcement-bar-height') + section.offsetHeight;
+    const busy = () => hovered
+      || doc.classList.contains('lp-menu-open')
+      || header.querySelector('[open], [aria-expanded="true"], :focus-visible') !== null
+      || document.querySelector('dialog[open], x-drawer[open], cart-drawer[open], x-modal[open]') !== null;
+    const setHidden = (value) => {
+      if (value === hidden) return;
+      hidden = value;
+      section.classList.toggle('lp-head--hidden', value);
+      doc.style.setProperty('--header-is-visible', value ? '0' : '1');
+    };
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      if (y < 0 || y > doc.scrollHeight - window.innerHeight) return;
+      const delta = y - lastY;
+      lastY = y;
+      if (y <= topZone()) { travel = 0; setHidden(false); return; }
+      if (delta === 0) return;
+      travel = (delta > 0) === (travel > 0) ? travel + delta : delta;
+      if (travel > HIDE_AFTER && !busy()) setHidden(true);
+      else if (travel < -SHOW_AFTER) setHidden(false);
+    };
+
+    section.classList.add('lp-headroom');
+    window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+    section.addEventListener('focusin', () => setHidden(false));
+    section.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hovered = true; });
+    section.addEventListener('pointerleave', () => { hovered = false; });
+    window.addEventListener('pageshow', (event) => { if (event.persisted) { lastY = window.scrollY; travel = 0; setHidden(false); } });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeadroom, { once: true });
+  else initHeadroom();
+
 
   /* Country selector: its options (one per country the store sells to) wait in a <template> so they are not part of the
      page until someone goes for the selector. The first touch, click or keyboard focus on its button puts the list in

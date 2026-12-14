@@ -1258,6 +1258,27 @@
       "evidence": [
         "2026-12-14 Playwright live UK 390/1440: 10 products correct, POWER CREAM none, hscroll false, no page errors; US draft, EU draft, staging spot checks the same; master 971205d"
       ]
+    },
+    {
+      "id": "header-001",
+      "area": "global",
+      "title": "Hide-and-return header: hides on scroll down, returns on scroll up (D-158)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging",
+        "news"
+      ],
+      "verification": [
+        "Hides after steady downward scroll, ignores small wobbles, returns on scroll up, always shown at the top",
+        "Stays while a menu or dialog is open, hovered, or focused by keyboard; reduced motion keeps it sticky",
+        "Sticky PDP and science elements follow it; 390 and 1440: no horizontal scroll, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-15 Playwright live UK, US/EU drafts, staging, B draft and live News at 390/1440: hide/return thresholds as designed, Shift+Tab reveal, FAQ intro top 138px to 32px, hscroll false, no page errors; master 8db29d3"
+      ]
     }
   ]
 }

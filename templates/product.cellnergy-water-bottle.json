@@ -540,12 +540,130 @@
         "background_gradient": "",
         "text_color": ""
       }
+    },
+    "lp_pdp_compare": {
+      "type": "lp-pdp-compare",
+      "settings": {
+        "eyebrow": "A higher standard",
+        "prefix": "How",
+        "suffix": "compares",
+        "text": "<p>Held to standards many brands never publish, and backed by our 60-day money-back guarantee.</p>",
+        "feature_label": "Feature",
+        "other_label": "Typical brands",
+        "other_value": "No",
+        "guarantee_row": "60-Day Money-Back Guarantee",
+        "cert_fallback": false
+      },
+      "blocks": {
+        "cellnergyh_setup": {
+          "type": "setup",
+          "settings": {
+            "label": "CELLNERGY HYDRATION SYSTEM",
+            "context": "Compared with typical alkaline and hydrogen water bottles.",
+            "notes": "<p>* pH result from a LifePharm demonstration, not a study.</p><p>NSF/ANSI 42 certification applies to the mineral diffuser media, which is independently tested so nothing harmful leaches into your water. It does not cover the bottle itself.</p><p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "cellnergyh_r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Alkaline water (bottled water at pH 6 conditions to about pH 9)*",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Molecular hydrogen",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Mineral diffuser: magnesium, calcium, potassium and chloride",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Frequency built in: far-infrared media and a terahertz chip",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r5": {
+          "type": "row",
+          "settings": {
+            "feature": "Alkaline, hydrogen and minerals in one bottle",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r6": {
+          "type": "row",
+          "settings": {
+            "feature": "No powders or mixing: ready in about 15 minutes",
+            "other": "Often drops or tablets",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r7": {
+          "type": "row",
+          "settings": {
+            "feature": "Helps reduce chlorine in your tap water",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r8": {
+          "type": "row",
+          "settings": {
+            "feature": "Mineral diffuser certified to NSF/ANSI 42",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r9": {
+          "type": "row",
+          "settings": {
+            "feature": "One bottle and six diffusers last a year",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "cellnergyh_r10": {
+          "type": "row",
+          "settings": {
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        }
+      },
+      "block_order": [
+        "cellnergyh_setup",
+        "cellnergyh_r1",
+        "cellnergyh_r2",
+        "cellnergyh_r3",
+        "cellnergyh_r4",
+        "cellnergyh_r5",
+        "cellnergyh_r6",
+        "cellnergyh_r7",
+        "cellnergyh_r8",
+        "cellnergyh_r9",
+        "cellnergyh_r10"
+      ]
     }
   },
   "order": [
     "main",
     "lp_overview",
     "lp_tech",
+    "lp_pdp_compare",
     "lp_timeline",
     "lp_faq",
     "apps_UhARyj"

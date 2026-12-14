@@ -1264,7 +1264,101 @@
         "other_label": "Typical brands",
         "other_value": "Not always",
         "guarantee_row": "60-Day Money-Back Guarantee"
-      }
+      },
+      "blocks": {
+        "lamidermap_setup": {
+          "type": "setup",
+          "settings": {
+            "label": "LAMIDERM APEX",
+            "context": "Compared with typical anti-ageing face serums.",
+            "notes": "<p>* Dermatest study: 20 women aged 40 to 66, applied twice daily for 4 weeks. Wrinkle depth down 31.77%, firmness up 14.63%, dark spots down 68.61% (all p&lt;0.001).</p><p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "lamidermap_r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Exclusive egg extract with growth factors (FGF-2), for skin",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "lamidermap_r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Patented formula",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "lamidermap_r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Contains bakuchiol, a gentle plant-based retinol alternative",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "lamidermap_r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Contains niacinamide",
+            "other": "",
+            "other_yes": true
+          }
+        },
+        "lamidermap_r5": {
+          "type": "row",
+          "settings": {
+            "feature": "Contains a shelf-stable vitamin C",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "lamidermap_r6": {
+          "type": "row",
+          "settings": {
+            "feature": "Clinically studied: wrinkle depth reduced 31.77% in 4 weeks*",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "lamidermap_r7": {
+          "type": "row",
+          "settings": {
+            "feature": "Dermatest 5-Star Seal",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "lamidermap_r8": {
+          "type": "row",
+          "settings": {
+            "feature": "Cruelty-free",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "lamidermap_r9": {
+          "type": "row",
+          "settings": {
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        }
+      },
+      "block_order": [
+        "lamidermap_setup",
+        "lamidermap_r1",
+        "lamidermap_r2",
+        "lamidermap_r3",
+        "lamidermap_r4",
+        "lamidermap_r5",
+        "lamidermap_r6",
+        "lamidermap_r7",
+        "lamidermap_r8",
+        "lamidermap_r9"
+      ]
     },
     "lp_pdp_faq": {
       "type": "lp-pdp-faq",

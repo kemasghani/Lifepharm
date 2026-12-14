@@ -1217,7 +1217,471 @@
         "other_label": "Typical brands",
         "other_value": "Not always",
         "guarantee_row": "60-Day Money-Back Guarantee"
-      }
+      },
+      "blocks": {
+        "digestive_setup": {
+          "type": "setup",
+          "settings": {
+            "product": "digestive",
+            "label": "DIGESTIVE+++",
+            "context": "Compared with typical probiotic and digestive enzyme supplements.",
+            "notes": "<p>* Early pilot study: 4 adults over 4 weeks, taking DIGESTIVE+++ with LAMININE. Butyrate is the main fuel for cells lining the colon. A promising trend; the authors note further studies are warranted.</p><p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "digestive_r1": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "Probiotic survives the digestive tract",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "digestive_r2": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "Prebiotic blend to feed the probiotic",
+            "other": "Sold separately",
+            "other_yes": false
+          }
+        },
+        "digestive_r3": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "11 digestive enzymes",
+            "other": "Sold separately",
+            "other_yes": false
+          }
+        },
+        "digestive_r4": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "Flaxseed for plant omega (ALA) and fibre",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "digestive_r5": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "Probiotic, prebiotics and enzymes in one capsule",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "digestive_r6": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "Studied in humans as the finished formula*",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "digestive_r7": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "Early study: 39% average rise in butyrate*",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "digestive_r8": {
+          "type": "row",
+          "settings": {
+            "product": "digestive",
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "immune_setup": {
+          "type": "setup",
+          "settings": {
+            "product": "immune",
+            "label": "IMMUNE+++",
+            "context": "Compared with typical vitamin C and mushroom immune supplements.",
+            "notes": "<p>* 12-week placebo-controlled study, ages 18 to 85. IMMUNE+++ alone (double-blind): total white blood cells up 12.6%. Taken with LAMININE (not blinded): up 53.8%. Increases stayed within the normal range.</p><p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "immune_r1": {
+          "type": "row",
+          "settings": {
+            "product": "immune",
+            "feature": "Life-C Blend: vitamin C made for 24-hour support",
+            "other": "Standard vitamin C",
+            "other_yes": false
+          }
+        },
+        "immune_r2": {
+          "type": "row",
+          "settings": {
+            "product": "immune",
+            "feature": "Reishi, maitake and turkey tail mushrooms together",
+            "other": "Usually one mushroom",
+            "other_yes": false
+          }
+        },
+        "immune_r3": {
+          "type": "row",
+          "settings": {
+            "product": "immune",
+            "feature": "Botanicals: camu camu, acerola, ashwagandha, sea buckthorn, pomegranate",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "immune_r4": {
+          "type": "row",
+          "settings": {
+            "product": "immune",
+            "feature": "Studied in humans as the finished formula",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "immune_r5": {
+          "type": "row",
+          "settings": {
+            "product": "immune",
+            "feature": "Studied for white blood cell count*",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "immune_r6": {
+          "type": "row",
+          "settings": {
+            "product": "immune",
+            "feature": "Vegan",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "immune_r7": {
+          "type": "row",
+          "settings": {
+            "product": "immune",
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "omnia_setup": {
+          "type": "setup",
+          "settings": {
+            "product": "omnia",
+            "label": "OMNIA",
+            "context": "Compared with typical hair, skin and nail supplements.",
+            "notes": "<p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "omnia_r1": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "Exclusive egg extract with growth factors (FGF-2)",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "omnia_r2": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "Contains marine collagen + hyaluronic acid",
+            "other": "Often collagen alone",
+            "other_yes": false
+          }
+        },
+        "omnia_r3": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "Contains spirulina, a superfood plant protein rich in antioxidants",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omnia_r4": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "Contains an antioxidant blend: grape seed, selenium, zinc, magnesium",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "omnia_r5": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "Contains a full B-vitamin complex",
+            "other": "Often biotin only",
+            "other_yes": false
+          }
+        },
+        "omnia_r6": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "Contains red clover blossoms",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omnia_r7": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "Skin, hair and nails in one capsule",
+            "other": "",
+            "other_yes": true
+          }
+        },
+        "omnia_r8": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "NSF certified, non-GMO, gluten-free, made in the USA",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "omnia_r9": {
+          "type": "row",
+          "settings": {
+            "product": "omnia",
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "extrimshap_setup": {
+          "type": "setup",
+          "settings": {
+            "product": "extrim-shape",
+            "label": "EXTRIM SHAPE",
+            "context": "Compared with typical weight management supplements.",
+            "notes": "<p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "extrimshap_r1": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "Exclusive egg extract with growth factors",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "extrimshap_r2": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "Helps balance the impact of carbs and curb sweet cravings",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "extrimshap_r3": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "Contains three plant extracts for metabolism and appetite",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "extrimshap_r4": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "Contains plant extracts for fullness and regularity",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "extrimshap_r5": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "Three blends in one tablet",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "extrimshap_r6": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "Bite the tablet to help curb a sugar craving",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "extrimshap_r7": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "NSF certified, non-GMO, gluten-free, made in the USA",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "extrimshap_r8": {
+          "type": "row",
+          "settings": {
+            "product": "extrim-shape",
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "omega_setup": {
+          "type": "setup",
+          "settings": {
+            "product": "omega",
+            "label": "OMEGA+++",
+            "context": "Compared with typical fish oil and krill oil supplements.",
+            "notes": "<p>* 12-week double-blind, placebo-controlled study of 15 adults: at 8 weeks, total cholesterol down 9.8% and LDL down 19.6%, within healthy ranges.</p><p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "omega_r1": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Omega 3, 6 and 9 in one softgel",
+            "other": "Usually omega-3 only",
+            "other_yes": false
+          }
+        },
+        "omega_r2": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Contains omegas from a rare South American fish and Mediterranean plants",
+            "other": "Standard fish or krill oil",
+            "other_yes": false
+          }
+        },
+        "omega_r3": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Contains CoQ10, extended release over 24 hours",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "omega_r4": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Contains Vitamin K2 (MK-7) from natto",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omega_r5": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Exclusive egg extract with growth factors",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "omega_r6": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Studied in humans as the finished formula",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omega_r7": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Supports healthy cholesterol levels*",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "omega_r8": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "Friend of the Sea certified",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "omega_r9": {
+          "type": "row",
+          "settings": {
+            "product": "omega",
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        }
+      },
+      "block_order": [
+        "digestive_setup",
+        "digestive_r1",
+        "digestive_r2",
+        "digestive_r3",
+        "digestive_r4",
+        "digestive_r5",
+        "digestive_r6",
+        "digestive_r7",
+        "digestive_r8",
+        "immune_setup",
+        "immune_r1",
+        "immune_r2",
+        "immune_r3",
+        "immune_r4",
+        "immune_r5",
+        "immune_r6",
+        "immune_r7",
+        "omnia_setup",
+        "omnia_r1",
+        "omnia_r2",
+        "omnia_r3",
+        "omnia_r4",
+        "omnia_r5",
+        "omnia_r6",
+        "omnia_r7",
+        "omnia_r8",
+        "omnia_r9",
+        "extrimshap_setup",
+        "extrimshap_r1",
+        "extrimshap_r2",
+        "extrimshap_r3",
+        "extrimshap_r4",
+        "extrimshap_r5",
+        "extrimshap_r6",
+        "extrimshap_r7",
+        "extrimshap_r8",
+        "omega_setup",
+        "omega_r1",
+        "omega_r2",
+        "omega_r3",
+        "omega_r4",
+        "omega_r5",
+        "omega_r6",
+        "omega_r7",
+        "omega_r8",
+        "omega_r9"
+      ]
     },
     "lp_pdp_faq": {
       "type": "lp-pdp-faq",

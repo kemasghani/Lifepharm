@@ -580,6 +580,124 @@
         "heading": "Certifications",
         "hint": "Select a mark to see what it means."
       }
+    },
+    "lp_pdp_compare": {
+      "type": "lp-pdp-compare",
+      "settings": {
+        "eyebrow": "A higher standard",
+        "prefix": "How",
+        "suffix": "compares",
+        "text": "<p>Held to standards many brands never publish, and backed by our 60-day money-back guarantee.</p>",
+        "feature_label": "Feature",
+        "other_label": "Typical brands",
+        "other_value": "No",
+        "guarantee_row": "60-Day Money-Back Guarantee",
+        "cert_fallback": false
+      },
+      "blocks": {
+        "cellnergyw_setup": {
+          "type": "setup",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "label": "CELLNERGY WELLNESS",
+            "context": "Compared with typical red light therapy devices.",
+            "notes": "<p>Study results are averages within normal ranges. Individual results may vary.</p><p><strong>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>"
+          }
+        },
+        "cellnergyw_r1": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "630 nm red light",
+            "other": "Common",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r2": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "Terahertz waves",
+            "other": "",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r3": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "Controlled heat therapy",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r4": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "Red light, terahertz and heat in one device",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r5": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "Designed to support skin collagen, circulation and muscle recovery",
+            "other": "Sometimes",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r6": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "10 minutes per area, used from 8 to 12 inches away",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r7": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "Patent-pending design",
+            "other": "Rarely",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r8": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "CE, UL, ISO 9001 and ISO 14001",
+            "other": "Varies",
+            "other_yes": false
+          }
+        },
+        "cellnergyw_r9": {
+          "type": "row",
+          "settings": {
+            "product": "cellnergy-wellness",
+            "feature": "60-day money-back guarantee",
+            "other": "",
+            "other_yes": false
+          }
+        }
+      },
+      "block_order": [
+        "cellnergyw_setup",
+        "cellnergyw_r1",
+        "cellnergyw_r2",
+        "cellnergyw_r3",
+        "cellnergyw_r4",
+        "cellnergyw_r5",
+        "cellnergyw_r6",
+        "cellnergyw_r7",
+        "cellnergyw_r8",
+        "cellnergyw_r9"
+      ]
     }
   },
   "order": [
@@ -588,6 +706,7 @@
     "lp_overview",
     "lp_tech",
     "lp_benefits",
+    "lp_pdp_compare",
     "lp_timeline",
     "lp_faq",
     "17128952497cac699c"

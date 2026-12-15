@@ -169,7 +169,9 @@ def apply(root):
             anchor = next((a for a in after if a in data['order']), None)
             data['order'].insert(data['order'].index(anchor) + 1 if anchor else 1, key)
         sec = data['sections'][key]
-        sec.pop('disabled', None)
+        if sec.get('disabled'):
+            # Switched off on purpose for this store, e.g. the UK CELLNERGY WELLNESS page after the MHRA review (D-159).
+            print(f'  skip {name} (comparison switched off here)'); continue
         sec['blocks'], sec['block_order'] = blocks_for(handles, pick)
         assert len(data['order']) <= 25 and len(sec['block_order']) <= 50, name
         open(path, 'w').write((m.group(1) + '\n' if m else '') + json.dumps(data, indent=2, ensure_ascii=False) + '\n')

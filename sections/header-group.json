@@ -196,11 +196,19 @@
         "logo_max_width": 200,
         "logo_mobile_max_width": 150,
         "menu": "main-menu-redesign",
-        "lp_promo_logo": "shopify://shop_images/60_day_money_back_guarantee.png",
+        "sidebar_menu": "",
+        "lp_menu_heading": "Shop by category",
         "lp_menu_image_1": "shopify://shop_images/Supplements-Orange-bg_web.jpg",
         "lp_menu_image_2": "shopify://shop_images/Skincare-Blue-bg_web.jpg",
         "lp_menu_image_3": "shopify://shop_images/lp-kive-power-cream-arch.jpg",
-        "sidebar_menu": "",
+        "lp_menu_all_label": "Shop all",
+        "lp_menu_cat_prefix": "Shop",
+        "lp_menu_back_label": "All categories",
+        "lp_promo_eyebrow": "Our Promise",
+        "lp_promo_heading": "Try it risk free for 60 days",
+        "lp_promo_logo": "shopify://shop_images/60_day_money_back_guarantee.png",
+        "lp_promo_text": "We stand behind every product we make. If it isn't right for you, send it back within 60 days for a full refund.",
+        "lp_promo_link": "",
         "secondary_menu": "",
         "customer_account_menu": "customer-account-main-menu",
         "menu_open_trigger": "hover",
@@ -216,11 +224,25 @@
         "background_opacity": 100,
         "background_blur_radius": 16
       }
+    },
+    "custom_liquid_mJw9cE": {
+      "type": "custom-liquid",
+      "name": "AfterShip Custom",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "<style>#shopify-section-{{ section.id }}{display:none !important;}</style>\n{% if request.path contains '/apps/returns-center' %}\n<script>\n  (function () {\n    var css =\n      \"[class*='atta-scroll-container']{padding-top:130px !important;padding-bottom:120px !important;height:auto !important;overflow:visible !important;}\" +\n      \"div:has(> [class*='atta-scroll-container']){height:auto !important;}\" +\n      \"@media (max-width:749px){[class*='atta-scroll-container']{padding-top:60px !important;padding-bottom:60px !important;}}\";\n\n    function moveFooter() {\n      var main = document.getElementById('main');\n      if (!main) return;\n      var ref = main;\n      main.querySelectorAll(':scope > .shopify-section-group-footer-group').forEach(function (s) {\n        ref.after(s);\n        ref = s;\n      });\n    }\n\n    function addSpacing() {\n      var main = document.getElementById('main');\n      if (!main || !main.shadowRoot) return;\n      if (!main.shadowRoot.getElementById('lp-form-space')) {\n        var st = document.createElement('style');\n        st.id = 'lp-form-space';\n        st.textContent = css;\n        main.shadowRoot.appendChild(st);\n      }\n    }\n\n    document.addEventListener('DOMContentLoaded', function () {\n      moveFooter();\n      var n = 0;\n      var t = setInterval(function () { addSpacing(); if (++n > 20) clearInterval(t); }, 500);\n    });\n  })();\n</script>\n{% endif %}",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
     }
   },
   "order": [
     "custom_liquid_9TAm6Y",
     "announcement-bar",
-    "header"
+    "header",
+    "custom_liquid_mJw9cE"
   ]
 }

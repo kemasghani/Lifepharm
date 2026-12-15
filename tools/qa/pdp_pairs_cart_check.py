@@ -44,6 +44,8 @@ async def main():
                     await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: v.id, quantity: 1 }] }) }); } }""", take)
                 await page.goto(url, wait_until='domcontentloaded'); await page.wait_for_timeout(4000)
                 hidden = await page.evaluate(ROWS)
+                if not await page.locator('.shopify-section--main-product [data-block-type="associated-products"]').count():
+                    ok = False; print('FAIL', name, case, 'block missing after the reload; page title:', await page.title()); await ctx.close(); continue
                 block = page.locator('.shopify-section--main-product [data-block-type="associated-products"]')
                 await page.evaluate("() => { const b = document.querySelector('.shopify-section--main-product [data-block-type=\"associated-products\"]'); const t = b.getClientRects().length ? b : b.previousElementSibling || b.parentElement; t.scrollIntoView({ block: 'center' }) }")
                 await page.wait_for_timeout(800); await page.evaluate(RECORD)

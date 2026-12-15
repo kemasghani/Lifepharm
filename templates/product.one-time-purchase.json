@@ -101,16 +101,6 @@
             "content": "{{ product.metafields.custom.ingredients | metafield_tag }}"
           }
         },
-        "collapsible_text_QcYtDR": {
-          "type": "collapsible_text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "title": "Scientific Studies",
-            "content": "{{ product.metafields.custom.studies | metafield_tag }}",
-            "page": ""
-          }
-        },
         "collapsible_text_PR3cy8": {
           "type": "collapsible_text",
           "disabled": true,
@@ -130,7 +120,7 @@
             "page": "",
             "title": "How to Use",
             "lp_how_steps": false,
-            "content": "<ol><li>Choose a setting: 1 for high speed and low heat, 2 for low speed and high heat, or 3 for medium speed and high heat.</li><li>Hold the device 20 to 30 cm (8 to 12 inches) away from your body.</li><li>Move it in slow sweeping or circular motions, over bare skin or clothing.</li><li>Spend 10 minutes on each area, in the morning or evening.</li></ol><p>Use in 10-minute intervals, then switch the device off for at least 5 minutes to cool down.</p><p>Not for use on open wounds, near metal implants, or during pregnancy or menstruation.</p>"
+            "content": "<ol><li>Choose a setting: 1 for high speed and low heat, 2 for low speed and high heat, or 3 for medium speed and high heat.</li><li>Hold the device 20 to 30 cm (8 to 12 inches) away from your body.</li><li>Move it in slow sweeping or circular motions, over bare skin or clothing.</li><li>Spend up to 10 minutes on each area, in the morning or evening.</li></ol>"
           }
         },
         "collapsible_text_kaarby": {
@@ -245,7 +235,22 @@
             "icon_width": 20,
             "page": "",
             "title": "Specifications",
-            "content": "<ul><li><strong>Certifications:</strong> Patent-pending, CE, UL, ISO 9001, ISO 14001, 9S Methodology, Innovations in Medicine, American Society on Aging</li><li><strong>Power:</strong> 110–127V or 220–240V, 50/60Hz, 900W input</li><li><strong>Noise level:</strong> 80dB</li><li><strong>Warranty:</strong> One year from the date of purchase</li></ul>"
+            "content": "<ul><li><strong>Certifications:</strong> Patent-pending, CE, UL, ISO 9001, ISO 14001</li><li><strong>Power:</strong> 220–240V, 50/60Hz, 900W input</li><li><strong>Noise level:</strong> 80dB</li><li><strong>Warranty:</strong> One year from the date of purchase</li></ul>"
+          }
+        },
+        "lp_safety": {
+          "type": "collapsible_text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Safety",
+            "content": "<ul><li>Not for use on open wounds, near metal implants, or during pregnancy or menstruation.</li><li>Do not use if you have a pacemaker or another medical device that could be affected by electromagnetic fields.</li><li>Do not look directly into the light.</li><li>Switch off for 5 minutes after every 10 minutes of use.</li><li>If you have a medical condition, speak to your doctor before use.</li></ul>"
+          }
+        },
+        "lp_stamped_hide": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%- comment -%}UK only (D-159): Stamped review and Q&A items with medical claims, hidden on this store. The Stamped account is shared with the US and Europe, so they stay in the app. IDs repeated to outrank Stamped's own !important rules.{%- endcomment -%}<style>#stamped-review-147087072#stamped-review-147087072#stamped-review-147087072,#stamped-main-widget#stamped-main-widget .stamped-review:has([data-question-id=\"5326115\"]),#stamped-main-widget#stamped-main-widget .stamped-review:has([data-question-id=\"5112570\"]),#stamped-main-widget#stamped-main-widget .stamped-review:has([data-question-id=\"4610049\"]),#stamped-main-widget#stamped-main-widget .stamped-review:has([data-question-id=\"4149563\"]),.stamped-review.stamped-review.stamped-review:has([data-question-id=\"5326115\"]),.stamped-review.stamped-review.stamped-review:has([data-question-id=\"5112570\"]),.stamped-review.stamped-review.stamped-review:has([data-question-id=\"4610049\"]),.stamped-review.stamped-review.stamped-review:has([data-question-id=\"4149563\"]){display:none!important}</style>"
           }
         }
       },
@@ -269,15 +274,16 @@
         "collapsible_text_DKpjzh",
         "collapsible_text_KbRjKK",
         "collapsible_text_PDdyLw",
+        "lp_safety",
         "lp_specs",
-        "collapsible_text_QcYtDR",
         "collapsible_text_XwdWte",
         "text_qkxir3",
         "tolstoy_shoppable_video_ugc_stories_block_hnKrMy",
         "associated_products_mWz6hB",
         "offer_UnQirT",
         "offer_aJbbCW",
-        "offer_DWbnz9"
+        "offer_DWbnz9",
+        "lp_stamped_hide"
       ],
       "custom_css": [
         "/2.price-list--lg {font-size: large;}",
@@ -312,13 +318,13 @@
       "settings": {
         "mf_image": "image_benefits",
         "image_fit": "cover",
-        "caption": "Cellnergy Wellness",
+        "caption": "CELLNERGY WELLNESS",
         "media_position": "start",
-        "eyebrow": "Why Cellnergy Wellness",
-        "heading": "A New Wave to Feel Your Best",
-        "text": "<p>Cellnergy Wellness brings three technologies together in one hand-held device. Terahertz waves may help activate healthy cells, 630 nm red light helps boost cellular energy, and gentle heat helps ease muscle tension and support relaxation.*</p><p>Ten minutes on each area, once a day, fits easily into your morning or evening routine.</p>",
-        "chips_label": "Supports",
-        "chips": "Joint comfort, Skin health, Restful sleep, Stress relief, Feeling young",
+        "eyebrow": "Why CELLNERGY Wellness",
+        "heading": "A Moment of Warmth, Every Day",
+        "text": "<p>CELLNERGY Wellness brings red light and gentle warmth together in one hand-held device. Hold it 20 to 30 cm away, move it slowly across your shoulders, back or legs, and take 10 minutes to relax.</p>",
+        "chips_label": "",
+        "chips": "",
         "note_label": "",
         "note": ""
       },
@@ -326,29 +332,29 @@
         "stat_1": {
           "type": "stat",
           "settings": {
-            "value": "3",
-            "label": "Technologies in one device"
+            "value": "630 nm",
+            "label": "Red light"
           }
         },
         "stat_2": {
           "type": "stat",
           "settings": {
-            "value": "630 nm",
-            "label": "Red light"
+            "value": "3",
+            "label": "Speed and heat settings"
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
             "value": "10 min",
-            "label": "Per area, daily"
+            "label": "Per session"
           }
         },
         "stat_4": {
           "type": "stat",
           "settings": {
-            "value": "3",
-            "label": "Speed and heat settings"
+            "value": "20–30 cm",
+            "label": "From your body"
           }
         }
       },
@@ -363,100 +369,76 @@
       "type": "lp-pdp-cards",
       "settings": {
         "style": "icon",
-        "columns": 3,
+        "columns": 2,
         "background": "none",
         "eyebrow": "The Technology",
-        "heading": "Three Technologies, One Device",
-        "text": "<p>Each works at a different depth, so together they support your body from the skin down to the cells.</p>",
+        "heading": "Red Light and Warmth, Together",
+        "text": "<p>Two simple elements in one hand-held device.</p>",
         "disclaimer": ""
       },
       "blocks": {
         "card_1": {
           "type": "card",
           "settings": {
-            "icon": "cell",
-            "label": "Terahertz waves",
-            "title": "Terahertz Waves (THz)",
-            "text": "<p>May help activate healthy cells, supporting cellular regeneration, tissue repair and overall vitality.*</p>"
+            "icon": "sparkle",
+            "label": "Light",
+            "title": "630 nm Red Light",
+            "text": "<p>A warm red glow from a quartz light tube.</p>"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
-            "icon": "sparkle",
-            "label": "630 nm",
-            "title": "Red Light Therapy",
-            "text": "<p>Reaches deeper than other light colours to help boost cellular energy (ATP), supporting collagen production, circulation and recovery.*</p>"
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "icon": "heart",
-            "label": "Controlled warmth",
-            "title": "Heat Therapy",
-            "text": "<p>Delivers gentle, controlled heat to targeted areas to help improve blood flow, ease muscle tension and discomfort, and promote relaxation.*</p>"
+            "icon": "leaf",
+            "label": "Warmth",
+            "title": "Controlled Warmth",
+            "text": "<p>Three speed and heat settings, so you choose how warm each session feels.</p>"
           }
         }
       },
       "block_order": [
         "card_1",
-        "card_2",
-        "card_3"
+        "card_2"
       ]
     },
     "lp_benefits": {
       "type": "lp-pdp-cards",
       "settings": {
         "style": "number",
-        "columns": 3,
+        "columns": 2,
         "background": "sand",
         "eyebrow": "Benefits",
-        "heading": "Support That Builds Session by Session",
+        "heading": "Warmth on Your Terms",
         "text": "",
-        "disclaimer": "*This product is used for self-education and research purposes to support general wellbeing. It is not intended to treat disease or to prevent impairment of human health. When used according to directions, it does not present any potential risk of illness or injury."
+        "disclaimer": "CELLNERGY WELLNESS is a consumer comfort device that provides warmth and red light. It is not a medical device and is not intended to diagnose, treat, alleviate or prevent any disease, condition or injury."
       },
       "blocks": {
         "card_1": {
           "type": "card",
           "settings": {
-            "title": "Renewed-Looking Skin",
-            "text": "<p>Supports collagen and fibroblast production for skin that looks rejuvenated.*</p>"
+            "title": "Controlled Warmth",
+            "text": "<p>Comforting, controlled warmth wherever you direct it.</p>"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
-            "title": "Better Circulation",
-            "text": "<p>Helps increase blood circulation, aiding nutrient delivery and waste removal.*</p>"
+            "title": "A 10-Minute Ritual",
+            "text": "<p>A calming 10-minute ritual for morning or evening.</p>"
           }
         },
         "card_3": {
           "type": "card",
           "settings": {
-            "title": "Everyday Comfort",
-            "text": "<p>Helps reduce inflammation and supports overall comfort.*</p>"
+            "title": "Three Settings",
+            "text": "<p>Three speed and heat settings to suit you.</p>"
           }
         },
         "card_4": {
           "type": "card",
           "settings": {
-            "title": "A More Youthful Look",
-            "text": "<p>Helps soften the look of wrinkles, fine lines and age spots.*</p>"
-          }
-        },
-        "card_5": {
-          "type": "card",
-          "settings": {
-            "title": "Faster Recovery",
-            "text": "<p>Helps support recovery after physical activity.*</p>"
-          }
-        },
-        "card_6": {
-          "type": "card",
-          "settings": {
-            "title": "A Brighter Mood",
-            "text": "<p>Supports a positive mood and a general sense of wellbeing.*</p>"
+            "title": "Over Clothing or Skin",
+            "text": "<p>Use it over clothing or bare skin, from 20 to 30 cm away.</p>"
           }
         }
       },
@@ -464,17 +446,15 @@
         "card_1",
         "card_2",
         "card_3",
-        "card_4",
-        "card_5",
-        "card_6"
+        "card_4"
       ]
     },
     "lp_timeline": {
       "type": "lp-pdp-timeline",
       "settings": {
         "eyebrow": "What to Expect",
-        "heading": "Benefits That Build Over Time",
-        "subheading": "Use it daily and the benefits build. Here’s what to look for, and when.",
+        "heading": "Your 10-Minute Ritual",
+        "subheading": "What a session feels like, from the first moment.",
         "next_label": "What comes next",
         "image_1": "shopify://shop_images/lp-tl-wellness-1.jpg",
         "image_2": "shopify://shop_images/lp-tl-wellness-2.jpg",
@@ -503,21 +483,21 @@
           "type": "item",
           "settings": {
             "question": "Can I Use It on My Scalp?",
-            "answer": "<p>Yes. Hold it 20 to 30 cm from your scalp, as long as there are no open wounds.</p>"
+            "answer": "<p>Yes. Hold it 20 to 30 cm from your scalp, as long as there are no open wounds, and do not look directly into the light.</p>"
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
             "question": "Does It Emit Electromagnetic Radiation?",
-            "answer": "<p>No. The device has been tested with an electromagnetic radiation detector and does not emit radiation.</p>"
+            "answer": "<p>The device emits visible red light at 630 nm and heat. It meets CE electrical safety requirements.</p>"
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
             "question": "Can I Use It If I Have a Health Condition?",
-            "answer": "<p>If you have a pre-existing health concern or condition, please speak to your healthcare provider before using the device.</p>"
+            "answer": "<p>If you have a medical condition, speak to your doctor before use. Do not use it if you have a pacemaker or another medical device that could be affected by electromagnetic fields.</p>"
           }
         },
         "item_5": {
@@ -697,7 +677,8 @@
         "cellnergyw_r7",
         "cellnergyw_r8",
         "cellnergyw_r9"
-      ]
+      ],
+      "disabled": true
     }
   },
   "order": [

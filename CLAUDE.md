@@ -61,7 +61,7 @@ Source: Dropbox "Branding Resources" > `LifePharm-QuickStyleGuide-2024.pdf`. Fon
 
 ## 3. Copywriting
 
-- Natural, warm, premium **British English** ("recognised", "fertilised", "ageing").
+- Natural, warm, premium English. **Spelling follows the store (D-163):** British on the UK ("recognised", "fertilised", "ageing"); US spelling on the US and EU stores ("recognized", "fertilized", "aging"). Store-specific copy lives in that branch's templates and locale, never hard-coded in a shared snippet.
 - **Never use em dashes (—)**. Use commas, colons or full stops. Metafield em dashes are normalised to commas at render time.
 - No exclamation marks, no hype, no filler buzzwords. Clear beats clever. One idea per section.
 - Health claims stay soft and compliant ("supports", "helps"). Never "cures", "treats", "lengthens".

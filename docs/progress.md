@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · copy-us-spelling · US spelling on the US and EU stores (D-163)
+- Done: Letisha asked for US spelling on the US and EU sites. `us`, `eu`, `staging`: `locales/en.default.json` (referral question "recognized" x2, NSF "organization", "Canceled on") and the visible template copy (aging, anti-aging, fertilized, normalized, fiber, colors, unauthorized, harmonizing, alkalization, practicing, enroll; EU test pages: fulfillment, installment). Admin: 14 product image alt texts per store ("labeled", "alkalization"), backup in `~/Documents/Lifepharm-backups/2026-12-16-us-spelling/`. CLAUDE.md copy rule now says spelling follows the store.
+- Evidence: commits us 952634a, eu da1a878, staging 74d0bd7; live US and EU theme files read back through the Admin API with no British forms left; shop.lifepharm.com and europe.lifepharm.com LAMININE and Science pages show none in the served HTML. Staging theme API upload: 11 of 13 files; `page.friend` and `page.referral-rewards` are refused there because they use an AI block (`ai_gen_block_300753b`) the staging theme does not have (existing gap, not from this change).
+- Not changed: customer review quotes ("sceptical", "mum"), URL handles, code and comments; the Pandectes cookie banner says "personalisation" and is edited in the Pandectes app.
+- Next: Letisha to confirm whether the EU store should really use US spelling (she asked for it) and the KPI baseline period.
+
 ## 2026-12-16 · compliance-001 · Letisha's revised CELLNERGY WELLNESS headline
 - Done: UK tagline (`custom.product_short_summary`) is now "Soothing warm and red-light handheld device", Letisha's wording; the SEO description starts with it. "to suit you" removed from the third benefit, in `custom.text_benefits` and the benefits card in `templates/product.one-time-purchase.json` (master, uk, uk-home-b; B theme by API upload). UK only, as D-159. Backup: `~/Documents/Lifepharm-backups/2026-12-15-uk-cellnergy-wellness/product-before-2026-12-16-headline.json`.
 - Evidence: live UK and the B draft serve the new headline (3 times) and "Three speed and heat settings" with no "to suit you" and no old headline.

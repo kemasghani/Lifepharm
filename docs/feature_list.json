@@ -1,6 +1,6 @@
 {
   "project": "LifePharm theme redesign (UK, US, EU) + News",
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-15",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -1278,6 +1278,23 @@
       ],
       "evidence": [
         "2026-12-15 Playwright live UK, US/EU drafts, staging, B draft and live News at 390/1440: hide/return thresholds as designed, Shift+Tab reveal, FAQ intro top 138px to 32px, hscroll false, no page errors; master 8db29d3"
+      ]
+    },
+    {
+      "id": "compliance-001",
+      "area": "pdp",
+      "title": "UK CELLNERGY WELLNESS without medical claims after the MHRA review (D-159)",
+      "status": "passing",
+      "stores": [
+        "uk"
+      ],
+      "verification": [
+        "No pain, therapy, terahertz, regeneration, collagen, wrinkle, studies or FDA wording on the UK page and FAQ page",
+        "220–240V only, no voltage tick; no comparison table, Scientific Studies or Clinicians' Choice",
+        "Flagged Stamped review and Q&A answers hidden on the UK only; 390 and 1440: no horizontal scroll, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-15 Playwright B draft and live UK at 390/1440: flagged phrases absent, review and Q&A hidden, disclaimer shown, hscroll false, no page errors; master b971afb"
       ]
     }
   ]

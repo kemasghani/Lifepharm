@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-15 · compliance-001 · UK CELLNERGY WELLNESS after the MHRA review (D-159)
+- Done: UK product data (110V removed, copy rewritten in Letisha's words, studies and concern filter deleted, five claim images off the product, LAMININE alt); UK templates (product and FAQ page); every store: Clinicians' Choice off WELLNESS on the UK, single-voltage products skip the voltage tick, four new Ideal-for icons, `pdp_compare.py` respects a disabled comparison.
+- Evidence: master b971afb (live UK), uk 998bcd4, uk-home-b 6e787c5 (plus API upload), us 6428063, eu 1de554d, staging 3e8cdf7 (plus API upload). `validate_theme` valid (CDN warnings only, existing); `./init.sh --full` READY, theme check 13 (baseline). Playwright 390/1440 on the B draft and then live UK: none of the flagged phrases on the page or FAQ page, no comparison, no badge, no voltage tick, review and Q&A items hidden (Questions tab checked), disclaimer shown, hscroll false, no page errors; meta description new.
+- Next (for Letisha): terahertz spec from the manufacturer; whether the UK unit ships with a UK plug; the manual PDF link (404); the customer video under the buy box (not reviewed); FOOTCHARGE and the other CELLNERGY pages may need the same review; Europe has the same claims.
+- Blockers: none.
+
 ## 2026-12-15 · header-001 · Hide-and-return header (D-158)
 - Done (master, us, eu, uk, staging, uk-home-b, news): `initHeadroom` in `assets/lp-premium.js`, CSS in `assets/lp-premium.css`, `sections/header.liquid` (setting drives `data-lp-headroom`), `hide_on_scroll: true` in each header group; PDP columns (`main-product.liquid`), `lp-pdp-faq`, `lp-sci-chapters`, `lp-sci-studies` follow the header. News: `lpn-header.liquid` and `lpn-article.liquid`. Staging 193151959352 and B 190162272642 by API upload (8 files OK).
 - Evidence: master 8db29d3 (live UK), us 72f9761, eu e81eea6, uk 3e91843, staging 6942448, uk-home-b d14d374, news c06e565. `validate_theme` valid; `./init.sh --full` READY, theme check 13 (baseline). Playwright 390 and 1440 on live UK (home, LAMININE), US draft, EU draft, staging, B draft (plus science page) and live News: hides after 800px down, holds on 4px up, returns on 10px up, stays on 10px down, hides again on 40px, shown at the top; Shift+Tab into the header shows it; PDP FAQ intro sticky top 138px to 32px when hidden; no horizontal scroll, no page errors.

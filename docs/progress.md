@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · copy-wellness-stand · Letisha's CELLNERGY WELLNESS STAND copy (UK only)
+- Done: template `product.cellnergy-wellness-stand.json` on `master`, `uk`, `uk-home-b` (+ B theme upload): eyebrow "Hands-Free Comfort", heading "Hands-Free. Exactly Where You Want It.", new Adjustable Height, Multi-Angle and Hands-Free Sessions text. UK admin (Letisha's request): `custom.product_short_summary` and `custom.header_1` take the new tagline; `custom.value_1` (was empty) holds "Hands-free sessions, Relaxation, Home use, Travel" so the Ideal-for row changes on the UK only without touching the shared snippet default. Backup `~/Documents/Lifepharm-backups/2026-12-16-uk-wellness-stand/`.
+- Evidence: live UK theme file read back (NEW); uk.lifepharm.com/products/cellnergy-wellness-stand shows the new copy and none of the old; no horizontal scroll at 390/1440, no JS errors. "Home use" has no matching icon and shows the regenerate icon.
+- Not changed: US, EU and staging (owner: UK only); they keep the old stand copy.
+
 ## 2026-12-16 · copy-us-spelling · US spelling on the US and EU stores (D-163)
 - Done: Letisha asked for US spelling on the US and EU sites. `us`, `eu`, `staging`: `locales/en.default.json` (referral question "recognized" x2, NSF "organization", "Canceled on") and the visible template copy (aging, anti-aging, fertilized, normalized, fiber, colors, unauthorized, harmonizing, alkalization, practicing, enroll; EU test pages: fulfillment, installment). Admin: 14 product image alt texts per store ("labeled", "alkalization"), backup in `~/Documents/Lifepharm-backups/2026-12-16-us-spelling/`. CLAUDE.md copy rule now says spelling follows the store.
 - Evidence: commits us 952634a, eu da1a878, staging 74d0bd7; live US and EU theme files read back through the Admin API with no British forms left; shop.lifepharm.com and europe.lifepharm.com LAMININE and Science pages show none in the served HTML. Staging theme API upload: 11 of 13 files; `page.friend` and `page.referral-rewards` are refused there because they use an AI block (`ai_gen_block_300753b`) the staging theme does not have (existing gap, not from this change).

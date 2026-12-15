@@ -2046,7 +2046,25 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     const action = button.querySelector('.lp-reply__action');
     action.textContent = action.textContent.replace(/^\S+/, open ? 'Hide' : 'Show');
   });
-  const scan = () => widget.querySelectorAll('.stamped-review-reply:not([data-lp-reply])').forEach(build);
+  // Question pages: an ellipsis where the numbers jump (3 … 25), the far ones off on a phone, and names for a screen reader.
+  const page = () => {
+    const pages = [...widget.querySelectorAll('#stamped-pagination-question .page')];
+    const number = (el) => Number(el.querySelector('a')?.dataset.page) || 0;
+    const at = pages.findIndex((el) => el.classList.contains('active'));
+    const far = pages.map((el, index) => pages.length > 5 && index > 0 && index < pages.length - 1 && Math.abs(index - at) > 1);
+    pages.forEach((el, index) => {
+      el.toggleAttribute('data-lp-far', far[index]);
+      const before = { wide: pages[index - 1], phone: pages.slice(0, index).filter((_, i) => !far[i]).pop() };
+      const gaps = Object.keys(before).filter((view) => before[view] && number(el) - number(before[view]) > 1).join(' ');
+      if (gaps) el.dataset.lpGap = gaps; else delete el.dataset.lpGap;
+      const a = el.querySelector('a');
+      a?.setAttribute('aria-label', `Page ${number(el)}`);
+      if (index === at) a?.setAttribute('aria-current', 'page'); else a?.removeAttribute('aria-current');
+    });
+    widget.querySelector('#stamped-pagination-prev a')?.setAttribute('aria-label', 'Previous page');
+    widget.querySelector('#stamped-pagination-next a')?.setAttribute('aria-label', 'Next page');
+  };
+  const scan = () => { widget.querySelectorAll('.stamped-review-reply:not([data-lp-reply])').forEach(build); page(); };
   new MutationObserver(scan).observe(widget, { childList: true, subtree: true });
   scan();
 })();

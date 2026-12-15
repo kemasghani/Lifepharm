@@ -26,7 +26,8 @@
     endif
   endfor
 -%}
-{%- if volt_option != nil and variant != blank -%}
+{%- comment -%} One voltage only (the UK sells 220–240V only, D-159): nothing to choose, so nothing to confirm. {%- endcomment -%}
+{%- if volt_option != nil and volt_option.values.size > 1 and variant != blank -%}
   {%- liquid
     assign volt_index = volt_option.position | minus: 1
     assign current = variant.options[volt_index] | strip

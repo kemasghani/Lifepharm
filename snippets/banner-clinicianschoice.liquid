@@ -34,7 +34,7 @@
   <script async type="text/javascript" src="https://app.thefrontrowhealth.com/api/widgets/script?presentation_type=sticker&product_id=6092"></script>
   <iframe data-state="max" class="iframe-frontrow-sticker" id="frontrow-sticker" title="FrontrowMD Clinicians' Choice Banner" frameborder="0" src="https://app.thefrontrowhealth.com/api/widgets?presentation_type=sticker&product_id=6092"></iframe>
 
-{% elsif request.path contains '/products/cellnergy-wellness' %}
+{% elsif request.path contains '/products/cellnergy-wellness' and shop.domain != 'uk.lifepharm.com' %}{%- comment -%}Not on the UK: the MHRA review asked for the badge to go (D-159).{%- endcomment -%}
   <script async type="text/javascript" src="https://app.thefrontrowhealth.com/api/widgets/script?presentation_type=sticker&product_id=6093"></script>
   <iframe data-state="max" class="iframe-frontrow-sticker" id="frontrow-sticker" title="FrontrowMD Clinicians' Choice Banner" frameborder="0" src="https://app.thefrontrowhealth.com/api/widgets?presentation_type=sticker&product_id=6093"></iframe>
 

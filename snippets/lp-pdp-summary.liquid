@@ -2,7 +2,7 @@
   PDP summary under the rating: short lead + "Ideal for" benefits.
   Benefits come from metafield custom.value_1 (comma list). Each one gets the brand's orange circle icon
   (assets/lp-benefit-*.png, 132px: three times the 44px they are shown at; the CDN picks the format per browser, cut from Dropbox ICONS 2024; brain, bone, sugar, hair, circulation, foot, handsfree,
-  travel and face drawn in the same style because the set has none). All icons live in theme assets so every
+  travel, face, relax, warmth, unwind and routine drawn in the same style because the set has none). All icons live in theme assets so every
   store gets them. Unmatched terms get the regenerate icon so the row stays even.
   When value_1 is empty or holds something else (Hydration and Diffuser keep wash steps there), a theme default
   per product handle is used, so every product shows the row without touching merchant data.
@@ -113,7 +113,9 @@
                   assign icon = 'joint'
                 elsif k contains 'sleep'
                   assign icon = 'sleep'
-                elsif k contains 'stress' or k contains 'mood' or k contains 'relax'
+                elsif k contains 'relax'
+                  assign icon = 'relax'
+                elsif k contains 'stress' or k contains 'mood'
                   assign icon = 'stress'
                 elsif k contains 'vitality' or k contains 'energy' or k contains 'stamina' or k contains 'fatigue'
                   assign icon = 'energy'
@@ -125,6 +127,12 @@
                   assign icon = 'skin'
                 elsif k contains 'weight'
                   assign icon = 'weight'
+                elsif k contains 'warm' or k contains 'heat'
+                  assign icon = 'warmth'
+                elsif k contains 'unwind' or k contains 'calm'
+                  assign icon = 'unwind'
+                elsif k contains 'routine' or k contains 'daily' or k contains 'ritual'
+                  assign icon = 'routine'
                 else
                   assign icon = 'regenerate'
                 endif

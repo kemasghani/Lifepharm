@@ -14,7 +14,7 @@
       "type": "rich-text",
       "blocks": {
         "heading": { "type": "heading", "settings": { "text": "Step 3 of 6 — Order Ships", "heading_tag": "h2", "text_color": "", "gradient": "" } },
-        "richtext": { "type": "richtext", "settings": { "content": "<p>&#10003; Your order is on its way. The fulfilment hold releases automatically once Downpay's <b>\"Authorize remaining payment\"</b> action confirms the first payment.</p><p>The customer's account now shows a <b>Downpay Order Card</b> with the running balance and a Pay Now option. The order-confirmation email includes Downpay's Pay Now button too.</p><p>Balance of &euro;90.00 is scheduled over the next 10 months.</p>" } }
+        "richtext": { "type": "richtext", "settings": { "content": "<p>&#10003; Your order is on its way. The fulfillment hold releases automatically once Downpay's <b>\"Authorize remaining payment\"</b> action confirms the first payment.</p><p>The customer's account now shows a <b>Downpay Order Card</b> with the running balance and a Pay Now option. The order-confirmation email includes Downpay's Pay Now button too.</p><p>Balance of &euro;90.00 is scheduled over the next 10 months.</p>" } }
       },
       "block_order": ["heading", "richtext"],
       "settings": { "full_width": true, "content_width": "small", "text_position": "center", "background": "#eaf6f1", "background_gradient": "", "text_color": "" }

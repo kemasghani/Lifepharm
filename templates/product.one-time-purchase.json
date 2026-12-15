@@ -431,7 +431,7 @@
           "type": "card",
           "settings": {
             "title": "Three Settings",
-            "text": "<p>Three speed and heat settings to suit you.</p>"
+            "text": "<p>Three speed and heat settings.</p>"
           }
         },
         "card_4": {

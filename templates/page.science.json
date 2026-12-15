@@ -72,7 +72,7 @@
           "settings": {
             "image": "shopify://shop_images/repair_your_cells.jpg",
             "title": "Natural Repair Slows with Age",
-            "text": "<p>Your body is always working to repair itself, but as we get older that process can slow down. LifePharm products help give it a natural boost, using fertilised avian eggs rich in growth factors, tiny messengers extracted at their peak activity.</p>"
+            "text": "<p>Your body is always working to repair itself, but as we get older that process can slow down. LifePharm products help give it a natural boost, using fertilized avian eggs rich in growth factors, tiny messengers extracted at their peak activity.</p>"
           }
         },
         "ch_2": {
@@ -96,7 +96,7 @@
           "settings": {
             "image": "shopify://shop_images/healthy_aging.jpg",
             "title": "What the Studies Suggest",
-            "text": "<p>Research suggests this combination of growth factors, cellular factors and amino acids may help:*</p><ul><li>Support your body’s natural repair</li><li>Maintain healthy joints and cartilage</li><li>Support healthy ageing</li></ul>"
+            "text": "<p>Research suggests this combination of growth factors, cellular factors and amino acids may help:*</p><ul><li>Support your body’s natural repair</li><li>Maintain healthy joints and cartilage</li><li>Support healthy aging</li></ul>"
           }
         }
       },
@@ -370,7 +370,7 @@
       "type": "lp-sci-intro",
       "settings": {
         "heading": "LifePharm Empowers <em>Regeneration.</em>",
-        "text": "<p>Your body already knows how to repair itself. Every cell has the ability to repair, renew and regenerate. It just needs the right signal to do it.</p><p>That signal is FGF-2. Fibroblast Growth Factor-2 is a protein your body produces naturally. It tells your cells to get to work: repairing, building new tissue and supporting healthy ageing from the inside out. The problem is that as you get older, your body makes less of it.</p><p>LifePharm was built to change that. Every product we make is designed to support your body’s own regenerative ability, not replace it. We give your cells what they need. Your body does the rest.</p>",
+        "text": "<p>Your body already knows how to repair itself. Every cell has the ability to repair, renew and regenerate. It just needs the right signal to do it.</p><p>That signal is FGF-2. Fibroblast Growth Factor-2 is a protein your body produces naturally. It tells your cells to get to work: repairing, building new tissue and supporting healthy aging from the inside out. The problem is that as you get older, your body makes less of it.</p><p>LifePharm was built to change that. Every product we make is designed to support your body’s own regenerative ability, not replace it. We give your cells what they need. Your body does the rest.</p>",
         "image": "shopify://shop_images/healthy_aging.jpg"
       }
     }

@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · compliance-001 · Letisha's revised CELLNERGY WELLNESS headline
+- Done: UK tagline (`custom.product_short_summary`) is now "Soothing warm and red-light handheld device", Letisha's wording; the SEO description starts with it. "to suit you" removed from the third benefit, in `custom.text_benefits` and the benefits card in `templates/product.one-time-purchase.json` (master, uk, uk-home-b; B theme by API upload). UK only, as D-159. Backup: `~/Documents/Lifepharm-backups/2026-12-15-uk-cellnergy-wellness/product-before-2026-12-16-headline.json`.
+- Evidence: live UK and the B draft serve the new headline (3 times) and "Three speed and heat settings" with no "to suit you" and no old headline.
+- Next: still waiting on Letisha for the UK plug, the terahertz spec and the manual PDF.
+
 ## 2026-12-15 · compliance-001 · UK CELLNERGY WELLNESS after the MHRA review (D-159)
 - Done: UK product data (110V removed, copy rewritten in Letisha's words, studies and concern filter deleted, five claim images off the product, LAMININE alt); UK templates (product and FAQ page); every store: Clinicians' Choice off WELLNESS on the UK, single-voltage products skip the voltage tick, four new Ideal-for icons, `pdp_compare.py` respects a disabled comparison.
 - Evidence: master b971afb (live UK), uk 998bcd4, uk-home-b 6e787c5 (plus API upload), us 6428063, eu 1de554d, staging 3e8cdf7 (plus API upload). `validate_theme` valid (CDN warnings only, existing); `./init.sh --full` READY, theme check 13 (baseline). Playwright 390/1440 on the B draft and then live UK: none of the flagged phrases on the page or FAQ page, no comparison, no badge, no voltage tick, review and Q&A items hidden (Questions tab checked), disclaimer shown, hscroll false, no page errors; meta description new.

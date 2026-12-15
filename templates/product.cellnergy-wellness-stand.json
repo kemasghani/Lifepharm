@@ -329,8 +329,8 @@
         "image_fit": "cover",
         "caption": "Cellnergy Wellness Stand",
         "media_position": "start",
-        "eyebrow": "Hands-Free Therapy",
-        "heading": "Your Therapy. Hands-Free. Exactly Where You Need It.",
+        "eyebrow": "Hands-Free Comfort",
+        "heading": "Hands-Free. Exactly Where You Want It.",
         "text": "<p>The Cellnergy Wellness Stand holds your device at the precise height and angle you need, completely hands-free. It folds away for storage or travel and is built from coated steel that won’t rust.</p><p>Already own the Cellnergy Wellness Device? The stand changes how, and where, you use it every day.</p>",
         "chips_label": "",
         "chips": "",
@@ -383,7 +383,7 @@
           "settings": {
             "icon": "refresh",
             "title": "Adjustable Height",
-            "text": "<p>The telescoping pole adjusts from 60cm to 160cm, so knees, lower back, shoulders and neck are all within reach.</p>"
+            "text": "<p>The telescoping pole adjusts from 60cm to 160cm, so you can position the device wherever is comfortable, whether you’re sitting, standing or lying down.</p>"
           }
         },
         "card_2": {
@@ -391,7 +391,7 @@
           "settings": {
             "icon": "sparkle",
             "title": "Multi-Angle Positioning",
-            "text": "<p>Set the exact angle for the area you’re targeting. The device stays locked in place for the whole session, so coverage is consistent.</p>"
+            "text": "<p>Set the angle you want. The device stays securely in place for your whole session.</p>"
           }
         },
         "card_3": {
@@ -399,7 +399,7 @@
           "settings": {
             "icon": "heart",
             "title": "Hands-Free Sessions",
-            "text": "<p>Sit, stand or lie back while your Cellnergy Wellness Device does the work. Read, rest and recover without holding a thing.</p>"
+            "text": "<p>Sit, stand or lie back and enjoy the warmth. Read or relax without holding a thing.</p>"
           }
         },
         "card_4": {

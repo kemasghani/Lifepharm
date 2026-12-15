@@ -1880,3 +1880,173 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     });
   });
 })();
+
+/* "Pairs Well With" follows the cart (D-160). Shopify leaves products that are already in the cart out of the complementary
+   list, and the theme loads that list once, so a product taken out of the cart came back only after a page reload. When the
+   cart changes, ask for the list again and slide the missing products in. Nothing is taken away here: a row can hold the open
+   quick-add drawer. If every product was in the cart, the theme removed the whole element, so it is kept and put back. */
+(() => {
+  const selector = '.product-info__block-item[data-block-type="associated-products"] > product-recommendations[intent="complementary"]';
+  const blocks = [...document.querySelectorAll(selector)].map((element) => ({ element, home: element.parentElement }));
+  if (!blocks.length) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const rowsOf = (root) => [...root.querySelectorAll('.horizontal-product-list > .horizontal-product[data-product-handle]')];
+  const handleOf = (row) => row.dataset.productHandle;
+  let request = null;
+
+  /* Load the pictures first, so a product does not slide in with an empty space; never wait longer than 800ms. */
+  const pictures = (rows) => Promise.race([
+    Promise.all(rows.flatMap((row) => [...row.querySelectorAll('img.horizontal-product__image')]).map((img) => {
+      const copy = new Image();
+      copy.sizes = img.sizes; copy.srcset = img.srcset; copy.src = img.src;
+      return copy.decode().catch(() => {});
+    })),
+    new Promise((resolve) => setTimeout(resolve, 800))
+  ]);
+
+  const reveal = (element) => {
+    if (still.matches || !element.animate) return;
+    const { height, paddingTop, paddingBottom } = getComputedStyle(element);
+    element.style.overflow = 'clip';
+    const motion = element.animate([
+      { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 },
+      { opacity: 0, offset: .35 },
+      { height, paddingTop, paddingBottom, opacity: 1 }
+    ], { duration: 450, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    motion.onfinish = motion.oncancel = () => { element.style.overflow = ''; };
+  };
+
+  const refresh = async (block, signal) => {
+    const { element, home } = block;
+    const section = home.closest('.shopify-section');
+    if (!section) return;
+    const query = new URLSearchParams({ product_id: element.getAttribute('product'), limit: element.getAttribute('limit') || 4, section_id: section.id.replace('shopify-section-', ''), intent: 'complementary' });
+    const response = await fetch(`${Shopify.routes.root}recommendations/products?${query}`, { signal, cache: 'no-store' });
+    if (!response.ok) return;
+    const fresh = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector(selector);
+    const wanted = fresh ? rowsOf(fresh) : [];
+    const shown = () => (element.isConnected ? rowsOf(element).map(handleOf) : []);
+    const missing = wanted.filter((row) => !shown().includes(handleOf(row)));
+    if (!missing.length) return;
+    await pictures(missing);
+    if (signal.aborted) return;
+
+    const list = element.isConnected && element.querySelector('.horizontal-product-list');
+    if (!list) {
+      element.replaceChildren(...document.importNode(fresh, true).childNodes);
+      if (!element.isConnected) home.append(element);
+      reveal(element);
+      return;
+    }
+    const order = wanted.map(handleOf);
+    missing.forEach((row) => {
+      const copy = document.importNode(row, true);
+      const next = order.slice(order.indexOf(handleOf(row)) + 1).map((handle) => rowsOf(element).find((other) => handleOf(other) === handle)).find(Boolean);
+      list.insertBefore(copy, next || null);
+      reveal(copy);
+    });
+  };
+
+  const update = () => {
+    request?.abort();
+    request = new AbortController();
+    const { signal } = request;
+    blocks.forEach((block) => refresh(block, signal).catch(() => {}));
+  };
+  document.addEventListener('cart:change', update);
+  document.addEventListener('cart:refresh', update);
+  window.addEventListener('pageshow', (event) => { if (event.persisted) update(); });
+})();
+
+/* Stamped answers (D-161). An answer is one quiet row with the LifePharm mark; the text opens under it on request. The mark goes
+   only on answers from a LifePharm account, never on one left by anybody else. Agents paste Markdown and Stamped prints it as it
+   is (**bold**, \ at the line ends, [text](link)), so LifePharm answers are set again as clean paragraphs. If this script does
+   not run, the answers stay open as Stamped draws them. */
+(() => {
+  const widget = document.getElementById('stamped-main-widget');
+  if (!widget) return;
+  let count = 0;
+  const make = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; if (text) el.textContent = text; return el; };
+  const address = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:https?:\/\/|www\.)[^\s<>()[\]"']*[^\s<>()[\]"'.,;:!?])/gi;
+  const isAddress = (text) => new RegExp(`^(?:${address.source})$`, 'i').test(text);
+  const link = (label, target) => {
+    const a = make('a', '', label);
+    if (target.includes('@') && !/^https?:/i.test(target)) a.href = `mailto:${target}`;
+    else { a.href = /^https?:/i.test(target) ? target : `https://${target}`; a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  const withLinks = (text) => {
+    const parts = []; let at = 0;
+    for (const match of text.matchAll(address)) { parts.push(text.slice(at, match.index), link(match[0], match[0])); at = match.index + match[0].length; }
+    return [...parts, text.slice(at)];
+  };
+  const line = (text) => {
+    const parts = []; let at = 0;
+    for (const match of text.matchAll(/\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]*)\)/g)) {
+      parts.push(...withLinks(text.slice(at, match.index)));
+      if (match[1]) { const strong = make('strong'); strong.append(...withLinks(match[1])); parts.push(strong); }
+      else if (!isAddress(match[2]) && /^https?:\/\/[^\s"<>]+$/i.test(match[3])) parts.push(link(match[2], match[3]));
+      else parts.push(...withLinks(match[2]));
+      at = match.index + match[0].length;
+    }
+    return [...parts, ...withLinks(text.slice(at))];
+  };
+  const tidy = (body) => {
+    const source = body.cloneNode(true);
+    source.querySelectorAll('.stamped-reply-a').forEach((el) => el.remove());
+    // A picture, a list or a link with its own words would be lost in plain text: leave such an answer as it is.
+    if (source.querySelector('img, video, iframe, ul, ol, table') || (!source.textContent.includes('](') && [...source.querySelectorAll('a')].some((a) => !isAddress(a.textContent.trim())))) return;
+    source.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+    const text = source.textContent.replace(/\\[ \t]*(?=\n|$)/g, '').replace(/[ \t ]+(?=\n|$)/g, '').trim();
+    if (!text) return;
+    body.replaceChildren(...text.split(/\n{2,}/).map((paragraph) => {
+      const p = make('p');
+      paragraph.split('\n').forEach((part, index) => p.append(...(index ? [make('br')] : []), ...line(part.trim())));
+      return p;
+    }));
+  };
+
+  const build = (reply) => {
+    reply.dataset.lpReply = '';
+    const byline = reply.querySelector('.stamped-review-header-byline');
+    const body = reply.querySelector('.stamped-review-reply-body');
+    if (!byline || !body) return;
+    const author = (byline.querySelector('[data-author]')?.dataset.author || '').trim();
+    const own = /^lifepharm\b/i.test(author);
+    const word = reply.closest('.stamped-questions') ? 'Answer' : 'Reply';
+    const date = byline.querySelector('.created')?.textContent.trim();
+    if (own) tidy(body);
+
+    const button = make('button', 'lp-reply__toggle');
+    button.type = 'button';
+    const avatar = make('span', `lp-reply__avatar${own ? ' lp-reply__avatar--brand' : ''}`, own ? '' : (author[0] || '').toUpperCase());
+    avatar.setAttribute('aria-hidden', 'true');
+    const who = make('span', 'lp-reply__who');
+    who.append(make('span', 'lp-reply__name', own ? 'LifePharm' : author || word), ' ', make('span', 'lp-reply__date', date || ''));
+    const action = make('span', 'lp-reply__action', `Show ${word}`);
+    button.append(avatar, who, ' ', action);
+
+    const panel = make('div', 'lp-reply__panel');
+    panel.id = `lp-reply-${++count}`;
+    const inner = make('div', 'lp-reply__inner');
+    body.before(panel);
+    inner.append(body);
+    panel.append(inner);
+    button.setAttribute('aria-controls', panel.id);
+    button.setAttribute('aria-expanded', 'false');
+    byline.hidden = true;
+    byline.before(button);
+  };
+  // Listened for on the widget: Stamped writes its list again from HTML, and a listener on the button itself would be lost.
+  widget.addEventListener('click', (event) => {
+    const button = event.target.closest('.lp-reply__toggle');
+    if (!button) return;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    const action = button.querySelector('.lp-reply__action');
+    action.textContent = action.textContent.replace(/^\S+/, open ? 'Hide' : 'Show');
+  });
+  const scan = () => widget.querySelectorAll('.stamped-review-reply:not([data-lp-reply])').forEach(build);
+  new MutationObserver(scan).observe(widget, { childList: true, subtree: true });
+  scan();
+})();

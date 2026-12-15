@@ -1296,6 +1296,26 @@
       "evidence": [
         "2026-12-15 Playwright B draft and live UK at 390/1440: flagged phrases absent, review and Q&A hidden, disclaimer shown, hscroll false, no page errors; master b971afb"
       ]
+    },
+    {
+      "id": "pdp-reviews-002",
+      "area": "pdp",
+      "title": "Pairs Well With follows the cart; Stamped answers on request; one pagination (D-160 to D-162)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "A product removed from the cart returns to Pairs Well With without a reload",
+        "Answers closed at first, open on Show Answer, LifePharm mark only on LifePharm answers",
+        "Pagination on one line in both tabs from 360px; no horizontal scroll, no JS errors"
+      ],
+      "evidence": [
+        "2026-12-16 live UK and EU answers check PASS 390/1440; pairs check PASS on live EU 390 and on the UK page with local files; pagination 30 of 30 on a saved copy of the widget"
+      ]
     }
   ]
 }

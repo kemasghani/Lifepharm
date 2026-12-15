@@ -12,15 +12,15 @@ The repo is the system of record; the map is `docs/README.md`. The GitHub repo i
 
 ## 1. Workflow and safety
 
-- **Live since 2026-12-12 (D-145):** the UK live theme is **"Lifepharm/master" (ID 189821452674), connected to `master`: a push to `master` goes live on the UK at once.** The News live theme is "Lifepharm/news" (190930518311), connected to `news`: a push to `news` goes live on News. US (`us`) and EU (`eu`) are still drafts. Verify a UK or News change on a draft theme before it reaches those branches (TD-049).
+- **Live since 2026-12-12 (D-145):** the UK live theme is **"Lifepharm/master" (ID 189821452674), connected to `master`: a push to `master` goes live on the UK at once.** The News live theme is "Lifepharm/news" (190930518311), connected to `news`: a push to `news` goes live on News. US (`us`, 193373995317) and EU (`eu`, 168919728345) are live too (seen on the storefront 2026-12-16): **a push to any of these branches goes live at once.** Verify a change on a draft theme before it reaches those branches (TD-049).
 - **Never publish a theme or change which theme is live** without the owner's explicit approval in chat. Rollback themes (unpublished, keep them): UK "Updated copy of Skio Go live" (188195209602), News "Updates to homepage - Dawn" (190813503783).
-- UK and News: the storefront is the theme (no preview needed). US/EU drafts: `?preview_theme_id=<id>`; for curl use a cookie jar (`-c/-b`), otherwise the live theme is served.
+- UK, US, EU and News: the storefront is the theme (no preview needed). Drafts: `?preview_theme_id=<id>`; for curl use a cookie jar (`-c/-b`), otherwise the live theme is served.
 - JSON templates: **25 sections at most**, otherwise Shopify silently rejects the file. Validate JSON before pushing.
 - In `config/settings_data.json`, edit only the `"current"` block, never the presets.
 - `.env` holds an admin token for the **US** store. It is read-only for reference and never committed.
 - Shopify work: use the `shopify-plugin:*` skills and validate against the live schema (see the global CLAUDE.md).
 - After changes: run `./init.sh --full` (theme guard + theme-check ratchet), push, then verify on the draft preview at 390px and 1440px. Check for no horizontal scroll and no JS errors.
-- **Every change goes to every branch, in the same session** (owner's rule, 2026-11-26): `master` (UK draft), `us`, `eu`, `uk` and `staging` (the staging theme by API upload, then the `staging` branch merged from `us`). `news` is a separate theme: port only files that exist there. A change is not done until all of them carry it.
+- **Every change goes to every branch, in the same session** (owner's rule, 2026-11-26): `master` (UK live), `us`, `eu`, `uk` and `staging` (the staging theme by API upload, then the `staging` branch merged from `us`). `news` is a separate theme: port only files that exist there. A change is not done until all of them carry it.
   - Before copying a file across, compare it with each branch (`git diff --stat origin/master origin/<branch> -- <file>`). Equal files are copied from master; files with store-specific content (`config/settings_data.json`, product and page templates, app snippets) get the same edit merged in, never overwritten.
   - An intended difference between stores is recorded in `docs/DECISIONS.md`. Data changes in the admin (menus, alt text, redirects) are applied to every store the change concerns, staging included.
 

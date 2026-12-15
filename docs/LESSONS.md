@@ -104,6 +104,10 @@ Add new lessons at the end of their section with the next free number.
 
 - **L-099** · 2026-12-15 · A CSS rule hiding one Stamped review by its id did nothing → Stamped sets `display` with `!important` on more specific selectors, and Stamped is one account for every store → hide store-specific items in the theme with repeated ids or classes (`#id#id#id`, `.stamped-review.stamped-review:has([data-question-id])`) and check with the Questions tab open; never delete in the app when only one store should change. · doc.
 
+- **L-100** · 2026-12-16 · The Show Answer button did nothing although its listener was attached → Stamped rewrites the HTML of its widget, so nodes are replaced and listeners on them are lost → delegate clicks on `#stamped-main-widget`. In the same checks: the Klaviyo email pop-up covers the page and takes the click (block `klaviyo.com` in Playwright), and several runs in a row make the store answer 429, which looks like an empty block: wait, do not read it as a theme fault.
+
+- **L-101** · 2026-12-16 · The Questions pagination was stacked on the live stores and my answers check passed → the check looked only at the answers, and I did not look at the bottom of the list on a phone → `tools/qa/pdp_answers_check.py` now fails when the pagination takes more than one row. App markup can use class names the theme also styles (`.page`): set `display` and `gap` on them inside the widget.
+
 ## F. Assets and imagery
 
 - **L-050** · 2026-11-11 · Grey rectangle under a composite product → the box PNG had a baked-in shadow → strip low-alpha pixels in the bottom area before compositing. · doc.

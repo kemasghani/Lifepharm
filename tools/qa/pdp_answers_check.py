@@ -17,7 +17,8 @@ LAUNCH = {'executable_path': os.environ['LP_CHROME']} if os.environ.get('LP_CHRO
 TYPES = {'lp-premium.js': 'application/javascript', 'lp-premium.css': 'text/css', 'lp-mark.webp': 'image/webp'}
 Q = "#stamped-main-widget .stamped-questions "
 STATE = r"""() => { const r = [...document.querySelectorAll('#stamped-main-widget .stamped-questions .stamped-review-reply')];
-  return { answers: r.length, rows: r.filter(e => e.querySelector('.lp-reply__toggle')).length, open: r.filter(e => e.querySelector('[aria-expanded="true"]')).length,
+  const rowsOf = (s) => new Set([...document.querySelectorAll(s)].filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().top))).size;
+  return { pageRows: rowsOf('#stamped-pagination-question a'), answers: r.length, rows: r.filter(e => e.querySelector('.lp-reply__toggle')).length, open: r.filter(e => e.querySelector('[aria-expanded="true"]')).length,
     visibleText: r.filter(e => e.querySelector('.lp-reply__panel')?.getBoundingClientRect().height > 1).length,
     markOnOthers: r.filter(e => !/^lifepharm\b/i.test(e.querySelector('[data-author]')?.dataset.author || '') && e.querySelector('.lp-reply__avatar--brand')).length,
     noMarkOnOwn: r.filter(e => /^lifepharm\b/i.test(e.querySelector('[data-author]')?.dataset.author || '') && !e.querySelector('.lp-reply__avatar--brand')).length,
@@ -36,6 +37,7 @@ async def main():
                 async def swap(route):
                     f = route.request.url.split('?')[0].rsplit('/', 1)[1]; await route.fulfill(path=os.path.join(ROOT, f), content_type=TYPES[f])
                 for f in TYPES: await page.route(f'**/assets/{f}*', swap)
+            await page.route('**/*klaviyo.com/**', lambda r: r.abort())  # the email pop-up covers the page and takes the click
             if THEME: await page.goto(f'{BASE}/?preview_theme_id={THEME}', wait_until='domcontentloaded')
             await page.goto(f'{BASE}/products/{HANDLE}', wait_until='domcontentloaded'); await page.wait_for_timeout(3000)
             await page.evaluate("document.querySelector('#stamped-main-widget')?.scrollIntoView()")
@@ -58,6 +60,7 @@ async def main():
             good = start['answers'] > 0 and all(s['rows'] == s['answers'] and not (s['markOnOthers'] or s['noMarkOnOwn'] or s['markdown'] or s['chips'] or s['hscroll']) for s in (start, opened, closed, *([second] if second else [])))
             good = good and start['visibleText'] == 0 and opened['open'] == 1 and closed['visibleText'] == 0 and 'Hide' in label and len(frames) > 3  # a jump would be 2; headless Chrome drops frames at 2880px wide
             good = good and not leaked and not errors and not missing
+            good = good and start['pageRows'] <= 1 and (not second or second['pageRows'] == 1)
             ok = ok and good
             print('PASS' if good else 'FAIL', json.dumps({'viewport': name, 'start': start, 'opened': opened['open'], 'steps': len(frames), 'to': frames[-1], 'closed': closed['visibleText'], 'tab leak': leaked, 'page 2': second and [second['rows'], second['answers'], second['markdown']], 'errors': errors, 'mark': missing}))
             await ctx.close()

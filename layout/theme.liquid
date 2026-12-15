@@ -23,6 +23,8 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 
 <html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
+	<script src="{{ 'pandectes-rules.js' | file_url }}"></script>
+	
     {%- comment -%}charset and viewport come first, before the app snippets (the consent rules alone are 67 KB). The browser needs the viewport to choose the right file for a preloaded image; when it was further down, phones were treated as a 980px screen.{%- endcomment -%}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height">
@@ -31,7 +33,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
       {{ content_for_layout | split: '<!--lp-head ' | last | split: ' lp-head-->' | first }}
     {%- endif %}
     {% render 'skio-head' %}
-	{% render 'pandectes-rules' %}
+	
     {%- if shop.id == 88501289269 or shop.id == 69939265753 -%}<meta name="google-site-verification" content="FhbwC9f_PrVfp9Jx9FMxa_obewPdYoMULhRjl4yrNh0">{%- endif %}
     <meta name="theme-color" content="{{ settings.header_background }}">
 

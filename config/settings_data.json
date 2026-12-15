@@ -37,6 +37,7 @@
     "primary_button_text_color": "#1f1e20",
     "secondary_button_background": "#ff8f00",
     "secondary_button_text_color": "#1f1e20",
+    "product_card_background": "#ffffff",
     "product_card_text_color": "#414042",
     "product_rating_color": "#ff8f00",
     "product_on_sale_accent": "#b4321f",
@@ -52,6 +53,7 @@
     "text_font_letter_spacing": 0,
     "currency_code_enabled": false,
     "zoom_image_on_hover": true,
+    "stagger_products_apparition": true,
     "reduce_drawer_animation": false,
     "heading_apparition": "split_clip",
     "color_swatch_style": "rectangle",
@@ -86,11 +88,6 @@
       },
       "10864971697205422121": {
         "type": "shopify://apps/gorgias-live-chat-helpdesk/blocks/gorgias/a66db725-7b96-4e3f-916e-6c8e6f87aaaa",
-        "disabled": false,
-        "settings": {}
-      },
-      "15351435345818755577": {
-        "type": "shopify://apps/pandectes-gdpr-compliance/blocks/banner/58c0baa2-6cc1-480c-9ea6-38d6d559556a",
         "disabled": false,
         "settings": {}
       },
@@ -146,11 +143,6 @@
       },
       "471852632697159186": {
         "type": "shopify://apps/stamped-loyalty-referrals/blocks/rewards-launcher/93b8fd18-14d4-464f-a49a-0093afb7e10a",
-        "disabled": false,
-        "settings": {}
-      },
-      "6770548097779500122": {
-        "type": "shopify://apps/koala-free-gift/blocks/gifts-embed/baf92dc5-8ffa-40c0-967e-57b74cddc9e3",
         "disabled": false,
         "settings": {}
       },
@@ -248,10 +240,13 @@
         "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": false,
         "settings": {}
+      },
+      "48801737815053400000": {
+        "type": "shopify://apps/gdpr-cookie-consent/blocks/banner/58c0baa2-6cc1-480c-9ea6-38d6d559556a",
+        "disabled": false,
+        "settings": {}
       }
-    },
-    "product_card_background": "#ffffff",
-    "stagger_products_apparition": true
+    }
   },
   "presets": {
     "Impact": {

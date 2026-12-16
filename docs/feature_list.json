@@ -1356,10 +1356,12 @@
         "With no referrer, Checkout still asks",
         "Pencil chip opens the app's search; bin asks Keep / Remove; Remove sets the store default and shows 'Referrer removed.'",
         "A referrer from an outside IBO link shows no pencil and no bin and cannot be changed",
-        "Row fits 390px; no JS errors"
+        "Row fits 390px; no JS errors",
+        "After Change or Remove the page reloads with the drawer open; a removed referrer stays removed on the next page (US/EU app storage cleared)"
       ],
       "evidence": [
-        "2026-12-17 B draft 190162272642: all five checks PASS; console clean; validator and ./init.sh --full pass"
+        "2026-12-17 B draft 190162272642: all five checks PASS; console clean; validator and ./init.sh --full pass",
+        "2026-12-17 staging 193151959352: pick, change by name and remove all reopen the drawer; RetailDirect persists after remove (L-106)"
       ]
     },
     {

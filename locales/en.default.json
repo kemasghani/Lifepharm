@@ -568,6 +568,15 @@
       "save": "Save [percent]%",
       "never": "Don't ask me again"
     },
+    "promo_bar": {
+      "copy": "Copy code {{ code }}",
+      "copied": "Code {{ code }} copied",
+      "ends": "Offer ends {{ date }}",
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s"
+    },
     "referral": {
       "eyebrow": "Before You Check Out",
       "title": "Were You Referred by Someone?",

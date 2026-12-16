@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · gift-offer · GLOWGIFT live on the US store (D-181)
+- Done: `us` commit 0343803: `sections/lp-promo-bar.liquid`, `sections/header-group.json`, `templates/index.json`, `lp.promo_bar` strings and the Gift offer settings (current) from the draft; live US theme files were compared with git first (equal).
+- Evidence: theme guard on the `us` copy: no new failures (3 old FAILs in ibo-pack, minimal, signup-fee product templates, untouched); Shopify validator: all five files valid. Live US theme 193373995317 (main): promo bar with countdown and GLOWGIFT slide on the homepage; Shop Now lands on One-Time with the OMNIA row; Add to Cart gives LAMIDERM $172 + OMNIA Free, GLOWGIFT applicable, total $172; no JS errors; user's cart restored.
+- Next: after 2026-12-31 23:59 PT take the GLOWGIFT slide down and switch the Gift offer off (the bar hides itself). EU and UK only on the owner's word.
+
 ## 2026-12-17 · chat-yield · Chat widget steps aside from buy buttons (D-180)
 - Done: `initChatYield` in `assets/lp-premium.js` and its CSS in `assets/lp-premium.css`: Gorgias launcher and suggested questions fade out while they would cover the buy box buttons, the sticky bar or the drawer's Checkout; measured at rest (lift included) and by the visible bubble; open chat untouched.
 - Evidence: US draft 194628845877 at 1512 wide: Add to Cart at the bottom edge hides launcher and questions, low hides the questions only, middle/top/past (sticky)/footer show both; drawer open hides the launcher over Checkout; open chat untouched, closing it re-measures; no JS errors. Phones not seen directly (the browser window could not be resized): the rest-position and inset rules were checked by hand against the 29px lift. `./init.sh --full`: 0 fail.

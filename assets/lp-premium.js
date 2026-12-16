@@ -780,9 +780,17 @@
     const dialog = document.querySelector('[data-lp-refq]');
     if (!dialog) return;
     const lc = (v) => String(v || '').trim().toLowerCase();
-    // The last ?ref= this store saw. The apps also add ?ref=<current referrer> to internal links, so it follows a change too.
-    const LINK = 'lp-ref-link';
-    try { const r = new URLSearchParams(location.search).get('ref'); if (r && r.trim() && r !== 'null') localStorage.setItem(LINK, r.trim()); } catch (e) {}
+    /* The IBO link the shopper arrived through: a ?ref= on a page reached from outside this store (D-173). The apps
+       also put ?ref=<current referrer> on internal links and on their reload after a pick, so a ?ref= reached from
+       one of this store's own pages is an echo: counting it made a referrer picked in the dialog look like a link and
+       hid Change. A new key, so values saved by the old rule are not read. */
+    const LINK = 'lp-ref-entry';
+    try {
+      const r = new URLSearchParams(location.search).get('ref');
+      let inside = false;
+      try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if (r && r.trim() && r !== 'null' && !inside) localStorage.setItem(LINK, r.trim());
+    } catch (e) {}
     const linkAlias = () => { try { return localStorage.getItem(LINK) || ''; } catch (e) { return ''; } };
     // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
     const storedAlias = () => { try { return String((JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '').trim(); } catch (e) { return ''; } };

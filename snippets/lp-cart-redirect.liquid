@@ -18,6 +18,11 @@
         const last = /\/checkouts?\//.test(document.referrer) && store.getItem('lp-last-page');
         const dest = new URL(last || {{ routes.root_url | json }}, location.origin);
         new URLSearchParams(location.search).forEach((value, key) => dest.searchParams.set(key, value));
+        /* An IBO link that points at /cart: the next page sees /cart as its referrer, so record the link here (D-173) */
+        const ref = new URLSearchParams(location.search).get('ref');
+        let inside = false;
+        try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+        if (ref && ref.trim() && ref !== 'null' && !inside) { try { localStorage.setItem('lp-ref-entry', ref.trim()); } catch (e) {} }
         store.setItem('lp-open-cart', '1');
         location.replace(dest.href);
         {%- elsif template.name != 'cart' %}

@@ -947,16 +947,19 @@
     /* Store the referrer's display name on the cart, so the checkout "Referred by" block can show it
        (Teqnavi only stores the webalias, as the "Referral" attribute) */
     let nameWrite = Promise.resolve();
+    /* Compared with the name the cart really holds (cartRef.ownName), not with a note of what was sent: the app reloads the
+       page right after a pick, which can cancel the write, and a note would then stop it from ever being sent again */
+    let pendingName = null;
     const writeName = (name) => {
-      let last = '';
-      try { last = sessionStorage.getItem('lp-ref-name') || ''; } catch (e) {}
-      // Never store the bare web alias as the display name: the checkout block shows the alias by itself
-      if (!name || name === last || name === cartRef.alias) return nameWrite;
-      try { sessionStorage.setItem('lp-ref-name', name); } catch (e) {}
+      // '' clears it (no referral). Never store the bare web alias as the display name: the checkout block shows it by itself
+      if (typeof name !== 'string' || name === cartRef.ownName || name === pendingName || (name && name === cartRef.alias)) return nameWrite;
+      pendingName = name;
       nameWrite = fetch(root + 'cart/update.js', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ attributes: { 'Referrer Name': name } })
-      }).catch(() => { try { sessionStorage.removeItem('lp-ref-name'); } catch (e) {} });
+      }).then((res) => { if (res.ok) cartRef.ownName = name; })
+        .catch(() => {})
+        .then(() => { if (pendingName === name) pendingName = null; });
       return nameWrite;
     };
 
@@ -977,6 +980,8 @@
       if (!row) return;
       const name = referrer();
       if (name) writeName(name);
+      // Back to the store default by any road (a ?ref= link, the app, our bin): the name of the old referrer goes too
+      else if (cartRef.ownName && NO_REFERRAL.includes(lc(cartRef.alias))) writeName('');
       // Write only on change: these nodes sit inside observed subtrees, so an unconditional write would loop
       if (row.hidden !== !name) row.hidden = !name;
       if (!name) setConfirm(false);

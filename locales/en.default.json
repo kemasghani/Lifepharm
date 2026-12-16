@@ -581,7 +581,9 @@
       "remove_question": "Remove this referrer?",
       "keep": "Keep",
       "remove": "Remove",
-      "removed": "Referrer removed."
+      "removed": "Referrer removed.",
+      "add_question": "Referred by someone?",
+      "add_short": "Add Referrer"
     },
     "region": {
       "eyebrow": "Your Region",

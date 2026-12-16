@@ -22,7 +22,7 @@
         const ref = new URLSearchParams(location.search).get('ref');
         let inside = false;
         try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
-        if (ref && ref.trim() && ref !== 'null' && !inside) { try { localStorage.setItem('lp-ref-entry', ref.trim()); } catch (e) {} }
+        if (ref && ref.trim() && ref !== 'null' && !inside && !/^(retaildirect|corporphan|corporateshopifyretail)$/i.test(ref.trim())) { try { localStorage.setItem('lp-ref-entry', ref.trim()); } catch (e) {} }
         store.setItem('lp-open-cart', '1');
         location.replace(dest.href);
         {%- elsif template.name != 'cart' %}

@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · cart-saving · "You’re saving" total above the subtotal (D-166)
+- Done (master, uk, us, eu, staging, uk-home-b): new `snippets/lp-line-was.liquid` (one source for a line's struck total), `snippets/lp-cart-line.liquid` uses it, `sections/cart-drawer.liquid` sums it minus `cart.total_price`, `assets/lp-premium.css`, `locales/en.default.json` (`lp.cart.savings` = "You’re saving"). Staging 193151959352 and B 190162272642 by API upload.
+- Evidence: `./init.sh --full` READY (theme check 13 = baseline); Shopify `validate_theme` passes; B theme at 390 and 1440: Hydration 3 Count + LAMININE subscription x3 + one-time 30 Count gives −£64.50 (= struck sum − subtotal £279.50); after +1 Hydration −£91.50 on £396.50 (cart restored); no horizontal scroll, no page errors.
+
 ## 2026-12-16 · cart-line-price · Struck price on cart lines, Share in the drawer header (D-165)
 - Done (master, uk, us, eu, staging, uk-home-b): `snippets/lp-cart-line.liquid` (struck reference price), `sections/cart-drawer.liquid` (Share beside the close button), `assets/lp-premium.css`, `locales/en.default.json` (`lp.cart.share_short`). Staging 193151959352 and B 190162272642 by API upload.
 - Evidence: `./init.sh --full` READY (theme check 13 = baseline); Shopify `validate_theme` passes; B theme at 1512 (Chrome) and 390 (Playwright, real tap): Hydration 3 Count £144.00 struck / £117.00, LAMININE subscription x3 £150.00 / £112.50, one-time 30 Count £50.00 with no struck price (as the button); header on one row, no focus ring after a tap, no horizontal scroll, no page errors.

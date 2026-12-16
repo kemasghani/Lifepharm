@@ -180,10 +180,24 @@
       {%- endif -%}
 
       <div class="v-stack gap-1 lp-csum">
-        {%- if cart.total_discount > 0 -%}
+        {%- liquid
+          comment
+            LP: the saving is the struck line totals (lp-line-was, the same numbers the lines show) minus the subtotal,
+            so it covers reference prices, subscription savings, line discounts and cart-level discount codes alike.
+          endcomment
+          assign lp_was_total = 0
+          for line_item in cart.items
+            capture lp_line_was
+              render 'lp-line-was', line_item: line_item
+            endcapture
+            assign lp_was_total = lp_was_total | plus: lp_line_was
+          endfor
+          assign lp_saving = lp_was_total | minus: cart.total_price
+        -%}
+        {%- if lp_saving > 0 -%}
           <div class="lp-csum__row lp-csum__row--save">
             <span>{{ 'lp.cart.savings' | t }}</span>
-            <span>&minus;{{ cart.total_discount | money }}</span>
+            <span class="lp-csum__save">&minus;{{ lp_saving | money }}</span>
           </div>
         {%- endif -%}
         <p class="lp-csum__ref" data-lp-ref-row hidden>

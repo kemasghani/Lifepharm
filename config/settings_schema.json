@@ -829,6 +829,57 @@
     ]
   },
   {
+    "name": "Gift offer",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A free gift with one product, as a discount code. While it runs, the product page shows the gift, adding the product adds the gift and applies the code to the cart, and checkout opens with the code already in place. The discount itself (Buy X Get Y) is set up in Discounts; these settings must match it."
+      },
+      {
+        "type": "checkbox",
+        "id": "lp_offer_enable",
+        "label": "Run the gift offer",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "lp_offer_code",
+        "label": "Discount code",
+        "info": "Exactly as in Discounts, for example GLOWGIFT."
+      },
+      {
+        "type": "text",
+        "id": "lp_offer_buy_variant",
+        "label": "Variant ID that earns the gift",
+        "info": "The variant in the discount's 'Customer buys', for example the 50 mL size."
+      },
+      {
+        "type": "text",
+        "id": "lp_offer_buy_label",
+        "label": "Name of that item",
+        "default": "LAMIDERM 50 mL"
+      },
+      {
+        "type": "product",
+        "id": "lp_offer_gift",
+        "label": "Free gift product",
+        "info": "The product in the discount's 'Customer gets'."
+      },
+      {
+        "type": "text",
+        "id": "lp_offer_ends_at",
+        "label": "Offer ends at",
+        "info": "Date, time and time zone, for example 2026-12-31T23:59:00-08:00. The offer stops showing and stops adding the gift then."
+      },
+      {
+        "type": "text",
+        "id": "lp_offer_ends_label",
+        "label": "End date shown",
+        "default": "Ends December 31"
+      }
+    ]
+  },
+  {
     "name": "Social media",
     "settings": [
       {

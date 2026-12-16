@@ -1189,6 +1189,174 @@
   else initReferralCheckout();
 
 
+  /* Gift offer (theme settings > Gift offer, D-178): what the shopper is shown is what the cart holds, at every step.
+     The code is a Buy X Get Y discount, which Shopify applies to one-time purchases only: an item on Subscribe & Save
+     does not earn the gift, so it is never counted, promised or added for one.
+     - Product page: the card (snippets/lp-gift-offer.liquid) follows the variant and the plan picker; "Choose 50 mL"
+       and "Switch to One-Time" set them.
+     - Add to cart of the qualifying variant as a one-time purchase: the gift line (property _lp_gift) and the code go
+       into the cart first, then
+       the theme's own add runs, so the drawer opens once with the item, the gift at Free and the code's chip.
+     - Any later cart change (quantity, remove, another page): the gift line follows the item's quantity, less any gift
+       the shopper added themselves, and the code is applied while it earns something and taken off when it does not.
+       Removing the gift line is respected for the session (lp-gift-declined) until the item is added again.
+     - Checkout: the code rides on the cart, so checkout opens with it applied. */
+  const initGiftOffer = () => {
+    const source = document.getElementById('lp-gift-offer');
+    if (!source) return;
+    let offer;
+    try { offer = JSON.parse(source.textContent); } catch (e) { return; }
+    if (!offer || !offer.code || !offer.buy || !offer.gift) return;
+    const live = () => !offer.ends || Date.now() < offer.ends * 1000;
+    const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+    const CODE = String(offer.code).trim();
+    const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+    const DECLINED = 'lp-gift-declined', HAD = 'lp-gift-had';
+    const store = {
+      get: (k) => { try { return sessionStorage.getItem(k) === CODE; } catch (e) { return false; } },
+      set: (k, on) => { try { on ? sessionStorage.setItem(k, CODE) : sessionStorage.removeItem(k); } catch (e) {} }
+    };
+    const call = (path, body) => fetch(root + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body)
+    }).then((res) => (res.ok ? res.json() : Promise.reject(res)));
+    const readCart = () => fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then((res) => res.json());
+    const isGift = (line) => line.variant_id === offer.gift && line.properties && line.properties._lp_gift;
+    const earnsGift = (line) => line.variant_id === offer.buy && !line.selling_plan_allocation;
+    const qty = (lines) => lines.reduce((sum, line) => sum + line.quantity, 0);
+    const codesOf = (cart) => (cart.discount_codes || []).map((d) => d.code);
+
+    // What the cart should hold, given `extra` more of the qualifying item about to be added
+    const plan = (cart, extra = 0) => {
+      const buyQty = qty(cart.items.filter(earnsGift)) + extra;
+      const giftLines = cart.items.filter(isGift);
+      const ownGift = qty(cart.items.filter((l) => l.variant_id === offer.gift && !isGift(l)));
+      if (buyQty === 0) { store.set(HAD, false); store.set(DECLINED, false); }
+      else if (!giftLines.length && store.get(HAD) && !extra) { store.set(DECLINED, true); store.set(HAD, false); }
+      const on = live() && buyQty > 0;
+      const want = on && !store.get(DECLINED) ? Math.max(0, buyQty - ownGift) : 0;
+      const codes = codesOf(cart);
+      const hasCode = codes.some((c) => same(c, CODE));
+      const earns = on && (want > 0 || ownGift > 0);
+      return { giftLines, want, codes, hasCode, earns };
+    };
+
+    // Brings the cart in line with the plan; resolves true when it changed anything
+    const apply = async (cart, extra = 0) => {
+      const p = plan(cart, extra);
+      let changed = false;
+      const have = qty(p.giftLines);
+      if (have !== p.want) {
+        const [first, ...rest] = p.giftLines;
+        if (first) {
+          await call('cart/change.js', { id: first.key, quantity: p.want });
+          for (const line of rest) await call('cart/change.js', { id: line.key, quantity: 0 });
+        } else if (p.want > 0) {
+          await call('cart/add.js', { items: [{ id: offer.gift, quantity: p.want, properties: { _lp_gift: CODE } }] });
+        }
+        changed = true;
+      }
+      if (p.want > 0) store.set(HAD, true);
+      if (p.earns && !p.hasCode) {
+        await call('cart/update.js', { discount: [...p.codes, CODE].join(',') });
+        changed = true;
+      } else if (!p.earns && p.hasCode) {
+        await call('cart/update.js', { discount: p.codes.filter((c) => !same(c, CODE)).join(',') });
+        changed = true;
+      }
+      return changed;
+    };
+
+    let busy = false, again = false;
+    const sync = async () => {
+      if (busy) { again = true; return; }
+      busy = true;
+      try {
+        const changed = await apply(await readCart());
+        if (changed) document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+      } catch (e) {}
+      busy = false;
+      if (again) { again = false; sync(); }
+    };
+
+    // Add to cart: the gift and the code first, then the theme's own add (one drawer render with everything in it)
+    document.addEventListener('submit', (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || form.getAttribute('is') !== 'product-form' || form.dataset.lpGiftReady) return;
+      const id = form.elements.id && Number(form.elements.id.value);
+      const plan = form.elements.selling_plan && form.elements.selling_plan.value;
+      if (id !== offer.buy || plan || !live()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const count = Math.max(1, parseInt((form.elements.quantity && form.elements.quantity.value) || '1', 10) || 1);
+      store.set(DECLINED, false);
+      busy = true;
+      const go = () => {
+        busy = false;
+        form.dataset.lpGiftReady = '1';
+        form.requestSubmit(event.submitter && event.submitter.form === form ? event.submitter : undefined);
+        delete form.dataset.lpGiftReady;
+      };
+      readCart().then((cart) => apply(cart, count)).then(go, go);
+    }, true);
+
+    document.addEventListener('cart:change', (event) => { if (!event.detail || event.detail.baseEvent !== 'lp-gift') sync(); });
+    document.addEventListener('cart:error', sync);
+    // The purchase-choice dialog can hold an add we already prepared: if it closes without adding, tidy up
+    document.querySelector('[data-lp-planq]')?.addEventListener('close', () => setTimeout(sync, 400));
+    window.addEventListener('pageshow', (event) => { if (event.persisted) sync(); });
+    sync();
+
+    // Product page card: on (qualifying variant, one-time), plan (qualifying variant on Subscribe & Save), size (other).
+    // Looked up each time and wired by delegation, so a re-rendered buy box keeps working.
+    if (!document.querySelector('[data-lp-gift]')) return;
+    const pickerFor = (card) => card.closest('.shopify-section')?.querySelector('skio-plan-picker') || document.querySelector('.shopify-section--main-product skio-plan-picker');
+    const show = () => document.querySelectorAll('[data-lp-gift]').forEach((card) => {
+      const form = document.getElementById(card.dataset.formId);
+      if (!form) return;
+      const id = form.elements.id && Number(form.elements.id.value);
+      const onPlan = !!(form.elements.selling_plan && form.elements.selling_plan.value);
+      const state = id !== offer.buy ? 'size' : onPlan ? 'plan' : 'on';
+      if (card.dataset.state === state) return;
+      card.dataset.state = state;
+      card.querySelector('.lp-gift__note--on').hidden = state !== 'on';
+      card.querySelector('.lp-gift__note--plan').hidden = state !== 'plan';
+      card.querySelector('.lp-gift__note--size').hidden = state !== 'size';
+    });
+    let timer;
+    const soon = () => { clearTimeout(timer); timer = setTimeout(show, 80); };
+    document.addEventListener('variant:change', soon);
+    document.addEventListener('click', async (event) => {
+      if (event.composedPath().some((el) => el.tagName === 'SKIO-PLAN-PICKER')) { soon(); setTimeout(show, 600); return; }
+      const target = event.target instanceof Element ? event.target : null;
+      const card = target?.closest('[data-lp-gift]');
+      if (!card) return;
+      if (target.closest('[data-lp-gift-choose]')) {
+        const input = [...document.querySelectorAll('input[type="radio"]')].find((el) => el.form && el.form.id === card.dataset.formId && el.value === card.dataset.optionId);
+        if (input) { input.click(); input.focus({ preventScroll: true }); }
+        return;
+      }
+      const button = target.closest('[data-lp-gift-onetime]');
+      const picker = pickerFor(card);
+      if (!button || !picker || typeof picker.selectSellingPlanGroup !== 'function' || button.getAttribute('aria-busy') === 'true') return;
+      button.setAttribute('aria-busy', 'true');
+      picker.selectSellingPlanGroup(null);
+      await picker.updateComplete;
+      if (typeof picker.updateForm === 'function') picker.updateForm();
+      // The shopper has made the purchase choice: the Add to Cart question (D-128) need not ask it again
+      document.dispatchEvent(new CustomEvent('lp:plan-chosen'));
+      button.removeAttribute('aria-busy');
+      show();
+    });
+    customElements.whenDefined('skio-plan-picker').then(() => document.querySelector('skio-plan-picker')?.updateComplete).then(show, show);
+    setTimeout(show, 1500);
+    show();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGiftOffer, { once: true });
+  else initGiftOffer();
+
+
   /* Sticky Add to Cart: shown whenever the page's own Add to Cart is off screen (below it on first load on mobile, or
      scrolled past it), hidden while that button, the footer, a drawer or the menu is on screen. A hidden bar is inert.
      A variant change replaces the whole bar (product-rerender), so nothing outside may hold a reference to it: the
@@ -1362,6 +1530,7 @@
       return groups().length > 0 && !(picker.product && picker.product.requires_selling_plan) && variant && (variant.selling_plan_allocations || []).length > 0;
     };
     let chosen = false, touched = false, bypass = false, pendingSubmitter = null, lastGroup = null;
+    document.addEventListener('lp:plan-chosen', () => { chosen = true; touched = true; });
 
     // Remember the last subscription group, so choosing Subscribe & Save after One-Time restores the same frequency.
     document.addEventListener('skio::update-selling-plan', () => {

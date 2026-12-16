@@ -10,8 +10,12 @@
 {% enddoc %}
 {%- liquid
   assign title = line_item.product.title | default: line_item.title
+  assign lp_gift = false
+  if line_item.properties['_lp_gift'] != blank
+    assign lp_gift = true
+  endif
 -%}
-<line-item class="line-item lp-cline">
+<line-item class="line-item lp-cline{% if lp_gift %} lp-cline--gift{% endif %}">
   <div class="line-item__media-wrapper lp-cline__media">
     {%- if line_item.image != blank -%}
       <a href="{{ line_item.url }}" tabindex="-1" aria-hidden="true">
@@ -36,11 +40,16 @@
           <s class="lp-cline__was"><span class="sr-only">{{ 'product.price.regular_price' | t }}</span>{{ lp_was | money }}</s>
           <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
         {%- endif -%}
-        {{ line_item.final_line_price | money }}
+        {%- if line_item.final_line_price == 0 and line_item.original_line_price > 0 -%}
+          <span class="lp-cline__free">{{ 'lp.gift.free' | t }}</span>
+        {%- else -%}
+          {{ line_item.final_line_price | money }}
+        {%- endif -%}
       </p>
     </div>
 
     {%- capture meta -%}
+      {%- if lp_gift -%}<span class="lp-cline__gift">{{ 'lp.gift.eyebrow' | t }}</span>{%- endif -%}
       {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}<span>{{ line_item.variant.title }}</span>{%- endunless -%}
       {%- if line_item.selling_plan_allocation -%}<span class="lp-cline__plan">{% render 'lp-icon', name: 'refresh', size: 13 %}{{ line_item.selling_plan_allocation.selling_plan.name }}</span>{%- endif -%}
     {%- endcapture -%}
@@ -70,7 +79,11 @@
 
     {%- if line_item.url_to_remove -%}
       <line-item-quantity class="lp-cline__actions">
-        {%- render 'lp-qty-stepper', line_item: line_item -%}
+        {%- if lp_gift -%}
+          <p class="lp-cline__giftnote">{{ 'lp.gift.line' | t: item: settings.lp_offer_buy_label, count: line_item.quantity }}</p>
+        {%- else -%}
+          {%- render 'lp-qty-stepper', line_item: line_item -%}
+        {%- endif -%}
         <a href="{{ line_item.url_to_remove }}" class="lp-cline__remove" aria-label="{{ 'cart.order.remove_with_title' | t: title: title | escape }}">{{- 'cart.order.remove' | t -}}</a>
       </line-item-quantity>
     {%- else -%}

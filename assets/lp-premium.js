@@ -790,7 +790,9 @@
       const r = new URLSearchParams(location.search).get('ref');
       let inside = false;
       try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
-      if (r && r.trim() && r !== 'null' && !inside) localStorage.setItem(LINK, r.trim());
+      // The store default (our Remove reloads with it) is no IBO link
+      const none = /^(retaildirect|corporphan|corporateshopifyretail)$/i.test((r || '').trim());
+      if (r && r.trim() && r !== 'null' && !inside && !none) localStorage.setItem(LINK, r.trim());
     } catch (e) {}
     const linkAlias = () => { try { return localStorage.getItem(LINK) || ''; } catch (e) { return ''; } };
     // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
@@ -945,16 +947,19 @@
     /* Store the referrer's display name on the cart, so the checkout "Referred by" block can show it
        (Teqnavi only stores the webalias, as the "Referral" attribute) */
     let nameWrite = Promise.resolve();
+    /* Compared with the name the cart really holds (cartRef.ownName), not with a note of what was sent: the app reloads the
+       page right after a pick, which can cancel the write, and a note would then stop it from ever being sent again */
+    let pendingName = null;
     const writeName = (name) => {
-      let last = '';
-      try { last = sessionStorage.getItem('lp-ref-name') || ''; } catch (e) {}
-      // Never store the bare web alias as the display name: the checkout block shows the alias by itself
-      if (!name || name === last || name === cartRef.alias) return nameWrite;
-      try { sessionStorage.setItem('lp-ref-name', name); } catch (e) {}
+      // '' clears it (no referral). Never store the bare web alias as the display name: the checkout block shows it by itself
+      if (typeof name !== 'string' || name === cartRef.ownName || name === pendingName || (name && name === cartRef.alias)) return nameWrite;
+      pendingName = name;
       nameWrite = fetch(root + 'cart/update.js', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ attributes: { 'Referrer Name': name } })
-      }).catch(() => { try { sessionStorage.removeItem('lp-ref-name'); } catch (e) {} });
+      }).then((res) => { if (res.ok) cartRef.ownName = name; })
+        .catch(() => {})
+        .then(() => { if (pendingName === name) pendingName = null; });
       return nameWrite;
     };
 
@@ -975,6 +980,8 @@
       if (!row) return;
       const name = referrer();
       if (name) writeName(name);
+      // Back to the store default by any road (a ?ref= link, the app, our bin): the name of the old referrer goes too
+      else if (cartRef.ownName && NO_REFERRAL.includes(lc(cartRef.alias))) writeName('');
       // Write only on change: these nodes sit inside observed subtrees, so an unconditional write would loop
       if (row.hidden !== !name) row.hidden = !name;
       if (!name) setConfirm(false);
@@ -1010,6 +1017,12 @@
       const alias = defaultAlias();
       const done = () => {
         try {
+          /* The app keeps its referrer in localStorage and its session: with either left, a ?ref=<default> reload
+             keeps the old referrer ("keep existing") and writes it back to the cart. Cleared, the app sets the default. */
+          localStorage.removeItem('sync_engine_referral');
+          localStorage.removeItem('sync_engine_session_id');
+          document.cookie = 'sync_engine_session_id=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
+          localStorage.removeItem(LINK);
           sessionStorage.removeItem('lp-ref-name');
           sessionStorage.setItem(REMOVED, '1');
           sessionStorage.setItem('lp-ref-removed-note', '1');
@@ -1021,7 +1034,7 @@
       };
       fetch(root + 'cart/update.js', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ attributes: { Referral: alias, 'Referrer Name': '' } })
+        body: JSON.stringify({ attributes: { Referral: alias, 'Referrer Name': '', referrer_webalias: alias, referrer_name: '', ReferralSessionId: '' } })
       }).catch(() => {}).then(done);
     };
 
@@ -1029,7 +1042,12 @@
     // The app reloads the page (?ref=<webalias>) after a pick, so remember what to reopen
     const RESUME = 'lp-refq-resume';
     let unloading = false;
-    window.addEventListener('pagehide', () => { unloading = true; });
+    let reopenUntil = 0;
+    window.addEventListener('pagehide', () => {
+      unloading = true;
+      // The app reloads the page after a pick: open the drawer on the page that follows (lp-cart-redirect reads this)
+      if (Date.now() < reopenUntil) { try { sessionStorage.setItem('lp-open-cart', '1'); } catch (e) {} }
+    });
     window.addEventListener('beforeunload', () => { unloading = true; });
     const setResume = (v) => { try { v ? sessionStorage.setItem(RESUME, JSON.stringify(v)) : sessionStorage.removeItem(RESUME); } catch (e) {} };
     const getResume = () => { try { return JSON.parse(sessionStorage.getItem(RESUME) || 'null'); } catch (e) { return null; } };
@@ -1054,6 +1072,7 @@
         const closed = seenOpen && !open;
         if (picked || closed || Date.now() - started > 300000) {
           clearInterval(watching);
+          if (picked) reopenUntil = Date.now() + 15000;
           // The app closes its search and then reloads the page after a pick: wait a beat before treating it as "closed"
           setTimeout(() => {
             if (unloading) return;
@@ -1061,11 +1080,9 @@
             setResume(null);
             syncRow();
             if (referrer()) { try { sessionStorage.removeItem(REMOVED); } catch (e) {} }
-            if (backToDialog) {
-              const cart = cartDrawer();
-              if (!referrer()) show();
-              else if (cart && cart.show) cart.show();
-            }
+            const cart = cartDrawer();
+            if (backToDialog && !referrer()) show();
+            else if (cart && cart.show && !cart.hasAttribute('open')) cart.show();
           }, picked ? 200 : 1500);
         }
       }, 250);

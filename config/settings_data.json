@@ -88,6 +88,154 @@
     "favicon": "shopify://shop_images/LifePharm_-_Favicon.png",
     "checkout_accent_color": "#ff8f00",
     "checkout_button_color": "#ff8f00",
+    "sections": {
+      "text-with-icons": {
+        "type": "text-with-icons",
+        "blocks": {
+          "free-shipping": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-box",
+              "custom_icon": "shopify://shop_images/icon-money-back.png",
+              "mobile_icon_width": 88,
+              "icon_width": 92,
+              "icon_background_type": "none",
+              "icon_background": "#ffffff",
+              "icon_color": "",
+              "title": "60 Day Guarantee",
+              "content": ""
+            }
+          },
+          "customer-support": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-customer-support",
+              "custom_icon": "shopify://shop_images/icon-made-in-usa.png",
+              "mobile_icon_width": 72,
+              "icon_width": 76,
+              "icon_background_type": "none",
+              "icon_background": "",
+              "icon_color": "",
+              "title": "Made in the USA",
+              "content": ""
+            }
+          },
+          "discount": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-coupon",
+              "custom_icon": "shopify://shop_images/NSF_-_Lifepharm.png",
+              "mobile_icon_width": 72,
+              "icon_width": 76,
+              "icon_background_type": "none",
+              "icon_background": "",
+              "icon_color": "",
+              "title": "Fully NSF Tested",
+              "content": ""
+            }
+          },
+          "payment": {
+            "type": "item",
+            "settings": {
+              "icon": "picto-lock",
+              "custom_icon": "shopify://shop_images/clinically_studied_26999dde-6efc-4c76-98ea-113dcbbbcb69.png",
+              "mobile_icon_width": 72,
+              "icon_width": 76,
+              "icon_background_type": "none",
+              "icon_background": "",
+              "icon_color": "",
+              "title": "Clinically Studied",
+              "content": ""
+            }
+          }
+        },
+        "block_order": [
+          "free-shipping",
+          "customer-support",
+          "discount",
+          "payment"
+        ],
+        "disabled": true,
+        "custom_css": [
+          ".text-with-icons__list {gap: 5.5rem;}"
+        ],
+        "settings": {
+          "full_width": true,
+          "stack_on_mobile": false,
+          "title": "",
+          "heading_tag": "h6",
+          "text_alignment": "center",
+          "icon_spacing": "large",
+          "background": "#f9f9f9",
+          "background_gradient": "",
+          "text_color": "#181818"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "newsletter": {
+            "type": "newsletter",
+            "settings": {
+              "image": "shopify://shop_images/LifePharm_logo_mono_ink.png",
+              "image_width": 220,
+              "heading_size": "h4",
+              "title": "Sign up to hear about our latest offers and news",
+              "content": ""
+            }
+          },
+          "links_dTR8mx": {
+            "type": "links",
+            "settings": {
+              "menu": "company",
+              "show_menu_title": true,
+              "menu_title": "Company"
+            }
+          },
+          "links": {
+            "type": "links",
+            "settings": {
+              "menu": "shop-footer",
+              "show_menu_title": true,
+              "menu_title": "Shop"
+            }
+          },
+          "links_6MrG8U": {
+            "type": "links",
+            "settings": {
+              "menu": "support",
+              "show_menu_title": true,
+              "menu_title": "Support"
+            }
+          },
+          "links_7g9Tyc": {
+            "type": "links",
+            "settings": {
+              "menu": "footer",
+              "show_menu_title": true,
+              "menu_title": ""
+            }
+          }
+        },
+        "block_order": [
+          "newsletter",
+          "links_dTR8mx",
+          "links",
+          "links_6MrG8U",
+          "links_7g9Tyc"
+        ],
+        "settings": {
+          "show_social_media": true,
+          "show_payment_icons": true,
+          "show_powered_by_shopify": true,
+          "show_policy_links": false,
+          "show_country_selector": true,
+          "show_country_flag": true,
+          "show_country_name": true,
+          "show_locale_selector": true
+        }
+      }
+    },
     "content_for_index": [],
     "blocks": {
       "6987625696575125306": {
@@ -202,23 +350,6 @@
         "disabled": true,
         "settings": {}
       },
-      "6444166244322975299": {
-        "type": "shopify://apps/teqnavi-lifepharm/blocks/sync-engine/019bc71e-c7cd-732d-b07b-3ca8ead35448",
-        "disabled": false,
-        "settings": {
-          "enable_sync": true,
-          "enable_logging": false,
-          "enable_silent_login": false,
-          "session_mode": "time_based",
-          "session_expiry_hours": 168,
-          "allow_override": true,
-          "override_only_if_expired": false,
-          "default_webalias": "RetailDirect",
-          "referral_parameter": "ref",
-          "url_format": "parameter",
-          "app_proxy_path": "/apps/teqnavi"
-        }
-      },
       "5837924392476713577": {
         "type": "shopify://apps/teqnavi-lifepharm/blocks/enrollment-handler/019bc71e-c7cd-732d-b07b-3ca8ead35448",
         "disabled": false,
@@ -273,6 +404,25 @@
         "settings": {
           "storefrontAccessToken": "",
           "scriptInitMode": "immediate"
+        }
+      },
+      "6444166244322975299": {
+        "type": "shopify://apps/teqnavi-lifepharm/blocks/sync-engine/019bc71e-c7cd-732d-b07b-3ca8ead35448",
+        "disabled": false,
+        "settings": {
+          "enable_sync": true,
+          "enable_logging": false,
+          "ibo_cart_refresh": true,
+          "ibo_cart_refresh_kit_ids": "",
+          "enable_silent_login": false,
+          "session_mode": "time_based",
+          "session_expiry_hours": 168,
+          "allow_override": true,
+          "override_only_if_expired": false,
+          "default_webalias": "RetailDirect",
+          "referral_parameter": "ref",
+          "url_format": "parameter",
+          "app_proxy_path": "/apps/teqnavi"
         }
       }
     }

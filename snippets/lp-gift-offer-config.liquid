@@ -1,0 +1,38 @@
+{% doc %}
+  The running gift offer (theme settings > Gift offer) as JSON for assets/lp-premium.js (initGiftOffer), which keeps the
+  cart in step with it: the gift line and the discount code follow the qualifying item. Outputs nothing when the offer is
+  off, incomplete or over.
+
+  @example
+  {% render 'lp-gift-offer-config' %}
+{% enddoc %}
+{%- liquid
+  assign ok = false
+  if settings.lp_offer_enable and settings.lp_offer_code != blank and settings.lp_offer_buy_variant != blank and settings.lp_offer_gift != blank
+    assign ok = true
+  endif
+  assign ends = 0
+  if ok and settings.lp_offer_ends_at != blank
+    assign ends = settings.lp_offer_ends_at | date: '%s' | plus: 0
+    assign now = 'now' | date: '%s' | plus: 0
+    if ends > 0 and ends <= now
+      assign ok = false
+    endif
+  endif
+  if ok
+    assign gift = settings.lp_offer_gift.selected_or_first_available_variant
+    if gift == blank
+      assign ok = false
+    endif
+  endif
+-%}
+{%- if ok -%}
+  <script type="application/json" id="lp-gift-offer">
+    {
+      "code": {{ settings.lp_offer_code | strip | json }},
+      "buy": {{ settings.lp_offer_buy_variant | strip | plus: 0 | json }},
+      "gift": {{ gift.id | json }},
+      "ends": {{ ends | json }}
+    }
+  </script>
+{%- endif -%}

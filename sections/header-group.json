@@ -243,9 +243,7 @@
       "type": "lp-promo-bar",
       "settings": {
         "message": "Buy LAMIDERM, Get OMNIA Free",
-        "link": "shopify://products/lamiderm-apex-smart-serum",
-        "code": "GLOWGIFT",
-        "code_label": "Code",
+        "link": "/products/lamiderm-apex-smart-serum?variant=50492478980405",
         "ends_at": "2026-12-31T23:59:00-08:00",
         "ends_note": "December 31, 2026 at 11:59 PM PT",
         "ends_label": "Ends In",

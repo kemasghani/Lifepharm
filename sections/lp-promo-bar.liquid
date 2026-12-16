@@ -1,9 +1,10 @@
 {%- comment -%}
-  Promo bar for the header group: one offer, its code and a live countdown to its end (GLOWGIFT, 2026-12).
-  The message links to the offer; the code is a button that copies it; the countdown counts down to "Ends at" and the
-  bar removes itself when the offer ends. Digits are tabular and sit in fixed boxes, so nothing shifts as they change;
-  screen readers get the end date once instead of a tick every second. No decorative motion.
-  Two rows under 750px: the message, then the code and the countdown.
+  Promo bar for the header group: one offer and a live countdown to its end (GLOWGIFT, 2026-12).
+  The message links to the offer and the countdown counts down to "Ends at"; the bar removes itself when the offer ends.
+  No code to copy: the gift offer (theme settings > Gift offer) applies the code to the cart for the shopper.
+  Digits are tabular and sit in fixed boxes, so nothing shifts as they change; screen readers get the end date once
+  instead of a tick every second. No decorative motion.
+  Two rows under 750px: the message, then the countdown.
 {%- endcomment -%}
 {%- liquid
   assign end_s = 0
@@ -42,20 +43,8 @@
           {%- endif -%}
         </p>
 
-        {%- if section.settings.code != blank -%}
-          <span class="lp-pbar__dot lp-pbar__dot--code" aria-hidden="true"></span>
-          <p class="lp-pbar__code">
-            <span class="lp-pbar__label lp-pbar__label--code">{{ section.settings.code_label | escape }}</span>
-            <button type="button" class="lp-pbar__chip" data-lp-pbar-copy="{{ section.settings.code | escape }}" aria-label="{{ 'lp.promo_bar.copy' | t: code: section.settings.code | escape }}">
-              <span>{{ section.settings.code | escape }}</span>
-              <svg class="lp-pbar__ico lp-pbar__ico--copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              <svg class="lp-pbar__ico lp-pbar__ico--done" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-            </button>
-          </p>
-        {%- endif -%}
-
         {%- if end_s > 0 -%}
-          <span class="lp-pbar__dot lp-pbar__dot--ends" aria-hidden="true"></span>
+          <span class="lp-pbar__dot" aria-hidden="true"></span>
           <div class="lp-pbar__ends">
             <span class="lp-pbar__label" aria-hidden="true">{{ section.settings.ends_label | escape }}</span>
             <lp-countdown class="lp-pbar__timer" role="timer" data-end="{{ end_s }}" aria-hidden="true">
@@ -70,7 +59,6 @@
           </div>
         {%- endif -%}
       </div>
-      <span class="sr-only" role="status" data-lp-pbar-status data-copied="{{ 'lp.promo_bar.copied' | t: code: section.settings.code | escape }}"></span>
     </div>
   </height-observer>
 {%- endif -%}
@@ -88,15 +76,9 @@
   .lp-pbar__link:hover span { text-decoration-color: currentColor; }
   .lp-pbar__link:hover .lp-pbar__arrow { transform: translateX(2px); }
 }
-.lp-pbar__code, .lp-pbar__ends { display: inline-flex; align-items: center; gap: .5rem; }
+.lp-pbar__ends { display: inline-flex; align-items: center; gap: .5rem; }
 .lp-pbar__label { font-weight: 700; opacity: .8; }
-.lp-pbar__chip { position: relative; display: inline-flex; align-items: center; gap: .4rem; min-height: 28px; margin: 0; padding: 0 .625rem 0 .75rem; border: 1.5px dashed rgb(31 30 32 / .55); border-radius: 999px; background: rgb(255 255 255 / .3); color: inherit; font: inherit; letter-spacing: .14em; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out; }
-.lp-pbar__chip::after { content: ""; position: absolute; inset: -8px -4px; }
-@media (hover: hover) { .lp-pbar__chip:hover { background: rgb(255 255 255 / .55); border-style: solid; } }
-.lp-pbar__chip.is-copied { background: #fff; border-style: solid; border-color: rgb(31 30 32 / .3); }
-.lp-pbar__ico--done, .lp-pbar__chip.is-copied .lp-pbar__ico--copy { display: none; }
-.lp-pbar__chip.is-copied .lp-pbar__ico--done { display: block; }
-.lp-pbar :is(.lp-pbar__link, .lp-pbar__chip):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 999px; }
+.lp-pbar__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 999px; }
 .lp-pbar__timer { display: inline-flex; align-items: center; gap: .25rem; }
 .lp-pbar__seg { display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; min-width: 2.75em; padding: .3rem .375rem; border-radius: 7px; background: #fff; box-shadow: 0 1px 0 rgb(31 30 32 / .14), inset 0 0 0 1px rgb(31 30 32 / .06); letter-spacing: 0; }
 .lp-pbar__seg[hidden] { display: none; }
@@ -107,13 +89,12 @@
   .lp-pbar__inner { column-gap: .75rem; row-gap: .3rem; padding-block: .5rem; }
   .lp-pbar__msg { flex-basis: 100%; display: flex; justify-content: center; }
   .lp-pbar__link { min-height: 24px; }
-  .lp-pbar__dot, .lp-pbar__label--code { display: none; }
-  .lp-pbar__code, .lp-pbar__ends { gap: .375rem; }
-  .lp-pbar__chip { padding: 0 .5rem 0 .625rem; letter-spacing: .12em; }
+  .lp-pbar__dot { display: none; }
+  .lp-pbar__ends { gap: .375rem; }
   .lp-pbar__timer { gap: .1875rem; }
   .lp-pbar__seg { min-width: 2.35em; padding: .25rem .25rem; }
 }
-@media (prefers-reduced-motion: reduce) { .lp-pbar__arrow, .lp-pbar__link span, .lp-pbar__chip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-pbar__arrow, .lp-pbar__link span { transition: none; } }
 {% endstylesheet %}
 
 {% javascript %}
@@ -161,29 +142,6 @@
     });
   }
 
-  if (window.lpPromoBarCopy) return;
-  window.lpPromoBarCopy = true;
-  document.addEventListener('click', (event) => {
-    const chip = event.target.closest && event.target.closest('[data-lp-pbar-copy]');
-    if (!chip) return;
-    const code = chip.dataset.lpPbarCopy;
-    const done = () => {
-      chip.classList.add('is-copied');
-      const status = chip.closest('[data-lp-pbar]')?.querySelector('[data-lp-pbar-status]');
-      if (status) { status.textContent = ''; setTimeout(() => { status.textContent = status.dataset.copied || ''; }, 50); }
-      clearTimeout(chip.lpTimer);
-      chip.lpTimer = setTimeout(() => chip.classList.remove('is-copied'), 1800);
-    };
-    const fallback = () => {
-      const field = document.createElement('textarea');
-      field.value = code; field.setAttribute('readonly', ''); field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-      document.body.appendChild(field); field.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      field.remove(); done();
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code).then(done, fallback);
-    else fallback();
-  });
 })();
 {% endjavascript %}
 
@@ -195,9 +153,6 @@
   "settings": [
     { "type": "text", "id": "message", "label": "Message", "default": "Buy LAMIDERM, Get OMNIA Free" },
     { "type": "url", "id": "link", "label": "Message link" },
-    { "type": "header", "content": "Code" },
-    { "type": "text", "id": "code", "label": "Discount code", "info": "Shoppers tap it to copy it. Leave empty to hide.", "default": "GLOWGIFT" },
-    { "type": "text", "id": "code_label", "label": "Code label", "default": "Code" },
     { "type": "header", "content": "Countdown" },
     { "type": "text", "id": "ends_at", "label": "Offer ends at", "info": "Date, time and time zone, for example 2026-12-31T23:59:00-08:00 (11:59 PM Pacific on 31 December). Leave empty to hide the countdown.", "default": "2026-12-31T23:59:00-08:00" },
     { "type": "text", "id": "ends_note", "label": "End date for screen readers", "default": "December 31, 2026 at 11:59 PM PT" },

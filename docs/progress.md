@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · promo-banner · Optional full-width promo banner at the top of the homepage (D-177)
+- Done (master, uk, us, eu, staging, uk-home-b): `templates/index.json` gets `lp_promo_banner` (Impact Slideshow) first, disabled. US pre-filled from the old "LifePharm 1.1 - Stamped VIP Widget Removed" theme (190368612661). B 190162272642 and staging 193151959352 by API upload.
+- Evidence: B with the section switched on for a test (then off again): full width under the header, no horizontal scroll, image only (no overlay text). `./init.sh --full` 0 fail.
+- Next: Letisha switches it on per store in the theme editor (Home page > Slideshow eye icon) and adds images for the UK and Europe.
+
 ## 2026-12-17 · study-links · Dead study links gone from store data too; Achilles study off the UK (D-176)
 - Done: `tools/store-audit/fix_dead_links.py` (dry run by default, backup, read-back) on staging, UK, US and Europe: 118 values, 171 links in product metafields and articles (23 of them study 1, which also sat in product data); OMNIA study title corrected. Theme (master, uk, us, eu, staging, uk-home-b): study 1 opens the PDF in Shopify Files; the Achilles heel study removed on the UK branches (19 studies there, 20 elsewhere).
 - Evidence: every value read back equal to what was sent; second dry run finds nothing left to change; UK draft B at 390 and 1440: 19 links open, filter counts right, no horizontal scroll, no JS errors; `./init.sh --full` 0 fail.

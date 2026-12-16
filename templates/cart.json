@@ -65,6 +65,7 @@
     },
     "custom_liquid_E3qpCr": {
       "type": "custom-liquid",
+      "disabled": true,
       "custom_css": [
         "#share-cart-container {border: 1px solid #00000021; padding: 15px 7px; border-radius: 12px;}",
         "#cart-url {width: 70%;}",

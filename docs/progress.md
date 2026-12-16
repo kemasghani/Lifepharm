@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · cart-line-price · Struck price on cart lines, Share in the drawer header (D-165)
+- Done (master, uk, us, eu, staging, uk-home-b): `snippets/lp-cart-line.liquid` (struck reference price), `sections/cart-drawer.liquid` (Share beside the close button), `assets/lp-premium.css`, `locales/en.default.json` (`lp.cart.share_short`). Staging 193151959352 and B 190162272642 by API upload.
+- Evidence: `./init.sh --full` READY (theme check 13 = baseline); Shopify `validate_theme` passes; B theme at 1512 (Chrome) and 390 (Playwright, real tap): Hydration 3 Count £144.00 struck / £117.00, LAMININE subscription x3 £150.00 / £112.50, one-time 30 Count £50.00 with no struck price (as the button); header on one row, no focus ring after a tap, no horizontal scroll, no page errors.
+
 ## 2026-12-16 · cart-free-line · Free delivery line above Checkout, no keyboard on drawer open (D-164)
 - Done (master, uk, us, eu, staging, uk-home-b): `sections/cart-drawer.liquid` (delivery row moved to `.lp-cfree` above Checkout, `initial-focus=".drawer__close-icon"`), `assets/lp-premium.css`, `locales/en.default.json` (`lp.cart.free_order_html` replaces `delivery`/`free`). Staging 193151959352 and B 190162272642 by API upload. News has no cart drawer.
 - Evidence: `./init.sh --full` READY (theme check 13 = baseline); Shopify `validate_theme` passes; preview on the B theme checked in Chrome (line shows at £150, old row gone, focus lands on the close button, no horizontal scroll).

@@ -885,10 +885,10 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .cart-drawer .free-shipping-bar .progress-bar::before { background: rgb(var(--lp-amber)); border-radius: inherit; }
 
 /* Share cart (Exigo shared-cart script) */
-.lp-cshare { display: flex; }
-.lp-cshare .share-cart-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .8125rem; font-weight: 600; letter-spacing: .01em; color: rgb(var(--lp-ink)); cursor: pointer; text-decoration: none; }
+.lp-cshare { display: flex; flex: none; margin-inline-end: .25rem; }
+.lp-cshare .share-cart-link { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding-inline: .75rem; border-radius: 999px; font-size: .8125rem; font-weight: 600; color: rgb(var(--lp-ink)); cursor: pointer; text-decoration: none; transition: background-color var(--lp-dur-1) var(--lp-ease); }
 .lp-cshare .share-cart-link svg { color: rgb(var(--lp-amber)); }
-@media (hover: hover) { .lp-cshare .share-cart-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+@media (hover: hover) { .lp-cshare .share-cart-link:hover { background: rgb(var(--lp-sand)); } }
 
 /* Lines */
 .cart-drawer__line-items { border-top: 1px solid var(--lp-hairline); }
@@ -901,8 +901,9 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-cline__head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .lp-cline__title { margin: 0; font-size: .9375rem; font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: rgb(var(--lp-ink)); text-decoration: none; }
 @media (hover: hover) { a.lp-cline__title:hover { text-decoration: underline; text-underline-offset: 3px; } }
-.lp-cline__price { margin: 0; display: grid; justify-items: end; font-size: .9375rem; font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lp-cline__was { font-size: .75rem; font-weight: 400; color: rgb(var(--lp-muted)); }
+/* Line price reads like the Add to Cart button: struck reference, then the price, on one line */
+.lp-cline__price { margin: 0; display: flex; align-items: baseline; gap: .4rem; font-size: .9375rem; font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-cline__was { font-size: .8125rem; font-weight: 500; color: rgb(var(--lp-muted)); }
 .lp-cline__meta, .lp-cline__props { margin: 0; padding: 0; list-style: none; font-size: .8125rem; line-height: 1.45; color: rgb(var(--lp-muted)); }
 .lp-cline__meta span + span::before { content: "\00B7"; margin-inline: .4rem; }
 .lp-cline__plan { display: inline-flex; align-items: center; gap: .3rem; }
@@ -912,7 +913,6 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-cline__deal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: .4375rem; max-width: 100%; padding: .375rem .625rem; border-radius: 8px; background: rgb(var(--lp-amber) / .1); font-size: .75rem; font-weight: 600; line-height: 1.4; color: rgb(var(--lp-ink)); }
 .lp-cline__deal-icon { margin-top: .1rem; color: rgb(var(--lp-amber)); }
 .lp-cline__deal-name { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
-.lp-cline__price { gap: .125rem; }
 .lp-csum__row--save { font-size: .875rem; font-weight: 600; color: rgb(var(--lp-sage)); font-variant-numeric: tabular-nums; }
 .lp-cline__actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: .5rem; }
 .lp-qty { display: inline-flex; align-items: center; height: 44px; border: 1px solid rgb(var(--lp-ink) / .14); border-radius: 999px; }

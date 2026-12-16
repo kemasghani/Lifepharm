@@ -1,16 +1,20 @@
 {% doc %}
-  The gift card in the product page's buy box (theme settings > Gift offer), shown on the product whose variant earns the
-  gift. Three states, as the discount really behaves (a Buy X Get Y code applies to one-time purchases only):
-  on    the qualifying variant as a one-time purchase: the gift goes into the bag and the code is applied for the shopper;
-  plan  the qualifying variant on Subscribe & Save: says the gift comes with a one-time purchase, offers to switch;
-  size  another variant: says which one earns it, offers to choose it.
-  assets/lp-premium.js (initGiftOffer) follows the variant and the plan picker, and adds the gift and the code on add.
+  The free gift of the running gift offer (theme settings > Gift offer, D-178/D-179), on the product whose variant earns
+  it. Only shoppers who came in through the offer's link (?offer=<code>, html[data-lp-gift-on], set by
+  snippets/lp-gift-offer-config.liquid) see it; CSS hides every part for everyone else.
+
+  part 'slot'  the gift row inside the plan picker's One-Time Purchase option (slot "lp-gift" of
+               assets/skio-plan-picker-component.js, which shows it only while the qualifying variant is chosen)
+  part 'box'   the same row in a box of its own, for a product without the plan picker
+  part 'thumb' the gift's image over the sticky Add to Cart image
+  part 'tag'   "+ OMNIA Free" for the sticky Add to Cart
 
   @param {object} product - The product on the page
-  @param {string} form_id - The id of the product form
+  @param {string} [form_id] - The id of the product form
+  @param {string} [part] - 'slot' (default), 'box', 'thumb' or 'tag'
 
   @example
-  {% render 'lp-gift-offer', product: product, form_id: product_form_id %}
+  {% render 'lp-gift-offer', product: product, form_id: product_form_id, part: 'slot' %}
 {% enddoc %}
 {%- liquid
   assign ok = false
@@ -34,62 +38,45 @@
     endif
   endif
   if ok
-    assign chosen = product.selected_or_first_available_variant
-    assign state = 'size'
-    if chosen.id == buy.id
-      assign state = 'on'
-      if product.selected_selling_plan or product.selling_plan_groups.size > 0
-        assign state = 'plan'
-      endif
-    endif
-    assign option_id = ''
-    for value in product.options_with_values.first.values
-      if value.variant.id == buy.id
-        assign option_id = value.id
-      endif
-    endfor
-    assign code = settings.lp_offer_code | strip
-    assign item = settings.lp_offer_buy_label | default: buy.title
-    assign size = buy.title | remove: '.' | replace: 'ml', 'mL'
+    assign part = part | default: 'slot'
     assign gift_image = gift.featured_image | default: gift_product.featured_image
+    assign gift_price = gift.price | money
+    assign label = 'lp.gift.label' | t: gift: gift_product.title, price: gift_price
   endif
 -%}
 {%- if ok -%}
-<div class="lp-gift" data-lp-gift data-state="{{ state }}" data-form-id="{{ form_id }}" data-buy="{{ buy.id }}" data-option-id="{{ option_id }}">
-  <div class="lp-gift__media">
-    {%- if gift_image != blank -%}
-      {{- gift_image | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '72px', widths: '72,144,216', alt: gift_product.title, class: 'lp-gift__img' -}}
-    {%- endif -%}
-    <span class="lp-gift__badge" aria-hidden="true">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
-    </span>
-  </div>
-
-  <div class="lp-gift__body">
-    <p class="lp-gift__eyebrow">
-      <span>{{ 'lp.gift.eyebrow' | t }}</span>
-      {%- if settings.lp_offer_ends_label != blank -%}<span class="lp-gift__ends">{{ settings.lp_offer_ends_label | escape }}</span>{%- endif -%}
-    </p>
-    <p class="lp-gift__title">
-      <span class="lp-gift__name">{{ gift_product.title | escape }}</span>
-      <span class="lp-gift__price">
-        <s><span class="sr-only">{{ 'product.price.regular_price' | t }}</span>{{ gift.price | money }}</s>
-        <strong>{{ 'lp.gift.free' | t }}</strong>
+  {%- case part -%}
+    {%- when 'thumb' -%}
+      {%- if gift_image != blank -%}
+        <span class="lp-gift-thumb" aria-hidden="true">
+          {{- gift_image | image_url: width: 96 | image_tag: loading: 'lazy', sizes: '28px', widths: '48,72,96', alt: '' -}}
+        </span>
+      {%- endif -%}
+    {%- when 'tag' -%}
+      <span class="lp-gift-tag">
+        <span class="sr-only">{{ label }}</span>
+        <span aria-hidden="true">+ {{ gift_product.title | escape }}</span>
+        <span class="lp-gift-pill" aria-hidden="true">{{ 'lp.gift.free' | t }}</span>
       </span>
-    </p>
-
-    <p class="lp-gift__note lp-gift__note--on" {% if state != 'on' %}hidden{% endif %}>
-      <svg class="lp-gift__tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-      <span>{{ 'lp.gift.on_html' | t: gift: gift_product.title, code: code }}</span>
-    </p>
-    <div class="lp-gift__note lp-gift__note--ask lp-gift__note--plan" {% if state != 'plan' %}hidden{% endif %}>
-      <span>{{ 'lp.gift.plan' | t: gift: gift_product.title }}</span>
-      <button type="button" class="lp-gift__choose" data-lp-gift-onetime>{{ 'lp.gift.onetime' | t }}</button>
-    </div>
-    <div class="lp-gift__note lp-gift__note--ask lp-gift__note--size" {% if state != 'size' %}hidden{% endif %}>
-      <span>{{ 'lp.gift.size' | t: item: item }}</span>
-      {%- if option_id != '' -%}<button type="button" class="lp-gift__choose" data-lp-gift-choose>{{ 'lp.gift.choose' | t: size: size }}</button>{%- endif -%}
-    </div>
-  </div>
-</div>
+    {%- else -%}
+      <span
+        class="lp-gift{% if part == 'box' %} lp-gift--box{% endif %}"
+        {% if part != 'box' %}slot="lp-gift"{% endif %}
+        data-lp-gift
+        data-buy="{{ buy.id }}"
+        data-form-id="{{ form_id }}"
+      >
+        <span class="sr-only">{{ label }}</span>
+        <span class="lp-gift__media" aria-hidden="true">
+          {%- if gift_image != blank -%}
+            {{- gift_image | image_url: width: 144 | image_tag: loading: 'lazy', sizes: '44px', widths: '88,132', alt: '' -}}
+          {%- endif -%}
+        </span>
+        <span class="lp-gift__name" aria-hidden="true"><span class="lp-gift__plus">+</span> {{ gift_product.title | escape }}</span>
+        <span class="lp-gift__price" aria-hidden="true">
+          <s>{{ gift_price }}</s>
+          <span class="lp-gift-pill">{{ 'lp.gift.free' | t }}</span>
+        </span>
+      </span>
+  {%- endcase -%}
 {%- endif -%}

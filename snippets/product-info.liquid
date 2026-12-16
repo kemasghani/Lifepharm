@@ -77,7 +77,8 @@ Supported variables
         {%- when '@app' -%}
           {%- render block -%}
            {% when 'skio-plan-picker' %}
-      {% render 'skio-app-block', block: block, product: product %}
+      {%- capture lp_gift_slot -%}{%- render 'lp-gift-offer', product: product, form_id: product_form_id, part: 'slot' -%}{%- endcapture -%}
+      {% render 'skio-app-block', block: block, product: product, lp_gift_slot: lp_gift_slot %}
 
         {%- when 'vendor' -%}
           {%- if product.vendor != blank -%}
@@ -318,7 +319,13 @@ Supported variables
           {%- assign main_form_exists = true -%}
 
           {%- if request.page_type != 'password' -%}
-            {%- unless product.gift_card? -%}{%- render 'lp-gift-offer', product: product, form_id: product_form_id -%}{%- endunless -%}
+            {%- liquid
+              # Gift offer (D-179): inside the One-Time option when the plan picker is there, otherwise a box of its own
+              assign lp_skio_groups = product.selling_plan_groups | where: 'app_id', 'SKIO'
+              if lp_skio_groups.size == 0 and product.gift_card? == false
+                render 'lp-gift-offer', product: product, form_id: product_form_id, part: 'box'
+              endif
+            -%}
             <div class="product-info__buy-buttons">
               {%- render 'buy-buttons', product: product, form_id: product_form_id, show_payment_button: block.settings.show_payment_button, show_gift_card_recipient: block.settings.show_gift_card_recipient, atc_button_background: block.settings.atc_button_background, atc_button_text_color: block.settings.atc_button_text_color, payment_button_background: block.settings.payment_button_background, payment_button_text_color: block.settings.payment_button_text_color -%}
             </div>

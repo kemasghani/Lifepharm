@@ -1442,7 +1442,8 @@ var DialogElement = class _DialogElement extends HTMLElement {
   attributeChangedCallback(name, oldValue, newValue) {
     switch (name) {
       case "id":
-        if (newValue) {
+        // Only on the page: markup parsed into a detached element is upgraded too, and a copy there must not answer the same buttons.
+        if (newValue && this.isConnected) {
           this.delegate.off().on("click", `[aria-controls="${this.id}"]`, this._onToggleClicked.bind(this));
         }
         break;
@@ -1798,6 +1799,36 @@ var CartDrawer = class extends Drawer {
   get openFrom() {
     return "right";
   }
+  /**
+   * The cart drawer slides on the compositor only (transform and opacity), so nothing is repainted per frame. The shared
+   * drawer animates clip-path in three chained steps (0.7s); this one runs once, 240ms in and 180ms out, and starts from
+   * where it is when it is closed while still opening.
+   */
+  _slide(opening, animated = true) {
+    const content = this.shadowRoot.querySelector('[part="content"]'), overlay = this.shadowRoot.querySelector('[part="overlay"]');
+    const running = (this._slideAnimations || []).some((animation) => animation.playState === "running");
+    const away = reduceDrawerAnimation ? "none" : `translate3d(${document.dir === "rtl" ? "-110%" : "110%"}, 0, 0)`;
+    const from = running ? { transform: getComputedStyle(content).transform, opacity: getComputedStyle(overlay).opacity } : { transform: opening ? away : "none", opacity: opening ? 0 : 1 };
+    const to = { transform: opening ? "none" : away, opacity: opening ? 1 : 0 };
+    (this._slideAnimations || []).forEach((animation) => animation.cancel());
+    this.style.visibility = "visible";
+    const timing = { duration: animated ? opening ? 240 : 180 : 0, easing: opening ? "cubic-bezier(.22, 1, .36, 1)" : "cubic-bezier(.4, 0, 1, 1)", fill: "both" };
+    const contentFrames = reduceDrawerAnimation ? [{ opacity: from.opacity }, { opacity: to.opacity }] : [{ transform: from.transform }, { transform: to.transform }];
+    const animations = this._slideAnimations = [content.animate(contentFrames, timing), overlay.animate([{ opacity: from.opacity }, { opacity: to.opacity }], timing)];
+    return Promise.all(animations.map((animation) => animation.finished)).then(() => {
+      this.style.visibility = opening ? "visible" : "";
+      animations.forEach((animation) => animation.cancel());
+      this.classList.toggle("show-close-cursor", opening);
+    }, () => {
+    });
+  }
+  _showTransition(animate19 = true) {
+    this._setInitialPosition();
+    return this._slide(true, animate19);
+  }
+  _hideTransition() {
+    return this._slide(false);
+  }
   _onPrepareBundledSections(event) {
     event.detail.sections.push(extractSectionId(this));
   }
@@ -1844,9 +1875,9 @@ var CartDrawer = class extends Drawer {
    * Force a complete refresh of the cart drawer (this is called by dispatching the 'cart:refresh' on the document)
    */
   async _onCartRefresh() {
-    const tempDiv = document.createElement("div");
-    tempDiv.innerHTML = await (await fetch(`${window.Shopify.routes.root}?section_id=${extractSectionId(this)}`)).text();
-    this.replaceChildren(...tempDiv.querySelector("#cart-drawer").children);
+    const html = await (await fetch(`${window.Shopify.routes.root}?section_id=${extractSectionId(this)}`)).text();
+    // An inert document, as in _onCartChanged: innerHTML would start a second cart drawer off the page, whose focus trap swallows the next click.
+    this.replaceChildren(...new DOMParser().parseFromString(html, "text/html").querySelector("#cart-drawer").children);
   }
 };
 var CartNotificationDrawer = class extends Drawer {

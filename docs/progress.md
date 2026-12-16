@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · GLOWGIFT live on the UK and EU stores too (D-183)
+
+- master 76ebbf1 (UK) and eu e5380f0: homepage banner, promo bar with countdown, gift offer on. uk, staging, uk-home-b: section and locale only (staging and UK B themes uploaded).
+- Evidence (live, user's cart saved and restored each time): UK theme 189821452674: bar 15d 00h to 31 Dec 23:59 UK time, Shop Now lands on One-Time with the OMNIA row, Add to Cart gives LAMIDERM £189 + OMNIA Free, GLOWGIFT applicable. EU theme 168919728345: bar to 31 Dec 23:59 PT, same flow, LAMIDERM €195 + OMNIA Free, GLOWGIFT applicable. No JS errors. Theme guard: master 0 fail; eu only its 6 old instalment-journey FAILs.
+- Next: UK banner fine print says 11:59 PM PT while the UK discount ends at 00:00 GMT (owner to decide: extend the UK discount or new UK image). After the end: take the slide down and switch the gift offer off on all three stores; US GLOWGIFT code has no end date.
+
 ## 2026-12-17 · Beige to the style guide's light grey; GLOWGIFT bar names 50 mL (D-182)
 
 - Letisha: "can you specify LAMIDERM 50 ML here" → US live bar and the draft read "Buy LAMIDERM 50 mL, Get OMNIA Free" (us 3aecce7, promo-glowgift f6e63e0, draft upload).

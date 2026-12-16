@@ -1,0 +1,35 @@
+{%- doc -%}
+  No cart page (D-172). With the cart drawer on, /cart is not shown: it replaces itself with another page and the cart
+  drawer opens there. Reached from checkout (its cart icon and "back to cart" link), it goes back to the last page the
+  shopper browsed (D-170); reached any other way (an email, a bookmark, an app), it goes to the home page.
+  The query string comes along, so ?ref= still reaches the referral scripts. Without JavaScript the cart page still
+  renders, so /cart never returns a 404. The theme editor keeps the cart page for editing.
+  Every other page records itself as the last page and opens the drawer when asked.
+
+  @example
+  {% render 'lp-cart-redirect' %}
+{%- enddoc -%}
+{%- if settings.cart_type == 'drawer' -%}
+  <script>
+    (() => {
+      try {
+        const store = sessionStorage;
+        {%- if template.name == 'cart' and request.design_mode == false %}
+        const last = /\/checkouts?\//.test(document.referrer) && store.getItem('lp-last-page');
+        const dest = new URL(last || {{ routes.root_url | json }}, location.origin);
+        new URLSearchParams(location.search).forEach((value, key) => dest.searchParams.set(key, value));
+        store.setItem('lp-open-cart', '1');
+        location.replace(dest.href);
+        {%- elsif template.name != 'cart' %}
+        const here = new URL(location.href);
+        here.searchParams.delete('cart');
+        store.setItem('lp-last-page', here.href);
+        if (store.getItem('lp-open-cart')) {
+          store.removeItem('lp-open-cart');
+          customElements.whenDefined('cart-drawer').then(() => document.getElementById('cart-drawer')?.show());
+        }
+        {%- endif %}
+      } catch (error) {}
+    })();
+  </script>
+{%- endif -%}

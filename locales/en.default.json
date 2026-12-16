@@ -571,11 +571,7 @@
     "gift": {
       "eyebrow": "Free Gift",
       "free": "Free",
-      "on_html": "{{ gift }} goes into your bag with this one-time purchase. Code <strong>{{ code }}</strong> is applied for you, right through checkout.",
-      "plan": "The free {{ gift }} comes with a one-time purchase, not Subscribe & Save.",
-      "onetime": "Switch to One-Time",
-      "size": "Free with a one-time purchase of {{ item }}.",
-      "choose": "Choose {{ size }}",
+      "label": "Free gift with this one-time purchase: {{ gift }}, worth {{ price }}, free.",
       "line": {
         "one": "Free with your {{ item }}",
         "other": "Free with your {{ item }}, one each"

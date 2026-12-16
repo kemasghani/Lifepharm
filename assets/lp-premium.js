@@ -1225,7 +1225,8 @@
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body)
     }).then((res) => (res.ok ? res.json() : Promise.reject(res)));
-    const readCart = () => fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then((res) => res.json());
+    let lastCart = null;
+    const readCart = () => fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then((res) => res.json()).then((cart) => (lastCart = cart));
     const isGift = (line) => line.variant_id === offer.gift && line.properties && line.properties._lp_gift;
     const earnsGift = (line) => line.variant_id === offer.buy && !line.selling_plan_allocation;
     const qty = (lines) => lines.reduce((sum, line) => sum + line.quantity, 0);
@@ -1286,28 +1287,90 @@
       if (again) { again = false; sync(); }
     };
 
-    // Add to cart: the gift and the code first, then the theme's own add (one drawer render with everything in it)
+    // Add to cart, as fast as a plain add (D-179): the gift rides in the theme's own cart/add.js request (one more item in
+    // its FormData, below), so there is one add and the drawer opens once with both. Only the code goes first, and only
+    // when it is not on the cart yet, because the drawer's "Free" depends on it; the button shows it is busy from the click.
+    const earning = (form) => {
+      const id = form.elements.id && Number(form.elements.id.value);
+      const onPlan = form.elements.selling_plan && form.elements.selling_plan.value;
+      return id === offer.buy && !onPlan && live() && viaLink();
+    };
+    // Marks the form with how many gifts its add carries, for the FormData built while this submit is being handled
+    const prepare = (form, cart) => {
+      const count = Math.max(1, parseInt((form.elements.quantity && form.elements.quantity.value) || '1', 10) || 1);
+      const p = plan(cart, count);
+      if (!p) return null;
+      const add = Math.max(0, p.want - qty(p.giftLines));
+      if (add > 0) {
+        form.dataset.lpGiftAdd = String(add);
+        store.set(HAD, true);
+        setTimeout(() => delete form.dataset.lpGiftAdd, 0);
+      }
+      return p;
+    };
+    const needsCode = (p) => p.earns && !p.hasCode;
+    const pending = new WeakSet();
     document.addEventListener('submit', (event) => {
       const form = event.target;
-      if (!(form instanceof HTMLFormElement) || form.getAttribute('is') !== 'product-form' || form.dataset.lpGiftReady) return;
-      const id = form.elements.id && Number(form.elements.id.value);
-      const plan = form.elements.selling_plan && form.elements.selling_plan.value;
-      if (id !== offer.buy || plan || !live() || !viaLink()) return;
+      if (!(form instanceof HTMLFormElement) || form.getAttribute('is') !== 'product-form') return;
+      // A second press while the code is going on is the same add, not another one
+      if (pending.has(form) && !form.dataset.lpGiftReady) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+      if (!earning(form)) return;
+      if (form.dataset.lpGiftReady) { if (lastCart) prepare(form, lastCart); return; }
+      store.set(DECLINED, false);
+      const p = lastCart && prepare(form, lastCart);
+      if (p && !needsCode(p)) return; // the code is on already: straight on with the theme's add
+      if (lastCart && !p) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      const count = Math.max(1, parseInt((form.elements.quantity && form.elements.quantity.value) || '1', 10) || 1);
-      store.set(DECLINED, false);
+      const buttons = Array.from(form.elements).filter((el) => el.type === 'submit');
+      buttons.forEach((button) => button.setAttribute('aria-busy', 'true'));
       busy = true;
+      pending.add(form);
       const go = () => {
         busy = false;
+        pending.delete(form);
+        buttons.forEach((button) => button.removeAttribute('aria-busy'));
         form.dataset.lpGiftReady = '1';
         form.requestSubmit(event.submitter && event.submitter.form === form ? event.submitter : undefined);
         delete form.dataset.lpGiftReady;
       };
-      readCart().then((cart) => apply(cart, count)).then(go, go);
+      (lastCart ? Promise.resolve(lastCart) : readCart())
+        .then((cart) => {
+          const q = plan(cart, 1);
+          if (!q || !needsCode(q)) return null;
+          return call('cart/update.js', { discount: [...q.codes, CODE].join(',') }).then((next) => { lastCart = next; });
+        })
+        .then(go, go);
     }, true);
 
-    document.addEventListener('cart:change', (event) => { if (!event.detail || event.detail.baseEvent !== 'lp-gift') sync(); });
+    // The theme builds its add from new FormData(form): the qualifying item moves to items[1] and the gift goes in as
+    // items[0] (Shopify lists the last item first, so the item stays on top in the cart)
+    document.addEventListener('formdata', (event) => {
+      const form = event.target;
+      const add = Number(form.dataset && form.dataset.lpGiftAdd);
+      if (!add || form.getAttribute('is') !== 'product-form' || !earning(form)) return;
+      const data = event.formData;
+      if (!data.get('id')) return; // nothing is changed unless the item is there to move
+      const item = [];
+      for (const [key, value] of Array.from(data.entries())) {
+        // The line's own fields (variant, quantity, plan, properties, files included) go with it; the rest stays as it is
+        const field = key.startsWith('properties[') ? 'properties][' + key.slice(11) : ['id', 'quantity', 'selling_plan'].includes(key) ? key + ']' : null;
+        if (!field) continue;
+        data.delete(key);
+        if (value !== '') item.push(['items[1][' + field, value]);
+      }
+      if (!item.some(([key]) => key === 'items[1][quantity]')) item.push(['items[1][quantity]', '1']);
+      data.append('items[0][id]', String(offer.gift));
+      data.append('items[0][quantity]', String(add));
+      data.append('items[0][properties][_lp_gift]', CODE);
+      item.forEach(([key, value]) => data.append(key, value));
+    }, true);
+
+    document.addEventListener('cart:change', (event) => {
+      if (event.detail && event.detail.cart && event.detail.cart.items) lastCart = event.detail.cart;
+      if (!event.detail || event.detail.baseEvent !== 'lp-gift') sync();
+    });
     document.addEventListener('cart:error', sync);
     // The purchase-choice dialog can hold an add we already prepared: if it closes without adding, tidy up
     document.querySelector('[data-lp-planq]')?.addEventListener('close', () => setTimeout(sync, 400));

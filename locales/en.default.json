@@ -534,8 +534,7 @@
       "saving": "You save",
       "free_delivery_title": "Free Delivery Unlocked",
       "free_delivery_text": "Your order ships free, at no extra cost.",
-      "delivery": "Delivery",
-      "free": "Free"
+      "free_order_html": "<strong>Free shipping</strong> on this order"
     },
     "share": {
       "title": "Share Your Cart",

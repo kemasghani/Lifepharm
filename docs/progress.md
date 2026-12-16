@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · checkout-return + cart-page-fit · Back from checkout opens the drawer; cart page fits phones (owner)
+- Done (master, uk, us, eu, staging, uk-home-b): `snippets/lp-checkout-return.liquid` + render in `layout/theme.liquid` (D-170). `assets/lp-premium.css`: on the cart page the referral search field shrinks, the share link wraps, the IBO tooltip spans its heading (its fixed 300px box ran off a phone screen even while hidden), side padding on phones.
+- Evidence: B 190162272642: checkout cart icon → back on the LAMININE page with the drawer open; /cart opened directly stays the cart page; order column at 340px: nothing past its edge (search field 183px). Validator: no new findings.
+
 ## 2026-12-16 · compare-at-undo · Compare-at prices cleared again (owner, D-169)
 - Done: every variant changed in D-168 restored from the backup (re-run: 0 left on all four stores); `show_discount: false` removed from `config/settings_data.json` on every branch and on staging 193151959352 and B 190162272642.
 

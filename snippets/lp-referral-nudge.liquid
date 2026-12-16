@@ -86,7 +86,7 @@ button.lp-refq__skip:not(#lp-none) { width: 100%; min-height: 52px; padding: 0 1
 /* Referred-by row in the cart drawer summary (D-175): a sand bar; the name is a chip that opens the app's search,
    the bin asks before it removes. Touch areas are 44px (the chip's grows past its edges). */
 .lp-cref { margin: .25rem 0 .5rem; }
-.lp-cref[hidden], .lp-cref__bar[hidden], .lp-cref-note[hidden] { display: none; }
+.lp-cref[hidden], .lp-cref__bar[hidden] { display: none; }
 .lp-cref__bar { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 .125rem 0 .75rem; border-radius: 14px; background: rgb(var(--lp-sand)); font-size: .8125rem; color: rgb(var(--lp-muted)); }
 .lp-cref__who { flex: none; color: rgb(var(--lp-amber)); }
 .lp-cref__label { flex: none; }
@@ -104,8 +104,8 @@ button.lp-cref__bin:not(#lp-none) { flex: none; display: grid; place-items: cent
 .lp-cref button.lp-cref__yes:not(#lp-none)[aria-busy="true"] { opacity: .6; cursor: progress; }
 @media (hover: hover) { .lp-cref button.lp-cref__yes:not(#lp-none):hover { box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)); } }
 .lp-cref button:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
-.lp-cref-note { display: flex; align-items: center; gap: .375rem; margin: .25rem 0 .5rem; font-size: .8125rem; color: rgb(var(--lp-muted)); }
-.lp-cref-note svg { flex: none; color: rgb(var(--lp-amber)); }
+.lp-cref__label--grow { flex: 1 1 auto; min-width: 0; line-height: 1.3; padding-block: .375rem; }
+button.lp-cref__add:not(#lp-none) { flex: none; }
 /* D-144: a referrer that came with the IBO's own link is final: the name is plain text, no bin */
 html[data-lp-ref-locked] button.lp-cref__bin:not(#lp-none),
 html[data-lp-ref-locked] .lp-cref__pen { display: none; }

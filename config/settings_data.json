@@ -412,7 +412,7 @@
         "settings": {
           "enable_sync": true,
           "enable_logging": false,
-          "ibo_cart_refresh": true,
+          "ibo_cart_refresh": false,
           "ibo_cart_refresh_kit_ids": "",
           "enable_silent_login": false,
           "session_mode": "time_based",

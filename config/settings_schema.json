@@ -833,7 +833,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "A free gift with one product, as a discount code. While it runs, the product page shows the gift, adding the product adds the gift and applies the code to the cart, and checkout opens with the code already in place. The discount itself (Buy X Get Y) is set up in Discounts; these settings must match it."
+        "content": "A free gift with one product, as a discount code, for shoppers who come in through the offer's link only: add ?offer=<code> to the banner's link (for example ?offer=glowgift). For them, the product page shows the gift in the One-Time Purchase option and the sticky Add to Cart, adding the product adds the gift and applies the code, and checkout opens with it in place. Everyone else sees and gets nothing extra. The discount itself (Buy X Get Y) is set up in Discounts; these settings must match it. Buy X Get Y codes do not apply to subscriptions."
       },
       {
         "type": "checkbox",
@@ -870,12 +870,6 @@
         "id": "lp_offer_ends_at",
         "label": "Offer ends at",
         "info": "Date, time and time zone, for example 2026-12-31T23:59:00-08:00. The offer stops showing and stops adding the gift then."
-      },
-      {
-        "type": "text",
-        "id": "lp_offer_ends_label",
-        "label": "End date shown",
-        "default": "Ends December 31"
       }
     ]
   },

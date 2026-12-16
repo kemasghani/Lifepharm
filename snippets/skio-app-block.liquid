@@ -3,6 +3,8 @@
   Usage:
     {% when 'skio-plan-picker' %}
       {% render 'skio-app-block', block: block, product: product %}
+  LifePharm: lp_gift_slot (optional) is the gift offer's row (snippets/lp-gift-offer.liquid, part 'slot'), placed in the
+  picker so its One-Time Purchase option can show it (slot "lp-gift", D-179).
 {% endcomment %}
 
 {% assign skioSellingPlanGroups = product.selling_plan_groups | where: 'app_id', 'SKIO' %}
@@ -58,6 +60,7 @@
     {% endif %}
   >
     <input type='hidden' name='selling_plan' form='{{ block.settings.form_id }}'>
+    {{- lp_gift_slot -}}
   </{{ block.settings.element_name }}>
 
   <script src='{{ 'skio-plan-picker-component.js' | asset_url }}' type='module'></script>

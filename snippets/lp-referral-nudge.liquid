@@ -3,6 +3,8 @@
   2026-11-18). Shown when Checkout is pressed, only if the Teqnavi referral app is present, no referrer is set yet,
   and the shopper has not ticked "Don't show this again". "Add My Referrer" opens the app's own enroller search,
   so attribution logic stays in the app. Logic: initReferralCheckout in assets/lp-premium.js.
+  With a referrer set, Checkout goes straight on: the cart drawer's "Referred by" row shows it, its name changes it
+  and its bin removes it (D-175). The row's styles live here too.
 
   Not rendered for a logged-in customer who already exists in Exigo (customer metafield Exigo.CustomerId).
   Exigo credits every order to the customer's existing enroller and ignores the order's Referral for them
@@ -37,22 +39,6 @@
     <div class="lp-refq__actions">
       <button type="button" class="button lp-refq__add" data-lp-refq-add>{{ 'lp.referral.add' | t }}</button>
       <button type="button" class="lp-refq__skip" data-lp-refq-skip>{{ 'lp.referral.skip' | t }}</button>
-    </div>
-  </div>
-
-  <div class="lp-refq__state lp-refq__state--done">
-    <p class="lp-refq__title">{{ 'lp.referral.done_title' | t }}</p>
-    <div class="lp-refq__who" role="status">
-      <span class="lp-refq__tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12"><path d="m2 6.5 2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="lp-refq__who-text">
-        <span class="lp-refq__who-label">{{ 'lp.referral.referred_by' | t }}</span>
-        <span class="lp-refq__who-name" data-lp-refq-name></span>
-      </span>
-      <button type="button" class="lp-refq__change" data-lp-refq-change>{{ 'lp.referral.change' | t }}</button>
-    </div>
-    <p class="lp-refq__text">{{ 'lp.referral.done_text' | t }}</p>
-    <div class="lp-refq__actions">
-      <button type="button" class="button lp-refq__add" data-lp-refq-continue>{{ 'lp.referral.continue' | t }}</button>
     </div>
   </div>
 
@@ -97,28 +83,34 @@ button.lp-refq__skip:not(#lp-none) { width: 100%; min-height: 52px; padding: 0 1
 .lp-refq__never input:focus-visible + .lp-refq__box { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
 .lp-refq :is(.lp-refq__close, .lp-refq__add, .lp-refq__skip):focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
 
-.lp-refq__state--done { display: none; }
-.lp-refq.is-done .lp-refq__state--ask { display: none; }
-.lp-refq.is-done .lp-refq__state--done { display: block; animation: lp-refq-swap 360ms cubic-bezier(.16, 1, .3, 1); }
-@keyframes lp-refq-swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.lp-refq__who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; margin: .75rem 0 1rem; padding: .875rem 1rem; border-radius: 16px; background: rgb(var(--lp-sand)); box-shadow: inset 0 0 0 1px rgb(var(--lp-amber) / .35); text-align: start; }
-.lp-refq__tick { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: rgb(var(--lp-amber)); color: #1F1E20; animation: lp-refq-pop 420ms cubic-bezier(.34, 1.56, .64, 1) both 120ms; }
-@keyframes lp-refq-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-.lp-refq__who-text { display: grid; min-width: 0; }
-.lp-refq__who-label { font-size: .75rem; color: rgb(var(--lp-muted)); }
-.lp-refq__who-name { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: rgb(var(--lp-ink)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-button.lp-refq__change:not(#lp-none) { min-height: 44px; padding: 0 .25rem; border: 0; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.lp-refq.is-done .lp-refq__text { margin-bottom: 1.25rem; }
-/* Referred-by line in the cart drawer summary */
-.lp-csum__ref { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; color: rgb(var(--lp-muted)); }
-.lp-csum__ref[hidden] { display: none; }
-.lp-csum__ref svg { flex: none; color: rgb(var(--lp-amber)); }
-.lp-csum__ref strong { color: rgb(var(--lp-ink)); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-button.lp-csum__ref-change:not(#lp-none) { margin-inline-start: auto; min-height: 32px; padding: 0; border: 0; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-/* D-144: a referrer that came with the IBO's own link is final: no Change (drawer) and no Reset referral (old /cart box) */
-html[data-lp-ref-locked] button.lp-csum__ref-change:not(#lp-none),
-html[data-lp-ref-locked] #enrollerSearch [data-role="reset-referral"] { display: none; }
-@media (prefers-reduced-motion: reduce) { .lp-refq__tick, .lp-refq.is-done .lp-refq__state--done { animation: none; } }
+/* Referred-by row in the cart drawer summary (D-175): a sand bar; the name is a chip that opens the app's search,
+   the bin asks before it removes. Touch areas are 44px (the chip's grows past its edges). */
+.lp-cref { margin: .25rem 0 .5rem; }
+.lp-cref[hidden], .lp-cref__bar[hidden], .lp-cref-note[hidden] { display: none; }
+.lp-cref__bar { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 .125rem 0 .75rem; border-radius: 14px; background: rgb(var(--lp-sand)); font-size: .8125rem; color: rgb(var(--lp-muted)); }
+.lp-cref__who { flex: none; color: rgb(var(--lp-amber)); }
+.lp-cref__label { flex: none; }
+button.lp-cref__name:not(#lp-none) { position: relative; display: inline-flex; align-items: center; gap: .375rem; min-width: 0; min-height: 34px; margin: 0; padding: 0 .75rem; border-radius: 999px; border: 1px solid rgb(var(--lp-ink) / .14); background: #fff; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; line-height: 1.2; cursor: pointer; transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }
+button.lp-cref__name:not(#lp-none)::after { content: ""; position: absolute; inset: -5px 0; }
+.lp-cref__name strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.lp-cref__pen { flex: none; color: rgb(var(--lp-amber)); }
+@media (hover: hover) { button.lp-cref__name:not(#lp-none):hover { border-color: rgb(var(--lp-amber)); box-shadow: 0 1px 0 rgb(var(--lp-amber) / .35); } }
+button.lp-cref__bin:not(#lp-none) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 0 auto; padding: 0; border: 0; border-radius: 999px; background: none; color: rgb(var(--lp-muted)); cursor: pointer; transition: color 160ms ease-out, background-color 160ms ease-out; }
+@media (hover: hover) { button.lp-cref__bin:not(#lp-none):hover { color: rgb(var(--lp-ink)); background: #fff; } }
+.lp-cref__ask { flex: 1 1 auto; min-width: 0; color: rgb(var(--lp-ink)); font-weight: 600; }
+.lp-cref :is(button.lp-cref__keep, button.lp-cref__yes):not(#lp-none) { flex: none; min-height: 44px; margin: 0; padding: 0 .75rem; border: 0; border-radius: 999px; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer; }
+.lp-cref button.lp-cref__keep:not(#lp-none) { text-decoration: underline; text-underline-offset: 3px; }
+.lp-cref button.lp-cref__yes:not(#lp-none) { min-height: 36px; margin-inline-end: .25rem; background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .25); }
+.lp-cref button.lp-cref__yes:not(#lp-none)[aria-busy="true"] { opacity: .6; cursor: progress; }
+@media (hover: hover) { .lp-cref button.lp-cref__yes:not(#lp-none):hover { box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)); } }
+.lp-cref button:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
+.lp-cref-note { display: flex; align-items: center; gap: .375rem; margin: .25rem 0 .5rem; font-size: .8125rem; color: rgb(var(--lp-muted)); }
+.lp-cref-note svg { flex: none; color: rgb(var(--lp-amber)); }
+/* D-144: a referrer that came with the IBO's own link is final: the name is plain text, no bin */
+html[data-lp-ref-locked] button.lp-cref__bin:not(#lp-none),
+html[data-lp-ref-locked] .lp-cref__pen { display: none; }
+html[data-lp-ref-locked] button.lp-cref__name:not(#lp-none) { padding: 0; border-color: transparent; background: none; cursor: default; box-shadow: none; }
+html[data-lp-ref-locked] button.lp-cref__name:not(#lp-none)::after { content: none; }
 @media (max-width: 480px) {
   .lp-refq { width: 100vw; max-width: 100vw; margin: auto 0 0; padding: 1.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; }
   .lp-refq[open] { animation-name: lp-refq-up; }

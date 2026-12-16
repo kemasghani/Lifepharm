@@ -86,6 +86,14 @@ export class SkioPlanPicker extends LitElement {
         color: var(--skio-group-text-color, #121212);
       }
 
+      ::slotted([slot='lp-gift']) {
+        margin: 4px 0 0 34px;
+      }
+
+      .group-container:not(.group-container--selected) ::slotted([slot='lp-gift']) {
+        opacity: 0.72;
+      }
+
       .group-container--selected {
         border-color: var(--skio-group-border-selected-color, #333);
         background-color: var(--skio-group-background-selected-color, transparent);
@@ -905,6 +913,7 @@ position: relative;
                       ${this.money(this.selectedVariant.price)}
                     </div>
                   </div>
+                  ${this.lpGiftShown() ? html`<slot name="lp-gift"></slot>` : ''}
                 </label>
               </div>
             `
@@ -1368,6 +1377,16 @@ position: relative;
       }
     }
     return Number(this._lpReference[variant.id]) || 0
+  }
+
+  /**
+   * LifePharm gift offer (D-179): the gift row (light-DOM child with slot="lp-gift", snippets/lp-gift-offer.liquid)
+   * belongs to the One-Time Purchase option, and only while the variant that earns the gift is chosen. Whether the
+   * shopper came in through the offer's link is left to CSS (html[data-lp-gift-on]).
+   */
+  lpGiftShown() {
+    const row = this.querySelector('[slot="lp-gift"]')
+    return !!row && !!this.selectedVariant && String(this.selectedVariant.id) === row.dataset.buy
   }
 
   /** LifePharm: what a subscription row strikes: the reference price, or the one-time price when there is none. */

@@ -71,7 +71,7 @@
 .lp-ab-team__card { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); min-width: 0; }
 button.lp-ab-team__open:not(#lp-none) { display: grid; gap: .25rem; width: 100%; padding: 0; border: 0; background: none; text-align: start; color: inherit; font: inherit; cursor: pointer; }
 button.lp-ab-team__open:disabled { cursor: default; }
-.lp-ab-team__photo { display: block; overflow: hidden; aspect-ratio: 4 / 5; margin-bottom: .75rem; border-radius: var(--lp-radius); background: #e9e7e3; }
+.lp-ab-team__photo { display: block; overflow: hidden; aspect-ratio: 4 / 5; margin-bottom: .75rem; border-radius: var(--lp-radius); background: #e2e3e4; }
 /* --lp-zoom and --lp-flip come from the person's own settings: a closer crop, or a mirrored photo so everyone faces into the row */
 .lp-ab-team__photo img, .lp-ab-team__photo svg { --lp-hover: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transform-origin: center 32%; transform: scale(calc(var(--lp-zoom, 1) * var(--lp-flip, 1) * var(--lp-hover)), calc(var(--lp-zoom, 1) * var(--lp-hover))); transition: transform 700ms var(--lp-ease); }
 @media (hover: hover) { button.lp-ab-team__open:not(:disabled):hover .lp-ab-team__photo img { --lp-hover: 1.03; } }

@@ -220,10 +220,18 @@
             <button type="button" class="lp-cref__yes" data-lp-ref-remove-yes>{{ 'lp.referral.remove' | t }}</button>
           </div>
         </div>
-        <p class="lp-cref-note" data-lp-ref-note role="status" hidden>
-          <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 6.5 2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>{{ 'lp.referral.removed' | t }}</span>
-        </p>
+        {%- comment -%}No referrer set (none yet, or just removed): one tap opens the app's search (D-175){%- endcomment -%}
+        <div class="lp-cref" data-lp-ref-add-row hidden>
+          <div class="lp-cref__bar">
+            <svg class="lp-cref__who" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+            <span class="lp-cref__label lp-cref__label--grow">{{ 'lp.referral.add_question' | t }}</span>
+            <button type="button" class="lp-cref__name lp-cref__add" data-lp-ref-row-add>
+              <svg class="lp-cref__pen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+              <strong>{{ 'lp.referral.add_short' | t }}</strong>
+            </button>
+          </div>
+        </div>
+        <p class="sr-only" data-lp-ref-note data-text="{{ 'lp.referral.removed' | t | escape }}" role="status"></p>
         <div class="lp-csum__row">
           <span class="lp-csum__label">{{ 'lp.cart.subtotal' | t }}</span>
           <span class="lp-csum__total">{{- cart.total_price | money -}}</span>

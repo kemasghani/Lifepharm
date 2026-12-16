@@ -42,12 +42,12 @@ Source: Dropbox "Branding Resources" > `LifePharm-QuickStyleGuide-2024.pdf`. Fon
 | Token | Value | Use |
 |---|---|---|
 | `--lp-ink` | **#414042** (Black 90%) | text. **Not for large panels**: the client finds dark panels too heavy |
-| Panel grey | **#E2E3E4** (light tint of Pantone 423) | comparison section only. Ink text on it. **Not the footer**: on 2026-11-17 Letisha said the grey footer "doesn't really go with the rest of the site" |
+| Light grey (`--lp-sand`) | **#E2E3E4** (light tint of Pantone 423, the style guide's light grey) | every surface that used to be beige: footer, small surfaces, the PDP comparison panel (D-182, Letisha 2026-12-17: "change all the beige on the site to the light grey"; supersedes the sand footer of D-016). Faint tints (selected cards, cream grounds) use its half tint #F1F1F2; lines #CFD1D2. Ink text on it |
 | `--lp-amber` | **#FF8F00** (live-site orange, chosen by Letisha 2026-11-12; was Pantone 144 #F18A00) | brand accent, **all primary CTA buttons**, badges, icons |
 | `--lp-amber-deep` | #A65A00 | focus outlines, shadows and gradient depth only. **Not for text or icons**: on 2026-11-17 the developer asked for every orange accent to use `--lp-amber`, because the deep tone reads as brown/yellow |
 | Logo grey | #888B8D (Pantone 423) | logo and illustration only. Too dark as a panel background (tried and rejected) |
-| `--lp-muted` | #6B6A6C | secondary text |
-| `--lp-page` / `--lp-sand` | #FFFFFF / #F3EFE7 | page and section grounds are **white** (D-120, 2026-12-05: "it still looks beige"); sand only for small surfaces inside a section and the footer |
+| `--lp-muted` | #5F5E60 | secondary text (darkened from #6B6A6C so it keeps AA on #E2E3E4, D-182) |
+| `--lp-page` | #FFFFFF | page and section grounds are **white** (D-120). **No beige anywhere** (D-182): `tools/brand/beige_to_grey.py` maps any that comes back |
 
 - **Primary buttons are #FF8F00 with #1F1E20 text** (7.3:1). Never use white text on #FF8F00 (2.3:1). Do not bring back dark or "pale black" buttons.
 - Product colours, for product-specific accents only:
@@ -107,7 +107,7 @@ Source: Dropbox "Branding Resources" > `LifePharm-QuickStyleGuide-2024.pdf`. Fon
 Collected from her reviews on 2026-11-12. Treat these as the brief for every new design. If a new request conflicts, ask.
 
 ### Look
-- **Light and bright.** No dark panels. The page is white (D-120); warm sand is for small surfaces and the footer, never grey; the only grey surface left is the PDP comparison panel (#E2E3E4). Orange is the bright live-site orange #FF8F00.
+- **Light and bright.** No dark panels. The page is white (D-120); surfaces and the footer are the style guide's light grey #E2E3E4, never beige (D-182, 2026-12-17). Orange is the bright live-site orange #FF8F00.
 - **Footer logo is all dark grey** (#414042, `LifePharm_logo_mono_ink.png`), not the two-tone logo (Letisha, 2026-11-17).
 - **Titles in title case**, never full caps. That includes accordion titles ("How to Use", "60-Day Money-Back Guarantee"), ingredient names and menu headlines.
 - **Menu headlines**: larger than the links, title case, orange (`--lp-amber`).
@@ -116,7 +116,7 @@ Collected from her reviews on 2026-11-12. Treat these as the brief for every new
 - **Orange is always #FF8F00 (`--lp-amber`)** for text, icons and ticks. Never the deep brown-orange (Letisha, 2026-11-17).
 - **Product names in brand capitals everywhere**, including running copy: LAMININE, OMEGA+++, IMMUNE+++, DIGESTIVE+++. Quoted study titles stay as published.
 - **Tab, filter and button labels in title case** ("Best Sellers").
-- **Imagery is minimalist and premium**: cream or beige backgrounds, soft daylight, one subject, no baked-in text, no busy props or saturated orange backdrops.
+- **Imagery is minimalist and premium**: light, neutral backgrounds, soft daylight, one subject, no baked-in text, no busy props or saturated orange backdrops.
 
 ### Layout
 - **Image above its text.** Timelines and step content become columns of cards (image on top), not tabs beside a collage.

@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · Beige to the style guide's light grey; GLOWGIFT bar names 50 mL (D-182)
+
+- Letisha: "can you specify LAMIDERM 50 ML here" → US live bar and the draft read "Buy LAMIDERM 50 mL, Get OMNIA Free" (us 3aecce7, promo-glowgift f6e63e0, draft upload).
+- Letisha: "change all the beige on the site to the light grey we normally use on our style guide" → #E2E3E4 everywhere beige was (token, footer, selected cards #F1F1F2, lines #CFD1D2); muted text #5F5E60 for AA. `tools/brand/beige_to_grey.py` run on master, us, eu, uk, staging, uk-home-b, promo-glowgift and News (lp-news.css).
+- Evidence: US GLOWGIFT draft 194628845877: `--lp-sand` 226 227 228, selected size card rgb(241,241,242), footer rgb(226,227,228), no horizontal scroll, no JS errors. `./init.sh --full`: 0 fail, theme check at baseline.
+- Next: check the cart drawer and collection filters on a live store; orange footer headings on the grey are pre-existing low contrast (as on the sand).
+
 ## Snapshot (overwrite each session)
 
 - **Active feature:** `news-data` steps 1 to 3 done (D-124, D-125: News posts render structured fields in the Bloggle format on the unpublished theme; pilot post filled; D-126: cards anywhere in the text); `geo-001` passing on the drafts (D-118: cross-store hreflang, store suggestion, footer Region row), goes live with the publish; `perf-001` still in progress (TD-039). Off-repo: `int-002` lpsync (private marketing repo).

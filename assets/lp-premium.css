@@ -913,8 +913,8 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-cline__deal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: .4375rem; max-width: 100%; padding: .375rem .625rem; border-radius: 8px; background: rgb(var(--lp-amber) / .1); font-size: .75rem; font-weight: 600; line-height: 1.4; color: rgb(var(--lp-ink)); }
 .lp-cline__deal-icon { margin-top: .1rem; color: rgb(var(--lp-amber)); }
 .lp-cline__deal-name { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
-.lp-csum__row--save { align-items: center; font-size: .9375rem; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; }
-.lp-csum__save { padding: .125rem .5rem; border-radius: 6px; background: rgb(var(--lp-amber) / .2); font-weight: 700; }
+.lp-csum__row--save { align-items: center; font-size: .8125rem; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; }
+.lp-csum__save { padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-weight: 700; }
 .lp-csum__row--save.is-entering { overflow: hidden; animation: lp-save-in 450ms var(--lp-ease) both; }
 @keyframes lp-save-in { from { opacity: 0; max-height: 0; transform: translateY(-4px); } to { opacity: 1; max-height: 3rem; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-csum__row--save.is-entering { animation: none; } }
@@ -946,6 +946,13 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-cfree strong { font-weight: 700; color: rgb(var(--lp-ink)); }
 .lp-cform .button { width: 100%; min-height: 56px; }
 .cart-drawer .lp-drawer-trust { margin-block-start: 0; }
+/* Mobile: the two trust lines share one row and take turns every 3 seconds (6s cycle, slide up and fade); static with reduced motion */
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+  .cart-drawer .lp-drawer-trust { display: grid; justify-items: center; overflow: hidden; }
+  .cart-drawer .lp-drawer-trust > span { grid-area: 1 / 1; animation: lp-trust-turn 6s infinite both; }
+  .cart-drawer .lp-drawer-trust > span:nth-child(2) { animation-delay: 3s; }
+}
+@keyframes lp-trust-turn { 0% { opacity: 0; transform: translateY(100%); } 6%, 44% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(-100%); } }
 
 /* Empty cart */
 .lp-cempty { display: grid; justify-items: center; gap: .75rem; max-width: 22rem; margin-inline: auto; text-align: center; }

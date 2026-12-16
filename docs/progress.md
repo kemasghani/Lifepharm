@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · cart-trust-rotate · Mobile trust line rotates every 3s; smaller saving row (D-167)
+- Done (master, uk, us, eu, staging, uk-home-b): `assets/lp-premium.css` only. B 190162272642 and staging 193151959352 by API upload.
+- Evidence: `./init.sh --full` READY; on the B theme with the mobile rules applied, the trust row stays 19px tall and the two lines alternate at 0s, 3s and 6s; saving row 13px. Headless checks on the UK storefront now meet a bot check, so this was verified in Chrome.
+
 ## 2026-12-16 · cart-saving-in · The saving row eases in when a saving appears (D-166)
 - Done (master, uk, us, eu, staging, uk-home-b): `data-lp-save-row` in `sections/cart-drawer.liquid`, ease-in in `assets/lp-premium.css`, one small observer in `assets/lp-premium.js`. B 190162272642 and staging 193151959352 by API upload.
 - Evidence: `./init.sh --full` READY; on the B theme a footer swap like Impact's (replaceChildren) with the saving already shown adds no animation; after a state with no saving the new row gets `is-entering` and plays `lp-save-in`.

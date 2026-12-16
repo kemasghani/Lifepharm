@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · cart-footer-size · Smaller cart footer text (owner)
+- Done (master, uk, us, eu, staging, uk-home-b): `assets/lp-premium.css`: "You’re saving" row 12px, "Tax included…" note 11px, free delivery line 13px with a 26px icon chip. B 190162272642 and staging 193151959352 by API upload.
+- Evidence: `./init.sh --full` READY; computed sizes on the B theme 12px / 11px / 13px, icon 26px.
+
 ## 2026-12-16 · cart-trust-rotate · Mobile trust line rotates every 3s; smaller saving row (D-167)
 - Done (master, uk, us, eu, staging, uk-home-b): `assets/lp-premium.css` only. B 190162272642 and staging 193151959352 by API upload.
 - Evidence: `./init.sh --full` READY; on the B theme with the mobile rules applied, the trust row stays 19px tall and the two lines alternate at 0s, 3s and 6s; saving row 13px. Headless checks on the UK storefront now meet a bot check, so this was verified in Chrome.

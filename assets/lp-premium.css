@@ -934,7 +934,12 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-csum__label { font-size: .9375rem; font-weight: 600; color: rgb(var(--lp-ink)); }
 .lp-csum__total { font-size: 1.25rem; font-weight: 600; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; }
 .lp-csum .text-subdued { font-size: .75rem; color: rgb(var(--lp-muted)); }
-.lp-cform { display: grid; grid-template-columns: 1fr; }
+.lp-cform { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+/* Free delivery line above Checkout: centred, amber icon chip, bold lead-in */
+.lp-cfree { display: flex; align-items: center; justify-content: center; gap: .625rem; margin: 0; font-size: .9375rem; line-height: 1.4; color: rgb(var(--lp-muted)); text-align: center; }
+.lp-cfree[hidden] { display: none; }
+.lp-cfree__icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 999px; background: rgb(var(--lp-amber) / .14); color: rgb(var(--lp-amber)); }
+.lp-cfree strong { font-weight: 700; color: rgb(var(--lp-ink)); }
 .lp-cform .button { width: 100%; min-height: 56px; }
 .cart-drawer .lp-drawer-trust { margin-block-start: 0; }
 
@@ -1036,10 +1041,9 @@ button.lp-box__row { cursor: pointer; transition: border-color .2s ease, box-sha
 .lp-ship__bar { grid-column: 1 / -1; height: 3px; margin-inline-start: .125rem; border-radius: 999px; background: rgb(var(--lp-ink) / .08); overflow: hidden; }
 .lp-ship__fill { display: block; height: 100%; border-radius: inherit; background: rgb(var(--lp-amber)); transform-origin: left center; transform: scaleX(var(--lp-ship-progress, 0)); }
 [dir="rtl"] .lp-ship__fill { transform-origin: right center; }
-.lp-csum__row--delivery:not([hidden]).is-entering { animation: lp-row-in 420ms var(--lp-ease) both; }
+.lp-cfree:not([hidden]).is-entering { animation: lp-row-in 420ms var(--lp-ease) both; }
 @keyframes lp-row-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-ship, .lp-ship * { transition: none !important; animation: none !important; } }
-.lp-csum__free { display: inline-flex; align-items: center; gap: .4rem; }
 
 /* About page (lp-about-*): shared section heading */
 .lp-ab-head { display: grid; gap: .75rem; justify-items: center; text-align: center; max-width: 44rem; margin: 0 auto clamp(2rem, 4vw, 3.25rem); }

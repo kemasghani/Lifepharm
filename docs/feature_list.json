@@ -1400,7 +1400,8 @@
         "Checkout opens with the code applied and the gift free"
       ],
       "evidence": [
-        "2026-12-17 US draft 194628845877: drawer and checkout checked (LAMIDERM 50 mL x2 + OMNIA x2 Free, GLOWGIFT applied, savings $130); subscription adds no gift; no JS errors"
+        "2026-12-17 US draft 194628845877: drawer and checkout checked (LAMIDERM 50 mL x2 + OMNIA x2 Free, GLOWGIFT applied, savings $130); subscription adds no gift; no JS errors",
+        "2026-12-17 D-179: link-only (?offer=glowgift), One-Time preselect, gift row in the One-Time option and sticky bar; verified on the US draft (direct visit: no gift, no code; banner: One-Time + gift; sticky add gives OMNIA Free + GLOWGIFT applicable)."
       ]
     }
   ]

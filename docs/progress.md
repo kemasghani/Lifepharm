@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · gift-offer · Gift offer only through the banner link; gift row in the One-Time option and the sticky bar (D-179)
+- Done: `?offer=<code>` gate (head script, sessionStorage), One-Time preselected on arrival, compact gift row slotted into the Skio One-Time option, gift image and "+ OMNIA FREE" in the sticky Add to Cart, settings text updated (end label setting dropped), locale trimmed; draft banner and promo bar links carry `&offer=glowgift`.
+- Evidence: US draft 194628845877: direct PDP visit shows nothing and a 50 mL one-time add gives LAMIDERM only, no code; banner click lands on One-Time with the row and the sticky gift; Subscribe hides the sticky gift, 15 mL removes the row; sticky ADD gives LAMIDERM + OMNIA Free + GLOWGIFT (applicable). Row fits one line at a 358px picker; no JS errors; user's cart restored. `./init.sh --full`: 0 fail.
+- Decisions: D-179.
+- Next: switch the offer on for a live store only on the owner's word.
+
 ## 2026-12-17 · gift-offer · Gift offer in sync from product page to checkout; GLOWGIFT on the US draft (D-178)
 - Done: theme settings > Gift offer; `snippets/lp-gift-offer.liquid` (buy box card: on / plan / size), `snippets/lp-gift-offer-config.liquid`, `initGiftOffer` in `assets/lp-premium.js` (gift line and code added before the theme's add, cart kept in step after), gift line in `snippets/lp-cart-line.liquid` (Free Gift label, "Free", no stepper). Off on every store; on in the US draft 194628845877 with GLOWGIFT. Draft promo bar without the code chip; banner and bar link to the 50 mL variant. Add Referrer row only after a removal (D-175 refinement).
 - Evidence: draft at 1512 and a 350px card: 50 mL one-time add gives LAMIDERM + OMNIA Free + GLOWGIFT (applicable) in one drawer render; quantity 2 gives 2 OMNIA free; checkout opens with GLOWGIFT, OMNIA FREE, savings $130; removing the gift removes the code and it is not re-added; removing LAMIDERM empties gift and code; Subscribe & Save adds no gift and no code; no JS errors. `./init.sh --full` 0 fail.

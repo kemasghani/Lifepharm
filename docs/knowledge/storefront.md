@@ -42,8 +42,9 @@ Where each part of the redesign lives and what it depends on. Rules for look and
 
 - Markup and CSS `snippets/lp-referral-nudge.liquid` (`<dialog data-lp-refq>`); JS `initReferralCheckout` in `assets/lp-premium.js`; animation `assets/lp-referral-anim.mp4`.
 - Trigger: capture-phase `submit` on forms whose submitter is `name="checkout"` (drawer).
-- Shows only if: Teqnavi button `.referral-banner__name--clickable` exists, no referrer yet, localStorage `lp-ref-optout` is not `1`, and the customer has no `Exigo.CustomerId` metafield (not rendered at all for them).
-- "Add My Referrer" closes the drawer and clicks the app button. The app sets cart attribute `Referral` and cookie `refId`, then reloads to `?ref=<webalias>`; the intent survives in sessionStorage `lp-refq-resume`, so the drawer and a confirmed dialog reopen. The theme writes cart attribute `Referrer Name`.
+- Shows only if: Teqnavi button `.referral-banner__name--clickable` exists, no referrer yet (with one, Checkout goes straight on, D-175), no removal this session (sessionStorage `lp-ref-removed`), localStorage `lp-ref-optout` is not `1`, and the customer has no `Exigo.CustomerId` metafield (not rendered at all for them).
+- "Add My Referrer" closes the drawer and clicks the app button. The app sets cart attribute `Referral` and cookie `refId`, then reloads to `?ref=<webalias>`; the intent survives in sessionStorage `lp-refq-resume`, so the drawer reopens with the name (no confirmed dialog since D-175). The theme writes cart attribute `Referrer Name`.
 - "No, Continue to Checkout" re-submits with `requestSubmit` (after a reload: `/checkout`).
+- Drawer row `[data-lp-ref-row]` in `sections/cart-drawer.liquid` (styles in the dialog snippet): name chip with pencil = change (opens the app search), bin = remove after an inline confirm (`Referral` = store default, reload with `?ref=<default>`, "Referrer removed." line). Locked (D-144, `html[data-lp-ref-locked]`): plain name, no pencil, no bin; JS refuses too (D-175).
 - Depends on the Teqnavi app block in `sections/header-group.json`; the app's own bar is collapsed by CSS.
 - Mobile menu keeps "Were you referred by someone?" (`.lp-menu__ref`), also hidden for Exigo customers.

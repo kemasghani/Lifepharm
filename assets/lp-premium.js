@@ -768,12 +768,13 @@
 
   /* Referral at checkout (snippets/lp-referral-nudge.liquid). Replaces the old slide-in and floating tab.
      Pressing Checkout opens the dialog when the Teqnavi referral app is on the page and the shopper has not ticked
-     "Don't show this again":
-       - no referrer yet  -> "Were You Referred by Someone?" (Add My Referrer / No, Continue to Checkout)
-       - referrer set     -> "Your Order Is Referred By <name>" (Continue to Checkout / Change)
-     Add My Referrer / Change open the app's own enroller search. When the shopper picks someone, the dialog comes back
-     in the confirmed state with the name ticked; if they close the search, it comes back as it was.
-     The cart drawer shows a "Referred by <name> · Change" line whenever a referrer is set.
+     "Don't show this again" and no referrer is set yet: "Were You Referred by Someone?" (Add My Referrer / No, Continue
+     to Checkout). With a referrer set, Checkout goes straight on (D-175).
+     Add My Referrer opens the app's own enroller search. When the shopper picks someone, the cart drawer opens with the
+     name; if they close the search, the question comes back.
+     The cart drawer shows a "Referred by <name>" row whenever a referrer is set: the name opens the app's search to
+     change it, the bin removes it after an inline confirm (the page reloads with ?ref=<store default>, as the old
+     "Reset referral" did, so the apps clear their own copy). A removal also answers the question for the session.
      A shopper who came through an IBO link (?ref=<webalias>) is not asked when that web alias is the cart's Referral and
      not a store default, and the app's saved referrer (if any) is the same one: Checkout goes straight on (D-142). */
   const initReferralCheckout = () => {
@@ -883,13 +884,17 @@
       const error = document.getElementById('referralError');
       if (error) error.style.display = 'none';
     };
-    const answeredNo = () => { const box = document.getElementById('noReferralCheckbox'); return !!(box && box.checked) && !referrer(); };
+    const REMOVED = 'lp-ref-removed';
+    const removedThisSession = () => { try { return sessionStorage.getItem(REMOVED) === '1'; } catch (e) { return false; } };
+    const answeredNo = () => {
+      const box = document.getElementById('noReferralCheckbox');
+      return ((!!(box && box.checked)) || removedThisSession()) && !referrer();
+    };
     const appModalOpen = () => [...document.querySelectorAll('.referral-banner__modal')].some((m) => {
       const cs = getComputedStyle(m);
       return cs.display !== 'none' && cs.visibility !== 'hidden' && m.getBoundingClientRect().height > 0;
     });
     const checkbox = dialog.querySelector('[data-lp-refq-never]');
-    const nameEl = dialog.querySelector('[data-lp-refq-name]');
     const video = dialog.querySelector('video');
     let pending = null; // { form, submitter }
     let bypass = false;
@@ -909,12 +914,7 @@
     const home = dialog.parentNode;
     const cartDrawer = () => document.getElementById('cart-drawer');
     dialog.addEventListener('close', () => { if (dialog.parentNode !== home) home.appendChild(dialog); });
-    const show = (state) => {
-      const name = referrer();
-      const done = state === 'done' && !!name;
-      dialog.classList.toggle('is-done', done);
-      if (nameEl.textContent !== name) nameEl.textContent = name;
-      dialog.setAttribute('aria-labelledby', done ? '' : 'lp-refq-title');
+    const show = () => {
       if (!dialog.open) {
         const cart = cartDrawer();
         if (cart && cart.hasAttribute('open')) cart.appendChild(dialog);
@@ -977,8 +977,52 @@
       if (name) writeName(name);
       // Write only on change: these nodes sit inside observed subtrees, so an unconditional write would loop
       if (row.hidden !== !name) row.hidden = !name;
+      if (!name) setConfirm(false);
       const strong = row.querySelector('[data-lp-ref-row-name]');
       if (strong && strong.textContent !== name) strong.textContent = name;
+      const change = row.querySelector('[data-lp-ref-row-change]');
+      if (change && change.disabled !== locked) change.disabled = locked;
+      const note = document.querySelector('#cart-drawer [data-lp-ref-note]');
+      const showNote = !name && noteDue;
+      if (note && note.hidden !== !showNote) note.hidden = !showNote;
+    };
+    /* Remove the referrer: an inline confirm in the row, then the page reloads with ?ref=<store default>, which the apps
+       treat as "no referral" (allow_override on the US and Europe; exigoscript's cookie on the UK) */
+    let noteDue = false;
+    try { noteDue = sessionStorage.getItem('lp-ref-removed-note') === '1'; sessionStorage.removeItem('lp-ref-removed-note'); } catch (e) {}
+    const setConfirm = (on, focus) => {
+      const row = document.querySelector('#cart-drawer [data-lp-ref-row]');
+      if (!row) return;
+      const view = row.querySelector('[data-lp-ref-view]');
+      const ask = row.querySelector('[data-lp-ref-confirm]');
+      if (!view || !ask || ask.hidden === !on) return;
+      ask.hidden = !on; view.hidden = on;
+      if (focus) (on ? ask.querySelector('[data-lp-ref-keep]') : view.querySelector('[data-lp-ref-row-remove]'))?.focus();
+    };
+    const defaultAlias = () => {
+      const engine = window.SyncEngineSettings || {};
+      const exigo = (window.Exigo && window.Exigo.Settings) || {};
+      return String(engine.default_webalias || exigo.DefaultWebalias || 'retaildirect').trim();
+    };
+    const removeReferrer = (button) => {
+      if (button.getAttribute('aria-busy') === 'true' || linkConfirmed()) return;
+      button.setAttribute('aria-busy', 'true');
+      const alias = defaultAlias();
+      const done = () => {
+        try {
+          sessionStorage.removeItem('lp-ref-name');
+          sessionStorage.setItem(REMOVED, '1');
+          sessionStorage.setItem('lp-ref-removed-note', '1');
+          sessionStorage.setItem('lp-open-cart', '1');
+        } catch (e) {}
+        const url = new URL(location.href);
+        url.searchParams.set('ref', alias);
+        location.replace(url.href);
+      };
+      fetch(root + 'cart/update.js', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ attributes: { Referral: alias, 'Referrer Name': '' } })
+      }).catch(() => {}).then(done);
     };
 
     /* Open the app's enroller search, then come back to the dialog */
@@ -991,11 +1035,10 @@
     const getResume = () => { try { return JSON.parse(sessionStorage.getItem(RESUME) || 'null'); } catch (e) { return null; } };
     const openApp = (backToDialog) => {
       const button = appButton();
-      if (!button) return;
+      if (!button || linkConfirmed()) return;
       const before = referrer();
       picking = true;
       setResume({ t: Date.now(), dialog: !!backToDialog, before });
-      const returnState = dialog.classList.contains('is-done') ? 'done' : 'ask';
       if (dialog.open) dialog.close();
       const cart = cartDrawer();
       if (cart && cart.hasAttribute('open') && cart.hide) cart.hide();
@@ -1017,7 +1060,12 @@
             picking = false;
             setResume(null);
             syncRow();
-            if (backToDialog) show(referrer() ? 'done' : returnState);
+            if (referrer()) { try { sessionStorage.removeItem(REMOVED); } catch (e) {} }
+            if (backToDialog) {
+              const cart = cartDrawer();
+              if (!referrer()) show();
+              else if (cart && cart.show) cart.show();
+            }
           }, picked ? 200 : 1500);
         }
       }, 250);
@@ -1034,11 +1082,12 @@
       Promise.race([refreshCartRef(), wait(1500)]).then(() => {
         deciding = false;
         if (!pending) return;
-        if (linkConfirmed()) {
+        // A referrer is set (the IBO's link or a pick): the drawer row already shows it, so go straight on (D-175)
+        if (linkConfirmed() || referrer()) {
           Promise.race([writeName(referrer()), wait(1500)]).then(continueCheckout);
           return;
         }
-        show(referrer() ? 'done' : 'ask');
+        show();
       });
     };
     /* Capture phase on the document runs before listeners on the button itself. Some apps (Easify Product Options on
@@ -1059,19 +1108,24 @@
 
     dialog.addEventListener('click', (event) => {
       if (event.target.closest('[data-lp-refq-skip]')) { remember(); answerNoInOldBox(); dialog.close(); continueCheckout(); return; }
-      if (event.target.closest('[data-lp-refq-continue]')) {
-        remember(); dialog.close();
-        const name = referrer();
-        Promise.race([writeName(name), new Promise((r) => setTimeout(r, 1500))]).then(continueCheckout);
-        return;
-      }
-      if (event.target.closest('[data-lp-refq-add]') || event.target.closest('[data-lp-refq-change]')) { remember(); openApp(true); return; }
+      if (event.target.closest('[data-lp-refq-add]')) { remember(); openApp(true); return; }
       if (event.target.closest('[data-lp-refq-close]') || event.target === dialog) { remember(); pending = null; dialog.close(); }
     });
     dialog.addEventListener('cancel', () => { remember(); pending = null; });
     document.addEventListener('click', (event) => {
-      if (event.target.closest('[data-lp-ref-row-change]')) { event.preventDefault(); openApp(false); }
+      const target = event.target.closest && event.target.closest('[data-lp-ref-row-change], [data-lp-ref-row-remove], [data-lp-ref-keep], [data-lp-ref-remove-yes]');
+      if (!target || !target.closest('#cart-drawer')) return;
+      event.preventDefault();
+      // D-144: a referrer from the IBO's own link cannot be changed or removed, whatever triggers the click
+      if (linkConfirmed()) { setConfirm(false); syncRow(); return; }
+      if (target.matches('[data-lp-ref-row-change]')) { if (!target.disabled) openApp(false); }
+      else if (target.matches('[data-lp-ref-row-remove]')) setConfirm(true, true);
+      else if (target.matches('[data-lp-ref-keep]')) setConfirm(false, true);
+      else removeReferrer(target);
     });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && event.target.closest && event.target.closest('#cart-drawer [data-lp-ref-confirm]')) { event.stopPropagation(); setConfirm(false, true); }
+    }, true);
 
     const drawer = document.getElementById('cart-drawer');
     let rowQueued = false;
@@ -1097,7 +1151,6 @@
               const cart = document.getElementById('cart-drawer');
               if (cart && cart.show) cart.show();
               syncRow();
-              if (resume.dialog) setTimeout(() => show('done'), 450);
             } else if (++n < 20) setTimeout(settle, 250);
           };
           settle();

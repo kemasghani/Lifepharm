@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · ref-drawer · No pop-up once a referrer is set; drawer row changes or removes it (D-175)
+- Done (master, uk, us, eu, staging, uk-home-b): `assets/lp-premium.js` (`initReferralCheckout`: straight to checkout with a referrer, `removeReferrer`, inline confirm, lock guards), `sections/cart-drawer.liquid` (name chip with pencil, bin, confirm, removed note), `snippets/lp-referral-nudge.liquid` (confirmed state and its CSS gone, row styles), `locales/en.default.json` (new `lp.referral` keys, unused ones dropped). B 190162272642 and staging 193151959352 by API upload.
+- Evidence: B 190162272642: picked referrer → Checkout opens checkout with no dialog; no referrer → dialog asks; bin → confirm (focus on Keep) → Keep returns focus to the bin; Remove → `Referral` = retaildirect, `Referrer Name` empty, home `?ref=retaildirect` with the drawer open and "Referrer removed."; outside `?ref=jeans` → locked, no pencil or bin, forced clicks change nothing; row fits a 390px drawer (name truncates, bin 44px); no console errors; validator passes, `./init.sh --full` 0 fail.
+- Next: owner checks on the US (Teqnavi `allow_override`) that the bin clears the banner too.
+
 ## 2026-12-17 · ref-entry · Change stays in the drawer after picking a referrer (D-174)
 - Done (master, uk, us, eu, staging, uk-home-b): `assets/lp-premium.js` (`initReferralCheckout`: `lp-ref-entry` only from outside the store), `snippets/lp-cart-redirect.liquid` (records a link to /cart). B 190162272642 and staging 193151959352 by API upload.
 - Evidence: B 190162272642: internal link with `?ref=` (same-origin referrer) → nothing recorded; typed `?ref=` → recorded; typed `/cart?ref=` → recorded, home with the drawer open; no console errors; validator passes.

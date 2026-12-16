@@ -1341,6 +1341,28 @@
       ]
     },
     {
+      "id": "ref-drawer",
+      "area": "cart",
+      "title": "No referral pop-up once a referrer is set; drawer row: name changes it, bin removes it (D-175)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "With a referrer set, Checkout opens checkout with no dialog",
+        "With no referrer, Checkout still asks",
+        "Pencil chip opens the app's search; bin asks Keep / Remove; Remove sets the store default and shows 'Referrer removed.'",
+        "A referrer from an outside IBO link shows no pencil and no bin and cannot be changed",
+        "Row fits 390px; no JS errors"
+      ],
+      "evidence": [
+        "2026-12-17 B draft 190162272642: all five checks PASS; console clean; validator and ./init.sh --full pass"
+      ]
+    },
+    {
       "id": "study-links",
       "area": "content",
       "title": "Study and manual links open the PDFs in Shopify Files (D-173)",

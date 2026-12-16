@@ -200,11 +200,29 @@
             <span class="lp-csum__save">&minus;{{ lp_saving | money }}</span>
           </div>
         {%- endif -%}
-        <p class="lp-csum__ref" data-lp-ref-row hidden>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
-          <span>{{ 'lp.referral.referred_by' | t }}</span>
-          <strong data-lp-ref-row-name></strong>
-          <button type="button" class="lp-csum__ref-change" data-lp-ref-row-change>{{ 'lp.referral.change' | t }}</button>
+        {%- comment -%}Referred by (D-175): the name changes the referrer (the app's search), the bin removes it after a confirm{%- endcomment -%}
+        <div class="lp-cref" data-lp-ref-row hidden>
+          <div class="lp-cref__bar" data-lp-ref-view>
+            <svg class="lp-cref__who" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+            <span class="lp-cref__label">{{ 'lp.referral.referred_by' | t }}</span>
+            <button type="button" class="lp-cref__name" data-lp-ref-row-change>
+              <span class="sr-only">{{ 'lp.referral.change_label' | t }}:</span>
+              <strong data-lp-ref-row-name></strong>
+              <svg class="lp-cref__pen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>
+            </button>
+            <button type="button" class="lp-cref__bin" data-lp-ref-row-remove aria-label="{{ 'lp.referral.remove_label' | t | escape }}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+          </div>
+          <div class="lp-cref__bar lp-cref__bar--ask" data-lp-ref-confirm role="group" aria-labelledby="lp-cref-ask" hidden>
+            <span class="lp-cref__ask" id="lp-cref-ask">{{ 'lp.referral.remove_question' | t }}</span>
+            <button type="button" class="lp-cref__keep" data-lp-ref-keep>{{ 'lp.referral.keep' | t }}</button>
+            <button type="button" class="lp-cref__yes" data-lp-ref-remove-yes>{{ 'lp.referral.remove' | t }}</button>
+          </div>
+        </div>
+        <p class="lp-cref-note" data-lp-ref-note role="status" hidden>
+          <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 6.5 2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>{{ 'lp.referral.removed' | t }}</span>
         </p>
         <div class="lp-csum__row">
           <span class="lp-csum__label">{{ 'lp.cart.subtotal' | t }}</span>

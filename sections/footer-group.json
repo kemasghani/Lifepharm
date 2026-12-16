@@ -224,7 +224,7 @@
             "no_referral_message": "Are you referred by someone?",
             "default_webalias": "retaildirect",
             "background_color": "#414042",
-            "text_color": "#f3efe7",
+            "text_color": "#e2e3e4",
             "padding": 10,
             "spacing": 8,
             "referral_desktop_align": "left",
@@ -253,7 +253,7 @@
         "remove_horizontal_spacing": false,
         "background": "#414042",
         "background_gradient": "",
-        "text_color": "#f3efe7"
+        "text_color": "#e2e3e4"
       }
     }
   },

@@ -952,6 +952,7 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
   .cart-drawer .lp-drawer-trust { display: grid; justify-items: center; overflow: hidden; }
   .cart-drawer .lp-drawer-trust > span { grid-area: 1 / 1; animation: lp-trust-turn 6s infinite both; }
   .cart-drawer .lp-drawer-trust > span:nth-child(2) { animation-delay: 3s; }
+  .cart-drawer:not([open]) .lp-drawer-trust > span { animation-play-state: paused; }
 }
 @keyframes lp-trust-turn { 0% { opacity: 0; transform: translateY(100%); } 6%, 44% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(-100%); } }
 

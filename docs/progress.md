@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · cart-drawer-speed · Cart drawer light and quick, ignored taps fixed (owner, D-171)
+- Done (master, uk, us, eu, staging, uk-home-b): `assets/theme.js` (one compositor slide; no second drawer on refresh, L-102), `assets/lp-premium.js` (price label no longer rewrites itself for ever, L-103), `assets/lp-premium.css` (trust line animation pauses while the drawer is closed). New check `tools/qa/cart_drawer_check.py`.
+- Evidence: `./init.sh --full` READY. UK page with the local files, 4x CPU slowdown: open about 305 ms (was 725), close about 240 ms (was 800), 32 of 32 real taps answered (was 3 to 6 ignored of 12).
+- Next: the menu, search and filter drawers still use the theme's slower motion; same change if the owner wants it.
+
 ## 2026-12-16 · checkout-return + cart-page-fit · Back from checkout opens the drawer; cart page fits phones (owner)
 - Done (master, uk, us, eu, staging, uk-home-b): `snippets/lp-checkout-return.liquid` + render in `layout/theme.liquid` (D-170). `assets/lp-premium.css`: on the cart page the referral search field shrinks, the share link wraps, the IBO tooltip spans its heading (its fixed 300px box ran off a phone screen even while hidden), side padding on phones.
 - Evidence: B 190162272642: checkout cart icon → back on the LAMININE page with the drawer open; /cart opened directly stays the cart page; order column at 340px: nothing past its edge (search field 183px). Validator: no new findings.

@@ -192,7 +192,12 @@
     const wasText = was.dataset.baseText;
     if (discounted && wasText && was.textContent !== wasText) was.textContent = wasText;
     was.hidden = !discounted;
-    if (tag) { tag.hidden = !discounted; if (discounted) tag.textContent = 'Save ' + Math.round((1 - a / b) * 100) + '%'; }
+    if (tag) {
+      tag.hidden = !discounted;
+      // Write only on a change: this runs from a MutationObserver on the same section, so an equal write would start it again, for ever.
+      const save = discounted ? 'Save ' + Math.round((1 - a / b) * 100) + '%' : tag.textContent;
+      if (tag.textContent !== save) tag.textContent = save;
+    }
     const sticky = document.querySelector('[data-lp-sticky-price]');
     if (sticky && a > 0 && sticky.textContent.trim() !== now.textContent.trim()) sticky.textContent = now.textContent.trim();
     const unit = document.querySelector('[data-lp-sticky-unit]');

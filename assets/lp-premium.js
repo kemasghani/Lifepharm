@@ -989,9 +989,13 @@
       if (strong && strong.textContent !== name) strong.textContent = name;
       const change = row.querySelector('[data-lp-ref-row-change]');
       if (change && change.disabled !== locked) change.disabled = locked;
+      // No referrer: the row offers to add one (the app's own search), so a removal or a "No" can be undone here
+      const add = document.querySelector('#cart-drawer [data-lp-ref-add-row]');
+      const offer = !name && !locked && !!appButton();
+      if (add && add.hidden !== !offer) add.hidden = !offer;
+      // After a removal, tell screen readers once; the Add row itself is the visible answer
       const note = document.querySelector('#cart-drawer [data-lp-ref-note]');
-      const showNote = !name && noteDue;
-      if (note && note.hidden !== !showNote) note.hidden = !showNote;
+      if (note && noteDue && !name && !note.textContent) { noteDue = false; setTimeout(() => { note.textContent = note.dataset.text || ''; }, 600); }
     };
     /* Remove the referrer: an inline confirm in the row, then the page reloads with ?ref=<store default>, which the apps
        treat as "no referral" (allow_override on the US and Europe; exigoscript's cookie on the UK) */
@@ -1130,12 +1134,12 @@
     });
     dialog.addEventListener('cancel', () => { remember(); pending = null; });
     document.addEventListener('click', (event) => {
-      const target = event.target.closest && event.target.closest('[data-lp-ref-row-change], [data-lp-ref-row-remove], [data-lp-ref-keep], [data-lp-ref-remove-yes]');
+      const target = event.target.closest && event.target.closest('[data-lp-ref-row-change], [data-lp-ref-row-add], [data-lp-ref-row-remove], [data-lp-ref-keep], [data-lp-ref-remove-yes]');
       if (!target || !target.closest('#cart-drawer')) return;
       event.preventDefault();
       // D-144: a referrer from the IBO's own link cannot be changed or removed, whatever triggers the click
       if (linkConfirmed()) { setConfirm(false); syncRow(); return; }
-      if (target.matches('[data-lp-ref-row-change]')) { if (!target.disabled) openApp(false); }
+      if (target.matches('[data-lp-ref-row-change], [data-lp-ref-row-add]')) { if (!target.disabled) openApp(false); }
       else if (target.matches('[data-lp-ref-row-remove]')) setConfirm(true, true);
       else if (target.matches('[data-lp-ref-keep]')) setConfirm(false, true);
       else removeReferrer(target);

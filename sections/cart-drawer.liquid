@@ -41,6 +41,14 @@
             <p class="lp-chead__count">{{ 'lp.cart.items' | t: count: cart.item_count }}</p>
           </div>
 
+          {%- comment -%}Share cart: the Exigo shared-cart script binds to .share-cart-link by delegation, so it can sit beside the close button{%- endcomment -%}
+          <div id="share-cart-link-container" class="lp-cshare">
+            <a class="share-cart-link" role="button" tabindex="0" aria-label="{{ 'lp.cart.share' | t | escape }}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
+              {{- 'lp.cart.share_short' | t -}}
+            </a>
+          </div>
+
           <button type="button" is="close-button" class="drawer__close-icon">
             <span class="sr-only">{{ 'general.accessibility.close' | t }}</span>
             {%- render 'icon' with 'close' -%}
@@ -80,14 +88,6 @@
             </div>
           {%- endif -%}
         {%- endif -%}
-      </div>
-
-      {%- comment -%}Share cart: the Exigo shared-cart script in footer-group.json binds to .share-cart-link{%- endcomment -%}
-      <div id="share-cart-link-container" class="lp-cshare">
-        <a class="share-cart-link" role="button" tabindex="0">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
-          {{- 'lp.cart.share' | t -}}
-        </a>
       </div>
 
       <div class="v-stack gap-6 sm:gap-8">

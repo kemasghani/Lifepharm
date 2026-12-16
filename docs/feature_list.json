@@ -1384,6 +1384,24 @@
       "evidence": [
         "2026-12-17 theme links, 118 store data values (171 links) and study 1 replaced and read back; UK draft 190162272642 checked at 390 and 1440 (D-173, D-176)"
       ]
+    },
+    {
+      "id": "gift-offer",
+      "area": "commerce",
+      "title": "Gift offer kept in sync from product page to checkout (D-178)",
+      "status": "passing",
+      "stores": [
+        "us"
+      ],
+      "verification": [
+        "Product page card matches the variant and plan (one-time earns, Subscribe & Save and other sizes say how to earn it)",
+        "Adding the qualifying variant one-time adds the gift at Free and applies the code in one drawer render",
+        "Cart changes keep gift quantity and code in step; a removed gift stays removed",
+        "Checkout opens with the code applied and the gift free"
+      ],
+      "evidence": [
+        "2026-12-17 US draft 194628845877: drawer and checkout checked (LAMIDERM 50 mL x2 + OMNIA x2 Free, GLOWGIFT applied, savings $130); subscription adds no gift; no JS errors"
+      ]
     }
   ]
 }

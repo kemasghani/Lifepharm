@@ -111,6 +111,9 @@ Add new lessons at the end of their section with the next free number.
 - **L-103** · 2026-12-16 · Product pages never went idle: `syncPrice` wrote "Save 25%" on every run and its own MutationObserver saw that write, about 16 times a second for ever; Clarity, Weglot and Shopify scripts ran each time → a function that runs from an observer writes only when the value changes. Same check (idle changes per second).
 - **L-104** · 2026-12-17 · 12 studies and the FOOTCHARGE manual opened a 404: the templates linked to `lifepharm.com/media`, which no longer serves any file → link documents from Shopify Files, never from lifepharm.com; the same dead links also sit in product metafields and blog articles, so search the store data as well as the theme, and open every link instead of searching for one host (study 1 pointed to a journal site that had gone and was missed the first time). · `check_theme.py` warns on `lifepharm.com/media`.
 
+- **L-107** · 2026-12-17 · A promo card promised a free gift for a product whose page defaults to Subscribe & Save → Buy X Get Y discount codes do not apply to subscription lines (the cart reports the code `applicable: false`, the gift stays full price; the Admin API has no subscription setting on `DiscountCodeBxgy`) → before promising a code-based offer, add the item both ways in a test cart and read `discount_codes[].applicable` and the line prices. · D-178.
+- **L-108** · 2026-12-17 · `theme_upload.py` crashed reading back `config/settings_schema.json` (a JSON list, not an object), after the upload had gone through → the read-back now compares lists as they are; and the staging theme lives on the staging store (`theme_upload.py staging ...`), not on the US one. · tool fix.
+
 ## F. Assets and imagery
 
 - **L-050** · 2026-11-11 · Grey rectangle under a composite product → the box PNG had a baked-in shadow → strip low-alpha pixels in the bottom area before compositing. · doc.

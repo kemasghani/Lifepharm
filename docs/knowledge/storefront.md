@@ -33,6 +33,7 @@ Where each part of the redesign lives and what it depends on. Rules for look and
 ## Cart drawer
 
 - `sections/cart-drawer.liquid` + `snippets/lp-cart-line.liquid`; JS in `assets/lp-premium.js`; CSS in the "Cart drawer (premium revamp)" block of `assets/lp-premium.css`.
+- Gift offer (D-178, theme settings > Gift offer, off by default): buy box card `snippets/lp-gift-offer.liquid`, config JSON `snippets/lp-gift-offer-config.liquid` (layout), `initGiftOffer` in `assets/lp-premium.js` keeps gift line (`_lp_gift`) and code in step with the one-time qualifying item; the gift line in `lp-cart-line` has a Free Gift label and no stepper. Buy X Get Y codes skip subscription lines (L-107).
 - One action: Checkout (overlay-group `show_view_cart_button: false`). Discounts as chips plus a Savings row.
 - Free delivery: one `.lp-ship` card for both states; Liquid computes `lp_fd_reached` with the same rule as the free-shipping bar; JS rechecks with `Shopify.currency.rate`, fills to 100%, then plays `assets/lp-free-delivery.mp4` once per session (sessionStorage `lp-fd-played`). Row `[data-lp-ship-row]` shows "Delivery: Free". UK rule: free standard delivery at £150 or more, otherwise £7.95.
 - No cart page (D-172): `snippets/lp-cart-redirect.liquid` sends /cart to the last page (from checkout) or the home page, with the drawer open and the query string kept.

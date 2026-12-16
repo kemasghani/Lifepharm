@@ -24,6 +24,13 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · gift-offer · Gift offer in sync from product page to checkout; GLOWGIFT on the US draft (D-178)
+- Done: theme settings > Gift offer; `snippets/lp-gift-offer.liquid` (buy box card: on / plan / size), `snippets/lp-gift-offer-config.liquid`, `initGiftOffer` in `assets/lp-premium.js` (gift line and code added before the theme's add, cart kept in step after), gift line in `snippets/lp-cart-line.liquid` (Free Gift label, "Free", no stepper). Off on every store; on in the US draft 194628845877 with GLOWGIFT. Draft promo bar without the code chip; banner and bar link to the 50 mL variant. Add Referrer row only after a removal (D-175 refinement).
+- Evidence: draft at 1512 and a 350px card: 50 mL one-time add gives LAMIDERM + OMNIA Free + GLOWGIFT (applicable) in one drawer render; quantity 2 gives 2 OMNIA free; checkout opens with GLOWGIFT, OMNIA FREE, savings $130; removing the gift removes the code and it is not re-added; removing LAMIDERM empties gift and code; Subscribe & Save adds no gift and no code; no JS errors. `./init.sh --full` 0 fail.
+- Decisions: D-178. Lessons: L-107 (BXGY codes skip subscriptions), L-108.
+- Next: owner/Letisha review the draft; to go live, the owner approves publishing the draft or turning Gift offer on in the live US theme (UK and Europe have GLOWGIFT too, same rules).
+- Blockers: none.
+
 ## 2026-12-17 · study-links · Dead study links gone from store data too; Achilles study off the UK (D-176)
 - Done: `tools/store-audit/fix_dead_links.py` (dry run by default, backup, read-back) on staging, UK, US and Europe: 118 values, 171 links in product metafields and articles (23 of them study 1, which also sat in product data); OMNIA study title corrected. Theme (master, uk, us, eu, staging, uk-home-b): study 1 opens the PDF in Shopify Files; the Achilles heel study removed on the UK branches (19 studies there, 20 elsewhere).
 - Evidence: every value read back equal to what was sent; second dry run finds nothing left to change; UK draft B at 390 and 1440: 19 links open, filter counts right, no horizontal scroll, no JS errors; `./init.sh --full` 0 fail.

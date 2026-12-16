@@ -32,6 +32,8 @@ READ = """query Read($id: ID!, $names: [String!]!) { theme(id: $id) { files(file
 def _json(text):
     """Parsed template or settings without app blocks and embeds: Shopify drops those of apps the store does not have installed."""
     data = json.loads(re.sub(r"^\s*/\*.*?\*/", "", text, flags=re.S))
+    if not isinstance(data, dict):  # settings_schema.json is a list: nothing to strip
+        return data
     # settings_data.json: app embeds of apps the store does not have are dropped the same way.
     current = data.get("current") if isinstance(data.get("current"), dict) else None
     if current and isinstance(current.get("blocks"), dict):

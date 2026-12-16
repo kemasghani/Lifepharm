@@ -1384,26 +1384,6 @@
       "evidence": [
         "2026-12-17 theme links, 118 store data values (171 links) and study 1 replaced and read back; UK draft 190162272642 checked at 390 and 1440 (D-173, D-176)"
       ]
-    },
-    {
-      "id": "promo-banner",
-      "area": "home",
-      "title": "Optional full-width promo banner at the top of the homepage (D-177)",
-      "status": "passing",
-      "stores": [
-        "uk",
-        "us",
-        "eu",
-        "staging"
-      ],
-      "verification": [
-        "Section present first on the homepage and off by default",
-        "Switched on: full width under the header, slide links, no horizontal scroll at 390 and 1440",
-        "US carries the old theme's slides"
-      ],
-      "evidence": [
-        "2026-12-17 B draft: switched on for a test, full width, no horizontal scroll; off again"
-      ]
     }
   ]
 }

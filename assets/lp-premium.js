@@ -1189,11 +1189,14 @@
   else initReferralCheckout();
 
 
-  /* Gift offer (theme settings > Gift offer, D-178): what the shopper is shown is what the cart holds, at every step.
+  /* Gift offer (theme settings > Gift offer, D-178, D-179): what the shopper is shown is what the cart holds, at every step.
+     Only for a shopper who came in through the offer's link (?offer=<code>; sessionStorage lp-gift-offer, set in <head>
+     by snippets/lp-gift-offer-config.liquid). Anyone else is shown nothing and nothing is added; a cart that already
+     holds the gift line is still kept in step, so it never ends up charging for the gift.
      The code is a Buy X Get Y discount, which Shopify applies to one-time purchases only: an item on Subscribe & Save
      does not earn the gift, so it is never counted, promised or added for one.
-     - Product page: the card (snippets/lp-gift-offer.liquid) follows the variant and the plan picker; "Choose 50 mL"
-       and "Switch to One-Time" set them.
+     - Product page: arriving through the link picks One-Time Purchase; the gift is a row of that option (slot of the
+       plan picker) and of the sticky Add to Cart, shown while html[data-lp-gift-state="on"].
      - Add to cart of the qualifying variant as a one-time purchase: the gift line (property _lp_gift) and the code go
        into the cart first, then
        the theme's own add runs, so the drawer opens once with the item, the gift at Free and the code's chip.
@@ -1208,6 +1211,7 @@
     try { offer = JSON.parse(source.textContent); } catch (e) { return; }
     if (!offer || !offer.code || !offer.buy || !offer.gift) return;
     const live = () => !offer.ends || Date.now() < offer.ends * 1000;
+    const viaLink = () => { try { return sessionStorage.getItem('lp-gift-offer') === String(offer.code).trim().toUpperCase(); } catch (e) { return false; } };
     const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
     const CODE = String(offer.code).trim();
     const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
@@ -1231,6 +1235,7 @@
     const plan = (cart, extra = 0) => {
       const buyQty = qty(cart.items.filter(earnsGift)) + extra;
       const giftLines = cart.items.filter(isGift);
+      if (!viaLink() && !giftLines.length) return null;
       const ownGift = qty(cart.items.filter((l) => l.variant_id === offer.gift && !isGift(l)));
       if (buyQty === 0) { store.set(HAD, false); store.set(DECLINED, false); }
       else if (!giftLines.length && store.get(HAD) && !extra) { store.set(DECLINED, true); store.set(HAD, false); }
@@ -1245,6 +1250,7 @@
     // Brings the cart in line with the plan; resolves true when it changed anything
     const apply = async (cart, extra = 0) => {
       const p = plan(cart, extra);
+      if (!p) return false;
       let changed = false;
       const have = qty(p.giftLines);
       if (have !== p.want) {
@@ -1286,7 +1292,7 @@
       if (!(form instanceof HTMLFormElement) || form.getAttribute('is') !== 'product-form' || form.dataset.lpGiftReady) return;
       const id = form.elements.id && Number(form.elements.id.value);
       const plan = form.elements.selling_plan && form.elements.selling_plan.value;
-      if (id !== offer.buy || plan || !live()) return;
+      if (id !== offer.buy || plan || !live() || !viaLink()) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       const count = Math.max(1, parseInt((form.elements.quantity && form.elements.quantity.value) || '1', 10) || 1);
@@ -1308,50 +1314,52 @@
     window.addEventListener('pageshow', (event) => { if (event.persisted) sync(); });
     sync();
 
-    // Product page card: on (qualifying variant, one-time), plan (qualifying variant on Subscribe & Save), size (other).
-    // Looked up each time and wired by delegation, so a re-rendered buy box keeps working.
-    if (!document.querySelector('[data-lp-gift]')) return;
-    const pickerFor = (card) => card.closest('.shopify-section')?.querySelector('skio-plan-picker') || document.querySelector('.shopify-section--main-product skio-plan-picker');
-    const show = () => document.querySelectorAll('[data-lp-gift]').forEach((card) => {
-      const form = document.getElementById(card.dataset.formId);
+    // Product page: html[data-lp-gift-state] = on (qualifying variant, one-time), plan (qualifying variant on a plan) or
+    // size (another variant); the gift row in the One-Time option and the sticky bar's gift follow it through CSS.
+    const row = document.querySelector('[data-lp-gift]');
+    if (!row || !viaLink()) return;
+    const formId = row.dataset.formId;
+    const show = () => {
+      const form = document.getElementById(formId);
       if (!form) return;
       const id = form.elements.id && Number(form.elements.id.value);
       const onPlan = !!(form.elements.selling_plan && form.elements.selling_plan.value);
       const state = id !== offer.buy ? 'size' : onPlan ? 'plan' : 'on';
-      if (card.dataset.state === state) return;
-      card.dataset.state = state;
-      card.querySelector('.lp-gift__note--on').hidden = state !== 'on';
-      card.querySelector('.lp-gift__note--plan').hidden = state !== 'plan';
-      card.querySelector('.lp-gift__note--size').hidden = state !== 'size';
-    });
+      if (document.documentElement.dataset.lpGiftState !== state) document.documentElement.dataset.lpGiftState = state;
+    };
     let timer;
-    const soon = () => { clearTimeout(timer); timer = setTimeout(show, 80); };
+    const soon = () => { clearTimeout(timer); timer = setTimeout(show, 60); };
     document.addEventListener('variant:change', soon);
-    document.addEventListener('click', async (event) => {
-      if (event.composedPath().some((el) => el.tagName === 'SKIO-PLAN-PICKER')) { soon(); setTimeout(show, 600); return; }
-      const target = event.target instanceof Element ? event.target : null;
-      const card = target?.closest('[data-lp-gift]');
-      if (!card) return;
-      if (target.closest('[data-lp-gift-choose]')) {
-        const input = [...document.querySelectorAll('input[type="radio"]')].find((el) => el.form && el.form.id === card.dataset.formId && el.value === card.dataset.optionId);
-        if (input) { input.click(); input.focus({ preventScroll: true }); }
-        return;
-      }
-      const button = target.closest('[data-lp-gift-onetime]');
-      const picker = pickerFor(card);
-      if (!button || !picker || typeof picker.selectSellingPlanGroup !== 'function' || button.getAttribute('aria-busy') === 'true') return;
-      button.setAttribute('aria-busy', 'true');
-      picker.selectSellingPlanGroup(null);
-      await picker.updateComplete;
-      if (typeof picker.updateForm === 'function') picker.updateForm();
-      // The shopper has made the purchase choice: the Add to Cart question (D-128) need not ask it again
-      document.dispatchEvent(new CustomEvent('lp:plan-chosen'));
-      button.removeAttribute('aria-busy');
-      show();
+    document.addEventListener('click', (event) => {
+      if (event.composedPath().some((el) => el.tagName === 'SKIO-PLAN-PICKER')) { soon(); setTimeout(show, 500); }
     });
-    customElements.whenDefined('skio-plan-picker').then(() => document.querySelector('skio-plan-picker')?.updateComplete).then(show, show);
-    setTimeout(show, 1500);
     show();
+
+    // Arriving through the link: One-Time Purchase is chosen for the shopper (the gift comes with it), once
+    const arrived = new URLSearchParams(location.search).get('offer');
+    const picker = () => document.querySelector('.shopify-section--main-product skio-plan-picker') || document.querySelector('skio-plan-picker');
+    let touched = false;
+    document.addEventListener('click', (event) => { if (event.isTrusted && event.composedPath().some((el) => el.tagName === 'SKIO-PLAN-PICKER')) touched = true; }, true);
+    const preselect = async () => {
+      const p = picker();
+      if (!p || touched || typeof p.selectSellingPlanGroup !== 'function') { show(); return; }
+      await p.updateComplete;
+      if (p.selectedSellingPlan) {
+        p.selectSellingPlanGroup(null);
+        await p.updateComplete;
+        if (typeof p.updateForm === 'function') p.updateForm();
+      }
+      // The purchase choice is made: the Add to Cart question (D-128) need not ask it
+      document.dispatchEvent(new CustomEvent('lp:plan-chosen'));
+      show();
+    };
+    if (arrived && arrived.toUpperCase() === String(offer.code).trim().toUpperCase()) {
+      customElements.whenDefined('skio-plan-picker').then(preselect);
+      // Skio settles its own default after it renders; choose again once it has, unless the shopper has chosen
+      setTimeout(preselect, 900);
+    }
+    customElements.whenDefined('skio-plan-picker').then(() => picker()?.updateComplete).then(show, show);
+    setTimeout(show, 1500);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGiftOffer, { once: true });
   else initGiftOffer();

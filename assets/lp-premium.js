@@ -989,9 +989,10 @@
       if (strong && strong.textContent !== name) strong.textContent = name;
       const change = row.querySelector('[data-lp-ref-row-change]');
       if (change && change.disabled !== locked) change.disabled = locked;
-      // No referrer: the row offers to add one (the app's own search), so a removal or a "No" can be undone here
+      // After a removal in this session, the row offers to add one again (the app's own search). A shopper who never set a
+      // referrer is not shown it: the checkout question already asks them.
       const add = document.querySelector('#cart-drawer [data-lp-ref-add-row]');
-      const offer = !name && !locked && !!appButton();
+      const offer = !name && !locked && removedThisSession() && !!appButton();
       if (add && add.hidden !== !offer) add.hidden = !offer;
       // After a removal, tell screen readers once; the Add row itself is the visible answer
       const note = document.querySelector('#cart-drawer [data-lp-ref-note]');

@@ -22,6 +22,50 @@
           "type": "badges",
           "settings": {}
         },
+        "lp_rating": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% render 'lp-rating-row', product: product %}"
+          }
+        },
+        "lp_summary": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% render 'lp-pdp-summary', product: product %}"
+          }
+        },
+        "teqnavi_lifepharm_ibo_price_dxLjmc": {
+          "type": "shopify://apps/teqnavi-lifepharm/blocks/ibo-price/019bc71e-c7cd-732d-b07b-3ca8ead35448",
+          "settings": {
+            "label": "Your IBO price"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "stack_blocks": true,
+            "selector_style": "lp_card",
+            "lp_badges": "",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "lp_price": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "{%- assign lp_v = product.selected_or_first_available_variant -%}{%- assign lp_base = lp_v.compare_at_price | default: lp_v.price -%}<div class=\"lp-pdp-price\" aria-live=\"polite\"><span class=\"lp-pdp-price__now price-item--regular\">{{ lp_v.price | money }}</span><s class=\"lp-pdp-price__was\" data-base=\"{{ lp_base | money_without_currency }}\" {% unless lp_v.compare_at_price > lp_v.price %}hidden{% endunless %}>{{ lp_base | money }}</s><span class=\"lp-pdp-price__tag\" hidden></span></div>"
+          }
+        },
+        "lp_eyebrow": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "{%- if product.type != blank -%}<p class=\"lp-pdp-eyebrow\">{{ product.type | escape }}</p>{%- endif -%}"
+          }
+        },
         "price": {
           "type": "price",
           "disabled": true,
@@ -36,34 +80,13 @@
         },
         "stamped_product_reviews_ugc_star_rating_badge_8VPpGa": {
           "type": "shopify://apps/stamped-reviews/blocks/star-rating-badge/a103faaf-2125-4b0e-89fa-de5149736723",
+          "disabled": true,
           "settings": {
             "use_metafields": false,
             "sku_tagtype": "handle",
             "is_featured_product": false,
             "featured_product_handle": ""
-          },
-          "disabled": true
-        },
-        "liquid_Nwwi64": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{% render 'embedded-clinicianschoice' %}"
           }
-        },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "hide_sold_out_variants": false,
-            "stack_blocks": true,
-            "selector_style": "lp_card",
-            "swatch_selector_style": "swatch",
-            "variant_image_options": "",
-            "size_chart_page": ""
-          }
-        },
-        "payment_terms": {
-          "type": "payment_terms",
-          "settings": {}
         },
         "skio_plan_picker_LDUFdF": {
           "type": "skio-plan-picker",
@@ -129,46 +152,6 @@
             "collapse_content": true
           }
         },
-        "collapsible_text_XwdWte": {
-          "type": "collapsible_text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "page": "",
-            "title": "60-Day Money-Back Guarantee",
-            "content": "<p>All of our products come with a 60-Day Money-Back Guarantee. </p><p>Try it, and if it doesn’t work, it's on us! Our hassle-free <a href=\"/policies/refund-policy\" title=\"Refund policy\">return policy</a> offers a 100% money-back guarantee within 60 days of delivery.</p>"
-          }
-        },
-        "collapsible_text_DKpjzh": {
-          "type": "collapsible_text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "page": "",
-            "title": "Benefits",
-            "content": "{{ product.metafields.custom.text_benefits | metafield_tag }}"
-          }
-        },
-        "collapsible_text_KbRjKK": {
-          "type": "collapsible_text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "page": "",
-            "title": "Ingredients",
-            "content": "{{ product.metafields.custom.ingredients | metafield_tag }}"
-          }
-        },
-        "collapsible_text_QcYtDR": {
-          "type": "collapsible_text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "title": "Scientific Studies",
-            "content": "{{ product.metafields.custom.studies | metafield_tag }}",
-            "page": ""
-          }
-        },
         "collapsible_text_PR3cy8": {
           "type": "collapsible_text",
           "disabled": true,
@@ -177,18 +160,8 @@
             "icon_width": 20,
             "title": "Who is {{ product.title }} for?",
             "content": "<p>{{ product.metafields.custom.value_1 | metafield_tag }}</p>",
-            "page": ""
-          }
-        },
-        "collapsible_text_PDdyLw": {
-          "type": "collapsible_text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
             "page": "",
-            "title": "How to Use",
-            "lp_how_steps": false,
-            "content": "<ol><li>Apply a generous amount to the areas that need it, such as knees, shoulders or lower back.</li><li>Massage gently until the cream is fully absorbed.</li><li>Repeat morning and evening.</li></ol><p>Pro tip: for better sleep, apply to the back of your neck and upper back before bed.</p>"
+            "lp_how_steps": false
           }
         },
         "collapsible_text_kaarby": {
@@ -199,7 +172,8 @@
             "icon_width": 20,
             "title": "Product Specification Manual",
             "content": "{{ product.metafields.custom.cellnery_wellness_manual_warranty | metafield_tag }}",
-            "page": ""
+            "page": "",
+            "lp_how_steps": false
           }
         },
         "buy_buttons": {
@@ -213,11 +187,93 @@
             "payment_button_text_color": "#ffffff"
           }
         },
+        "payment_terms": {
+          "type": "payment_terms",
+          "settings": {}
+        },
+        "liquid_Nwwi64": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% render 'embedded-clinicianschoice' %}"
+          }
+        },
+        "collapsible_text_DKpjzh": {
+          "type": "collapsible_text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Benefits",
+            "content": "{{ product.metafields.custom.text_benefits | metafield_tag }}",
+            "page": "",
+            "lp_how_steps": false
+          }
+        },
+        "collapsible_text_KbRjKK": {
+          "type": "collapsible_text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Ingredients",
+            "content": "{{ product.metafields.custom.ingredients | metafield_tag }}",
+            "page": "",
+            "lp_how_steps": false
+          }
+        },
+        "collapsible_text_PDdyLw": {
+          "type": "collapsible_text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "How to Use",
+            "content": "<ol><li>Apply a generous amount to the areas that need it, such as knees, shoulders or lower back.</li><li>Massage gently until the cream is fully absorbed.</li><li>Repeat morning and evening.</li></ol><p>Pro tip: for better sleep, apply to the back of your neck and upper back before bed.</p>",
+            "page": "",
+            "lp_how_steps": false
+          }
+        },
+        "lp_specs": {
+          "type": "collapsible_text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Specifications",
+            "content": "<ul><li><strong>Free from:</strong> Parabens, phthalates and sulfates. Hypoallergenic.</li><li><strong>Certifications:</strong> ISO 9001</li></ul>",
+            "page": "",
+            "lp_how_steps": false
+          }
+        },
+        "collapsible_text_QcYtDR": {
+          "type": "collapsible_text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Scientific Studies",
+            "content": "{{ product.metafields.custom.studies | metafield_tag }}",
+            "page": "",
+            "lp_how_steps": false
+          }
+        },
+        "collapsible_text_XwdWte": {
+          "type": "collapsible_text",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "60-Day Money-Back Guarantee",
+            "content": "<p>All of our products come with a 60-Day Money-Back Guarantee. </p><p>Try it, and if it doesn’t work, it's on us! Our hassle-free <a href=\"/policies/refund-policy\" title=\"Refund policy\">return policy</a> offers a 100% money-back guarantee within 60 days of delivery.</p>",
+            "page": "",
+            "lp_how_steps": false
+          }
+        },
         "text_qkxir3": {
           "type": "text",
           "disabled": true,
           "settings": {
             "text": "<p>Hear from a customer using {{ product.title }}</p>"
+          }
+        },
+        "lp_ugc_title": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<p class=\"lp-pdp-subhead\">How customers use {{ product.title | escape }}</p>"
           }
         },
         "tolstoy_shoppable_video_ugc_stories_block_hnKrMy": {
@@ -277,48 +333,6 @@
             "background": "#eaf2ed",
             "text_color": "#00a341"
           }
-        },
-        "lp_eyebrow": {
-          "type": "liquid",
-          "disabled": true,
-          "settings": {
-            "liquid": "{%- if product.type != blank -%}<p class=\"lp-pdp-eyebrow\">{{ product.type | escape }}</p>{%- endif -%}"
-          }
-        },
-        "lp_summary": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{% render 'lp-pdp-summary', product: product %}"
-          }
-        },
-        "lp_ugc_title": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "<p class=\"lp-pdp-subhead\">How customers use {{ product.title | escape }}</p>"
-          }
-        },
-        "lp_price": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{%- assign lp_v = product.selected_or_first_available_variant -%}{%- assign lp_base = lp_v.compare_at_price | default: lp_v.price -%}<div class=\"lp-pdp-price\" aria-live=\"polite\"><span class=\"lp-pdp-price__now price-item--regular\">{{ lp_v.price | money }}</span><s class=\"lp-pdp-price__was\" data-base=\"{{ lp_base | money_without_currency }}\" {% unless lp_v.compare_at_price > lp_v.price %}hidden{% endunless %}>{{ lp_base | money }}</s><span class=\"lp-pdp-price__tag\" hidden></span></div>"
-          },
-          "disabled": true
-        },
-        "lp_rating": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "{% render 'lp-rating-row', product: product %}"
-          }
-        },
-        "lp_specs": {
-          "type": "collapsible_text",
-          "settings": {
-            "icon": "none",
-            "icon_width": 20,
-            "page": "",
-            "title": "Specifications",
-            "content": "<ul><li><strong>Free from:</strong> Parabens, phthalates and sulfates. Hypoallergenic.</li><li><strong>Certifications:</strong> ISO 9001</li></ul>"
-          }
         }
       },
       "block_order": [
@@ -326,6 +340,7 @@
         "badges",
         "lp_rating",
         "lp_summary",
+        "teqnavi_lifepharm_ibo_price_dxLjmc",
         "variant_picker",
         "lp_price",
         "lp_eyebrow",
@@ -383,21 +398,17 @@
         "input_text_color": ""
       }
     },
+    "lp_certs": {
+      "type": "lp-pdp-certs",
+      "settings": {
+        "eyebrow": "Quality and Standards",
+        "heading": "Certifications",
+        "hint": "Click on an icon to learn more",
+        "hide": ""
+      }
+    },
     "lp_overview": {
       "type": "lp-pdp-overview",
-      "settings": {
-        "mf_image": "image_ingredients",
-        "image_fit": "cover",
-        "caption": "Cellnergy Power Cream",
-        "media_position": "start",
-        "eyebrow": "Why Power Cream",
-        "heading": "Relief That Doesn’t Wait",
-        "text": "<p>Cellnergy Power Cream is a self-warming cream for achy joints and tired muscles. Its ThermalWave Technology pairs Bio-Active Growth Factors with a natural warming agent and infrared minerals, for a comforting warmth that helps ease joint discomfort and supports relaxation.*</p><p>Apply twice a day, or on the back of the neck and upper back before bed to help you unwind.</p>",
-        "chips_label": "Supports",
-        "chips": "Joint comfort, Circulation, Deep sleep, Relaxation",
-        "note_label": "",
-        "note": ""
-      },
       "blocks": {
         "stat_1": {
           "type": "stat",
@@ -425,23 +436,30 @@
         "stat_1",
         "stat_2",
         "stat_3"
-      ]
+      ],
+      "settings": {
+        "mf_image": "image_ingredients",
+        "media_index": 0,
+        "caption": "Cellnergy Power Cream",
+        "image_fit": "cover",
+        "media_position": "start",
+        "eyebrow": "Why Power Cream",
+        "heading": "Relief That Doesn’t Wait",
+        "text": "<p>Cellnergy Power Cream is a self-warming cream for achy joints and tired muscles. Its ThermalWave Technology pairs Bio-Active Growth Factors with a natural warming agent and infrared minerals, for a comforting warmth that helps ease joint discomfort and supports relaxation.*</p><p>Apply twice a day, or on the back of the neck and upper back before bed to help you unwind.</p>",
+        "chips_label": "Supports",
+        "chips": "Joint comfort, Circulation, Deep sleep, Relaxation",
+        "note_label": "",
+        "note": ""
+      }
     },
     "lp_tech": {
       "type": "lp-pdp-cards",
-      "settings": {
-        "style": "icon",
-        "columns": 3,
-        "background": "sand",
-        "eyebrow": "The Formula",
-        "heading": "Three Technologies in One Cream",
-        "text": "",
-        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
-      },
       "blocks": {
         "card_1": {
           "type": "card",
           "settings": {
+            "mf_image": "",
+            "media_index": 0,
             "icon": "cell",
             "label": "Growth factors",
             "title": "Egg Bioactive Growth Factors",
@@ -451,6 +469,8 @@
         "card_2": {
           "type": "card",
           "settings": {
+            "mf_image": "",
+            "media_index": 0,
             "icon": "sparkle",
             "label": "Self-warming",
             "title": "ThermalWave Technology",
@@ -460,6 +480,8 @@
         "card_3": {
           "type": "card",
           "settings": {
+            "mf_image": "",
+            "media_index": 0,
             "icon": "leaf",
             "label": "Joint support",
             "title": "Joint Support Formula",
@@ -471,7 +493,16 @@
         "card_1",
         "card_2",
         "card_3"
-      ]
+      ],
+      "settings": {
+        "style": "icon",
+        "columns": 3,
+        "background": "sand",
+        "eyebrow": "The Formula",
+        "heading": "Three Technologies in One Cream",
+        "text": "",
+        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+      }
     },
     "lp_timeline": {
       "type": "lp-pdp-timeline",
@@ -487,14 +518,6 @@
     },
     "lp_faq": {
       "type": "lp-pdp-faq",
-      "settings": {
-        "heading": "Still Deciding? Start Here.",
-        "button_label": "View All FAQs",
-        "contact_label": "Contact Us",
-        "q_who": "",
-        "q_how": "",
-        "q_when": ""
-      },
       "blocks": {
         "item_1": {
           "type": "item",
@@ -546,7 +569,18 @@
         "item_4",
         "item_5",
         "item_6"
-      ]
+      ],
+      "settings": {
+        "heading": "Still Deciding? Start Here.",
+        "text": "",
+        "button_label": "View All FAQs",
+        "button_url": "",
+        "contact_label": "Contact Us",
+        "contact_url": "",
+        "q_who": "",
+        "q_how": "",
+        "q_when": ""
+      }
     },
     "17128952497cac699c": {
       "type": "apps",
@@ -575,14 +609,6 @@
         "background": "",
         "background_gradient": "",
         "text_color": ""
-      }
-    },
-    "lp_certs": {
-      "type": "lp-pdp-certs",
-      "settings": {
-        "eyebrow": "Quality and Standards",
-        "heading": "Certifications",
-        "hint": "Click on an icon to learn more"
       }
     }
   },

@@ -1,0 +1,28 @@
+{%- doc -%}
+  Back from checkout. Shopify's checkout links its cart icon to /cart. With the cart drawer on, a shopper who reaches /cart
+  from checkout goes back to the last page they browsed, with the cart drawer open. Every other page records itself as that page.
+
+  @example
+  {% render 'lp-checkout-return' %}
+{%- enddoc -%}
+{%- if settings.cart_type == 'drawer' -%}
+  <script>
+    (() => {
+      try {
+        const store = sessionStorage;
+        {%- if template.name == 'cart' %}
+        if (/\/checkouts?\//.test(document.referrer)) {
+          store.setItem('lp-open-cart', '1');
+          location.replace(store.getItem('lp-last-page') || {{ routes.root_url | json }});
+        }
+        {%- else %}
+        store.setItem('lp-last-page', location.href);
+        if (store.getItem('lp-open-cart')) {
+          store.removeItem('lp-open-cart');
+          customElements.whenDefined('cart-drawer').then(() => document.getElementById('cart-drawer')?.show());
+        }
+        {%- endif %}
+      } catch (error) {}
+    })();
+  </script>
+{%- endif -%}

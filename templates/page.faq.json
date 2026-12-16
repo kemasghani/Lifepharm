@@ -114,14 +114,14 @@
           "type": "item",
           "settings": {
             "title": "How Can I Cancel My Order After I’ve Been Charged?",
-            "content": "<p>If you have already been charged for your order or subscription, please submit a return request<br/>here&nbsp;https://shop.lifepharm.com/apps/returns-center</p><p>Alternatively, you can reach out to our Customer Service Support.</p><p>Phone:&nbsp;1-888-238-6134</p><p>Email:&nbsp;customerservice@lifepharm.com</p><p>Customer Service Hours:&nbsp;<strong>Monday-Friday, 8:00am - 5:00pm Pacific Time</strong></p>"
+            "content": "<p>If you have already been charged for your order or subscription, please submit a return request <a href=\"https://shop.lifepharm.com/apps/returns-center\" title=\"https://shop.lifepharm.com/apps/returns-center\">here.</a></p><p>Alternatively, you can reach out to our Customer Service Support.</p><p>Phone:&nbsp;1-888-238-6134</p><p>Email:&nbsp;customerservice@lifepharm.com</p><p>Customer Service Hours:&nbsp;<strong>Monday-Friday, 8:00am - 5:00pm Pacific Time</strong></p>"
           }
         },
         "item_dacbJ7": {
           "type": "item",
           "settings": {
             "title": "How Can I Cancel or Edit My Monthly Subscription?",
-            "content": "<ol><li>Login into your account.</li><li>Select “Manage Subscriptions” towards the menu on right side of the page.</li><li>Click the \"Edit\" button on the active subscription you would like to update.</li><li>Using the menu on the left, you can edit your next order date, delivery schedule, order quantity, skip your next shipment, add a one-time product to your next shipment, or start a new shipment.</li><li>Click the \"Cancel Subscription\" button towards the bottom to cancel your subscription. </li></ol>"
+            "content": "<ol><li>Login into your account.</li><li>Select “Manage Subscriptions” towards the menu on right side of the page.</li><li>Click the \"Edit\" button on the active subscription you would like to update.</li><li>Using the menu on the left, you can edit your next order date, delivery schedule, order quantity, skip your next shipment, add a one-time product to your next shipment, or start a new shipment.</li><li>Click the \"Cancel Subscription\" button towards the bottom to cancel your subscription.&nbsp;</li></ol>"
           }
         },
         "item_RPbd43": {
@@ -135,7 +135,7 @@
           "type": "item",
           "settings": {
             "title": "How Do I Claim My 60-Day Money-Back Guarantee? ",
-            "content": "<p>We accept returns for orders that are either still sealed or are already opened. Please submit a return request at <a href=\"https://returns.lifepharm.com\" target=\"_blank\" title=\"https://returns.lifepharm.com\">returns.lifepharm.com</a> within 60 days of your order delivery date. Once your return has been approved, we will notify you by email and send you instructions on how to ship your order back. We will process your refund when we receive your return. It may take up to 5-7 business days for your refund to process.</p>"
+            "content": "<p>We accept returns for orders that are either still sealed or are already opened. Please submit a return request by click <a href=\"https://shop.lifepharm.com/apps/returns-center\" title=\"https://shop.lifepharm.com/apps/returns-center\">here</a> within 60 days of your order delivery date. Once your return has been approved, we will notify you by email and send you instructions on how to ship your order back. We will process your refund when we receive your return. It may take up to 5-7 business days for your refund to process.</p>"
           }
         }
       },

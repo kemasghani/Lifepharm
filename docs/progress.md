@@ -24,6 +24,9 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · compare-at-undo · Compare-at prices cleared again (owner, D-169)
+- Done: every variant changed in D-168 restored from the backup (re-run: 0 left on all four stores); `show_discount: false` removed from `config/settings_data.json` on every branch and on staging 193151959352 and B 190162272642.
+
 ## 2026-12-16 · compare-at · Compare-at prices filled in the admin (owner, D-168)
 - Done: compare-at = the struck price the theme already showed, on UK, US, EU and staging (`productVariantsBulkUpdate`, dry run first, live values spot-checked: £188, £206, $520, $195, €147, €216). "On sale" badge off in `config/settings_data.json` on every branch, and on staging 193151959352 and B 190162272642 by API upload.
 - Evidence: re-run reports 0 variants left to change on all four stores; B theme: no `on-sale-badge` on cards or PDP, LAMININE Family Pack ATC still struck £500. UK checkout checked: no struck price (expected).

@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · cart-free-line · Free delivery line above Checkout, no keyboard on drawer open (D-164)
+- Done (master, uk, us, eu, staging, uk-home-b): `sections/cart-drawer.liquid` (delivery row moved to `.lp-cfree` above Checkout, `initial-focus=".drawer__close-icon"`), `assets/lp-premium.css`, `locales/en.default.json` (`lp.cart.free_order_html` replaces `delivery`/`free`). Staging 193151959352 and B 190162272642 by API upload. News has no cart drawer.
+- Evidence: `./init.sh --full` READY (theme check 13 = baseline); Shopify `validate_theme` passes; preview on the B theme checked in Chrome (line shows at £150, old row gone, focus lands on the close button, no horizontal scroll).
+
 ## 2026-12-16 · copy-wellness-stand · Letisha's CELLNERGY WELLNESS STAND copy (UK only)
 - Done: template `product.cellnergy-wellness-stand.json` on `master`, `uk`, `uk-home-b` (+ B theme upload): eyebrow "Hands-Free Comfort", heading "Hands-Free. Exactly Where You Want It.", new Adjustable Height, Multi-Angle and Hands-Free Sessions text. UK admin (Letisha's request): `custom.product_short_summary` and `custom.header_1` take the new tagline; `custom.value_1` (was empty) holds "Hands-free sessions, Relaxation, Home use, Travel" so the Ideal-for row changes on the UK only without touching the shared snippet default. Backup `~/Documents/Lifepharm-backups/2026-12-16-uk-wellness-stand/`.
 - Evidence: live UK theme file read back (NEW); uk.lifepharm.com/products/cellnergy-wellness-stand shows the new copy and none of the old; no horizontal scroll at 390/1440, no JS errors. "Home use" has no matching icon and shows the regenerate icon.

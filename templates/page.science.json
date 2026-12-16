@@ -120,7 +120,7 @@
           "type": "study",
           "settings": {
             "title": "LifePharm Egg Increases Proliferation of Skin Cells and Production of Collagen, Elastin, and Fibronectin",
-            "url": "https://www.omicsonline.org/conference-proceedings/dermatology-2017-scientifictracks-abstracts.digital/files/assets/basic-html/page-2.html?ref=retaildirect",
+            "url": "https://cdn.shopify.com/s/files/1/0885/0128/9269/files/LamidermApex-SkinProliferation-WhitePaper-2017.pdf",
             "source": "Conference abstract",
             "year": "",
             "products": "Laminine, Lamiderm Apex, Cellnergy Power Cream"
@@ -286,16 +286,6 @@
             "products": "Cellnergy Power Cream"
           }
         },
-        "study_18": {
-          "type": "study",
-          "settings": {
-            "title": "Cellnergy Wellness Treatments on Subject with Chronic Pain Due to Tendon Damage on the Achilles Heel",
-            "url": "https://lifepharm.com/media/studies/Cellnergy-AchillesHeel-Study-ENG.pdf?ref=retaildirect",
-            "source": "White paper",
-            "year": "",
-            "products": "Cellnergy Wellness"
-          }
-        },
         "study_19": {
           "type": "study",
           "settings": {
@@ -335,7 +325,6 @@
         "study_15",
         "study_16",
         "study_17",
-        "study_18",
         "study_19",
         "study_20"
       ],

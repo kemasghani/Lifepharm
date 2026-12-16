@@ -1,0 +1,168 @@
+{%- comment -%}
+  Promo bar for the header group: one offer and a live countdown to its end (GLOWGIFT, 2026-12).
+  The message links to the offer and the countdown counts down to "Ends at"; the bar removes itself when the offer ends.
+  No code to copy: the gift offer (theme settings > Gift offer) applies the code to the cart for the shopper.
+  Digits are tabular and sit in fixed boxes, so nothing shifts as they change; screen readers get the end date once
+  instead of a tick every second. No decorative motion.
+  Two rows under 750px: the message, then the countdown.
+{%- endcomment -%}
+{%- liquid
+  assign end_s = 0
+  if section.settings.ends_at != blank
+    assign end_s = section.settings.ends_at | date: '%s' | plus: 0
+  endif
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign left = end_s | minus: now_s
+  assign show = true
+  if end_s > 0 and left <= 0 and section.settings.hide_after_end
+    assign show = false
+  endif
+  if request.design_mode
+    assign show = true
+  endif
+  if left < 0
+    assign left = 0
+  endif
+  assign d = left | divided_by: 86400
+  assign h = left | modulo: 86400 | divided_by: 3600
+  assign m = left | modulo: 3600 | divided_by: 60
+  assign s = left | modulo: 60
+-%}
+{%- if show -%}
+  <height-observer variable="announcement-bar">
+    <div class="lp-pbar" style="--lp-pbar-bg: {{ section.settings.background }}; --lp-pbar-fg: {{ section.settings.text_color }}" data-lp-pbar {% if section.settings.hide_after_end %}data-hide-after-end{% endif %}>
+      <div class="lp-pbar__inner container">
+        <p class="lp-pbar__msg">
+          {%- if section.settings.link != blank -%}
+            <a class="lp-pbar__link" href="{{ section.settings.link }}">
+              <span>{{ section.settings.message | escape }}</span>
+              <svg class="lp-pbar__arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          {%- else -%}
+            {{ section.settings.message | escape }}
+          {%- endif -%}
+        </p>
+
+        {%- if end_s > 0 -%}
+          <span class="lp-pbar__dot" aria-hidden="true"></span>
+          <div class="lp-pbar__ends">
+            <span class="lp-pbar__label" aria-hidden="true">{{ section.settings.ends_label | escape }}</span>
+            <lp-countdown class="lp-pbar__timer" role="timer" data-end="{{ end_s }}" aria-hidden="true">
+              <span class="lp-pbar__seg" data-seg="d" {% if d == 0 %}hidden{% endif %}><b>{{ d }}</b><span>{{ 'lp.promo_bar.days' | t }}</span></span>
+              <span class="lp-pbar__seg" data-seg="h"><b>{% if h < 10 %}0{% endif %}{{ h }}</b><span>{{ 'lp.promo_bar.hours' | t }}</span></span>
+              <span class="lp-pbar__seg" data-seg="m"><b>{% if m < 10 %}0{% endif %}{{ m }}</b><span>{{ 'lp.promo_bar.minutes' | t }}</span></span>
+              {%- if section.settings.show_seconds -%}
+                <span class="lp-pbar__seg" data-seg="s"><b>{% if s < 10 %}0{% endif %}{{ s }}</b><span>{{ 'lp.promo_bar.seconds' | t }}</span></span>
+              {%- endif -%}
+            </lp-countdown>
+            <span class="sr-only">{{ 'lp.promo_bar.ends' | t: date: section.settings.ends_note }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </height-observer>
+{%- endif -%}
+
+{% stylesheet %}
+.lp-pbar { background: var(--lp-pbar-bg, #ff8f00); color: var(--lp-pbar-fg, #1f1e20); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+.lp-pbar[hidden] { display: none; }
+.lp-pbar__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .875rem; row-gap: .375rem; min-height: 44px; padding-block: .375rem; text-align: center; }
+.lp-pbar p { margin: 0; }
+.lp-pbar__dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .4; }
+.lp-pbar__link { display: inline-flex; align-items: center; gap: .375rem; min-height: 32px; color: inherit; text-decoration: none; }
+.lp-pbar__link span { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1.5px; transition: text-decoration-color 160ms ease-out; }
+.lp-pbar__arrow { flex: none; transition: transform 200ms cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) {
+  .lp-pbar__link:hover span { text-decoration-color: currentColor; }
+  .lp-pbar__link:hover .lp-pbar__arrow { transform: translateX(2px); }
+}
+.lp-pbar__ends { display: inline-flex; align-items: center; gap: .5rem; }
+.lp-pbar__label { font-weight: 700; opacity: .8; }
+.lp-pbar__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 999px; }
+.lp-pbar__timer { display: inline-flex; align-items: center; gap: .25rem; }
+.lp-pbar__seg { display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; min-width: 2.75em; padding: .3rem .375rem; border-radius: 7px; background: #fff; box-shadow: 0 1px 0 rgb(31 30 32 / .14), inset 0 0 0 1px rgb(31 30 32 / .06); letter-spacing: 0; }
+.lp-pbar__seg[hidden] { display: none; }
+.lp-pbar__seg b { font-weight: 800; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.lp-pbar__seg span { font-weight: 700; font-size: .625rem; text-transform: lowercase; opacity: .6; }
+@media (max-width: 749px) {
+  .lp-pbar { font-size: .6875rem; letter-spacing: .07em; }
+  .lp-pbar__inner { column-gap: .75rem; row-gap: .3rem; padding-block: .5rem; }
+  .lp-pbar__msg { flex-basis: 100%; display: flex; justify-content: center; }
+  .lp-pbar__link { min-height: 24px; }
+  .lp-pbar__dot { display: none; }
+  .lp-pbar__ends { gap: .375rem; }
+  .lp-pbar__timer { gap: .1875rem; }
+  .lp-pbar__seg { min-width: 2.35em; padding: .25rem .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-pbar__arrow, .lp-pbar__link span { transition: none; } }
+{% endstylesheet %}
+
+{% javascript %}
+(() => {
+  const pad = (n) => (n < 10 ? '0' : '') + n;
+  if (!customElements.get('lp-countdown')) {
+    customElements.define('lp-countdown', class extends HTMLElement {
+      connectedCallback() {
+        this.end = Number(this.dataset.end) * 1000;
+        this.segs = {};
+        this.querySelectorAll('[data-seg]').forEach((el) => { this.segs[el.dataset.seg] = el; });
+        this.onVisible = () => { if (!document.hidden) this.tick(); };
+        document.addEventListener('visibilitychange', this.onVisible);
+        this.tick();
+      }
+      disconnectedCallback() {
+        clearTimeout(this.timer);
+        document.removeEventListener('visibilitychange', this.onVisible);
+      }
+      set(key, value, pad2) {
+        const seg = this.segs[key];
+        if (!seg) return;
+        const text = pad2 ? pad(value) : String(value);
+        const b = seg.firstElementChild;
+        if (b.textContent !== text) b.textContent = text;
+      }
+      tick() {
+        clearTimeout(this.timer);
+        const left = Math.max(0, Math.floor((this.end - Date.now()) / 1000));
+        const days = Math.floor(left / 86400);
+        this.set('d', days, false);
+        if (this.segs.d && this.segs.d.hidden !== (days === 0)) this.segs.d.hidden = days === 0;
+        this.set('h', Math.floor((left % 86400) / 3600), true);
+        this.set('m', Math.floor((left % 3600) / 60), true);
+        this.set('s', left % 60, true);
+        if (left === 0) {
+          const bar = this.closest('[data-lp-pbar]');
+          if (bar && bar.hasAttribute('data-hide-after-end') && !window.Shopify?.designMode) bar.hidden = true;
+          return;
+        }
+        if (document.hidden) return;
+        const step = this.segs.s ? 1000 : 60000;
+        this.timer = setTimeout(() => this.tick(), step - (Date.now() % step) + 20);
+      }
+    });
+  }
+
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "LP Promo bar",
+  "class": "shopify-section--announcement-bar",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "text", "id": "message", "label": "Message", "default": "Buy LAMIDERM 50 mL, Get OMNIA Free" },
+    { "type": "url", "id": "link", "label": "Message link" },
+    { "type": "header", "content": "Countdown" },
+    { "type": "text", "id": "ends_at", "label": "Offer ends at", "info": "Date, time and time zone, for example 2026-12-31T23:59:00-08:00 (11:59 PM Pacific on 31 December). Leave empty to hide the countdown.", "default": "2026-12-31T23:59:00-08:00" },
+    { "type": "text", "id": "ends_note", "label": "End date for screen readers", "default": "December 31, 2026 at 11:59 PM PT" },
+    { "type": "text", "id": "ends_label", "label": "Countdown label", "default": "Ends In" },
+    { "type": "checkbox", "id": "show_seconds", "label": "Show seconds", "default": true },
+    { "type": "checkbox", "id": "hide_after_end", "label": "Hide the bar when the offer ends", "default": true },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ff8f00" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1f1e20" }
+  ],
+  "presets": [{ "name": "LP Promo bar" }]
+}
+{% endschema %}

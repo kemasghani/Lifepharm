@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · compare-at · Compare-at prices filled in the admin (owner, D-168)
+- Done: compare-at = the struck price the theme already showed, on UK, US, EU and staging (`productVariantsBulkUpdate`, dry run first, live values spot-checked: £188, £206, $520, $195, €147, €216). "On sale" badge off in `config/settings_data.json` on every branch, and on staging 193151959352 and B 190162272642 by API upload.
+- Evidence: re-run reports 0 variants left to change on all four stores; B theme: no `on-sale-badge` on cards or PDP, LAMININE Family Pack ATC still struck £500. UK checkout checked: no struck price (expected).
+- Next: struck prices in checkout need a checkout UI extension (waiting on the owner).
+
 ## 2026-12-16 · cart-footer-size · Smaller cart footer text (owner)
 - Done (master, uk, us, eu, staging, uk-home-b): `assets/lp-premium.css`: "You’re saving" row 12px, "Tax included…" note 11px, free delivery line 13px with a 26px icon chip. B 190162272642 and staging 193151959352 by API upload.
 - Evidence: `./init.sh --full` READY; computed sizes on the B theme 12px / 11px / 13px, icon 26px.

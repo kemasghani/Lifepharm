@@ -24,6 +24,12 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · chat-yield · Chat widget steps aside from buy buttons (D-180)
+- Done: `initChatYield` in `assets/lp-premium.js` and its CSS in `assets/lp-premium.css`: Gorgias launcher and suggested questions fade out while they would cover the buy box buttons, the sticky bar or the drawer's Checkout; measured at rest (lift included) and by the visible bubble; open chat untouched.
+- Evidence: US draft 194628845877 at 1512 wide: Add to Cart at the bottom edge hides launcher and questions, low hides the questions only, middle/top/past (sticky)/footer show both; drawer open hides the launcher over Checkout; open chat untouched, closing it re-measures; no JS errors. Phones not seen directly (the browser window could not be resized): the rest-position and inset rules were checked by hand against the 29px lift. `./init.sh --full`: 0 fail.
+- Decisions: D-180. Lessons: L-110.
+- Next: owner to glance at a phone (390px) with the sticky bar on and off.
+
 ## 2026-12-17 · gift-offer · Gift offer only through the banner link; gift row in the One-Time option and the sticky bar (D-179)
 - Done: `?offer=<code>` gate (head script, sessionStorage), One-Time preselected on arrival, compact gift row slotted into the Skio One-Time option, gift image and "+ OMNIA FREE" in the sticky Add to Cart, settings text updated (end label setting dropped), locale trimmed; draft banner and promo bar links carry `&offer=glowgift`.
 - Evidence: US draft 194628845877: direct PDP visit shows nothing and a 50 mL one-time add gives LAMIDERM only, no code; banner click lands on One-Time with the row and the sticky gift; Subscribe hides the sticky gift, 15 mL removes the row; sticky ADD gives LAMIDERM + OMNIA Free + GLOWGIFT (applicable). Row fits one line at a 358px picker; no JS errors; user's cart restored. `./init.sh --full`: 0 fail.

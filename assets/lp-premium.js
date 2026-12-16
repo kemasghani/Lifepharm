@@ -1428,6 +1428,78 @@
   else initGiftOffer();
 
 
+  /* Chat widget (Gorgias) never covers a buy button. It is fixed in the corner and lifted over the sticky bar below
+     1200px; when that bar hides because the page's own Add to Cart came into view, the widget drops back onto that very
+     button, and on wide screens its suggested questions float over the buy box. So, whatever the screen, scroll position
+     or bar state: while a frame of the widget overlaps a buy button on screen, that frame steps aside (faded, not
+     clickable) and comes back once clear. html.lp-chat-yield hides the launcher with its questions,
+     html.lp-chat-yield-tips the questions only. An open chat is left alone. */
+  const initChatYield = () => {
+    const root = document.documentElement;
+    const GUARDS = '.product-info__buy-buttons, lp-sticky-atc.is-visible .lp-sticky, cart-drawer[open] button[name="checkout"]';
+    const LAUNCHER = 'iframe#chat-button, [class*="messenger-button-iframe"]';
+    const TIPS = 'iframe#mount-floating-engagement-widget';
+    // A frame is measured by what shows in it: Gorgias pads its frames with about 7px of clear space round the bubble
+    const INSET = 6;
+    const lifted = window.matchMedia('(max-width: 1199px)');
+    let box = null, queued = false;
+    const overlaps = (a, b) => a.width > 0 && a.height > 0 && b.width > 0 && b.height > 0 &&
+      a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    // Where a frame comes to rest, not where its lift animation has it now (the CSS lift above the sticky bar, below
+    // 1200px): so it steps aside before it slides onto a button, not after
+    const restingRect = (frame) => {
+      const rect = frame.getBoundingClientRect();
+      const now = getComputedStyle(frame).translate;
+      const nowY = now && now !== 'none' ? parseFloat(now.split(' ')[1] || '0') || 0 : 0;
+      const stickyH = parseFloat(getComputedStyle(root).getPropertyValue('--lp-sticky-h')) || 88;
+      const restY = lifted.matches && root.classList.contains('lp-sticky-on') ? 29 - stickyH : 0;
+      const dy = restY - nowY;
+      return { left: rect.left + INSET, right: rect.right - INSET, top: rect.top + dy + INSET, bottom: rect.bottom + dy - INSET, width: rect.width - 2 * INSET, height: rect.height - 2 * INSET };
+    };
+    const chatOpen = () => {
+      const win = box.querySelector('iframe#chat-window');
+      return !!win && getComputedStyle(win).display !== 'none' && win.getBoundingClientRect().width > 0;
+    };
+    const check = () => {
+      queued = false;
+      if (!box || !box.isConnected) return;
+      let launcher = false, tips = false;
+      if (!chatOpen()) {
+        const guards = Array.from(document.querySelectorAll(GUARDS)).map((el) => el.getBoundingClientRect());
+        const hits = (selector) => Array.from(box.querySelectorAll(selector)).some((frame) => {
+          const rect = restingRect(frame);
+          return guards.some((guard) => overlaps(rect, guard));
+        });
+        launcher = hits(LAUNCHER);
+        tips = launcher || hits(TIPS);
+      }
+      root.classList.toggle('lp-chat-yield', launcher);
+      root.classList.toggle('lp-chat-yield-tips', tips);
+    };
+    const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    const start = () => {
+      box = document.getElementById('gorgias-chat-container');
+      if (!box) return false;
+      // Hiding keeps each frame's place (visibility, opacity), so measuring a hidden frame gives the same answer: no flicker
+      new MutationObserver(schedule).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class'] });
+      new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['class'] });
+      document.querySelectorAll('cart-drawer').forEach((drawer) => new MutationObserver(schedule).observe(drawer, { attributes: true, attributeFilter: ['open'] }));
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      // The lift and the sticky bar move with transitions: measure again where they end
+      document.addEventListener('transitionend', schedule, true);
+      document.addEventListener('variant:change', schedule);
+      schedule();
+      return true;
+    };
+    if (start()) return;
+    // The widget loads late: wait for its container, then stop watching the page
+    const wait = new MutationObserver(() => { if (start()) wait.disconnect(); });
+    wait.observe(document.body, { childList: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChatYield, { once: true });
+  else initChatYield();
+
   /* Sticky Add to Cart: shown whenever the page's own Add to Cart is off screen (below it on first load on mobile, or
      scrolled past it), hidden while that button, the footer, a drawer or the menu is on screen. A hidden bar is inert.
      A variant change replaces the whole bar (product-rerender), so nothing outside may hold a reference to it: the

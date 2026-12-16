@@ -35,12 +35,13 @@ Where each part of the redesign lives and what it depends on. Rules for look and
 - `sections/cart-drawer.liquid` + `snippets/lp-cart-line.liquid`; JS in `assets/lp-premium.js`; CSS in the "Cart drawer (premium revamp)" block of `assets/lp-premium.css`.
 - One action: Checkout (overlay-group `show_view_cart_button: false`). Discounts as chips plus a Savings row.
 - Free delivery: one `.lp-ship` card for both states; Liquid computes `lp_fd_reached` with the same rule as the free-shipping bar; JS rechecks with `Shopify.currency.rate`, fills to 100%, then plays `assets/lp-free-delivery.mp4` once per session (sessionStorage `lp-fd-played`). Row `[data-lp-ship-row]` shows "Delivery: Free". UK rule: free standard delivery at £150 or more, otherwise £7.95.
+- No cart page (D-172): `snippets/lp-cart-redirect.liquid` sends /cart to the last page (from checkout) or the home page, with the drawer open and the query string kept.
 - Share Your Cart: `snippets/lp-share-cart.liquid`, calls the external lpshopify shared-cart API; delegated events (L-013).
 
 ## Referral dialog (checkout confirmation)
 
 - Markup and CSS `snippets/lp-referral-nudge.liquid` (`<dialog data-lp-refq>`); JS `initReferralCheckout` in `assets/lp-premium.js`; animation `assets/lp-referral-anim.mp4`.
-- Trigger: capture-phase `submit` on forms whose submitter is `name="checkout"` (drawer and /cart).
+- Trigger: capture-phase `submit` on forms whose submitter is `name="checkout"` (drawer).
 - Shows only if: Teqnavi button `.referral-banner__name--clickable` exists, no referrer yet, localStorage `lp-ref-optout` is not `1`, and the customer has no `Exigo.CustomerId` metafield (not rendered at all for them).
 - "Add My Referrer" closes the drawer and clicks the app button. The app sets cart attribute `Referral` and cookie `refId`, then reloads to `?ref=<webalias>`; the intent survives in sessionStorage `lp-refq-resume`, so the drawer and a confirmed dialog reopen. The theme writes cart attribute `Referrer Name`.
 - "No, Continue to Checkout" re-submits with `requestSubmit` (after a reload: `/checkout`).

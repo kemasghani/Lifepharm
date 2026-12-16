@@ -1,6 +1,6 @@
 {
   "project": "LifePharm theme redesign (UK, US, EU) + News",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-17",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -1315,6 +1315,27 @@
       ],
       "evidence": [
         "2026-12-16 live UK and EU answers check PASS 390/1440; pairs check PASS on live EU 390 and on the UK page with local files; pagination 30 of 30 on a saved copy of the widget"
+      ]
+    },
+    {
+      "id": "cart-page-off",
+      "area": "cart",
+      "title": "No cart page: /cart opens the cart drawer; old /cart referral box off (D-172)",
+      "status": "passing",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "/cart from an email or bookmark lands on the home page with the drawer open and the query string kept",
+        "Checkout cart icon returns to the last page with the drawer open",
+        "/cart without JavaScript still renders (no 404); old referral box gone",
+        "No JS errors, no horizontal scroll"
+      ],
+      "evidence": [
+        "2026-12-17 B draft 190162272642: redirect, checkout return and no-JS checks PASS; console clean"
       ]
     }
   ]

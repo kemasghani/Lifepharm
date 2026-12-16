@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · cart-page-off · No cart page: /cart opens the cart drawer (D-172, Rori)
+- Done (master, uk, us, eu, staging, uk-home-b): new `snippets/lp-cart-redirect.liquid` replaces `snippets/lp-checkout-return.liquid` (render in `layout/theme.liquid`); `templates/cart.json`: `custom_liquid_E3qpCr` (old referral box) `"disabled": true`, merged per branch. B 190162272642 and staging 193151959352 by API upload.
+- Evidence: B 190162272642: /cart?utm_source=… → home with the UTM and the drawer open; checkout cart icon from the LAMININE page → back on LAMININE with the drawer open; /cart without JS = 200 with the cart page and no old box; no console errors; `./init.sh --full` 0 fail, theme check at baseline; Shopify validator passes.
+- Left: Rori tests shared cart, back to cart from checkout and the drawer referral on the live stores.
+
 ## 2026-12-16 · cart-drawer-speed · Cart drawer light and quick, ignored taps fixed (owner, D-171)
 - Done (master, uk, us, eu, staging, uk-home-b): `assets/theme.js` (one compositor slide; no second drawer on refresh, L-102), `assets/lp-premium.js` (price label no longer rewrites itself for ever, L-103), `assets/lp-premium.css` (trust line animation pauses while the drawer is closed). New check `tools/qa/cart_drawer_check.py`.
 - Evidence: `./init.sh --full` READY. UK page with the local files, 4x CPU slowdown: open about 305 ms (was 725), close about 240 ms (was 800), 32 of 32 real taps answered (was 3 to 6 ignored of 12).

@@ -28,6 +28,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 - Done: `?offer=<code>` gate (head script, sessionStorage), One-Time preselected on arrival, compact gift row slotted into the Skio One-Time option, gift image and "+ OMNIA FREE" in the sticky Add to Cart, settings text updated (end label setting dropped), locale trimmed; draft banner and promo bar links carry `&offer=glowgift`.
 - Evidence: US draft 194628845877: direct PDP visit shows nothing and a 50 mL one-time add gives LAMIDERM only, no code; banner click lands on One-Time with the row and the sticky gift; Subscribe hides the sticky gift, 15 mL removes the row; sticky ADD gives LAMIDERM + OMNIA Free + GLOWGIFT (applicable). Row fits one line at a 358px picker; no JS errors; user's cart restored. `./init.sh --full`: 0 fail.
 - Decisions: D-179.
+- Add to cart speed (owner: "ada delay ... 1 detik"): root cause was three cart calls before the theme's add with no busy state (1.8 s dead button, 2.95 s to drawer). Fixed: gift rides in the theme's add via `formdata`, code first only when missing, busy at once, double press guarded. Measured on the draft: busy 11 ms; drawer 1.5 s first add, 1.0 s with the code on (plain add 0.9 s); request bodies checked (one-time, subscription untouched, direct visit untouched); triple press gives one add (L-109).
 - Next: switch the offer on for a live store only on the owner's word.
 
 ## 2026-12-17 · gift-offer · Gift offer in sync from product page to checkout; GLOWGIFT on the US draft (D-178)

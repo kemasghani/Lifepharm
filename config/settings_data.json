@@ -9,6 +9,12 @@
  */
 {
   "current": {
+    "lp_offer_enable": true,
+    "lp_offer_code": "GLOWGIFT",
+    "lp_offer_buy_variant": "50492478980405",
+    "lp_offer_buy_label": "LAMIDERM 50 mL",
+    "lp_offer_gift": "omnia",
+    "lp_offer_ends_at": "2026-12-31T23:59:00-08:00",
     "page_width": 1500,
     "section_vertical_spacing": "medium",
     "section_boxed_horizontal_spacing": "medium",

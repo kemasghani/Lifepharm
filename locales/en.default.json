@@ -568,6 +568,13 @@
       "save": "Save [percent]%",
       "never": "Don't ask me again"
     },
+    "promo_bar": {
+      "ends": "Offer ends {{ date }}",
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s"
+    },
     "gift": {
       "eyebrow": "Free Gift",
       "free": "Free",

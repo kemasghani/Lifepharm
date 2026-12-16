@@ -1332,10 +1332,12 @@
         "/cart from an email or bookmark lands on the home page with the drawer open and the query string kept",
         "Checkout cart icon returns to the last page with the drawer open",
         "/cart without JavaScript still renders (no 404); old referral box gone",
-        "No JS errors, no horizontal scroll"
+        "No JS errors, no horizontal scroll",
+        "After a referrer is picked in the dialog, the drawer keeps Change on every later page; a referrer from an outside IBO link stays locked"
       ],
       "evidence": [
-        "2026-12-17 B draft 190162272642: redirect, checkout return and no-JS checks PASS; console clean"
+        "2026-12-17 B draft 190162272642: redirect, checkout return and no-JS checks PASS; console clean",
+        "2026-12-17 B draft: ?ref= from an internal link not recorded, from outside recorded, /cart?ref= recorded (D-174)"
       ]
     },
     {

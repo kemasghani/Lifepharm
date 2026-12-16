@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · ref-entry · Change stays in the drawer after picking a referrer (D-174)
+- Done (master, uk, us, eu, staging, uk-home-b): `assets/lp-premium.js` (`initReferralCheckout`: `lp-ref-entry` only from outside the store), `snippets/lp-cart-redirect.liquid` (records a link to /cart). B 190162272642 and staging 193151959352 by API upload.
+- Evidence: B 190162272642: internal link with `?ref=` (same-origin referrer) → nothing recorded; typed `?ref=` → recorded; typed `/cart?ref=` → recorded, home with the drawer open; no console errors; validator passes.
+- Found by the owner on US: after a dialog pick, Change showed once, then vanished on the next page view.
+
 ## 2026-12-17 · study-links · Study links no longer open a 404 (LifePharm team's list, D-173)
 - Done (master, uk, us, eu, staging, uk-home-b): 12 studies and the FOOTCHARGE manual now open the copies in Shopify Files, on Our Studies, Science and the FOOTCHARGE FAQs; on the US and Europe also the IMMUNE+++ and joint pain pages, and on the US the event registration and enrol pages (Product Booklet). The new guard check warns on `lifepharm.com/media`.
 - Evidence: each PDF opened and its title matched to the study; UK draft B at 390 and 1440: links open, no horizontal scroll, no JS errors; `./init.sh --full` 0 fail.

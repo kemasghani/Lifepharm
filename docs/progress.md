@@ -24,6 +24,10 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-16 · cart-saving-in · The saving row eases in when a saving appears (D-166)
+- Done (master, uk, us, eu, staging, uk-home-b): `data-lp-save-row` in `sections/cart-drawer.liquid`, ease-in in `assets/lp-premium.css`, one small observer in `assets/lp-premium.js`. B 190162272642 and staging 193151959352 by API upload.
+- Evidence: `./init.sh --full` READY; on the B theme a footer swap like Impact's (replaceChildren) with the saving already shown adds no animation; after a state with no saving the new row gets `is-entering` and plays `lp-save-in`.
+
 ## 2026-12-16 · cart-saving · "You’re saving" total above the subtotal (D-166)
 - Done (master, uk, us, eu, staging, uk-home-b): new `snippets/lp-line-was.liquid` (one source for a line's struck total), `snippets/lp-cart-line.liquid` uses it, `sections/cart-drawer.liquid` sums it minus `cart.total_price`, `assets/lp-premium.css`, `locales/en.default.json` (`lp.cart.savings` = "You’re saving"). Staging 193151959352 and B 190162272642 by API upload.
 - Evidence: `./init.sh --full` READY (theme check 13 = baseline); Shopify `validate_theme` passes; B theme at 390 and 1440: Hydration 3 Count + LAMININE subscription x3 + one-time 30 Count gives −£64.50 (= struck sum − subtotal £279.50); after +1 Hydration −£91.50 on £396.50 (cart restored); no horizontal scroll, no page errors.

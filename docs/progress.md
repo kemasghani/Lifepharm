@@ -24,6 +24,11 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ---
 
+## 2026-12-17 · study-links · Study links no longer open a 404 (LifePharm team's list, D-173)
+- Done (master, uk, us, eu, staging, uk-home-b): 12 studies and the FOOTCHARGE manual now open the copies in Shopify Files, on Our Studies, Science and the FOOTCHARGE FAQs; on the US and Europe also the IMMUNE+++ and joint pain pages, and on the US the event registration and enrol pages (Product Booklet). The new guard check warns on `lifepharm.com/media`.
+- Evidence: each PDF opened and its title matched to the study; UK draft B at 390 and 1440: links open, no horizontal scroll, no JS errors; `./init.sh --full` 0 fail.
+- Left: the same dead links in product metafields (`custom.studies`, manuals) and blog articles on the stores (data, needs the owner's OK); the Achilles heel study on the UK (D-173); study 1 (omicsonline.org) did not answer; staging refuses `page.enroll-page.json` (a section it uses is missing there).
+
 ## 2026-12-17 · cart-page-off · No cart page: /cart opens the cart drawer (D-172, Rori)
 - Done (master, uk, us, eu, staging, uk-home-b): new `snippets/lp-cart-redirect.liquid` replaces `snippets/lp-checkout-return.liquid` (render in `layout/theme.liquid`); `templates/cart.json`: `custom_liquid_E3qpCr` (old referral box) `"disabled": true`, merged per branch. B 190162272642 and staging 193151959352 by API upload.
 - Evidence: B 190162272642: /cart?utm_source=… → home with the UTM and the drawer open; checkout cart icon from the LAMININE page → back on LAMININE with the drawer open; /cart without JS = 200 with the cart page and no old box; no console errors; `./init.sh --full` 0 fail, theme check at baseline; Shopify validator passes.

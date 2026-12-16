@@ -1337,6 +1337,25 @@
       "evidence": [
         "2026-12-17 B draft 190162272642: redirect, checkout return and no-JS checks PASS; console clean"
       ]
+    },
+    {
+      "id": "study-links",
+      "area": "content",
+      "title": "Study and manual links open the PDFs in Shopify Files (D-173)",
+      "status": "in_progress",
+      "stores": [
+        "uk",
+        "us",
+        "eu",
+        "staging"
+      ],
+      "verification": [
+        "Every study link on Our Studies and Science opens a PDF or the journal page",
+        "No lifepharm.com/media link in templates, product metafields or articles"
+      ],
+      "evidence": [
+        "2026-12-17 theme links replaced and checked on UK draft 190162272642; metafields and articles wait for the owner's OK"
+      ]
     }
   ]
 }

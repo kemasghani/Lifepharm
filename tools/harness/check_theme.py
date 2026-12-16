@@ -190,6 +190,18 @@ def check_copy_and_brand() -> None:
     if deep:
         warn(f"--lp-amber-deep used as text/icon colour ({len(deep)}): {', '.join(deep[:5])}")
 
+    # Every lifepharm.com/media file is a 404 since the old site closed (L-104): link the copy in Shopify Files.
+    dead = []
+    pat = re.compile(r"lifepharm\.com(?:\\?/)media(?:\\?/)", re.I)
+    for d in ("templates", "sections", "snippets", "layout", "config"):
+        for p in glob.glob(os.path.join(ROOT, d, "**", "*.*"), recursive=True):
+            with open(p, encoding="utf-8", errors="ignore") as fh:
+                n = len(pat.findall(fh.read()))
+            if n:
+                dead.append(f"{os.path.relpath(p, ROOT)} ({n})")
+    if dead:
+        warn(f"dead lifepharm.com/media links: {', '.join(sorted(dead)[:8])}")
+
 
 SECRET_PATTERNS = [
     (re.compile(r"shp(at|ss|ca|pa)_[0-9a-fA-F]{32}"), "Shopify token"),

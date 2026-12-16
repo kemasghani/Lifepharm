@@ -780,7 +780,7 @@
     const dialog = document.querySelector('[data-lp-refq]');
     if (!dialog) return;
     const lc = (v) => String(v || '').trim().toLowerCase();
-    /* The IBO link the shopper arrived through: a ?ref= on a page reached from outside this store (D-173). The apps
+    /* The IBO link the shopper arrived through: a ?ref= on a page reached from outside this store (D-174). The apps
        also put ?ref=<current referrer> on internal links and on their reload after a pick, so a ?ref= reached from
        one of this store's own pages is an echo: counting it made a referrer picked in the dialog look like a link and
        hid Change. A new key, so values saved by the old rule are not read. */

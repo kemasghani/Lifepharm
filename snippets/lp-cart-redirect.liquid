@@ -18,7 +18,7 @@
         const last = /\/checkouts?\//.test(document.referrer) && store.getItem('lp-last-page');
         const dest = new URL(last || {{ routes.root_url | json }}, location.origin);
         new URLSearchParams(location.search).forEach((value, key) => dest.searchParams.set(key, value));
-        /* An IBO link that points at /cart: the next page sees /cart as its referrer, so record the link here (D-173) */
+        /* An IBO link that points at /cart: the next page sees /cart as its referrer, so record the link here (D-174) */
         const ref = new URLSearchParams(location.search).get('ref');
         let inside = false;
         try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}

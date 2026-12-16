@@ -1,0 +1,28 @@
+{% doc %}
+  Outputs a cart line's struck-through total in minor units: the highest of the variant's reference price
+  (lp-variant-reference, as in the Add to Cart button) times the quantity, the one-time price on a subscription
+  line, the pre-discount line price, and the line's final price. Used by the line price and by the drawer's
+  "You're saving" total (sum of these minus the subtotal), so the two always agree.
+
+  @param {object} line_item - The cart line item
+
+  @example
+  {% capture was %}{% render 'lp-line-was', line_item: line_item %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  capture ref
+    render 'lp-variant-reference', variant: line_item.variant
+  endcapture
+  assign was = ref | plus: 0 | times: line_item.quantity
+  assign once = line_item.selling_plan_allocation.compare_at_price | default: 0 | times: line_item.quantity
+  if once > was
+    assign was = once
+  endif
+  if line_item.original_line_price > was
+    assign was = line_item.original_line_price
+  endif
+  if line_item.final_line_price > was
+    assign was = line_item.final_line_price
+  endif
+  echo was
+-%}

@@ -29,23 +29,8 @@
         <p class="lp-cline__title">{{ title }}</p>
       {%- endif -%}
 
-      {%- comment -%}
-        LP: the struck price matches the Add to Cart button: the highest of the variant's reference price
-        (lp-variant-reference), the one-time price on a subscription line, and the pre-discount line price.
-      {%- endcomment -%}
-      {%- liquid
-        capture lp_ref
-          render 'lp-variant-reference', variant: line_item.variant
-        endcapture
-        assign lp_was = lp_ref | plus: 0 | times: line_item.quantity
-        assign lp_once = line_item.selling_plan_allocation.compare_at_price | default: 0 | times: line_item.quantity
-        if lp_once > lp_was
-          assign lp_was = lp_once
-        endif
-        if line_item.original_line_price > lp_was
-          assign lp_was = line_item.original_line_price
-        endif
-      -%}
+      {%- capture lp_was -%}{%- render 'lp-line-was', line_item: line_item -%}{%- endcapture -%}
+      {%- assign lp_was = lp_was | plus: 0 -%}
       <p class="lp-cline__price">
         {%- if lp_was > line_item.final_line_price -%}
           <s class="lp-cline__was"><span class="sr-only">{{ 'product.price.regular_price' | t }}</span>{{ lp_was | money }}</s>

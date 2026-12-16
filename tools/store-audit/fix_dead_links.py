@@ -37,6 +37,9 @@ LINKS = {
     "pdf/cellnergy/cellnergywellness-instructionmanual-eng.pdf": "cellnergywellness-instructionmanual-eng.pdf",
     "pdf/extrimshape/NA-ENG-ExtrimShape-QRS.pdf": "NA-ENG-ExtrimShape-QRS.pdf",
 }
+# The journal's site no longer answers; LifePharm supplied its own copy of the same 2017 conference paper.
+OMICS = re.compile(r"https?://www\.omicsonline\.org/conference-proceedings/dermatology-2017-scientifictracks-abstracts\.digital/files/assets/basic-html/page-2\.html[^\"\\<> ]*", re.I)
+OMICS_FILE = "LamidermApex-SkinProliferation-WhitePaper-2017.pdf"
 UK_SKIP = ("studies/Cellnergy-AchillesHeel-Study-ENG.pdf",)  # off the UK since the MHRA review (D-159)
 DEAD = re.compile(r"lifepharm\.com/media/[^\"\\<> ]*", re.I)
 # The OMNIA study carried the title of a LAMININE study.
@@ -57,7 +60,8 @@ def fix(text, store):
         pattern = r"https?://(?:www\.)?lifepharm\.com/media/" + re.escape(old) + r"(?:\?ref=retaildirect(?:(?:&amp;|&)ref=retaildirect)*)?"
         text, n = re.subn(pattern, lambda _m: FILES + new, text, flags=re.I)
         count += n
-    return text, count
+    text, n = OMICS.subn(FILES + OMICS_FILE, text)
+    return text, count + n
 
 
 def main():

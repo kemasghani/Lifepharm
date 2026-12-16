@@ -25,7 +25,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 ---
 
 ## 2026-12-17 · study-links · Dead study links gone from store data too; Achilles study off the UK (D-176)
-- Done: `tools/store-audit/fix_dead_links.py` (dry run by default, backup, read-back) on staging, UK, US and Europe: 95 values, 144 links in product metafields and articles; OMNIA study title corrected. Theme (master, uk, us, eu, staging, uk-home-b): study 1 opens the PDF in Shopify Files; the Achilles heel study removed on the UK branches (19 studies there, 20 elsewhere).
+- Done: `tools/store-audit/fix_dead_links.py` (dry run by default, backup, read-back) on staging, UK, US and Europe: 118 values, 171 links in product metafields and articles (23 of them study 1, which also sat in product data); OMNIA study title corrected. Theme (master, uk, us, eu, staging, uk-home-b): study 1 opens the PDF in Shopify Files; the Achilles heel study removed on the UK branches (19 studies there, 20 elsewhere).
 - Evidence: every value read back equal to what was sent; second dry run finds nothing left to change; UK draft B at 390 and 1440: 19 links open, filter counts right, no horizontal scroll, no JS errors; `./init.sh --full` 0 fail.
 - Left (LifePharm to answer): five old price lists in the article "Important update regarding pricing changes" and the old LAMIDERM APEX page (`lifepharm.com/media/lamidermapex/`) in four articles, US and Europe. Two draft CELLNERGY WELLNESS products on the UK keep the old Achilles link (not visible).
 

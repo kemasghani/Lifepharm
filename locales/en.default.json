@@ -533,6 +533,9 @@
       "discover_laminine": "Discover LAMININE",
       "savings": "You’re saving",
       "saving": "You save",
+      "remove_title": "Remove Item?",
+      "remove_text_html": "Remove <strong data-lp-rmv-name>this item</strong> from your cart?",
+      "remove_cancel": "Cancel",
       "free_delivery_title": "Free Delivery Unlocked",
       "free_delivery_text": "Your order ships free, at no extra cost.",
       "free_order_html": "<strong>Free shipping</strong> on this order"

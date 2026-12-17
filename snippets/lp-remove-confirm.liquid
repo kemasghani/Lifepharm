@@ -1,0 +1,16 @@
+{% doc %}
+  Asks before a cart line is removed (D-191): "Remove Item?", the product's name, Cancel and Remove. Opened by the bin of
+  snippets/lp-cart-line.liquid through assets/lp-premium.js (initRemoveConfirm). Without JavaScript the bin is a plain
+  link that removes the line.
+
+  @example
+  {% render 'lp-remove-confirm' %}
+{% enddoc %}
+<dialog class="lp-rmv" data-lp-rmv aria-labelledby="lp-rmv-title" aria-describedby="lp-rmv-text">
+  <p class="lp-rmv__title" id="lp-rmv-title">{{ 'lp.cart.remove_title' | t }}</p>
+  <p class="lp-rmv__text" id="lp-rmv-text">{{ 'lp.cart.remove_text_html' | t }}</p>
+  <div class="lp-rmv__actions">
+    <button type="button" class="lp-rmv__btn" data-lp-rmv-cancel>{{ 'lp.cart.remove_cancel' | t }}</button>
+    <button type="button" class="lp-rmv__btn lp-rmv__btn--go" data-lp-rmv-go>{{ 'cart.order.remove' | t }}</button>
+  </div>
+</dialog>

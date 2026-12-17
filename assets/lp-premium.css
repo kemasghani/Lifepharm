@@ -900,34 +900,65 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 @media (hover: hover) { .lp-cshare .share-cart-link:hover { background: rgb(var(--lp-sand)); } }
 
 /* Lines */
-.cart-drawer__line-items { border-top: 1px solid var(--lp-hairline); }
+.cart-drawer__line-items { display: grid; gap: .75rem; }
 .cart-drawer__line-items > * + * { padding-block-start: 0; }
-.lp-cline { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 1rem; align-items: start; padding-block: 1.25rem; border-bottom: 1px solid var(--lp-hairline); }
-.lp-cline__media { width: 88px; min-width: 88px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: rgb(var(--lp-sand)); }
+/* One line = one card (D-191): image | name + bin, options, tags, then price and stepper on the bottom row */
+.cart-drawer .lp-cline { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: .75rem; align-items: stretch; padding: .75rem; border: 1px solid rgb(var(--lp-sand)); border-radius: 18px; background: #fff; }
+.lp-cline__media { align-self: start; width: 84px; min-width: 84px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #f1f1f2; }
 .lp-cline__media a { display: block; height: 100%; }
 .lp-cline__media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; padding: 6px; }
-.lp-cline__info { display: grid; gap: .3rem; min-width: 0; width: 100%; justify-items: stretch; }
-.lp-cline__head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-.lp-cline__title { margin: 0; font-size: .9375rem; font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: rgb(var(--lp-ink)); text-decoration: none; }
+.lp-cline__info { display: flex; flex-direction: column; gap: .25rem; min-width: 0; width: 100%; }
+.lp-cline__head { display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
+.lp-cline__text { display: grid; gap: .25rem; min-width: 0; }
+.lp-cline__title { min-width: 0; margin: 0; padding-block-start: .125rem; font-size: .9375rem; font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: rgb(var(--lp-ink)); text-decoration: none; text-wrap: balance; }
 @media (hover: hover) { a.lp-cline__title:hover { text-decoration: underline; text-underline-offset: 3px; } }
-/* Line price reads like the Add to Cart button: struck reference, then the price, on one line */
-.lp-cline__price { margin: 0; display: flex; align-items: baseline; gap: .4rem; font-size: .9375rem; font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lp-cline__was { font-size: .8125rem; font-weight: 500; color: rgb(var(--lp-muted)); }
+/* Bin: a 36px circle inside a 44px target; the negative margin lines the circle up with the stepper's edge */
+.lp-cline__remove { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px -4px -4px 0; border-radius: 50%; color: rgb(var(--lp-ink)); }
+.lp-cline__remove::before { content: ""; position: absolute; inset: 4px; border: 1px solid #cfd1d2; border-radius: 50%; transition: background-color var(--lp-dur-1) var(--lp-ease), border-color var(--lp-dur-1) var(--lp-ease); }
+.lp-cline__remove svg { position: relative; pointer-events: none; }
+@media (hover: hover) { .lp-cline__remove:hover::before { background: #f1f1f2; border-color: rgb(var(--lp-ink)); } }
 .lp-cline__meta, .lp-cline__props { margin: 0; padding: 0; list-style: none; font-size: .8125rem; line-height: 1.45; color: rgb(var(--lp-muted)); }
 .lp-cline__meta span + span::before { content: "\00B7"; margin-inline: .4rem; }
 .lp-cline__plan { display: inline-flex; align-items: center; gap: .3rem; }
 .lp-cline__plan svg { color: rgb(var(--lp-amber)); flex: none; }
-/* Line discount: a soft amber chip with the tag icon beside the name; the strike-through price shows the amount, the Savings row the total */
-.lp-cline__deals { display: grid; justify-items: start; gap: .375rem; margin: .25rem 0 0; padding: 0; list-style: none; }
-.lp-cline__deal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: .4375rem; max-width: 100%; padding: .375rem .625rem; border-radius: 8px; background: rgb(var(--lp-amber) / .1); font-size: .75rem; font-weight: 600; line-height: 1.4; color: rgb(var(--lp-ink)); }
-.lp-cline__deal-icon { margin-top: .1rem; color: rgb(var(--lp-amber)); }
-.lp-cline__deal-name { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
+/* Tags: "Free Gift" and the discount's name, side by side, one height; the struck price shows the amount */
+.lp-cline__deals { display: flex; flex-wrap: wrap; gap: .375rem; margin: .125rem 0 0; padding: 0; list-style: none; }
+.lp-cline__deal, .lp-cline__gift { display: inline-flex; align-items: center; gap: .3125rem; max-width: 100%; padding: .25rem .5rem; border-radius: 6px; background: rgb(var(--lp-amber) / .12); font-size: .6875rem; font-weight: 600; line-height: 1.3; color: rgb(var(--lp-ink)); }
+.lp-cline__gift { background: rgb(var(--lp-amber)); color: #1f1e20; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.lp-cline__deal-icon { flex: none; color: rgb(var(--lp-amber)); }
+.lp-cline__deal-name { min-width: 0; overflow-wrap: anywhere; }
+/* Bottom row: struck reference and price, stepper at the right. Long amounts stack instead of pushing the stepper */
+.lp-cline__foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; margin-block-start: auto; padding-block-start: .25rem; }
+.lp-cline--gift .lp-cline__foot { min-height: 0; }
+.lp-cline__price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .375rem; min-width: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; color: rgb(var(--lp-ink)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-cline__was { font-size: .8125rem; font-weight: 500; color: rgb(var(--lp-muted)); }
+/* The stepper is slimmer here than on its own (36px buttons whose tap area reaches 44px), so price and stepper share a row */
+.lp-cline .lp-qty { flex: none; }
+.lp-cline .lp-qty__btn { position: relative; width: 36px; }
+.lp-cline .lp-qty__btn::after { content: ""; position: absolute; inset: 0 -4px; }
+.lp-cline .lp-qty .lp-qty__input { width: 1.75rem; min-width: 1.75rem; }
+@media (min-width: 700px) { .cart-drawer .lp-cline { grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; padding: .875rem; } .lp-cline__media { width: 96px; min-width: 96px; } .lp-cline__price { font-size: 1.0625rem; } }
+@media (max-width: 374px) { .lp-cline__foot { flex-wrap: wrap; } }
+@media (max-width: 359px) { .cart-drawer .lp-cline { grid-template-columns: 72px minmax(0, 1fr); gap: .75rem; } .lp-cline__media { width: 72px; min-width: 72px; } }
+/* "Remove Item?" (snippets/lp-remove-confirm.liquid): a small centred card over the drawer */
+.lp-rmv { width: min(22.5rem, calc(100vw - 40px)); max-width: none; margin: auto; padding: 1.5rem; border: 0; border-radius: 22px; background: #fff; color: rgb(var(--lp-ink)); box-shadow: 0 30px 80px -24px rgb(var(--lp-ink) / .5); }
+.lp-rmv::backdrop { background: rgb(var(--lp-ink) / .45); }
+.lp-rmv[open] { animation: lp-refq-in 240ms cubic-bezier(.16, 1, .3, 1); }
+.lp-rmv[open]::backdrop { animation: lp-refq-fade 200ms ease-out; }
+.lp-rmv__title { margin: 0 0 .375rem; font-family: var(--lp-serif); font-weight: 400; font-size: 1.625rem; line-height: 1.2; }
+.lp-rmv__text { margin: 0 0 1.375rem; font-size: .9375rem; line-height: 1.55; color: rgb(var(--lp-muted)); text-wrap: pretty; }
+.lp-rmv__text strong { font-weight: 600; color: rgb(var(--lp-ink)); }
+.lp-rmv__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; }
+button.lp-rmv__btn:not(#lp-none) { min-height: 48px; margin: 0; padding: 0 1rem; border: 0; border-radius: 12px; background: #f1f1f2; color: rgb(var(--lp-ink)); font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; transition: background-color var(--lp-dur-1) var(--lp-ease); }
+button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: #1f1e20; }
+@media (hover: hover) { button.lp-rmv__btn:not(#lp-none):hover { background: rgb(var(--lp-sand)); } button.lp-rmv__btn--go:not(#lp-none):hover { background: #f08600; } }
+.lp-rmv__btn:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .lp-rmv[open], .lp-rmv[open]::backdrop { animation: none; } }
 .lp-csum__row--save { align-items: center; font-size: .75rem; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; }
 .lp-csum__save { padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-weight: 700; }
 .lp-csum__row--save.is-entering { overflow: hidden; animation: lp-save-in 450ms var(--lp-ease) both; }
 @keyframes lp-save-in { from { opacity: 0; max-height: 0; transform: translateY(-4px); } to { opacity: 1; max-height: 3rem; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-csum__row--save.is-entering { animation: none; } }
-.lp-cline__actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: .5rem; }
 .lp-qty { display: inline-flex; align-items: center; height: 44px; border: 1px solid rgb(var(--lp-ink) / .14); border-radius: 999px; }
 .lp-qty__btn { display: grid; place-items: center; width: 44px; height: 42px; border-radius: 999px; color: rgb(var(--lp-ink)); transition: background-color var(--lp-dur-1) var(--lp-ease), opacity var(--lp-dur-1) var(--lp-ease); }
 .lp-qty__btn:disabled { opacity: .3; cursor: not-allowed; }
@@ -937,8 +968,6 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 @media (hover: hover) { .lp-qty__btn:not(:disabled):hover { background: rgb(var(--lp-sand)); } }
 .lp-qty .lp-qty__input { width: 2rem; min-width: 2rem; height: 42px; padding: 0; border: 0; background: transparent; box-shadow: none; text-align: center; font-size: .875rem; font-weight: 600; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
 .lp-qty .lp-qty__input::-webkit-inner-spin-button, .lp-qty .lp-qty__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.lp-cline__remove { display: inline-flex; align-items: center; min-height: 44px; font-size: .8125rem; color: rgb(var(--lp-muted)); text-decoration: underline; text-decoration-color: rgb(var(--lp-muted) / .4); text-underline-offset: 3px; }
-@media (hover: hover) { .lp-cline__remove:hover { color: rgb(var(--lp-ink)); text-decoration-color: currentColor; } }
 .lp-cline .pill-loader { position: absolute; inset: auto 0 6px 0; margin-inline: auto; }
 
 /* Footer: subtotal, one Checkout button, trust line */
@@ -973,6 +1002,18 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-cempty__actions { display: grid; justify-items: center; gap: .5rem; width: 100%; margin-block-start: 1rem; }
 .lp-cempty__actions .button { width: 100%; }
 .lp-cempty__link { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 600; color: rgb(var(--lp-ink)); text-decoration: underline; text-underline-offset: 3px; }
+/* Phones: the cart is the whole screen (D-191), edge to edge. There is no page left beside it to tap, so the title row with
+   the close button stays in view; the lines scroll between it and the summary with Checkout. One 20px side margin. */
+@media (max-width: 699px) {
+  .cart-drawer { --drawer-body-padding: 0 1.25rem 1.25rem; --drawer-footer-padding: .875rem 1.25rem calc(.875rem + env(safe-area-inset-bottom)); height: 100%; height: 100dvh; padding: 0; }
+  .cart-drawer::part(content) { border-radius: 0; }
+  .cart-drawer__top { display: contents; }
+  .cart-drawer__top > :first-child { position: sticky; top: 0; z-index: 2; margin-inline: -1.25rem; padding: .625rem 1.25rem; border-bottom: 1px solid rgb(var(--lp-sand)); background: #fff; }
+  .cart-drawer__top > .lp-ship { margin-block: .875rem .75rem; }
+  .cart-drawer__top:not(:has(> .lp-ship)) + * { margin-block-start: .875rem; }
+  .cart-drawer [slot="footer"] { gap: .75rem; }
+  .cart-drawer > [is="close-button"] { top: .625rem; inset-inline-end: 1.25rem; }
+}
 @media (prefers-reduced-motion: reduce) { .cart-drawer * { transition: none !important; } }
 
 /* ---------- Buy-box dropdown content (D-066): lists sit inside the text column, markers hang in the indent.
@@ -1380,6 +1421,3 @@ html[data-lp-gift-on][data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-t
 @media (max-width: 359px) { .lp-sticky__thumbs { display: none; } }
 @media screen and (min-width: 700px) { .lp-gift__item { flex-direction: row; gap: .75rem; padding: .75rem; text-align: start; } .lp-gift__media { width: 60px; height: 60px; } .lp-gift__price { justify-content: flex-start; } .lp-gift-thumb { width: 30px; height: 30px; right: -9px; bottom: -6px; } }
 /* The gift line in the cart drawer: a Free Gift label, "Free" for the price and no stepper (its quantity follows the item) */
-.lp-cline__gift { display: inline-flex; align-items: center; padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--lp-ink)); }
-.lp-cline__free { font-weight: 700; }
-.lp-cline__giftnote { margin: 0; font-size: .8125rem; line-height: 1.45; color: rgb(var(--lp-muted)); }

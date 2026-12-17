@@ -1230,20 +1230,19 @@
   else initReferralCheckout();
 
 
-  /* Gift offer (theme settings > Gift offer, D-178, D-179): what the shopper is shown is what the cart holds, at every step.
-     Only for a shopper who came in through the offer's link (?offer=<code>; sessionStorage lp-gift-offer, set in <head>
-     by snippets/lp-gift-offer-config.liquid). Anyone else is shown nothing and nothing is added; a cart that already
-     holds the gift line is still kept in step, so it never ends up charging for the gift.
+  /* Gift offer (theme settings > Gift offer, D-178, D-195): what the shopper is shown is what the cart holds, at every step.
+     For every shopper, on any page.
      The code is a Buy X Get Y discount, which Shopify applies to one-time purchases only: an item on Subscribe & Save
      does not earn the gift, so it is never counted, promised or added for one.
-     - Product page: arriving through the link picks One-Time Purchase; the gift is a row of that option (slot of the
-       plan picker) and of the sticky Add to Cart, shown while html[data-lp-gift-state="on"].
+     - Product page: arriving through the offer's link (?offer=<code>) picks One-Time Purchase; the gift is a row of that option (slot of the
+       plan picker), whichever size is chosen, and of the sticky Add to Cart while html[data-lp-gift-state="on"].
      - Add to cart of the qualifying variant as a one-time purchase: the gift line (property _lp_gift) and the code go
        into the cart first, then
        the theme's own add runs, so the drawer opens once with the item, the gift at Free and the code's chip.
      - Any later cart change (quantity, remove, another page): the gift line follows the item's quantity, less any gift
        the shopper added themselves, and the code is applied while it earns something and taken off when it does not.
        Removing the gift line is respected for the session (lp-gift-declined) until the item is added again.
+       The code does not combine with others: when another code wins, the gift line leaves with it, never charged.
      - Checkout: the code rides on the cart, so checkout opens with it applied. */
   const initGiftOffer = () => {
     const source = document.getElementById('lp-gift-offer');
@@ -1252,7 +1251,6 @@
     try { offer = JSON.parse(source.textContent); } catch (e) { return; }
     if (!offer || !offer.code || !offer.buy || !offer.gift) return;
     const live = () => !offer.ends || Date.now() < offer.ends * 1000;
-    const viaLink = () => { try { return sessionStorage.getItem('lp-gift-offer') === String(offer.code).trim().toUpperCase(); } catch (e) { return false; } };
     const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
     const CODE = String(offer.code).trim();
     const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
@@ -1277,10 +1275,10 @@
     const plan = (cart, extra = 0) => {
       const buyQty = qty(cart.items.filter(earnsGift)) + extra;
       const giftLines = cart.items.filter(isGift);
-      if (!viaLink() && !giftLines.length) return null;
       const ownGift = qty(cart.items.filter((l) => l.variant_id === offer.gift && !isGift(l)));
       if (buyQty === 0) { store.set(HAD, false); store.set(DECLINED, false); }
       else if (!giftLines.length && store.get(HAD) && !extra) { store.set(DECLINED, true); store.set(HAD, false); }
+      else if (giftLines.length && (cart.discount_codes || []).some((d) => same(d.code, CODE) && d.applicable === false)) { store.set(DECLINED, true); store.set(HAD, false); }
       const on = live() && buyQty > 0;
       const want = on && !store.get(DECLINED) ? Math.max(0, buyQty - ownGift) : 0;
       const codes = codesOf(cart);
@@ -1334,7 +1332,7 @@
     const earning = (form) => {
       const id = form.elements.id && Number(form.elements.id.value);
       const onPlan = form.elements.selling_plan && form.elements.selling_plan.value;
-      return id === offer.buy && !onPlan && live() && viaLink();
+      return id === offer.buy && !onPlan && live();
     };
     // Marks the form with how many gifts its add carries, for the FormData built while this submit is being handled
     const prepare = (form, cart) => {
@@ -1421,8 +1419,14 @@
     // Product page: html[data-lp-gift-state] = on (qualifying variant, one-time), plan (qualifying variant on a plan) or
     // size (another variant); the gift row in the One-Time option and the sticky bar's gift follow it through CSS.
     const row = document.querySelector('[data-lp-gift]');
-    if (!row || !viaLink()) return;
+    if (!row) return;
     const formId = row.dataset.formId;
+    // Another size is chosen: a tap on the gift chooses the size that earns it (the tap itself picks One-Time Purchase)
+    row.addEventListener('click', () => {
+      if (document.documentElement.dataset.lpGiftState !== 'size') return;
+      const size = row.dataset.buyOption && document.querySelector(`input[type="radio"][form="${formId}"][value="${row.dataset.buyOption}"]`);
+      if (size) size.click();
+    });
     const show = () => {
       const form = document.getElementById(formId);
       if (!form) return;

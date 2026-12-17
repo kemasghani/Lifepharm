@@ -577,7 +577,8 @@
       "shipping": "Delivery",
       "shipping_gbp": "UK Delivery",
       "shipping_usd": "US Shipping",
-      "label": "Free gift with this one-time purchase: {{ gift }}, worth {{ price }}, free.",
+      "label": "Free gift with a one-time purchase of {{ item }}: {{ gift }}, worth {{ price }}.",
+      "with": "Included With {{ item }}",
       "line": "Free with your {{ item }}"
     },
     "referral": {

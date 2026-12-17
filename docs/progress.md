@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · gift-offer · Ticked "Included With Your Order" list on the US draft (D-185)
+
+- Done: `promo-glowgift` fb136a3 and b315090, uploaded to the US draft 194628845877 (gift offer settings switched on there again). Nothing live changed.
+- Evidence: draft at 390, 320 and 1440: no horizontal scroll, no JS errors; One-Time shows the list and the sticky gift, Subscribe hides the sticky gift. Liquid validator: all files pass. Add to cart not repeated (its code is unchanged).
+- Next: on the owner's OK, port snippet, CSS and locale strings to master, us, eu, uk, staging and uk-home-b.
+
 ## 2026-12-17 · GLOWGIFT live on the UK and EU stores too (D-183)
 
 - master 76ebbf1 (UK) and eu e5380f0: homepage banner, promo bar with countdown, gift offer on. uk, staging, uk-home-b: section and locale only (staging and UK B themes uploaded).

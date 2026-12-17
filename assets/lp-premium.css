@@ -1370,6 +1370,7 @@ html[data-lp-gift-on][data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-t
 .lp-gift__tick { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #ff8f00; color: #1f1e20; }
 .lp-gift__tick .lp-icon { stroke-width: 2.6; }
 .lp-gift--box { margin-block: .25rem .875rem; padding: .875rem 1rem; border: 1.5px solid #cfd1d2; border-radius: 16px; background: #fff; }
+.lp-sticky__thumbs { position: relative; flex: none; display: block; }
 .lp-gift-thumb { position: absolute; right: -7px; bottom: -5px; width: 26px; height: 26px; padding: 2px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 2px #fff, 0 3px 8px -2px rgba(65, 64, 66, .28); }
 .lp-gift-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lp-gift-tag { align-items: center; gap: .375rem; font-weight: 600; color: #414042; }

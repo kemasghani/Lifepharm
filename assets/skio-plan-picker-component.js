@@ -608,7 +608,7 @@ position: relative;
       .selling-plan-dropdown:hover, .selling-plan-dropdown:focus { border-color: var(--lp-ink); outline: none; }
       .selling-plan-dropdown-label:empty { display: none; }
       .group-input:focus-visible ~ .group-label { outline: 2px solid var(--lp-amber); outline-offset: 3px; border-radius: 16px; }
-      @media (max-width: 420px) { .group-label { padding: 18px 16px; } .group-content { padding-left: 0; } .group-title { font-size: 16px; } .skio-price { font-size: 16px; } }
+      @media (max-width: 420px) { .group-label { padding: 18px 16px; } .group-content { padding-left: 0; } .group-title { font-size: 16px; } .skio-price { font-size: 16px; gap: 6px; } .skio-price s { font-size: 13px; } .group-topline { gap: 8px; } .group-title-container { gap: 10px; } }
       @media (prefers-reduced-motion: reduce) { .group-container, .skio-radio { transition: none; } }
     `,
   ]

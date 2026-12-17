@@ -1015,6 +1015,8 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
   .cart-drawer__top { display: contents; }
   .cart-drawer__top > :first-child { position: sticky; top: 0; z-index: 2; margin-inline: -1.25rem; padding: .625rem 1.25rem; border-bottom: 1px solid rgb(var(--lp-sand)); background: #fff; }
   .cart-drawer__top > .lp-ship { margin-block: .875rem 1rem; }
+  .lp-chead > p { white-space: nowrap; }
+  @media (max-width: 359px) { .lp-chead .lp-chead__title { font-size: 1.375rem; } }
   .cart-drawer__top:not(:has(> .lp-ship)) + * .cart-drawer__line-items > :first-child { border-top: 0; }
     .cart-drawer [slot="footer"] { gap: .75rem; }
   @media (hover: none) { .cart-drawer .drawer__close-icon:focus-visible { outline: none; } }

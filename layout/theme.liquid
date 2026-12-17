@@ -32,7 +32,10 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- if lp_locked == false and content_for_layout contains '<!--lp-head ' -%}
       {{ content_for_layout | split: '<!--lp-head ' | last | split: ' lp-head-->' | first }}
     {%- endif %}
-    {% render 'skio-head' %}
+    {%- comment -%}LP: Skio's script (47 KB) only adds group details to an Add to Cart. On product, cart and account pages it starts here; elsewhere it starts after the first view (end of this file), so it does not compete with the first picture (D-200).{%- endcomment -%}
+    {%- assign lp_skio_first = false -%}
+    {%- if request.page_type == 'product' or request.page_type == 'cart' or request.page_type contains 'customers/' -%}{%- assign lp_skio_first = true -%}{%- endif -%}
+    {%- if lp_skio_first -%}{%- render 'skio-head' -%}{%- endif %}
 	
     {%- if shop.id == 88501289269 or shop.id == 69939265753 -%}<meta name="google-site-verification" content="FhbwC9f_PrVfp9Jx9FMxa_obewPdYoMULhRjl4yrNh0">{%- endif %}
     <meta name="theme-color" content="{{ settings.header_background }}">
@@ -371,7 +374,8 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- else -%}
       <script>function myInit(){ StampedFn.init({ apiKey: '6009ba3b-05fe-4b7b-9e14-4662bbc7c953', sId: '337645' }); }</script>
     {%- endif -%}
-    {%- comment -%}LP: third-party widgets that are not needed for the first view (Stamped reviews, the Clinicians' Choice badge) start once the page is parsed and its first image has loaded, on the first touch, or after 4 seconds at the latest (D-090). Referral, Exigo and subscription scripts are not delayed.{%- endcomment -%}
+    {%- comment -%}LP: third-party widgets that are not needed for the first view (Stamped reviews, the Clinicians' Choice badge) start once the page is parsed and its first image has loaded, on the first touch, or after 4 seconds at the latest (D-090). Referral and Exigo scripts are never delayed; Skio's only outside product, cart and account pages (D-200).{%- endcomment -%}
+    {%- unless lp_skio_first -%}<template data-lp-after-view>{%- render 'skio-head' -%}</template>{%- endunless %}
     <script>
       (function () {
         var started = false;

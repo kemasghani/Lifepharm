@@ -798,6 +798,8 @@
        ?ref=<pick> in the address, and that address opened again (Enter in the address bar, a new or restored tab) has no
        referrer, so it looks like an IBO link. The pick's web alias is remembered: the same ?ref= is the pick's echo and
        locks nothing; a different one is a real IBO link, which wins, locks and clears the pick. */
+    // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
+    const storedAlias = () => { try { return String((JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '').trim(); } catch (e) { return ''; } };
     const PICK = 'lp-ref-pick';
     const pickAlias = () => { try { return localStorage.getItem(PICK) || ''; } catch (e) { return ''; } };
     document.addEventListener('click', (event) => {
@@ -819,8 +821,6 @@
       } catch (e) {}
     }
     const linkAlias = () => { try { return localStorage.getItem(LINK) || ''; } catch (e) { return ''; } };
-    // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
-    const storedAlias = () => { try { return String((JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '').trim(); } catch (e) { return ''; } };
     const NEVER = 'lp-ref-optout';
     const never = () => { try { return localStorage.getItem(NEVER) === '1'; } catch (e) { return false; } };
     const setNever = () => { try { localStorage.setItem(NEVER, '1'); } catch (e) { /* storage unavailable */ } };
@@ -1055,6 +1055,7 @@
           localStorage.removeItem('sync_engine_referral');
           localStorage.removeItem('sync_engine_session_id');
           document.cookie = 'sync_engine_session_id=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
+          document.cookie = 'refId=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
           localStorage.removeItem(LINK);
           localStorage.removeItem(PICK);
           sessionStorage.removeItem('lp-ref-name');
@@ -2133,7 +2134,8 @@
       try { url = new URL(href, location.href); } catch (e) { return; }
       if (!/^https?:$/.test(url.protocol)) return;
       const hashRef = href.match(/#[^#]*?[?&](ref=[^&#]*)/i);
-      if (!keep(url.hostname)) tidy = strip(href);
+      // /cart needs no referrer: it is already in the cart
+      if (!keep(url.hostname) || (url.hostname === location.hostname && /\/cart\/?$/.test(url.pathname))) tidy = strip(href);
       else if (hashRef) {
         const [base, hash] = [href.slice(0, href.indexOf('#')), href.slice(href.indexOf('#'))];
         tidy = base + (base.includes('?') ? '&' : '?') + hashRef[1] + strip(hash);

@@ -1400,18 +1400,19 @@ tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-butt
 }
 
 /* ---------- Gift offer (theme settings > Gift offer, D-178/D-179; snippets/lp-gift-offer.liquid, lp-cart-line.liquid) ----------
-   Shown only to a shopper who came in through the offer's link: html[data-lp-gift-on] (set in <head> by
-   snippets/lp-gift-offer-config.liquid); html[data-lp-gift-state="on"] while the chosen variant and plan earn the gift.
+   Shown to every shopper (D-195). html[data-lp-gift-state]: "on" while the chosen variant and plan earn the gift, "size"
+   while another size is chosen (a line above the tiles names the size that earns them).
    In the One-Time Purchase option it is two equal tiles with a plus between them (D-189): the gift (price struck, FREE)
    and shipping (FREE). Never a "+" between the gift's own image and name: it read as two OMNIAs.
    The sticky bar shows the gift's image over the item's and "Free OMNIA Gift". */
-.lp-gift, .lp-gift-thumb, .lp-gift-tag { display: none; }
-html[data-lp-gift-on] .lp-gift { display: grid; }
-html[data-lp-gift-on][data-lp-gift-state="on"] .lp-gift-thumb { display: block; }
-html[data-lp-gift-on][data-lp-gift-state="on"] .lp-gift-tag { display: inline-flex; }
-html[data-lp-gift-on][data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-tag) { display: none; }
+.lp-gift__note, .lp-gift-thumb, .lp-gift-tag { display: none; }
+html[data-lp-gift-state="on"] .lp-gift-thumb { display: block; }
+html[data-lp-gift-state="on"] .lp-gift-tag { display: inline-flex; }
+html[data-lp-gift-state="size"] .lp-gift__note { display: block; grid-row: 1; grid-column: 1 / span 2; font-size: .875rem; font-weight: 600; line-height: 1.3; }
+html[data-lp-gift-state="size"] :is(.lp-gift__item, .lp-gift__plus) { grid-row: 2; }
+html[data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-tag) { display: none; }
 /* Fixed colours: inside the plan picker the --lp-* tokens are the component's own hex values (inherited through the slot) */
-.lp-gift { position: relative; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .625rem; margin: .5rem 0 0; color: #414042; cursor: pointer; }
+.lp-gift { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .625rem; margin: .5rem 0 0; color: #414042; cursor: pointer; }
 .lp-gift__item { display: flex; flex-direction: column; align-items: center; gap: .375rem; min-width: 0; padding: .75rem .5rem .875rem; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #e2e3e4; text-align: center; }
 .lp-gift__media { flex: none; display: grid; place-items: center; width: 68px; height: 68px; color: #ff8f00; }
 .lp-gift__media img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.2); }

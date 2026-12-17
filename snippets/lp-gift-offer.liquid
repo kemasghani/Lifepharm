@@ -1,10 +1,10 @@
 {% doc %}
-  The free gift of the running gift offer (theme settings > Gift offer, D-178/D-179), on the product whose variant earns
-  it. Only shoppers who came in through the offer's link (?offer=<code>, html[data-lp-gift-on], set by
-  snippets/lp-gift-offer-config.liquid) see it; CSS hides every part for everyone else.
+  The free gift of the running gift offer (theme settings > Gift offer, D-178/D-195), on the product whose variant earns
+  it, for every shopper.
 
   part 'slot'  two equal tiles inside the plan picker's One-Time Purchase option (slot "lp-gift" of
-               assets/skio-plan-picker-component.js, which shows it only while the qualifying variant is chosen, D-189):
+               assets/skio-plan-picker-component.js, D-189). While another size is chosen a line above them names the size that earns
+               them, and a tap chooses it (initGiftOffer in assets/lp-premium.js):
                the gift (its price struck, FREE) and shipping (FREE) with a plus between them. Shipping is there only
                when the qualifying variant on its own reaches the free-shipping threshold (Theme settings > Cart).
   part 'box'   the same tiles above the buttons, for a product without the plan picker
@@ -35,17 +35,22 @@
     assign buy = product.variants | where: 'id', buy_id | first
     assign gift_product = settings.lp_offer_gift
     assign gift = gift_product.selected_or_first_available_variant
-    if buy == blank or gift == blank
+    if buy == blank or gift == blank or gift.available == false
       assign ok = false
     endif
   endif
   if ok
     assign part = part | default: 'slot'
+    for value in product.options_with_values.first.values
+      if value.name == buy.option1
+        assign buy_option = value.id
+      endif
+    endfor
     assign gift_image = gift.featured_image | default: gift_product.featured_image
     assign gift_price = gift.price | money
     assign gift_name = 'lp.gift.item' | t: gift: gift_product.title
     assign free_text = 'lp.gift.free' | t
-    assign label = 'lp.gift.label' | t: gift: gift_product.title, price: gift_price
+    assign label = 'lp.gift.label' | t: gift: gift_product.title, price: gift_price, item: settings.lp_offer_buy_label
 
     assign ships_free = false
     assign threshold = settings.cart_free_shipping_threshold | times: 100
@@ -79,12 +84,14 @@
         {% if part != 'box' %}slot="lp-gift"{% endif %}
         data-lp-gift
         data-buy="{{ buy.id }}"
+        data-buy-option="{{ buy_option }}"
         data-form-id="{{ form_id }}"
       >
         <span class="sr-only">
           {{- label }}
           {%- if ships_free %} {{ shipping_key | t }}: {{ free_text }}.{% endif -%}
         </span>
+        <span class="lp-gift__note" aria-hidden="true">{{ 'lp.gift.with' | t: item: settings.lp_offer_buy_label }}</span>
         <span class="lp-gift__item" aria-hidden="true">
           <span class="lp-gift__media">
             {%- if gift_image != blank -%}

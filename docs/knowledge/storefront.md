@@ -37,7 +37,7 @@ Where each part of the redesign lives and what it depends on. Rules for look and
 - One action: Checkout (overlay-group `show_view_cart_button: false`). Discounts as chips plus a Savings row.
 - Free delivery: one `.lp-ship` card for both states; Liquid computes `lp_fd_reached` with the same rule as the free-shipping bar; JS rechecks with `Shopify.currency.rate`, fills to 100%, then plays `assets/lp-free-delivery.mp4` once per session (sessionStorage `lp-fd-played`). Row `[data-lp-ship-row]` shows "Delivery: Free". UK rule: free standard delivery at £150 or more, otherwise £7.95.
 - No cart page (D-172): `snippets/lp-cart-redirect.liquid` sends /cart to the last page (from checkout) or the home page, with the drawer open and the query string kept.
-- Share Your Cart: `snippets/lp-share-cart.liquid`, calls the external lpshopify shared-cart API; delegated events (L-013).
+- Share Your Cart: `snippets/lp-share-cart.liquid`, calls the external lpshopify shared-cart API under the cart's `Referral` or the store default (D-193, L-111); delegated events (L-013). `snippets/lp-ref-guard.liquid` drops a default `?ref=` when a referrer is already saved.
 
 ## Referral dialog (checkout confirmation)
 

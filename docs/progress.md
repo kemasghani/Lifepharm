@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · referral · Share link and default ?ref= fixed, pick rule live on US, EU, UK (D-193, D-194)
+
+- Done: us 85d3403, eu 43e82ed, master 152fd4a, uk f30030d, staging 05803d0 (uploaded), uk-home-b and promo-glowgift (uploaded). Live themes compared with the pushed files: equal on each store.
+- Evidence: the header link test failed on EU live before (Jeans became RetailDirect) and passes on EU and UK live after (new tab, `/cart?ref=retaildirect`, `/cart?ref=CorpOrphan`). Share on EU live: none gives CorpOrphan, Jeans gives Jeans, a changed referrer gives the new one; on the US and UK drafts the same with their defaults. Opened link: products and Referral arrive. Pick, remove and another IBO link checked on the UK draft. `./init.sh --full`: ready.
+- Not seen: a real order through to Exigo; sharing as a signed-in IBO (customer type 3); a friend with a saved IBO opening a link without a referrer. Automated runs hit the storefront limit (429) after a few pages: leave 10 minutes between them.
+- Next: a type 3 test account from LifePharm, then a test order.
+
 ## 2026-12-17 · cart · Cart redesign live on US, EU, UK (D-191); referrer pick rule held on the draft (D-192)
 
 - Done: us 1eb2565, eu cddfe30, master 70fed1b, uk c0e1637, staging 498fb7b (uploaded), uk-home-b 6bae6b1 (uploaded). Live themes compared with the pushed files: 7 of 7 equal on each store.

@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · cart · Cart redesign live on US, EU, UK (D-191); referrer pick rule held on the draft (D-192)
+
+- Done: us 1eb2565, eu cddfe30, master 70fed1b, uk c0e1637, staging 498fb7b (uploaded), uk-home-b 6bae6b1 (uploaded). Live themes compared with the pushed files: 7 of 7 equal on each store.
+- Evidence: live on the three stores: drawer fills 390x844 and is a panel at 1440, no horizontal scroll, no JS errors, the bin opens the dialog with the item's name, Cancel keeps the cart, chat bubble hidden while the cart is open. On the US draft: plus, gift removed and last item removed all match the server cart. `./init.sh --full`: ready, theme check at baseline.
+- Held: D-192 is commit eaa0c29 on `promo-glowgift` (US draft 194628845877). A pick works and stays editable; opening its `?ref=` address again is not proven yet (storefront rate limit stopped the test).
+- Next: Rori's answer on D-192, then port it to every branch. Do not copy `assets/lp-premium.js` from the draft before that: it contains D-192.
+
 ## 2026-12-17 · gift-offer · Gift tiles and amber selected state live on US, EU, UK (D-190)
 
 - Done: us 3e20e52, eu f13b99a, master b29e6c8, uk dab0c42, staging 12bc1d7 (uploaded), uk-home-b e5afda2 (uploaded).

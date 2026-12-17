@@ -5,7 +5,7 @@
   - the click handler is delegated, so it is ready at once and survives cart drawer re-renders,
   - the cart is fetched as soon as a shopper points at or focuses the link,
   - icons are inline SVG (no Font Awesome download).
-  Relies on the Exigo app embed globals: apiUrl, shopUrl, customerId, isCustomer, referralCookieName, getCookie, getUrlVars, logCart.
+  Relies on the Exigo app embed globals: apiUrl, shopUrl, defaultWebalias.
 
   @example
   {% render 'lp-share-cart' %}
@@ -56,26 +56,17 @@
     /* The Exigo embed may declare its globals with let/const, so read them through typeof, not window */
     const g = {
       apiUrl: () => (typeof apiUrl !== 'undefined' ? apiUrl : undefined),
-      shopUrl: () => (typeof shopUrl !== 'undefined' ? shopUrl : undefined),
-      isCustomer: () => (typeof isCustomer !== 'undefined' ? isCustomer : false),
-      customerId: () => (typeof customerId !== 'undefined' ? customerId : ''),
-      referralCookie: () => (typeof referralCookieName !== 'undefined' ? referralCookieName : undefined)
+      shopUrl: () => (typeof shopUrl !== 'undefined' ? shopUrl : undefined)
     };
-    const referral = () => (g.referralCookie() && typeof getCookie === 'function' ? getCookie(g.referralCookie()) || '' : '');
 
-    /* Start reading the cart as soon as the shopper heads for the link, so the click only waits for the share service */
-    let cartRequest = null, cartRequestedAt = 0;
-    const readCart = () => {
-      if (!cartRequest || Date.now() - cartRequestedAt > 4000) {
-        cartRequestedAt = Date.now();
-        cartRequest = fetch(`${window.Shopify?.routes?.root || '/'}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
-      }
-      return cartRequest;
-    };
-    document.addEventListener('cart:change', () => { cartRequest = null; });
-    ['pointerover', 'focusin', 'touchstart'].forEach((type) => document.addEventListener(type, (event) => {
-      if (event.target.closest && event.target.closest('.share-cart-link')) readCart();
-    }, { passive: true }));
+    /* No referrer: each store has its own default alias. Sync Engine's on the US (RetailDirect) and Europe (CorpOrphan), the
+       Exigo embed's on the UK (retaildirect). Any store's default means "nobody", so it becomes this store's own. */
+    const SERVICE_DEFAULT = 'retaildirect';
+    const storeDefault = () => (window.SyncEngineSettings || {}).default_webalias || (typeof defaultWebalias !== 'undefined' && defaultWebalias) || SERVICE_DEFAULT;
+    const isDefault = (alias) => !alias || /^(retaildirect|corporphan|corporateshopifyretail|null|undefined)$/i.test(alias);
+    const referrerOf = (value) => { const alias = String(value || '').trim(); return isDefault(alias) ? storeDefault() : alias; };
+
+    const readCart = () => fetch(`${window.Shopify?.routes?.root || '/'}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
 
     const setState = (state, message = '') => {
       field.dataset.state = state;
@@ -84,11 +75,11 @@
       nets.forEach((a) => a.setAttribute('aria-disabled', state === 'ready' ? 'false' : 'true'));
     };
 
-    const requestKey = async (customerKey, cart) => {
-      const response = await fetch(`${g.apiUrl()}/api/SharedCart/AddSharedCartToShopifyId?externalCustomerId=${encodeURIComponent(customerKey)}&shopUrl=${g.shopUrl()}`, {
+    const requestKey = async (alias, cart) => {
+      const response = await fetch(`${g.apiUrl()}/api/SharedCart/AddSharedCartToShopifyId?externalCustomerId=${encodeURIComponent(alias)}&shopUrl=${g.shopUrl()}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cart)
+        body: JSON.stringify({ ...cart, token: `${cart.token}-${alias.toLowerCase()}` })
       });
       if (!response.ok) throw new Error(`share service ${response.status}`);
       const raw = (await response.text()).trim();
@@ -106,16 +97,15 @@
       try {
         if (!g.apiUrl() || !g.shopUrl()) throw new Error('share service not loaded');
         const cart = await readCart();
-        /* The link carries the referrer the cart credits (cart attribute Referral), or the store's retail alias when there
-           is none. The refId cookie is not it: on the US and Europe Teqnavi's Sync Engine never writes that cookie, so a
-           cart from an IBO's link was shared as retaildirect.
-           The service answers 200 with an empty body for an account Exigo does not know: ask again under the alias. */
-        const retail = (typeof defaultWebalias !== 'undefined' && defaultWebalias) || 'retaildirect';
-        let alias = String((cart.attributes && cart.attributes.Referral) || referral() || '').trim();
-        if (!alias || /^(retaildirect|corporphan|corporateshopifyretail|null)$/i.test(alias)) alias = retail;
-        let key = g.isCustomer() ? await requestKey(g.customerId(), cart) : '';
-        if (!key) key = await requestKey(alias, cart);
-        if (!key && alias !== retail) { alias = retail; key = await requestKey(retail, cart); }
+        /* The link carries the referrer saved in the cart (attribute Referral), for guests and signed-in accounts alike, or
+           the store default. The service is asked under the same alias, never the customer id: whoever opens the link is
+           credited to the alias the service saved. Three things about the service: it answers 200 with an empty body for an
+           alias it does not know; CorpOrphan is one of those, so a cart without a referrer is saved as retaildirect
+           (openSharedCart reads that as nobody); and it keeps the first alias per cart token, so the token
+           we send carries the alias (requestKey). */
+        let alias = referrerOf(cart.attributes && cart.attributes.Referral);
+        let key = isDefault(alias) ? '' : await requestKey(alias, cart);
+        if (!key) { alias = storeDefault(); key = await requestKey(SERVICE_DEFAULT, cart); }
         if (!key) throw new Error('empty key');
         const host = `https://${window.location.host}`;
         const path = `?cart=${key}&ref=${encodeURIComponent(alias)}`;
@@ -189,10 +179,12 @@
         if (item.selling_plan_allocation) data.selling_plan = item.selling_plan_allocation.selling_plan.id;
         items.push(data);
       }
+      /* A default is nobody: the friend keeps the referrer they already have, or the store sets its own default */
+      const alias = isDefault(shared.webalias) ? '' : shared.webalias;
       /* Same requests as the original block (jQuery form encoding carries the SharedCart / Referral attributes) */
       await window.jQuery.ajax({ type: 'POST', url: '/cart/clear.js', dataType: 'json' });
-      await window.jQuery.ajax({ type: 'POST', url: '/cart/add.js', dataType: 'json', data: { attributes: { SharedCart: key, Referral: shared.webalias }, items } });
-      window.location = `/cart?ref=${shared.webalias}`;
+      await window.jQuery.ajax({ type: 'POST', url: '/cart/add.js', dataType: 'json', data: { attributes: { SharedCart: key, ...(alias && { Referral: alias }) }, items } });
+      window.location = alias ? `/cart?ref=${encodeURIComponent(alias)}` : '/cart';
     };
     const start = () => {
       const key = new URLSearchParams(window.location.search).get('cart');

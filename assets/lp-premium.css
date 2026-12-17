@@ -823,6 +823,9 @@ html.lp-menu-open .product-quick-add:not(#lp-none) { visibility: hidden !importa
 #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { transition: translate 380ms cubic-bezier(.16, 1, .3, 1), opacity 200ms ease, visibility 0s linear 0s !important; }
 html.lp-chat-yield #gorgias-chat-container :is(iframe#chat-button, [class*="messenger-button-iframe"]),
 html.lp-chat-yield-tips #gorgias-chat-container iframe#mount-floating-engagement-widget { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: translate 380ms cubic-bezier(.16, 1, .3, 1), opacity 200ms ease, visibility 0s linear 200ms !important; }
+/* Anything opened on top of the page (cart, drawer, popup, mobile menu, the referral app's enroller search) also covers the
+   chat: the widget sets the highest z-index there is, so it has to step aside. An open chat window stays. */
+html:is(:has(cart-drawer[open], x-drawer[open], dialog[open], .referral-banner__modal[style*="display"]:not([style*="none"])), .lp-menu-open) #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity 120ms ease, visibility 0s linear 120ms !important; }
 @media (max-width: 1199px) {
   #gorgias-chat-container :is(iframe#chat-button, iframe#mount-floating-engagement-widget, [class*="messenger-button-iframe"]) { translate: 0 0; }
   /* Lifted just clear of the sticky add-to-cart: the bubble's visible edge sits about 8px above the bar (the launcher frame has

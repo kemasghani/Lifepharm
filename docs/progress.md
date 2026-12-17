@@ -2,6 +2,14 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-18 · performance · Skio starts after the first picture, live on US, EU, UK (D-202)
+
+- Done: us 8605727, eu 729f38e, master 4dc47dd, uk e86a862, staging 1139c04 (uploaded), uk-home-b ce06555 (uploaded), promo-glowgift 6ce75dc (uploaded); one file, `layout/theme.liquid`.
+- Evidence, simulated slow phone (1.6 Mbps, CPU 4x, median of 6): homepage LCP 2.70 to 2.45 s, Science 2.75 to 2.45 s, cart ready 3.4 to 3.0 s, CLS 0. Live on the three stores: Skio after the first view on the homepage, in the head on the product page, Subscribe & Save reaches the cart (390), no horizontal scroll, no new JS errors. US draft: menu (390), quick add at 390 and 1440.
+- Not checked: subscription at 1440, and the US product page at 1440 (429 from the storefront); the product page's code is unchanged.
+- Field data still says Failed (LCP 2.5 s): it is a 28-day average and mostly covers the old theme.
+- Next: field data again in mid January.
+
 ## 2026-12-18 · pdp · OMEGA+++ clinician reviews back on, live on US, EU, UK (D-201)
 
 - Done: master b1b93f2, us 8b56325, eu 3288b39, uk 549fc69, staging 42c70f3 (uploaded), uk-home-b 17dc0f4 (uploaded), promo-glowgift (uploaded).

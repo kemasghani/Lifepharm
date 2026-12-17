@@ -654,6 +654,7 @@
         "Hero request log on phone, fold-out, tablet and desktop: one hero file each"
       ],
       "evidence": [
+        "2026-12-18 D-202 live on US, EU, UK: Skio after the first view outside product, cart and account pages; simulated slow phone homepage LCP 2.70 to 2.45 s, cart ready 3.4 to 3.0 s",
         "master f677859, 6f5cc08, 4e754a5, 1d1aaac",
         "2026-11-24 US draft, eight pages after a full scroll: phone 9526 KB to 6106 KB, desktop 9434 KB to 7679 KB; two product pages still above the phone budget (1.1 MB), about a third of it third-party",
         "Lighthouse 12.8.2 mobile, US draft, before D-082: performance 39 / 49, accessibility 89, best practices 75, SEO 85 / 92",

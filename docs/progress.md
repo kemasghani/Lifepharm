@@ -2,6 +2,14 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-18 · gift-offer, performance · Gift shows with 50 mL only, live (D-198); Tolstoy copy without fonts on the US draft (TD-050)
+
+- Done, live: us 985908a, eu ed16dc0, master fb13faa, uk 6e233e1, staging 8605f21 (uploaded), uk-home-b 8cdebaf (uploaded), promo-glowgift e2dd500 (uploaded).
+- Evidence: live on the three stores at 390 and 1440: 15 mL is a plain option, 50 mL shows the gift and badge, back to 15 mL hides them, the promo link opens on 50 mL One-Time with the gift, no horizontal scroll. US draft cart: 15 mL alone is $59 without gift or code; 50 mL gives OMNIA at $0 and GLOWGIFT, $172.
+- Done, draft only: the Tolstoy copy is published (on no live theme) and its id is in `templates/index.json` of the US draft. Real Chrome at 1485 and 500 wide: 0 TTF files (live: 22), same height and 24 videos as live, arrows and player work.
+- Known: "t is not a function" in the console comes from the Stamped review app's own script (widget.min.js), not from the theme's code.
+- Next: the owner's OK, then the same id on every store. After 2026-12-31 23:59 PT take the GLOWGIFT slide down and switch the gift offer off.
+
 ## 2026-12-17 · gift-offer · Gift row with a Free Shipping corner badge, live on US, EU, UK (D-197)
 
 - Done: us 867efaa, eu ef4ee11, master 9b6256d, uk fe50316, staging e172684 (uploaded), uk-home-b 569b7cd (uploaded), promo-glowgift 0a3c331 (uploaded).

@@ -1019,7 +1019,7 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
   @media (max-width: 359px) { .lp-chead .lp-chead__title { font-size: 1.375rem; } }
   .cart-drawer__top:not(:has(> .lp-ship)) + * .cart-drawer__line-items > :first-child { border-top: 0; }
     .cart-drawer [slot="footer"] { gap: .75rem; }
-  @media (hover: none) { .cart-drawer .drawer__close-icon:focus-visible { outline: none; } }
+  @media (hover: none) { .cart-drawer :is(.drawer__close-icon, .share-cart-link):focus-visible { outline: none; } }
   .cart-drawer > [is="close-button"]:not(#lp-none) { top: .625rem; inset-inline-end: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cart-drawer * { transition: none !important; } }

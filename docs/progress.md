@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · gift-offer · Gift offer for every shopper, live on US, EU, UK (D-195)
+
+- Done: us e7c0828, eu 7c36b49, master 6ccac6d, uk 1365833, staging fdb3bea (uploaded), uk-home-b b64fcfa (uploaded), promo-glowgift 67762d1 (uploaded). Live themes compared with git: same content on each store.
+- Evidence: live on the three stores without any link parameter, 390 and 1440: tiles visible on 15 mL, a tap chooses 50 mL and One-Time, Add to Cart gives LAMIDERM + OMNIA Free + GLOWGIFT ($172, €195, £189), Subscribe adds no gift, no horizontal scroll, no JS errors. US draft: with 10OFF winning, the OMNIA line (58.50) is taken off. `./init.sh --full` READY.
+- Not seen: another code typed at checkout itself (outside the theme's reach).
+- Next: after 2026-12-31 23:59 PT take the GLOWGIFT slide down and switch the gift offer off.
+
 ## 2026-12-17 · referral · Share link and default ?ref= fixed, pick rule live on US, EU, UK (D-193, D-194)
 
 - Done: us 85d3403, eu 43e82ed, master 152fd4a, uk f30030d, staging 05803d0 (uploaded), uk-home-b and promo-glowgift (uploaded). Live themes compared with the pushed files: equal on each store.

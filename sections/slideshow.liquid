@@ -62,6 +62,29 @@ LIQUID
     {%- endunless -%}
 
     {%- for block in section.blocks -%}
+      {%- liquid
+        # The slide's text is part of the picture, so the picture's alt text (Content > Files) names the slide and its link.
+        # Without one, a slide with no text of its own is named after the product it opens.
+        assign slide_alt = block.settings.image.alt | default: block.settings.mobile_image.alt
+        if slide_alt == blank and block.settings.title == blank and block.settings.button_text == blank and block.settings.button_link contains '/products/'
+          assign slide_product = block.settings.button_link | split: '/products/' | last | split: '?' | first | split: '#' | first
+          assign slide_alt = all_products[slide_product].title
+        endif
+
+        # One srcset for the phone picture and its preload. Dense screens ask for 75% of the width: the 1000px file is 2.5x
+        # a 390px phone and a quarter lighter than the 1200px one.
+        assign mobile_srcset = ''
+        assign mobile_sizes = '(min-resolution: 2.5dppx) 75vw, 100vw'
+        if block.settings.mobile_image != blank
+          assign mobile_widths = '400,600,800,1000,1200' | split: ','
+          for w in mobile_widths
+            assign slide_w = w | plus: 0
+            assign slide_url = block.settings.mobile_image | image_url: width: slide_w
+            assign mobile_srcset = mobile_srcset | append: ', ' | append: slide_url | append: ' ' | append: w | append: 'w'
+          endfor
+          assign mobile_srcset = mobile_srcset | remove_first: ', '
+        endif
+      -%}
       {%- capture slide -%}
         <div class="content-over-media content-over-media--{{ section.settings.image_size }} {% unless section.settings.full_width %}rounded{% endunless %}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
           {%- comment -%}---------------- MEDIA ----------------{%- endcomment -%}
@@ -72,17 +95,31 @@ LIQUID
               {%- capture loading_strategy -%}{% if forloop.first %}eager{% else %}lazy{% endif %}{%- endcapture -%}
               {%- capture fetch_priority -%}{% if forloop.first %}high{% else %}low{% endif %}{%- endcapture -%}
 
+              {%- capture slide_img -%}
+                {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: alt: slide_alt, loading: loading_strategy, fetchpriority: fetch_priority, sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
+              {%- endcapture -%}
+
+              {%- comment -%}
+                The first slide of the first section is the largest thing in the first view: preloaded from the top of <head>
+                through the lp-head markers (D-085, layout/theme.liquid). Same srcset and sizes as the picture, one file each.
+              {%- endcomment -%}
+              {%- if forloop.first and section.index == 1 -%}
+                {%- assign desktop_srcset = slide_img | split: 'srcset="' | last | split: '"' | first -%}
+                <!--lp-head {% if mobile_srcset != blank %}<link rel="preload" as="image" fetchpriority="high" media="(max-width: 699px)" imagesrcset="{{ mobile_srcset | escape }}" imagesizes="{{ mobile_sizes }}">{% endif %}<link rel="preload" as="image" fetchpriority="high"{% if mobile_srcset != blank %} media="(min-width: 700px)"{% endif %} imagesrcset="{{ desktop_srcset }}" imagesizes="{{ sizes }}"> lp-head-->
+              {%- endif -%}
+
               <picture>
-                {%- if block.settings.mobile_image != blank -%}
+                {%- if mobile_srcset != blank -%}
                   <source
                     media="(max-width: 699px)"
-                    srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w, {{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1000 }} 1000w, {{ block.settings.mobile_image | image_url: width: 1200 }} 1200w"
+                    srcset="{{ mobile_srcset | escape }}"
+                    sizes="{{ mobile_sizes }}"
                     width="{{ block.settings.mobile_image.width }}"
                     height="{{ block.settings.mobile_image.height }}"
                   >
                 {%- endif -%}
 
-                {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, fetchpriority: fetch_priority, sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
+                {{- slide_img -}}
               </picture>
             {%- else -%}
               {%- capture placeholder_image -%}{% cycle 'placeholder': 'lifestyle-1', 'lifestyle-2' %}{%- endcapture -%}
@@ -135,7 +172,7 @@ LIQUID
       {%- endcapture -%}
 
       {%- if block.settings.button_link != blank and block.settings.button_text == blank -%}
-        <a id="block-{{ block.id }}" href="{{ block.settings.button_link }}" class="slideshow__slide {% if forloop.first %}is-selected{% endif %}" data-slide-type="{{ block.type }}" role="group" {{ block.shopify_attributes }}>
+        <a id="block-{{ block.id }}" href="{{ block.settings.button_link }}" class="slideshow__slide {% if forloop.first %}is-selected{% endif %}" data-slide-type="{{ block.type }}" {{ block.shopify_attributes }}>
           {{- slide -}}
         </a>
       {%- else -%}

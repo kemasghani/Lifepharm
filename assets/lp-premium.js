@@ -796,14 +796,28 @@
     } catch (e) {}
     /* A referrer the shopper picked in the app's search stays theirs to change or remove (D-192). The app then puts
        ?ref=<pick> in the address, and that address opened again (Enter in the address bar, a new or restored tab) has no
-       referrer, so it looks like an IBO link. The pick is remembered and is never treated as one. */
+       referrer, so it looks like an IBO link. The pick's web alias is remembered: the same ?ref= is the pick's echo and
+       locks nothing; a different one is a real IBO link, which wins, locks and clears the pick. */
     const PICK = 'lp-ref-pick';
     const pickAlias = () => { try { return localStorage.getItem(PICK) || ''; } catch (e) { return ''; } };
     document.addEventListener('click', (event) => {
       if (!event.target.closest || !event.target.closest('.referral-banner__result')) return;
       // After the app's own handler has saved the pick, before its reload (50ms later)
-      setTimeout(() => { const alias = storedAlias(); if (alias) { try { localStorage.setItem(PICK, alias); } catch (e) {} } }, 0);
+      setTimeout(() => { const alias = storedAlias(); if (alias) { try { localStorage.setItem(PICK, alias); localStorage.removeItem(LINK); } catch (e) {} } }, 0);
     }, true);
+    // A pick clears the link, so a link found beside a pick was recorded after it
+    const picked = lc(pickAlias());
+    if (picked) {
+      try {
+        const link = lc(localStorage.getItem(LINK));
+        if (link === picked) localStorage.removeItem(LINK);
+        else if (link) {
+          localStorage.removeItem(PICK);
+          // No Sync Engine (UK): nothing else replaces the app's saved copy of the old pick, and it would keep the lock off
+          if (!(window.SyncEngineSettings && window.SyncEngineSettings.enable_sync) && lc(storedAlias()) === picked) localStorage.removeItem('sync_engine_referral');
+        }
+      } catch (e) {}
+    }
     const linkAlias = () => { try { return localStorage.getItem(LINK) || ''; } catch (e) { return ''; } };
     // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
     const storedAlias = () => { try { return String((JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '').trim(); } catch (e) { return ''; } };
@@ -976,7 +990,7 @@
     // Came through an IBO link and the cart carries that same referrer (and the app's saved one agrees): nothing to ask
     const linkConfirmed = () => {
       const cart = lc(cartRef.alias);
-      if (!cart || NO_REFERRAL.includes(cart) || lc(linkAlias()) !== cart || lc(pickAlias()) === cart) return false;
+      if (!cart || NO_REFERRAL.includes(cart) || lc(linkAlias()) !== cart) return false;
       const stored = lc(storedAlias());
       return !stored || stored === cart;
     };
@@ -994,6 +1008,10 @@
       else if (cartRef.ownName && NO_REFERRAL.includes(lc(cartRef.alias))) writeName('');
       // Write only on change: these nodes sit inside observed subtrees, so an unconditional write would loop
       if (row.hidden !== !name) row.hidden = !name;
+      // Exigo keeps an existing customer's enroller whatever the order says (L-042), and a guest cannot be told apart here
+      const pickNote = row.querySelector('[data-lp-ref-pick-note]');
+      const noteOff = !name || locked || lc(pickAlias()) !== lc(cartRef.alias);
+      if (pickNote && pickNote.hidden !== noteOff) pickNote.hidden = noteOff;
       if (!name) setConfirm(false);
       const strong = row.querySelector('[data-lp-ref-row-name]');
       if (strong && strong.textContent !== name) strong.textContent = name;

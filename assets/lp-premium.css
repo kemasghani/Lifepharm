@@ -731,6 +731,11 @@ a.lp-proof .lp-proof__text { text-decoration: underline; text-decoration-color: 
 /* ---------- Payment note (PDP): one line under the trust tiles, same type as the Shop Pay line below it ---------- */
 .lp-pay-note { display: flex; align-items: center; gap: .5rem; margin: 1rem 0 0; }
 .lp-pay-note__icon { flex: none; width: 24px; height: 24px; object-fit: contain; }
+/* HSA/FSA in the cart (D-200): a tick under each qualifying line, one Truemed note above the subtotal */
+.lp-hsa-line { display: inline-flex; align-items: center; gap: .3rem; margin: .25rem 0 0; font-size: .75rem; font-weight: 600; line-height: 1.3; letter-spacing: .02em; color: rgb(var(--lp-ink)); }
+.lp-hsa-line svg { flex: none; color: rgb(var(--lp-amber)); }
+.lp-hsa-note { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .5rem .75rem; border-radius: 8px; background: #f1f1f2; font-size: .8125rem; font-weight: 600; line-height: 1.35; color: rgb(var(--lp-ink)); }
+.lp-hsa-note__icon { flex: none; width: 20px; height: 20px; object-fit: contain; }
 
 /* =========================================================
    MOTION & LOADING SYSTEM

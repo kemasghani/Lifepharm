@@ -496,7 +496,9 @@
       }
     },
     "pay": {
-      "hsa_fsa": "Pay with HSA/FSA via Truemed"
+      "hsa_fsa": "Pay with HSA/FSA via Truemed",
+      "hsa_line": "Pay with HSA/FSA",
+      "hsa_cart": "HSA/FSA eligible via Truemed"
     },
     "box": {
       "view": "View photo: {{ item }}"

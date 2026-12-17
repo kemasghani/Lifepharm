@@ -867,6 +867,12 @@
       },
       {
         "type": "text",
+        "id": "lp_offer_gift_note",
+        "label": "Gift benefit line",
+        "info": "One short line under the gift's name, for example: Supports skin, hair and nails"
+      },
+      {
+        "type": "text",
         "id": "lp_offer_ends_at",
         "label": "Offer ends at",
         "info": "Date, time and time zone, for example 2026-12-31T23:59:00-08:00. The offer stops showing and stops adding the gift then."

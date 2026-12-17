@@ -578,7 +578,9 @@
     "gift": {
       "eyebrow": "Free Gift",
       "free": "Free",
-      "included": "Included With Your Order",
+      "your_gift": "Your Free Gift",
+      "ends": "Ends {{ date }}",
+      "saved": "You Save Today",
       "item": "Free {{ gift }} Gift",
       "shipping": "Free Delivery",
       "shipping_gbp": "Free UK Delivery",

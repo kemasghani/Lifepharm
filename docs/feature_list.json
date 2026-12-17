@@ -1400,6 +1400,7 @@
         "Checkout opens with the code applied and the gift free"
       ],
       "evidence": [
+        "2026-12-17 D-197 live on US, EU, UK at 360, 390, 1440: one gift row with the Free Shipping corner badge, says with 50 mL while 15 mL is chosen; cart flow rerun on the US draft",
         "2026-12-17 US draft 194628845877: drawer and checkout checked (LAMIDERM 50 mL x2 + OMNIA x2 Free, GLOWGIFT applied, savings $130); subscription adds no gift; no JS errors",
         "2026-12-17 D-179: link-only (?offer=glowgift), One-Time preselect, gift row in the One-Time option and sticky bar; verified on the US draft (direct visit: no gift, no code; banner: One-Time + gift; sticky add gives OMNIA Free + GLOWGIFT applicable).",
         "2026-12-17 L-109: add to cart via the banner went from busy at 1.8 s / drawer 2.95 s to busy at 11 ms / drawer 1.5 s (1.0 s with the code on); add bodies checked for one-time, subscription and direct visits; triple press gives one add.",

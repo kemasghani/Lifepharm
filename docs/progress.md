@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · gift-offer · Gift row with a Free Shipping corner badge, live on US, EU, UK (D-197)
+
+- Done: us 867efaa, eu ef4ee11, master 9b6256d, uk fe50316, staging e172684 (uploaded), uk-home-b 569b7cd (uploaded), promo-glowgift 0a3c331 (uploaded).
+- Evidence: live on the three stores at 360, 390 and 1440: badge and texts right on 15 mL and 50 mL, a tap chooses 50 mL and One-Time, badge never over the text, no horizontal scroll, no JS errors. US draft: Add to Cart gives LAMIDERM + OMNIA Free + GLOWGIFT, Subscribe adds no gift, with 10OFF winning OMNIA is taken off. "One-Time Purchase" stays on one line at 390 (it wrapped before); at 375 and below it still wraps.
+- Open: Tolstoy widget without fonts is ready as a draft copy (TD-050), waiting for the owner's OK to publish it and test it on the US draft theme.
+- Next: after 2026-12-31 23:59 PT take the GLOWGIFT slide down and switch the gift offer off.
+
 ## 2026-12-17 · performance · Promo slideshow: accessible links, faster first picture, live (D-196)
 
 - Done: us b202186, eu 8479547, master 6376233, uk 4ba3d7f, staging 45810fc (uploaded), uk-home-b 885c6ee (uploaded), promo-glowgift b07ecf7.

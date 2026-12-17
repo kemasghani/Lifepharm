@@ -106,12 +106,16 @@
       try {
         if (!g.apiUrl() || !g.shopUrl()) throw new Error('share service not loaded');
         const cart = await readCart();
-        /* The service answers 200 with an empty body for a customer Exigo does not know (a retail account) and for an
-           empty referral: their link is made under the store's own retail alias instead */
+        /* The link carries the referrer the cart credits (cart attribute Referral), or the store's retail alias when there
+           is none. The refId cookie is not it: on the US and Europe Teqnavi's Sync Engine never writes that cookie, so a
+           cart from an IBO's link was shared as retaildirect.
+           The service answers 200 with an empty body for an account Exigo does not know: ask again under the alias. */
         const retail = (typeof defaultWebalias !== 'undefined' && defaultWebalias) || 'retaildirect';
-        let alias = referral() || retail;
-        let key = await requestKey(g.isCustomer() ? g.customerId() : alias, cart);
-        if (!key) { alias = retail; key = await requestKey(retail, cart); }
+        let alias = String((cart.attributes && cart.attributes.Referral) || referral() || '').trim();
+        if (!alias || /^(retaildirect|corporphan|corporateshopifyretail|null)$/i.test(alias)) alias = retail;
+        let key = g.isCustomer() ? await requestKey(g.customerId(), cart) : '';
+        if (!key) key = await requestKey(alias, cart);
+        if (!key && alias !== retail) { alias = retail; key = await requestKey(retail, cart); }
         if (!key) throw new Error('empty key');
         const host = `https://${window.location.host}`;
         const path = `?cart=${key}&ref=${encodeURIComponent(alias)}`;

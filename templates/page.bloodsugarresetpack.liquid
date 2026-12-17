@@ -1,0 +1,154 @@
+{%- assign bsr_product = all_products['blood-sugar-reset-pack'] -%}
+{%- assign bsr_sel = bsr_product.selected_or_first_available_variant -%}
+
+<style>
+  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Regular.woff2' | file_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Medium.woff2' | file_url }}") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-SemiBold.woff2' | file_url }}") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Bold.woff2' | file_url }}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+  /* Everything is scoped under .bsr so the theme header, menu and footer are untouched. */
+
+.bsr{font-family:"CRP Metropolis",Metropolis,sans-serif;letter-spacing:.4px;--o:#FF8F00;--od:#A84B00;--ink:#0E0D0F;--mute:#5b5a5c;--line:#ececec;--soft:#fff7ec;color:var(--ink);line-height:1.55;font-size:16px}
+.bsr *{box-sizing:border-box}
+.bsr img{max-width:100%;display:block;height:auto}
+.bsr h1{font-family:"Playfair Display",serif;font-size:clamp(32px,4vw,44px);font-weight:400;line-height:1.2;margin:0 0 .5em}
+.bsr p{margin:0 0 1em}
+.bsr .wrap{max-width:1120px;margin:0 auto;padding:40px 20px 0}
+.bsr .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start}
+.bsr .gallery{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.bsr .thumbs{display:flex;gap:10px;margin-top:10px}
+.bsr .thumbs button{border:2px solid transparent;border-radius:10px;padding:0;background:#fff;cursor:pointer;width:84px;overflow:hidden}
+.bsr .thumbs button.on{border-color:var(--o)}
+.bsr .checks{list-style:none;padding:0;margin:18px 0 22px}
+.bsr .checks li{padding-left:28px;position:relative;margin:0 0 8px}
+.bsr .checks li:before{content:"✓";position:absolute;left:0;color:var(--o);font-weight:700}
+.bsr .opts{display:grid;gap:30px;margin-bottom:20px}
+.bsr .opt{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:4px 14px;align-items:center;width:100%;border:1.5px solid #e3e3e3;border-radius:14px;padding:20px 18px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.bsr .opt:hover{border-color:#f3c48a}
+.bsr .opt.on{border-color:var(--o);background:var(--soft)}
+.bsr .opt .dot{grid-row:1 / span 2;width:20px;height:20px;border-radius:50%;border:2px solid #c9c9c9;position:relative}
+.bsr .opt.on .dot{border-color:var(--o)}
+.bsr .opt.on .dot:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--o)}
+.bsr .opt .name{font-weight:700;font-size:17px}
+.bsr .opt .pr{grid-column:3;grid-row:1 / span 2;align-self:center;text-align:right;display:flex;flex-direction:column;gap:4px}
+.bsr .opt .amt{font-weight:700;font-size:26px;line-height:1.1}
+.bsr .opt .what{grid-column:2 / 3;color:var(--mute);font-size:14px;line-height:1.4}
+.bsr .opt .was{font-size:14px;white-space:nowrap;display:flex;flex-direction:column;gap:2px;line-height:1.2}
+.bsr .opt .was s{color:var(--mute);font-size:15px}
+.bsr .opt .was b{color:var(--od)}
+.bsr .opt .tag{position:absolute;top:-13px;left:17px;background:var(--o);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1;text-transform:uppercase;padding:7px 14px;border-radius:20px}
+.bsr .btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;background:var(--o);color:#fff;font:inherit;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:17px 24px;border-radius:56px;font-size:15px}
+.bsr .btn:hover{background:#ef8300}
+.bsr .btn[disabled]{opacity:.5;cursor:not-allowed}
+.bsr .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px;text-align:center}
+.bsr .badges div{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;font-weight:500;line-height:1.3}
+.bsr .badges svg{width:34px;height:34px;stroke:var(--o);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bsr .disc{font-size:12px;color:var(--mute);text-align:center;padding:24px 20px 48px;max-width:800px;margin:0 auto}
+@media(max-width:860px){
+  .bsr .hero{grid-template-columns:1fr}
+  .bsr .badges{grid-template-columns:repeat(2,1fr);row-gap:22px}
+}
+  .bsr button{font-family:inherit;letter-spacing:inherit}
+  .bsr h1{font-family:"Playfair Display",serif !important}
+</style>
+
+<div class="bsr" id="bsr">
+{%- if bsr_product == blank -%}
+  <div class="wrap"><p>Product "blood-sugar-reset-pack" not found.</p></div>
+{%- else -%}
+  <div class="wrap hero">
+    <div>
+      <div class="gallery">
+        {{ bsr_product.featured_media | image_url: width: 1200 | image_tag: data-main: '', alt: bsr_product.title, loading: 'eager' }}
+      </div>
+      {%- if bsr_product.media.size > 1 -%}
+      <div class="thumbs">
+        {%- for m in bsr_product.media -%}
+          {%- if m.media_type == 'image' -%}
+          <button type="button" class="{% if forloop.first %}on{% endif %}" data-img="{{ m | image_url: width: 1200 }}" aria-label="Image {{ forloop.index }}">{{ m | image_url: width: 200 | image_tag: alt: '' }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+
+    <div>
+      <h1>{{ bsr_product.title }}</h1>
+      <p>Support for the two hidden causes of rising blood sugar: your gut and your stress.*</p>
+      <ul class="checks">
+        <li>Supports healthy blood sugar levels already in the normal range*</li>
+        <li>Supports a balanced gut and a healthy stress response*</li>
+      </ul>
+
+      <div class="opts" role="radiogroup" aria-label="Choose a pack">
+        {%- for v in bsr_product.variants -%}
+          {%- liquid
+            if forloop.index == 1
+              assign what = '2 LAMININE + 2 DIGESTIVE+++<br>Free CELLNERGY Bottle'
+            else
+              assign what = '4 LAMININE + 4 DIGESTIVE+++<br>2 free CELLNERGY Bottles'
+            endif
+            assign img_url = ''
+            if v.featured_media
+              assign img_url = v.featured_media | image_url: width: 1200
+            else
+              assign vm = bsr_product.media[forloop.index0]
+              if vm and vm.media_type == 'image'
+                assign img_url = vm | image_url: width: 1200
+              endif
+            endif
+          -%}
+          <button type="button" role="radio" class="opt{% if v.id == bsr_sel.id %} on{% endif %}" aria-checked="{% if v.id == bsr_sel.id %}true{% else %}false{% endif %}" data-variant="{{ v.id }}" data-img="{{ img_url }}" {% unless v.available %}disabled{% endunless %}>
+            {%- if forloop.index == 2 -%}<span class="tag">Best value</span>{%- endif -%}
+            <span class="dot"></span>
+            <span class="name">{{ v.title }}</span>
+            <span class="pr">
+              <span class="amt">{{ v.price | money_without_trailing_zeros }}</span>
+              {%- if v.compare_at_price > v.price -%}
+              <span class="was"><s>{{ v.compare_at_price | money_without_trailing_zeros }}</s><b>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</b></span>
+              {%- endif -%}
+            </span>
+            <span class="what">{{ what }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <button type="button" class="btn" id="bsr-atc" data-variant="{{ bsr_sel.id }}">Add to cart</button>
+
+      <div class="badges">
+        <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg>60-Day<br>Guarantee</div>
+        <div><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Free Shipping</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>Non-GMO</div>
+        <div><svg viewBox="0 0 24 24"><path d="M10 2.5h4v3h-4z"/><path d="M10 5.5c0 1.5-2 2-2 4V20a1.5 1.5 0 001.5 1.5h5A1.5 1.5 0 0016 20V9.5c0-2-2-2.5-2-4"/><path d="M8 12h8"/></svg>BPA-Free</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="disc">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary.</p>
+{%- endif -%}
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('bsr'); if (!root) return;
+  var main = root.querySelector('[data-main]'), thumbs = root.querySelectorAll('.thumbs button'), atc = document.getElementById('bsr-atc');
+  function setImg(src) { if (!src || !main) return; main.src = src; main.removeAttribute('srcset');
+    thumbs.forEach(function (t) { t.classList.toggle('on', t.dataset.img === src); }); }
+  thumbs.forEach(function (t) { t.addEventListener('click', function () { setImg(t.dataset.img); }); });
+  root.querySelectorAll('.opt').forEach(function (o) {
+    o.addEventListener('click', function () {
+      root.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      o.classList.add('on'); o.setAttribute('aria-checked', 'true');
+      atc.dataset.variant = o.dataset.variant;
+      setImg(o.dataset.img);
+    });
+  });
+  /* Add to the shopper's existing cart (keeps the IBO referral), then open the cart. Falls back to /cart/add. */
+  if (atc) atc.addEventListener('click', function () {
+    var vid = atc.dataset.variant; atc.disabled = true;
+    fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: [{ id: Number(vid), quantity: 1 }] }) })
+      .then(function (r) { if (!r.ok) throw new Error('add failed'); window.location.href = '/cart'; })
+      .catch(function () { window.location.href = '/cart/add?id=' + vid + '&quantity=1'; });
+  });
+})();
+</script>

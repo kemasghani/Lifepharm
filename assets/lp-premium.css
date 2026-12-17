@@ -1350,29 +1350,30 @@ tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-butt
 /* ---------- Gift offer (theme settings > Gift offer, D-178/D-179; snippets/lp-gift-offer.liquid, lp-cart-line.liquid) ----------
    Shown only to a shopper who came in through the offer's link: html[data-lp-gift-on] (set in <head> by
    snippets/lp-gift-offer-config.liquid); html[data-lp-gift-state="on"] while the chosen variant and plan earn the gift.
-   In the plan picker the gift is one row of the One-Time Purchase option: its image, "+ OMNIA", the price struck
-   through and an amber FREE pill. The sticky bar shows the gift's image over the item's and "+ OMNIA FREE". */
+   In the One-Time Purchase option it is a short list, "Included With Your Order" (D-185): the gift with its price struck
+   through, then free shipping, each ticked. No "+" beside the image: it read as the pictured item plus another OMNIA.
+   The sticky bar shows the gift's image over the item's and "Free OMNIA Gift". */
 .lp-gift, .lp-gift-thumb, .lp-gift-tag { display: none; }
-html[data-lp-gift-on] .lp-gift { display: flex; }
+html[data-lp-gift-on] .lp-gift { display: grid; }
 html[data-lp-gift-on][data-lp-gift-state="on"] .lp-gift-thumb { display: block; }
 html[data-lp-gift-on][data-lp-gift-state="on"] .lp-gift-tag { display: inline-flex; }
 html[data-lp-gift-on][data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-tag) { display: none; }
 /* Fixed colours: inside the plan picker the --lp-* tokens are the component's own hex values (inherited through the slot) */
-.lp-gift { align-items: center; gap: .75rem; padding-block-start: .75rem; border-top: 1px dashed rgba(65, 64, 66, .2); color: #414042; cursor: pointer; }
-.lp-gift__media { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 3px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9dadb; }
+.lp-gift { gap: .625rem; padding-block-start: .875rem; border-top: 1px solid rgba(65, 64, 66, .14); color: #414042; cursor: pointer; }
+.lp-gift__head { font-size: .8125rem; font-weight: 500; line-height: 1.3; color: #5f5e60; }
+.lp-gift__row { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.lp-gift__media { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 3px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9dadb; }
 .lp-gift__media img { width: 100%; height: 100%; object-fit: contain; }
+.lp-gift__media--icon { color: #ff8f00; }
 .lp-gift__name { flex: 1; min-width: 0; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
-.lp-gift__plus { margin-inline-end: .125rem; font-weight: 800; color: #ff8f00; }
-.lp-gift__price { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lp-gift__price s { font-size: .875rem; color: #5f5e60; }
-.lp-gift-pill { display: inline-flex; align-items: center; padding: .3125rem .625rem; border-radius: 999px; background: #ff8f00; color: #1f1e20; font-size: .6875rem; font-weight: 800; letter-spacing: .1em; line-height: 1; text-transform: uppercase; }
+.lp-gift__was { font-size: .875rem; color: #5f5e60; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-gift__tick { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #ff8f00; color: #1f1e20; }
+.lp-gift__tick .lp-icon { stroke-width: 2.6; }
 .lp-gift--box { margin-block: .25rem .875rem; padding: .875rem 1rem; border: 1.5px solid #cfd1d2; border-radius: 16px; background: #fff; }
-.lp-sticky__thumbs { position: relative; flex: none; display: block; }
 .lp-gift-thumb { position: absolute; right: -7px; bottom: -5px; width: 26px; height: 26px; padding: 2px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 2px #fff, 0 3px 8px -2px rgba(65, 64, 66, .28); }
 .lp-gift-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lp-gift-tag { align-items: center; gap: .375rem; font-weight: 600; color: #414042; }
-.lp-gift-tag .lp-gift-pill { padding: .1875rem .4375rem; font-size: .625rem; }
-@media (max-width: 359px) { .lp-sticky__thumbs { display: none; } }
+@media (max-width: 359px) { .lp-sticky__thumbs, .lp-gift__was { display: none; } }
 @media screen and (min-width: 700px) { .lp-gift-thumb { width: 30px; height: 30px; right: -9px; bottom: -6px; } }
 /* The gift line in the cart drawer: a Free Gift label, "Free" for the price and no stepper (its quantity follows the item) */
 .lp-cline__gift { display: inline-flex; align-items: center; padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--lp-ink)); }

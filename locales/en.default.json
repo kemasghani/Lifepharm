@@ -578,6 +578,11 @@
     "gift": {
       "eyebrow": "Free Gift",
       "free": "Free",
+      "included": "Included With Your Order",
+      "item": "Free {{ gift }} Gift",
+      "shipping": "Free Delivery",
+      "shipping_gbp": "Free UK Delivery",
+      "shipping_usd": "Free US Shipping",
       "label": "Free gift with this one-time purchase: {{ gift }}, worth {{ price }}, free.",
       "line": {
         "one": "Free with your {{ item }}",

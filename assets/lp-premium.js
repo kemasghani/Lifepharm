@@ -794,6 +794,16 @@
       const none = /^(retaildirect|corporphan|corporateshopifyretail)$/i.test((r || '').trim());
       if (r && r.trim() && r !== 'null' && !inside && !none) localStorage.setItem(LINK, r.trim());
     } catch (e) {}
+    /* A referrer the shopper picked in the app's search stays theirs to change or remove (D-192). The app then puts
+       ?ref=<pick> in the address, and that address opened again (Enter in the address bar, a new or restored tab) has no
+       referrer, so it looks like an IBO link. The pick is remembered and is never treated as one. */
+    const PICK = 'lp-ref-pick';
+    const pickAlias = () => { try { return localStorage.getItem(PICK) || ''; } catch (e) { return ''; } };
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest || !event.target.closest('.referral-banner__result')) return;
+      // After the app's own handler has saved the pick, before its reload (50ms later)
+      setTimeout(() => { const alias = storedAlias(); if (alias) { try { localStorage.setItem(PICK, alias); } catch (e) {} } }, 0);
+    }, true);
     const linkAlias = () => { try { return localStorage.getItem(LINK) || ''; } catch (e) { return ''; } };
     // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
     const storedAlias = () => { try { return String((JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '').trim(); } catch (e) { return ''; } };
@@ -966,7 +976,7 @@
     // Came through an IBO link and the cart carries that same referrer (and the app's saved one agrees): nothing to ask
     const linkConfirmed = () => {
       const cart = lc(cartRef.alias);
-      if (!cart || NO_REFERRAL.includes(cart) || lc(linkAlias()) !== cart) return false;
+      if (!cart || NO_REFERRAL.includes(cart) || lc(linkAlias()) !== cart || lc(pickAlias()) === cart) return false;
       const stored = lc(storedAlias());
       return !stored || stored === cart;
     };
@@ -1028,6 +1038,7 @@
           localStorage.removeItem('sync_engine_session_id');
           document.cookie = 'sync_engine_session_id=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
           localStorage.removeItem(LINK);
+          localStorage.removeItem(PICK);
           sessionStorage.removeItem('lp-ref-name');
           sessionStorage.setItem(REMOVED, '1');
           sessionStorage.setItem('lp-ref-removed-note', '1');

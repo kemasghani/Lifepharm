@@ -1,0 +1,20 @@
+{% doc %}
+  The "Pay with HSA/FSA" tick under one cart line, shown only when the line's product qualifies (lp-hsa-eligible,
+  D-200). A free gift line never shows it: nothing is paid for it.
+
+  @param {object} line_item - The cart line item
+
+  @example
+  {% render 'lp-hsa-line', line_item: line_item %}
+{% enddoc %}
+{%- liquid
+  assign hsa_ok = ''
+  if line_item.final_line_price > 0
+    capture hsa_ok
+      render 'lp-hsa-eligible', product: line_item.product
+    endcapture
+  endif
+-%}
+{%- if hsa_ok contains '1' -%}
+  <p class="lp-hsa-line">{% render 'lp-icon', name: 'check', size: 13 %}<span>{{ 'lp.pay.hsa_line' | t }}</span></p>
+{%- endif -%}

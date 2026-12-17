@@ -1,10 +1,7 @@
 {% doc %}
   The running gift offer (theme settings > Gift offer) as JSON for assets/lp-premium.js (initGiftOffer), which keeps the
   cart in step with it: the gift line and the discount code follow the qualifying item. Outputs nothing when the offer is
-  off, incomplete or over.
-  The offer is for shoppers who come in through its link only (D-179): ?offer=<code> marks the tab for the session
-  (sessionStorage lp-gift-offer) and sets html[data-lp-gift-on] before the page paints, so the gift shows without a jump;
-  without it nothing is shown or added. Rendered in <head>.
+  off, incomplete or over, or the gift is sold out. The offer is for every shopper (D-195). Rendered in <head>.
 
   @example
   {% render 'lp-gift-offer-config' %}
@@ -24,7 +21,7 @@
   endif
   if ok
     assign gift = settings.lp_offer_gift.selected_or_first_available_variant
-    if gift == blank
+    if gift == blank or gift.available == false
       assign ok = false
     endif
   endif
@@ -37,15 +34,5 @@
       "gift": {{ gift.id | json }},
       "ends": {{ ends | json }}
     }
-  </script>
-  <script>
-    (function () {
-      var code = {{ settings.lp_offer_code | strip | upcase | json }};
-      try {
-        var asked = new URLSearchParams(location.search).get('offer');
-        if (asked && asked.toUpperCase() === code) sessionStorage.setItem('lp-gift-offer', code);
-        if (sessionStorage.getItem('lp-gift-offer') === code) document.documentElement.setAttribute('data-lp-gift-on', '');
-      } catch (e) {}
-    })();
   </script>
 {%- endif -%}

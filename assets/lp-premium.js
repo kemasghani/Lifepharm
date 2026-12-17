@@ -1235,7 +1235,7 @@
      The code is a Buy X Get Y discount, which Shopify applies to one-time purchases only: an item on Subscribe & Save
      does not earn the gift, so it is never counted, promised or added for one.
      - Product page: arriving through the offer's link (?offer=<code>) picks One-Time Purchase; the gift is a row of that option (slot of the
-       plan picker), whichever size is chosen, and of the sticky Add to Cart while html[data-lp-gift-state="on"].
+       plan picker), while the qualifying size is chosen, and of the sticky Add to Cart while html[data-lp-gift-state="on"].
      - Add to cart of the qualifying variant as a one-time purchase: the gift line (property _lp_gift) and the code go
        into the cart first, then
        the theme's own add runs, so the drawer opens once with the item, the gift at Free and the code's chip.
@@ -1417,16 +1417,10 @@
     sync();
 
     // Product page: html[data-lp-gift-state] = on (qualifying variant, one-time), plan (qualifying variant on a plan) or
-    // size (another variant); the gift row in the One-Time option and the sticky bar's gift follow it through CSS.
+    // size (another variant: nothing of the offer shows, D-198); the gift row and the sticky bar's gift follow it in CSS.
     const row = document.querySelector('[data-lp-gift]');
     if (!row) return;
     const formId = row.dataset.formId;
-    // Another size is chosen: a tap on the gift chooses the size that earns it (the tap itself picks One-Time Purchase)
-    row.addEventListener('click', () => {
-      if (document.documentElement.dataset.lpGiftState !== 'size') return;
-      const size = row.dataset.buyOption && document.querySelector(`input[type="radio"][form="${formId}"][value="${row.dataset.buyOption}"]`);
-      if (size) size.click();
-    });
     const show = () => {
       const form = document.getElementById(formId);
       if (!form) return;

@@ -1,7 +1,9 @@
 {% doc %}
-  One cart line for the premium cart drawer: image on a sand tile, name, options, a pill quantity stepper and the line price.
+  One cart line of the cart drawer as a full-width row (D-191): image on a grey tile at the left; name with the bin at the top
+  right; options and discount tags; then the line price with the − / + stepper on one row at the bottom.
   Keeps the theme's line-item / line-item-quantity elements, the pill loader and data-line-key so Impact's cart JS
-  (quantity change, remove, loader, drawer refresh) works unchanged. The +/- buttons are wired in assets/lp-premium.js.
+  (quantity change, remove, loader, drawer refresh) works unchanged. line-item-quantity wraps the whole text side,
+  because both the bin and the stepper have to sit inside it.
 
   @param {object} line_item - The cart line item to render
 
@@ -19,20 +21,61 @@
   <div class="line-item__media-wrapper lp-cline__media">
     {%- if line_item.image != blank -%}
       <a href="{{ line_item.url }}" tabindex="-1" aria-hidden="true">
-        {{- line_item.image | image_url: width: 320 | image_tag: loading: 'lazy', sizes: '88px', widths: '88,176,264', class: 'line-item__media', alt: '' -}}
+        {{- line_item.image | image_url: width: 336 | image_tag: loading: 'lazy', sizes: '(min-width: 700px) 112px, 96px', widths: '96,192,288,336', class: 'line-item__media', alt: '' -}}
       </a>
     {%- endif -%}
     <pill-loader class="pill-loader"></pill-loader>
   </div>
 
-  <div class="line-item__info lp-cline__info">
+  <line-item-quantity class="line-item__info lp-cline__info">
     <div class="lp-cline__head">
-      {%- if line_item.url != blank -%}
-        <a href="{{ line_item.url }}" class="lp-cline__title">{{ title }}</a>
-      {%- else -%}
-        <p class="lp-cline__title">{{ title }}</p>
-      {%- endif -%}
+      <div class="lp-cline__text">
+        {%- if line_item.url != blank -%}
+          <a href="{{ line_item.url }}" class="lp-cline__title">{{ title }}</a>
+        {%- else -%}
+          <p class="lp-cline__title">{{ title }}</p>
+        {%- endif -%}
 
+        {%- capture meta -%}
+          {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}<span>{{ line_item.variant.title }}</span>{%- endunless -%}
+          {%- if line_item.selling_plan_allocation -%}<span class="lp-cline__plan">{% render 'lp-icon', name: 'refresh', size: 13 %}{{ line_item.selling_plan_allocation.selling_plan.name }}</span>{%- endif -%}
+          {%- if lp_gift -%}<span>{{ 'lp.gift.line' | t: item: settings.lp_offer_buy_label }}</span>{%- endif -%}
+        {%- endcapture -%}
+        {%- if meta != blank -%}<p class="lp-cline__meta">{{ meta }}</p>{%- endif -%}
+
+        {%- unless line_item.properties == blank -%}
+          <ul class="lp-cline__props" role="list">
+            {%- for property in line_item.properties -%}
+              {%- assign first_character_in_key = property.first | truncate: 1, '' -%}
+              {%- if property.last == blank or first_character_in_key == '_' -%}{%- continue -%}{%- endif -%}
+              <li>{{ property.first }}: {{ property.last }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endunless -%}
+      </div>
+
+      {%- if line_item.url_to_remove -%}
+        <a href="{{ line_item.url_to_remove }}" class="lp-cline__remove" aria-label="{{ 'cart.order.remove_with_title' | t: title: title | escape }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%}A buy X get Y code also allocates 0.00 to the product that earns the gift: no tag there, it saves nothing on that line{%- endcomment -%}
+    {%- capture tags -%}
+      {%- if lp_gift -%}<li class="lp-cline__gift">{{ 'lp.gift.eyebrow' | t }}</li>{%- endif -%}
+      {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+        {%- if discount_allocation.amount == 0 -%}{%- continue -%}{%- endif -%}
+        <li class="lp-cline__deal">
+          <svg class="lp-cline__deal-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.25" fill="currentColor" stroke="none"/></svg>
+          <span class="lp-cline__deal-name">{{ discount_allocation.discount_application.title | escape }}</span>
+          <span class="sr-only">{{ 'lp.cart.saving' | t }} {{ discount_allocation.amount | money }}</span>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if tags != blank -%}<ul class="lp-cline__deals" role="list">{{ tags }}</ul>{%- endif -%}
+
+    <div class="lp-cline__foot">
       {%- capture lp_was -%}{%- render 'lp-line-was', line_item: line_item -%}{%- endcapture -%}
       {%- assign lp_was = lp_was | plus: 0 -%}
       <p class="lp-cline__price">
@@ -41,53 +84,18 @@
           <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
         {%- endif -%}
         {%- if line_item.final_line_price == 0 and line_item.original_line_price > 0 -%}
-          <span class="lp-cline__free">{{ 'lp.gift.free' | t }}</span>
+          <span>{{ 'lp.gift.free' | t }}</span>
         {%- else -%}
-          {{ line_item.final_line_price | money }}
+          <span>{{ line_item.final_line_price | money }}</span>
         {%- endif -%}
       </p>
+
+      {%- if line_item.url_to_remove and lp_gift == false -%}
+        {%- render 'lp-qty-stepper', line_item: line_item -%}
+      {%- else -%}
+        {%- comment -%}A gift's quantity follows the product that earns it: shown, not editable{%- endcomment -%}
+        <p class="lp-cline__count"><span class="sr-only">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</span><span aria-hidden="true">&times;{{ line_item.quantity }}</span></p>
+      {%- endif -%}
     </div>
-
-    {%- capture meta -%}
-      {%- if lp_gift -%}<span class="lp-cline__gift">{{ 'lp.gift.eyebrow' | t }}</span>{%- endif -%}
-      {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}<span>{{ line_item.variant.title }}</span>{%- endunless -%}
-      {%- if line_item.selling_plan_allocation -%}<span class="lp-cline__plan">{% render 'lp-icon', name: 'refresh', size: 13 %}{{ line_item.selling_plan_allocation.selling_plan.name }}</span>{%- endif -%}
-    {%- endcapture -%}
-    {%- if meta != blank -%}<p class="lp-cline__meta">{{ meta }}</p>{%- endif -%}
-
-    {%- unless line_item.properties == blank -%}
-      <ul class="lp-cline__props" role="list">
-        {%- for property in line_item.properties -%}
-          {%- assign first_character_in_key = property.first | truncate: 1, '' -%}
-          {%- if property.last == blank or first_character_in_key == '_' -%}{%- continue -%}{%- endif -%}
-          <li>{{ property.first }}: {{ property.last }}</li>
-        {%- endfor -%}
-      </ul>
-    {%- endunless -%}
-
-    {%- if line_item.line_level_discount_allocations.size > 0 -%}
-      <ul class="lp-cline__deals" role="list">
-        {%- for discount_allocation in line_item.line_level_discount_allocations -%}
-          <li class="lp-cline__deal">
-            <svg class="lp-cline__deal-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.25" fill="currentColor" stroke="none"/></svg>
-            <span class="lp-cline__deal-name">{{ discount_allocation.discount_application.title | escape }}</span>
-            <span class="sr-only">{{ 'lp.cart.saving' | t }} {{ discount_allocation.amount | money }}</span>
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-
-    {%- if line_item.url_to_remove -%}
-      <line-item-quantity class="lp-cline__actions">
-        {%- if lp_gift -%}
-          <p class="lp-cline__giftnote">{{ 'lp.gift.line' | t: item: settings.lp_offer_buy_label, count: line_item.quantity }}</p>
-        {%- else -%}
-          {%- render 'lp-qty-stepper', line_item: line_item -%}
-        {%- endif -%}
-        <a href="{{ line_item.url_to_remove }}" class="lp-cline__remove" aria-label="{{ 'cart.order.remove_with_title' | t: title: title | escape }}">{{- 'cart.order.remove' | t -}}</a>
-      </line-item-quantity>
-    {%- else -%}
-      <p class="lp-cline__meta">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</p>
-    {%- endif -%}
-  </div>
+  </line-item-quantity>
 </line-item>

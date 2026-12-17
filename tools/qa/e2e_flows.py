@@ -145,7 +145,11 @@ async def flows(browser, store, width):
         rm = page.locator('#cart-drawer .lp-cline__remove').first
         if not await rm.count():
             return False, 'no remove link'
-        await rm.click(); await page.wait_for_timeout(3500)
+        await rm.click()
+        go = page.locator('[data-lp-rmv-go]')  # "Remove Item?" asks first (D-191)
+        if await go.count():
+            await go.click()
+        await page.wait_for_timeout(3500)
         c = await cart_count()
         return c == 0, f'cart after remove {c}'
     await step('drawer remove', remove())

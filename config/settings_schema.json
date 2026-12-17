@@ -869,7 +869,7 @@
         "type": "text",
         "id": "lp_offer_gift_note",
         "label": "Gift benefit line",
-        "info": "One short line under the gift's name, for example: Supports skin, hair and nails"
+        "info": "One short line under the gift's name, for example: For skin, hair and nails"
       },
       {
         "type": "text",

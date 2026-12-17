@@ -1378,7 +1378,7 @@ position: relative;
 
   /**
    * LifePharm gift offer (D-195): the gift row (light-DOM child with slot="lp-gift", snippets/lp-gift-offer.liquid)
-   * belongs to the One-Time Purchase option, whichever size is chosen.
+   * belongs to the One-Time Purchase option; the page's CSS hides it while another size is chosen (D-198).
    */
   lpGiftShown() {
     return !!this.querySelector('[slot="lp-gift"]')

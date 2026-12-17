@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · gift-offer · Amber selected state and gift tiles on the US draft (D-189)
+
+- Done: `promo-glowgift` latest commit, uploaded to the US draft 194628845877. Nothing live changed.
+- Evidence: draft at 390, 320 and 1440, One-Time and Subscribe chosen: no horizontal scroll, no JS errors. Liquid validator and theme guard: 0 fail.
+- Next: on the owner's OK, port to master, us, eu, uk, staging and uk-home-b (the selected state changes every product page: check one 3-card product and one sold-out size first), and update the selected-card line in CLAUDE.md section 2.
+
 ## 2026-12-17 · gift-offer · Gift offer as two quiet rows, indented with a plus, on the US draft (D-187, D-188)
 
 - Done: `promo-glowgift` latest commit, uploaded to the US draft 194628845877. Nothing live changed.

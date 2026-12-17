@@ -10,7 +10,7 @@
   {% render 'lp-hsa-fsa', product: product %}
 {% enddoc %}
 {%- capture hsa_ok -%}{%- render 'lp-hsa-eligible', product: product -%}{%- endcapture -%}
-{%- if hsa_ok == '1' -%}
+{%- if hsa_ok contains '1' -%}
   <p class="lp-pay-note">
     {%- if settings.lp_hsa_icon != blank -%}
       {{- settings.lp_hsa_icon | image_url: width: 72 | image_tag: widths: '24,48,72', sizes: '24px', alt: '', loading: 'lazy', class: 'lp-pay-note__icon' -}}

@@ -12,7 +12,7 @@
       capture hsa_ok
         render 'lp-hsa-eligible', product: line_item.product
       endcapture
-      if hsa_ok == '1'
+      if hsa_ok contains '1'
         assign hsa_any = true
         break
       endif

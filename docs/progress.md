@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-18 · payments · HSA/FSA tick and Truemed note in the cart, live on US (D-200)
+
+- Done: master 466a965, us 969c1f8, eu 66fd0f5, uk 9a15834, staging 6770161 (uploaded), uk-home-b a0e6623 (uploaded), promo-glowgift (uploaded).
+- Evidence: US draft, then live US (real Chrome, test cart saved and restored): IMMUNE+++ 120 line shows "Pay with HSA/FSA", DIGESTIVE+++ line does not, one "HSA/FSA eligible via Truemed" note in the drawer and on the cart page, product page line unchanged; no JS errors. Theme guard: no new FAILs on any branch. 390 px not checked in the browser (the window did not resize); the tick and note are short single-line flex rows.
+- Next: Letisha's list of Truemed-approved products (TD-016). The current list reaches almost no retail shopper: seven are IBO-only packs, two are unlisted copies.
+
 ## 2026-12-18 · performance · Homepage videos without 22 font files, live on US, EU, UK (D-199)
 
 - Done: us a4a04e1, eu e93f81b, master 0f2e0f5, uk 053b0ab, staging b83cd6d (uploaded), uk-home-b 68056c6 (uploaded); one line in `templates/index.json`.

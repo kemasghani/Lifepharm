@@ -84,6 +84,19 @@
       nets.forEach((a) => a.setAttribute('aria-disabled', state === 'ready' ? 'false' : 'true'));
     };
 
+    const requestKey = async (customerKey, cart) => {
+      const response = await fetch(`${g.apiUrl()}/api/SharedCart/AddSharedCartToShopifyId?externalCustomerId=${encodeURIComponent(customerKey)}&shopUrl=${g.shopUrl()}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cart)
+      });
+      if (!response.ok) throw new Error(`share service ${response.status}`);
+      const raw = (await response.text()).trim();
+      let key = raw;
+      try { const parsed = JSON.parse(raw); if (typeof parsed === 'string') key = parsed; } catch (e) {}
+      return key.replace(/^"|"$/g, '');
+    };
+
     let busy = false;
     const createLink = async () => {
       if (busy) return;
@@ -93,20 +106,15 @@
       try {
         if (!g.apiUrl() || !g.shopUrl()) throw new Error('share service not loaded');
         const cart = await readCart();
-        const customerKey = g.isCustomer() ? g.customerId() : referral();
-        const response = await fetch(`${g.apiUrl()}/api/SharedCart/AddSharedCartToShopifyId?externalCustomerId=${customerKey}&shopUrl=${g.shopUrl()}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(cart)
-        });
-        if (!response.ok) throw new Error(`share service ${response.status}`);
-        const raw = (await response.text()).trim();
-        let key = raw;
-        try { const parsed = JSON.parse(raw); if (typeof parsed === 'string') key = parsed; } catch (e) {}
-        key = key.replace(/^"|"$/g, '');
+        /* The service answers 200 with an empty body for a customer Exigo does not know (a retail account) and for an
+           empty referral: their link is made under the store's own retail alias instead */
+        const retail = (typeof defaultWebalias !== 'undefined' && defaultWebalias) || 'retaildirect';
+        let alias = referral() || retail;
+        let key = await requestKey(g.isCustomer() ? g.customerId() : alias, cart);
+        if (!key) { alias = retail; key = await requestKey(retail, cart); }
         if (!key) throw new Error('empty key');
         const host = `https://${window.location.host}`;
-        const path = `?cart=${key}&ref=${referral()}`;
+        const path = `?cart=${key}&ref=${encodeURIComponent(alias)}`;
         const url = host + path;
         const encoded = encodeURIComponent(path);
         input.value = url;

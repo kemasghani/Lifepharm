@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-18 · pdp · OMEGA+++ clinician reviews back on, live on US, EU, UK (D-201)
+
+- Done: master b1b93f2, us 8b56325, eu 3288b39, uk 549fc69, staging 42c70f3 (uploaded), uk-home-b 17dc0f4 (uploaded), promo-glowgift (uploaded).
+- Evidence: US draft then live US in real Chrome: both clinician reviews render between the comparison table and Customer Reviews, no console errors; live theme files on EU and UK carry the change (API). Theme guard: no new FAILs.
+- Next: UK compliance call (see D-201).
+
 ## 2026-12-18 · payments · HSA/FSA tick and Truemed note in the cart, live on US (D-200)
 
 - Done: master 466a965, us 969c1f8, eu 66fd0f5, uk 9a15834, staging 6770161 (uploaded), uk-home-b a0e6623 (uploaded), promo-glowgift (uploaded).

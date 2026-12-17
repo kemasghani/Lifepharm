@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · performance · Promo slideshow: accessible links, faster first picture, live (D-196)
+
+- Done: us b202186, eu 8479547, master 6376233, uk 4ba3d7f, staging 45810fc (uploaded), uk-home-b 885c6ee (uploaded), promo-glowgift b07ecf7.
+- Evidence: Lighthouse 13 live, two runs per store: "Accessibility tree" and link name pass on US, EU and UK (failed before). US live on a slow phone (1.6 Mbps, CPU 4x): largest paint 10.2 s before (median of 5), 6.6 s after (median of 4); first paint 1.65 s before, 1.85 s after. One file per device at 390 and 1440, no horizontal scroll. `./init.sh --full` READY.
+- Known: the report's field numbers are a 28-day average. Speed Index 17 s is the Klaviyo popup opening at about 10 s, not a slow page.
+- Next: Tolstoy widget fonts (tech debt), then read the field data again in January.
+
 ## 2026-12-17 · gift-offer · Gift offer for every shopper, live on US, EU, UK (D-195)
 
 - Done: us e7c0828, eu 7c36b49, master 6ccac6d, uk 1365833, staging fdb3bea (uploaded), uk-home-b b64fcfa (uploaded), promo-glowgift 67762d1 (uploaded). Live themes compared with git: same content on each store.

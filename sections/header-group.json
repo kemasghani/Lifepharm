@@ -223,8 +223,8 @@
       "settings": {
         "message": "Buy LAMIDERM 50 mL, Get OMNIA Free",
         "link": "/products/lamiderm-apex-smart-serum?variant=47560569028900&offer=glowgift",
-        "ends_at": "2026-12-31T23:59:00+00:00",
-        "ends_note": "31 December 2026 at 11:59 PM UK time",
+        "ends_at": "2026-12-31T23:59:00-08:00",
+        "ends_note": "31 December 2026 at 11:59 PM PT",
         "ends_label": "Ends In",
         "show_seconds": true,
         "hide_after_end": true,

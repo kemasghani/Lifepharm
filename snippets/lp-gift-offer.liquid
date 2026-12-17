@@ -3,11 +3,13 @@
   it. Only shoppers who came in through the offer's link (?offer=<code>, html[data-lp-gift-on], set by
   snippets/lp-gift-offer-config.liquid) see it; CSS hides every part for everyone else.
 
-  part 'slot'  the gift row inside the plan picker's One-Time Purchase option (slot "lp-gift" of
-               assets/skio-plan-picker-component.js, which shows it only while the qualifying variant is chosen)
-  part 'box'   the same row in a box of its own, for a product without the plan picker
+  part 'slot'  two equal tiles inside the plan picker's One-Time Purchase option (slot "lp-gift" of
+               assets/skio-plan-picker-component.js, which shows it only while the qualifying variant is chosen, D-189):
+               the gift (its price struck, FREE) and shipping (FREE) with a plus between them. Shipping is there only
+               when the qualifying variant on its own reaches the free-shipping threshold (Theme settings > Cart).
+  part 'box'   the same tiles above the buttons, for a product without the plan picker
   part 'thumb' the gift's image over the sticky Add to Cart image
-  part 'tag'   "+ OMNIA Free" for the sticky Add to Cart
+  part 'tag'   "Free OMNIA Gift" for the sticky Add to Cart
 
   @param {object} product - The product on the page
   @param {string} [form_id] - The id of the product form
@@ -41,7 +43,21 @@
     assign part = part | default: 'slot'
     assign gift_image = gift.featured_image | default: gift_product.featured_image
     assign gift_price = gift.price | money
+    assign gift_name = 'lp.gift.item' | t: gift: gift_product.title
+    assign free_text = 'lp.gift.free' | t
     assign label = 'lp.gift.label' | t: gift: gift_product.title, price: gift_price
+
+    assign ships_free = false
+    assign threshold = settings.cart_free_shipping_threshold | times: 100
+    if settings.cart_show_free_shipping_threshold and threshold > 0 and buy.price >= threshold
+      assign ships_free = true
+    endif
+    assign shipping_key = 'lp.gift.shipping'
+    if shop.currency == 'GBP'
+      assign shipping_key = 'lp.gift.shipping_gbp'
+    elsif shop.currency == 'USD'
+      assign shipping_key = 'lp.gift.shipping_usd'
+    endif
   endif
 -%}
 {%- if ok -%}
@@ -55,8 +71,7 @@
     {%- when 'tag' -%}
       <span class="lp-gift-tag">
         <span class="sr-only">{{ label }}</span>
-        <span aria-hidden="true">+ {{ gift_product.title | escape }}</span>
-        <span class="lp-gift-pill" aria-hidden="true">{{ 'lp.gift.free' | t }}</span>
+        <span aria-hidden="true">{{ gift_name }}</span>
       </span>
     {%- else -%}
       <span
@@ -66,17 +81,31 @@
         data-buy="{{ buy.id }}"
         data-form-id="{{ form_id }}"
       >
-        <span class="sr-only">{{ label }}</span>
-        <span class="lp-gift__media" aria-hidden="true">
-          {%- if gift_image != blank -%}
-            {{- gift_image | image_url: width: 144 | image_tag: loading: 'lazy', sizes: '44px', widths: '88,132', alt: '' -}}
-          {%- endif -%}
+        <span class="sr-only">
+          {{- label }}
+          {%- if ships_free %} {{ shipping_key | t }}: {{ free_text }}.{% endif -%}
         </span>
-        <span class="lp-gift__name" aria-hidden="true"><span class="lp-gift__plus">+</span> {{ gift_product.title | escape }}</span>
-        <span class="lp-gift__price" aria-hidden="true">
-          <s>{{ gift_price }}</s>
-          <span class="lp-gift-pill">{{ 'lp.gift.free' | t }}</span>
+        <span class="lp-gift__item" aria-hidden="true">
+          <span class="lp-gift__media">
+            {%- if gift_image != blank -%}
+              {{- gift_image | image_url: width: 246 | image_tag: loading: 'lazy', sizes: '82px', widths: '82,164,246', alt: '' -}}
+            {%- endif -%}
+          </span>
+          <span class="lp-gift__info">
+            <span class="lp-gift__name">{{ 'lp.gift.name' | t: gift: gift_product.title }}</span>
+            <span class="lp-gift__price"><s>{{ gift_price }}</s> <span class="lp-gift__free">{{ free_text }}</span></span>
+          </span>
         </span>
+        {%- if ships_free -%}
+          <span class="lp-gift__item" aria-hidden="true">
+            <span class="lp-gift__media">{% render 'lp-icon', name: 'truck', size: 36 %}</span>
+            <span class="lp-gift__info">
+              <span class="lp-gift__name">{{ shipping_key | t }}</span>
+              <span class="lp-gift__price"><span class="lp-gift__free">{{ free_text }}</span></span>
+            </span>
+          </span>
+          <span class="lp-gift__plus" aria-hidden="true"></span>
+        {%- endif -%}
       </span>
   {%- endcase -%}
 {%- endif -%}

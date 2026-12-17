@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · gift-offer · Gift value panel on the US draft (D-186)
+
+- Done: `promo-glowgift` latest commit, uploaded to the US draft 194628845877: snippet, CSS, locale, setting "Gift benefit line". Nothing live changed.
+- Evidence: draft at 390, 320 and 1440: nothing cut off, no horizontal scroll, no JS errors; saving reads $89.00. Liquid validator and theme guard: 0 fail.
+- Next: on the owner's OK, port to master, us, eu, uk, staging and uk-home-b (each store needs the benefit line in its settings).
+
 ## 2026-12-17 · gift-offer · Ticked "Included With Your Order" list on the US draft (D-185)
 
 - Done: `promo-glowgift` fb136a3 and b315090, uploaded to the US draft 194628845877 (gift offer settings switched on there again). Nothing live changed.

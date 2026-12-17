@@ -1796,11 +1796,13 @@
 /* Remove confirm (snippets/lp-remove-confirm.liquid, D-191): the bin of a cart line asks first. Delegated, because the drawer
    re-renders its lines. Remove then clicks the same link again, so Impact's line-item-quantity does the cart update. */
 (() => {
-  let link = null, bypass = false, home = null;
-  const box = () => document.querySelector('[data-lp-rmv]');
+  let link = null, bypass = false, home = null, kept = null;
+  // Kept after the first find: a cart refresh replaces everything in the drawer, an open question included
+  const confirmDialog = () => (kept = kept || document.querySelector('[data-lp-rmv]'));
+  const isOpen = (dialog) => !!dialog && dialog.isConnected && dialog.open;
   document.addEventListener('click', (event) => {
     const bin = event.target.closest('.lp-cline__remove');
-    const dialog = box();
+    const dialog = confirmDialog();
     if (bin && !bypass && dialog && typeof dialog.showModal === 'function') {
       event.preventDefault();
       event.stopPropagation();
@@ -1811,12 +1813,13 @@
       // The drawer's focus trap swallows taps outside the drawer, so the dialog lives inside it while it is open
       const cart = bin.closest('cart-drawer');
       if (!home) home = dialog.parentNode;
-      if (cart) cart.appendChild(dialog);
+      if (!dialog.isConnected) dialog.removeAttribute('open');
+      (cart || home).appendChild(dialog);
       if (!dialog.open) dialog.showModal();
       dialog.querySelector('[data-lp-rmv-cancel]').focus({ preventScroll: true });
       return;
     }
-    if (!dialog || !dialog.open) return;
+    if (!isOpen(dialog)) return;
     // A click whose target is the dialog itself is on the backdrop or the card's padding: only the backdrop closes it
     const r = dialog.getBoundingClientRect();
     const outside = event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom);
@@ -1834,8 +1837,8 @@
   }, true);
   // Escape closes the question only, not the drawer behind it
   window.addEventListener('keydown', (event) => {
-    const dialog = box();
-    if (event.key === 'Escape' && dialog && dialog.open) { event.preventDefault(); event.stopImmediatePropagation(); dialog.close(); }
+    const dialog = confirmDialog();
+    if (event.key === 'Escape' && isOpen(dialog)) { event.preventDefault(); event.stopImmediatePropagation(); dialog.close(); }
   }, true);
 })();
 

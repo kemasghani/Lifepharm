@@ -1,5 +1,5 @@
 {% doc %}
-  One cart line of the cart drawer as a card (D-191): image on a grey tile at the left; name with the bin at the top
+  One cart line of the cart drawer as a full-width row (D-191): image on a grey tile at the left; name with the bin at the top
   right; options and discount tags; then the line price with the − / + stepper on one row at the bottom.
   Keeps the theme's line-item / line-item-quantity elements, the pill loader and data-line-key so Impact's cart JS
   (quantity change, remove, loader, drawer refresh) works unchanged. line-item-quantity wraps the whole text side,
@@ -21,7 +21,7 @@
   <div class="line-item__media-wrapper lp-cline__media">
     {%- if line_item.image != blank -%}
       <a href="{{ line_item.url }}" tabindex="-1" aria-hidden="true">
-        {{- line_item.image | image_url: width: 320 | image_tag: loading: 'lazy', sizes: '88px', widths: '88,176,264', class: 'line-item__media', alt: '' -}}
+        {{- line_item.image | image_url: width: 336 | image_tag: loading: 'lazy', sizes: '(min-width: 700px) 112px, 96px', widths: '96,192,288,336', class: 'line-item__media', alt: '' -}}
       </a>
     {%- endif -%}
     <pill-loader class="pill-loader"></pill-loader>
@@ -39,7 +39,7 @@
         {%- capture meta -%}
           {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}<span>{{ line_item.variant.title }}</span>{%- endunless -%}
           {%- if line_item.selling_plan_allocation -%}<span class="lp-cline__plan">{% render 'lp-icon', name: 'refresh', size: 13 %}{{ line_item.selling_plan_allocation.selling_plan.name }}</span>{%- endif -%}
-          {%- if lp_gift -%}<span>{{ 'lp.gift.line' | t: item: settings.lp_offer_buy_label, count: line_item.quantity }}</span>{%- endif -%}
+          {%- if lp_gift -%}<span>{{ 'lp.gift.line' | t: item: settings.lp_offer_buy_label }}</span>{%- endif -%}
         {%- endcapture -%}
         {%- if meta != blank -%}<p class="lp-cline__meta">{{ meta }}</p>{%- endif -%}
 
@@ -92,8 +92,9 @@
 
       {%- if line_item.url_to_remove and lp_gift == false -%}
         {%- render 'lp-qty-stepper', line_item: line_item -%}
-      {%- elsif line_item.url_to_remove == blank -%}
-        <p class="lp-cline__meta">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</p>
+      {%- else -%}
+        {%- comment -%}A gift's quantity follows the product that earns it: shown, not editable{%- endcomment -%}
+        <p class="lp-cline__count"><span class="sr-only">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</span><span aria-hidden="true">&times;{{ line_item.quantity }}</span></p>
       {%- endif -%}
     </div>
   </line-item-quantity>

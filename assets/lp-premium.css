@@ -1351,7 +1351,8 @@ tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-butt
    Shown only to a shopper who came in through the offer's link: html[data-lp-gift-on] (set in <head> by
    snippets/lp-gift-offer-config.liquid); html[data-lp-gift-state="on"] while the chosen variant and plan earn the gift.
    In the One-Time Purchase option it is two quiet rows under a hairline (D-187): the gift with its price struck and FREE, then
-   shipping and FREE, in the price column. No box in the box, no "+" beside the image (it read as two OMNIAs).
+   shipping and FREE, in the price column. No box in the box. The plus stands in the radio's column, before the image, and the rows line up
+   with the option's title; a plus between image and name read as two OMNIAs.
    The sticky bar shows the gift's image over the item's and "Free OMNIA Gift". */
 .lp-gift, .lp-gift-thumb, .lp-gift-tag { display: none; }
 html[data-lp-gift-on] .lp-gift { display: grid; }
@@ -1361,13 +1362,15 @@ html[data-lp-gift-on][data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-t
 /* Fixed colours: inside the plan picker the --lp-* tokens are the component's own hex values (inherited through the slot) */
 .lp-gift { gap: .5rem; margin: .25rem 0 0; padding-block-start: .75rem; border-top: 1px solid rgba(65, 64, 66, .14); color: #414042; cursor: pointer; }
 .lp-gift__row { display: flex; align-items: center; gap: .625rem; min-width: 0; }
-.lp-gift__media { flex: none; width: 52px; height: 52px; padding: 3px; border-radius: 10px; background: #fff; }
+.lp-gift__plus { flex: none; width: 20px; height: 12px; margin-inline-end: .25rem; background: linear-gradient(#ff8f00, #ff8f00) center / 12px 2.5px no-repeat, linear-gradient(#ff8f00, #ff8f00) center / 2.5px 12px no-repeat; }
+.lp-gift__media { flex: none; width: 48px; height: 48px; padding: 3px; border-radius: 10px; background: #fff; }
 .lp-gift__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.lp-gift__truck { flex: none; display: grid; place-items: center; width: 52px; height: 28px; color: #ff8f00; }
+.lp-gift__truck { flex: none; display: grid; place-items: center; width: 48px; height: 28px; color: #ff8f00; }
 .lp-gift__info { display: grid; gap: .0625rem; flex: 1; min-width: 0; }
 .lp-gift__name { font-size: .9375rem; font-weight: 600; line-height: 1.3; }
 .lp-gift__note { font-size: .8125rem; line-height: 1.3; color: #5f5e60; }
-.lp-gift__was { font-size: .875rem; color: #5f5e60; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-gift__price { flex: none; display: grid; justify-items: end; gap: .0625rem; font-variant-numeric: tabular-nums; }
+.lp-gift__price s { font-size: .875rem; line-height: 1.3; color: #5f5e60; white-space: nowrap; }
 .lp-gift__free { flex: none; font-size: .9375rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #1f1e20; }
 .lp-gift--box { margin-block: .25rem .875rem; padding: .75rem 1rem; border: 1.5px solid #cfd1d2; border-radius: 16px; background: #fff; }
 .lp-sticky__thumbs { position: relative; flex: none; display: block; }
@@ -1375,7 +1378,7 @@ html[data-lp-gift-on][data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-t
 .lp-gift-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lp-gift-tag { align-items: center; gap: .375rem; font-weight: 600; color: #414042; }
 @media (max-width: 359px) { .lp-sticky__thumbs { display: none; } .lp-gift__note { display: none; } }
-@media screen and (min-width: 700px) { .lp-gift-thumb { width: 30px; height: 30px; right: -9px; bottom: -6px; } }
+@media screen and (min-width: 700px) { .lp-gift__price { display: flex; align-items: baseline; gap: .625rem; } .lp-gift-thumb { width: 30px; height: 30px; right: -9px; bottom: -6px; } }
 /* The gift line in the cart drawer: a Free Gift label, "Free" for the price and no stepper (its quantity follows the item) */
 .lp-cline__gift { display: inline-flex; align-items: center; padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--lp-ink)); }
 .lp-cline__free { font-weight: 700; }

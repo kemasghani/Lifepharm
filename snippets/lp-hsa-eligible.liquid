@@ -1,0 +1,38 @@
+{% doc %}
+  Prints 1 when a product can be paid with HSA/FSA via Truemed, and nothing otherwise. The one place that reads
+  Theme settings > Payment notes (lp_hsa_mode, lp_hsa_products), so the product page line (lp-hsa-fsa) and the cart
+  marks (lp-cart-line, line-item, lp-hsa-cart-note) always agree (D-200). Gift cards never qualify.
+
+  @param {product} product - The product to check
+
+  @example
+  {%- capture hsa_ok -%}{%- render 'lp-hsa-eligible', product: product -%}{%- endcapture -%}
+{% enddoc %}
+{%- liquid
+  assign hsa_mode = settings.lp_hsa_mode | default: 'none'
+  assign hsa_show = false
+
+  if hsa_mode == 'all'
+    assign hsa_show = true
+  elsif hsa_mode == 'only' or hsa_mode == 'except'
+    assign hsa_handles = settings.lp_hsa_products | map: 'handle'
+    assign hsa_listed = false
+    if hsa_handles contains product.handle
+      assign hsa_listed = true
+    endif
+    if hsa_mode == 'only' and hsa_listed
+      assign hsa_show = true
+    endif
+    if hsa_mode == 'except' and hsa_listed == false
+      assign hsa_show = true
+    endif
+  endif
+
+  if product == blank or product.gift_card?
+    assign hsa_show = false
+  endif
+
+  if hsa_show
+    echo '1'
+  endif
+-%}

@@ -547,7 +547,7 @@
       "copy": "Copy Link",
       "copied": "Copied",
       "copied_status": "Link copied to your clipboard",
-      "failed": "We couldn't create your link. Please try again.",
+      "failed": "We couldn’t create your link. Please try again.",
       "retry": "Try Again",
       "on": "Share on"
     },
@@ -603,6 +603,7 @@
       "keep": "Keep",
       "remove": "Remove",
       "removed": "Referrer removed.",
+      "pick_note": "Ordered before? Your existing referrer stays the same.",
       "add_question": "Referred by someone?",
       "add_short": "Add Referrer"
     },

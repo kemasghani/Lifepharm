@@ -584,22 +584,23 @@ position: relative;
     `,
     css`
       /* LifePharm premium skin */
-      :host { max-width: none; --lp-ink: #414042; --lp-muted: #5f5e60; --lp-stone: #cfd1d2; --lp-warm: #f1f1f2; --lp-amber: #ff8f00; --lp-amber-deep: #a65a00; }
+      :host { max-width: none; --lp-ink: #414042; --lp-muted: #5f5e60; --lp-stone: #cfd1d2; --lp-amber: #ff8f00; --lp-amber-deep: #a65a00; }
       .skio-plan-picker { gap: .625rem; margin-bottom: 0; color: var(--lp-ink); font-size: 15px; }
       legend { padding: 0; margin: 0 0 .65rem; font-size: 15px; font-weight: 400; color: var(--lp-muted); }
       .group-container { border: 1.5px solid var(--lp-stone); border-radius: 16px; background: #fff; transition: border-color .25s cubic-bezier(.22,1,.36,1), background-color .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1); }
-      .group-container:hover { border-color: #b9b2a6; }
-      .group-container--selected, .group-container--selected:hover { border-color: var(--lp-ink); background: var(--lp-warm); box-shadow: 0 10px 28px -16px rgba(21,23,27,.35); }
+      .group-container:hover { border-color: #a9abad; }
+      /* The chosen option: white with an amber outline and radio (D-189), never a grey fill, which read as switched off */
+      .group-container--selected, .group-container--selected:hover { border-color: var(--lp-amber); background: #fff; box-shadow: 0 0 0 .5px var(--lp-amber), 0 14px 30px -18px rgba(255,143,0,.55); }
       .group-label { padding: 18px 20px; gap: 8px; }
       .group-topline { flex-direction: row; align-items: center; gap: 12px; font-weight: 600; }
       .group-container--selected .group-topline { font-weight: 600; }
       .group-title-container { flex: 1 1 auto; gap: 12px; min-width: 0; }
       .group-title { max-width: none; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
       .group-container:not(.group-container--selected) .group-title { color: var(--lp-muted); }
-      .skio-radio__container { color: #b9b2a6; flex: none; }
+      .skio-radio__container { color: #a9abad; flex: none; }
       .skio-radio__container svg { width: 22px; height: 22px; }
       .skio-radio__container circle:first-child { stroke-width: 1.5; }
-      .group-container--selected .skio-radio__container { color: var(--lp-ink); }
+      .group-container--selected .skio-radio__container { color: var(--lp-amber); }
       .skio-price { flex: none; margin: 0 0 0 auto; gap: 8px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
       .skio-price s { font-size: 14px; font-weight: 400; color: #8a8d93; opacity: 1; }
       .savings.bubble { top: -16px; right: 16px; padding: 5.5px 11px; border: 0; border-radius: 999px; background: #ff8f00; color: #1f1e20; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1; box-shadow: 0 0 0 2px #fff; font-variant-numeric: tabular-nums; }

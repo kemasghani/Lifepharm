@@ -57,6 +57,7 @@ div.referral-banner.referral-banner:not(#lp-none) { padding: 0 !important; }
 .referral-banner__row { display: none !important; }
 /* The app's enroller search must sit above the open cart drawer */
 .referral-banner__modal { z-index: 2147483002 !important; }
+.referral-banner__modal .referral-banner__modal-title { color: rgb(var(--lp-ink)); }
 
 /* Referral question at checkout: a quiet, centred card in the top layer */
 .lp-refq { width: min(26rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 2rem 1.75rem 1.5rem; border: 0; border-radius: 24px; background: #fff; color: rgb(var(--lp-ink)); text-align: center; box-shadow: 0 30px 80px -24px rgb(var(--lp-ink) / .35); overflow: auto; }
@@ -87,20 +88,22 @@ button.lp-refq__skip:not(#lp-none) { width: 100%; min-height: 52px; padding: 0 1
    the bin asks before it removes. Touch areas are 44px (the chip's grows past its edges). */
 .lp-cref { margin: .25rem 0 .5rem; }
 .lp-cref[hidden], .lp-cref__bar[hidden] { display: none; }
-.lp-cref__bar { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 .125rem 0 .75rem; border-radius: 14px; background: rgb(var(--lp-sand)); font-size: .8125rem; color: rgb(var(--lp-muted)); }
+.lp-cref__bar { display: flex; align-items: center; gap: .4375rem; min-height: 36px; padding: 0 0 0 .625rem; border-radius: 10px; background: rgb(var(--lp-sand)); font-size: .6875rem; color: rgb(var(--lp-muted)); }
 .lp-cref__who { flex: none; color: rgb(var(--lp-amber)); }
 .lp-cref__label { flex: none; }
-button.lp-cref__name:not(#lp-none) { position: relative; display: inline-flex; align-items: center; gap: .375rem; min-width: 0; min-height: 34px; margin: 0; padding: 0 .75rem; border-radius: 999px; border: 1px solid rgb(var(--lp-ink) / .14); background: #fff; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; line-height: 1.2; cursor: pointer; transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }
-button.lp-cref__name:not(#lp-none)::after { content: ""; position: absolute; inset: -5px 0; }
-.lp-cref__name strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
-.lp-cref__pen { flex: none; color: rgb(var(--lp-amber)); }
+button.lp-cref__name:not(#lp-none) { position: relative; display: inline-flex; align-items: center; gap: .3125rem; min-width: 0; min-height: 24px; margin: 0; padding: 0 .625rem; border-radius: 999px; border: 1px solid rgb(var(--lp-ink) / .14); background: #fff; color: rgb(var(--lp-ink)); font: inherit; font-size: .6875rem; line-height: 1.2; cursor: pointer; transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }
+button.lp-cref__name:not(#lp-none)::after { content: ""; position: absolute; inset: -10px 0; }
+.lp-cref__name strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.lp-cref__pen { flex: none; width: 10px; height: 10px; color: rgb(var(--lp-amber)); }
 @media (hover: hover) { button.lp-cref__name:not(#lp-none):hover { border-color: rgb(var(--lp-amber)); box-shadow: 0 1px 0 rgb(var(--lp-amber) / .35); } }
-button.lp-cref__bin:not(#lp-none) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 0 auto; padding: 0; border: 0; border-radius: 999px; background: none; color: rgb(var(--lp-muted)); cursor: pointer; transition: color 160ms ease-out, background-color 160ms ease-out; }
+button.lp-cref__bin:not(#lp-none) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px 0 -4px auto; padding: 0; border: 0; border-radius: 999px; background: none; color: rgb(var(--lp-muted)); cursor: pointer; transition: color 160ms ease-out, background-color 160ms ease-out; }
+.lp-cref__bin svg { width: 14px; height: 14px; }
+.lp-cref__who { width: 13px; height: 13px; }
 @media (hover: hover) { button.lp-cref__bin:not(#lp-none):hover { color: rgb(var(--lp-ink)); background: #fff; } }
 .lp-cref__ask { flex: 1 1 auto; min-width: 0; color: rgb(var(--lp-ink)); font-weight: 600; }
-.lp-cref :is(button.lp-cref__keep, button.lp-cref__yes):not(#lp-none) { flex: none; min-height: 44px; margin: 0; padding: 0 .75rem; border: 0; border-radius: 999px; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer; }
+.lp-cref :is(button.lp-cref__keep, button.lp-cref__yes):not(#lp-none) { flex: none; min-height: 44px; margin: -4px 0; padding: 0 .75rem; border: 0; border-radius: 999px; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .6875rem; font-weight: 600; cursor: pointer; }
 .lp-cref button.lp-cref__keep:not(#lp-none) { text-decoration: underline; text-underline-offset: 3px; }
-.lp-cref button.lp-cref__yes:not(#lp-none) { min-height: 36px; margin-inline-end: .25rem; background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .25); }
+.lp-cref button.lp-cref__yes:not(#lp-none) { min-height: 28px; margin-inline-end: .25rem; background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--lp-ink) / .25); }
 .lp-cref button.lp-cref__yes:not(#lp-none)[aria-busy="true"] { opacity: .6; cursor: progress; }
 @media (hover: hover) { .lp-cref button.lp-cref__yes:not(#lp-none):hover { box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)); } }
 .lp-cref button:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }

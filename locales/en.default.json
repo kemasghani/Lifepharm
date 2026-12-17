@@ -533,6 +533,9 @@
       "discover_laminine": "Discover LAMININE",
       "savings": "You’re saving",
       "saving": "You save",
+      "remove_title": "Remove Item?",
+      "remove_text_html": "Remove <strong data-lp-rmv-name>this item</strong> from your cart?",
+      "remove_cancel": "Cancel",
       "free_delivery_title": "Free Delivery Unlocked",
       "free_delivery_text": "Your order ships free, at no extra cost.",
       "free_order_html": "<strong>Free shipping</strong> on this order"
@@ -584,10 +587,7 @@
       "shipping_gbp": "UK Delivery",
       "shipping_usd": "US Shipping",
       "label": "Free gift with this one-time purchase: {{ gift }}, worth {{ price }}, free.",
-      "line": {
-        "one": "Free with your {{ item }}",
-        "other": "Free with your {{ item }}, one each"
-      }
+      "line": "Free with your {{ item }}"
     },
     "referral": {
       "eyebrow": "Before You Check Out",

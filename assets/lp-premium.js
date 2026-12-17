@@ -794,6 +794,30 @@
       const none = /^(retaildirect|corporphan|corporateshopifyretail)$/i.test((r || '').trim());
       if (r && r.trim() && r !== 'null' && !inside && !none) localStorage.setItem(LINK, r.trim());
     } catch (e) {}
+    /* A referrer the shopper picked in the app's search stays theirs to change or remove (D-192). The app then puts
+       ?ref=<pick> in the address, and that address opened again (Enter in the address bar, a new or restored tab) has no
+       referrer, so it looks like an IBO link. The pick's web alias is remembered: the same ?ref= is the pick's echo and
+       locks nothing; a different one is a real IBO link, which wins, locks and clears the pick. */
+    const PICK = 'lp-ref-pick';
+    const pickAlias = () => { try { return localStorage.getItem(PICK) || ''; } catch (e) { return ''; } };
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest || !event.target.closest('.referral-banner__result')) return;
+      // After the app's own handler has saved the pick, before its reload (50ms later)
+      setTimeout(() => { const alias = storedAlias(); if (alias) { try { localStorage.setItem(PICK, alias); localStorage.removeItem(LINK); } catch (e) {} } }, 0);
+    }, true);
+    // A pick clears the link, so a link found beside a pick was recorded after it
+    const picked = lc(pickAlias());
+    if (picked) {
+      try {
+        const link = lc(localStorage.getItem(LINK));
+        if (link === picked) localStorage.removeItem(LINK);
+        else if (link) {
+          localStorage.removeItem(PICK);
+          // No Sync Engine (UK): nothing else replaces the app's saved copy of the old pick, and it would keep the lock off
+          if (!(window.SyncEngineSettings && window.SyncEngineSettings.enable_sync) && lc(storedAlias()) === picked) localStorage.removeItem('sync_engine_referral');
+        }
+      } catch (e) {}
+    }
     const linkAlias = () => { try { return localStorage.getItem(LINK) || ''; } catch (e) { return ''; } };
     // The referrer the app's banner keeps (it can be older than the cart's: UK, banner pick from an earlier visit)
     const storedAlias = () => { try { return String((JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '').trim(); } catch (e) { return ''; } };
@@ -984,6 +1008,10 @@
       else if (cartRef.ownName && NO_REFERRAL.includes(lc(cartRef.alias))) writeName('');
       // Write only on change: these nodes sit inside observed subtrees, so an unconditional write would loop
       if (row.hidden !== !name) row.hidden = !name;
+      // Exigo keeps an existing customer's enroller whatever the order says (L-042), and a guest cannot be told apart here
+      const pickNote = row.querySelector('[data-lp-ref-pick-note]');
+      const noteOff = !name || locked || lc(pickAlias()) !== lc(cartRef.alias);
+      if (pickNote && pickNote.hidden !== noteOff) pickNote.hidden = noteOff;
       if (!name) setConfirm(false);
       const strong = row.querySelector('[data-lp-ref-row-name]');
       if (strong && strong.textContent !== name) strong.textContent = name;
@@ -1028,6 +1056,7 @@
           localStorage.removeItem('sync_engine_session_id');
           document.cookie = 'sync_engine_session_id=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
           localStorage.removeItem(LINK);
+          localStorage.removeItem(PICK);
           sessionStorage.removeItem('lp-ref-name');
           sessionStorage.setItem(REMOVED, '1');
           sessionStorage.setItem('lp-ref-removed-note', '1');
@@ -1162,7 +1191,18 @@
     const waitForApp = () => {
       if (appButton()) {
         syncRow();
-        refreshCartRef().then(syncRow);
+        /* The apps write a new referrer (an IBO link, or a pick after its reload) to the cart a moment after the page has
+           loaded (Sync Engine on the US and Europe, exigoscript on the UK): read the cart again until it agrees with this
+           page's ?ref=, so the lock, the name and the note are right on this very page. Only for a ref we recorded: one
+           the app did not accept must not cost extra requests on every page. */
+        const ref = lc(new URLSearchParams(location.search).get('ref'));
+        const expected = ref && (ref === lc(linkAlias()) || ref === lc(pickAlias())) ? ref : '';
+        const untilWritten = (waits) => refreshCartRef().then(() => {
+          syncRow();
+          if (expected && expected !== lc(cartRef.alias) && waits.length) setTimeout(() => untilWritten(waits.slice(1)), waits[0]);
+        });
+        untilWritten([1500, 3000, 5000]);
+        document.addEventListener('syncEngineReferralUpdated', () => { refreshCartRef().then(syncRow); });
         const resume = getResume();
         if (resume && Date.now() - resume.t < 10 * 60 * 1000) {
           setResume(null);

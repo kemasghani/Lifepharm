@@ -90,10 +90,6 @@ export class SkioPlanPicker extends LitElement {
         margin: 4px 0 0 34px;
       }
 
-      .group-container:not(.group-container--selected) ::slotted([slot='lp-gift']) {
-        opacity: 0.72;
-      }
-
       .group-container--selected {
         border-color: var(--skio-group-border-selected-color, #333);
         background-color: var(--skio-group-background-selected-color, transparent);
@@ -1381,13 +1377,11 @@ position: relative;
   }
 
   /**
-   * LifePharm gift offer (D-179): the gift row (light-DOM child with slot="lp-gift", snippets/lp-gift-offer.liquid)
-   * belongs to the One-Time Purchase option, and only while the variant that earns the gift is chosen. Whether the
-   * shopper came in through the offer's link is left to CSS (html[data-lp-gift-on]).
+   * LifePharm gift offer (D-195): the gift row (light-DOM child with slot="lp-gift", snippets/lp-gift-offer.liquid)
+   * belongs to the One-Time Purchase option, whichever size is chosen.
    */
   lpGiftShown() {
-    const row = this.querySelector('[slot="lp-gift"]')
-    return !!row && !!this.selectedVariant && String(this.selectedVariant.id) === row.dataset.buy
+    return !!this.querySelector('[slot="lp-gift"]')
   }
 
   /** LifePharm: what a subscription row strikes: the reference price, or the one-time price when there is none. */

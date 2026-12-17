@@ -1,0 +1,24 @@
+{%- doc -%}
+  A store default in the address (?ref=retaildirect, CorpOrphan) never replaces a referrer that is already saved (D-193).
+  The Exigo script puts ?ref= on every link, so a link opened in a new tab could overwrite an IBO with the default.
+  Rendered before content_for_header, so the address is clean before the referral apps read it. Removing a referrer
+  still works: the bin clears what is saved first (assets/lp-premium.js, removeReferrer).
+
+  @example
+  {% render 'lp-ref-guard' %}
+{%- enddoc -%}
+<script>
+  (() => {
+    try {
+      const none = /^(|null|undefined|retaildirect|corporphan|corporateshopifyretail)$/i;
+      const url = new URL(location.href);
+      const ref = url.searchParams.get('ref');
+      if (ref === null || !none.test(ref.trim())) return;
+      const app = (JSON.parse(localStorage.getItem('sync_engine_referral') || '{}') || {}).webalias || '';
+      const cookie = (document.cookie.match(/(?:^|; )refId=([^;]*)/i) || [])[1] || '';
+      if (none.test(app) && none.test(cookie)) return;
+      url.searchParams.delete('ref');
+      history.replaceState(history.state, '', url.href);
+    } catch (e) {}
+  })();
+</script>

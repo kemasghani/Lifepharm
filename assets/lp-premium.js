@@ -1191,14 +1191,17 @@
     const waitForApp = () => {
       if (appButton()) {
         syncRow();
-        /* An IBO link replaces the cart's referrer a moment after the page has loaded (Sync Engine on the US and Europe,
-           exigoscript on the UK): read the cart again until it agrees, so the lock and the name show on this very page */
-        const untilLinked = (waits) => refreshCartRef().then(() => {
+        /* The apps write a new referrer (an IBO link, or a pick after its reload) to the cart a moment after the page has
+           loaded (Sync Engine on the US and Europe, exigoscript on the UK): read the cart again until it agrees with this
+           page's ?ref=, so the lock, the name and the note are right on this very page. Only for a ref we recorded: one
+           the app did not accept must not cost extra requests on every page. */
+        const ref = lc(new URLSearchParams(location.search).get('ref'));
+        const expected = ref && (ref === lc(linkAlias()) || ref === lc(pickAlias())) ? ref : '';
+        const untilWritten = (waits) => refreshCartRef().then(() => {
           syncRow();
-          if (linkAlias() && lc(linkAlias()) !== lc(cartRef.alias) && waits.length) setTimeout(() => untilLinked(waits.slice(1)), waits[0]);
+          if (expected && expected !== lc(cartRef.alias) && waits.length) setTimeout(() => untilWritten(waits.slice(1)), waits[0]);
         });
-        // Only on the link's own page: a link the app did not accept would otherwise cost extra requests on every page
-        untilLinked(lc(new URLSearchParams(location.search).get('ref')) === lc(linkAlias()) ? [1500, 3000, 5000] : []);
+        untilWritten([1500, 3000, 5000]);
         document.addEventListener('syncEngineReferralUpdated', () => { refreshCartRef().then(syncRow); });
         const resume = getResume();
         if (resume && Date.now() - resume.t < 10 * 60 * 1000) {

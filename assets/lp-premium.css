@@ -371,7 +371,7 @@ a.lp-proof .lp-proof__text { text-decoration: underline; text-decoration-color: 
   .shopify-section--main-product .product-gallery__thumbnail::after { display: none; }
   .shopify-section--main-product .product-gallery__thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px !important; background: #fff; mix-blend-mode: multiply; transition: opacity 200ms ease-out; }
   .shopify-section--main-product .product-gallery__thumbnail[aria-current="true"] { border-color: rgb(var(--lp-ink)); box-shadow: 0 0 0 .5px rgb(var(--lp-ink)); }
-  .shopify-section--main-product .product-gallery__thumbnail[aria-current="false"]:hover { border-color: #b9b2a6; }
+  .shopify-section--main-product .product-gallery__thumbnail[aria-current="false"]:hover { border-color: #a9abad; }
   .shopify-section--main-product .product-gallery__thumbnail[aria-current="false"]:hover img { opacity: .8; }
   .shopify-section--main-product .product-gallery__thumbnail:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
 }
@@ -598,9 +598,12 @@ a.lp-proof .lp-proof__text { text-decoration: underline; text-decoration-color: 
 @media (max-width: 380px) { .lp-pdp-price--atc .lp-pdp-price__was { display: none; } }
 .variant-picker__option-values--cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding-block-start: .9rem; }
 .lp-vcard { position: relative; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: .2rem; padding: .9rem .6rem 1rem; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px rgb(var(--lp-stone)); text-align: center; cursor: pointer; transition: box-shadow var(--lp-dur-2) var(--lp-ease), background-color var(--lp-dur-2) var(--lp-ease), transform var(--lp-dur-1) var(--lp-ease); -webkit-tap-highlight-color: transparent; }
-@media (hover: hover) { .lp-vcard:hover { box-shadow: inset 0 0 0 1.5px #b9b2a6; } }
+@media (hover: hover) { .lp-vcard:hover { box-shadow: inset 0 0 0 1.5px #a9abad; } }
 .lp-vcard:active { transform: scale(.985); }
-:checked + .lp-vcard, .lp-vcard.is-selected { background: #f1f1f2; box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink)), 0 10px 28px -16px rgb(var(--lp-ink) / .35); }
+/* The chosen size: white, amber outline and a tick (D-189), never a grey fill, which read as switched off */
+:checked + .lp-vcard, .lp-vcard.is-selected { box-shadow: inset 0 0 0 2px rgb(var(--lp-amber)), 0 14px 30px -18px rgb(var(--lp-amber) / .55); }
+:checked + .lp-vcard::after, .lp-vcard.is-selected::after { content: ""; position: absolute; top: .625rem; right: .625rem; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23ff8f00'/%3E%3Cpath d='m6 10.4 2.7 2.7L14 7.6' fill='none' stroke='%231f1e20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (max-width: 699px) { :checked + .lp-vcard::after, .lp-vcard.is-selected::after { content: none; } }
 :focus-visible + .lp-vcard { outline: 2px solid rgb(var(--lp-amber)); outline-offset: 3px; }
 .lp-vcard__badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); padding: .3rem .65rem; border-radius: 999px; background: rgb(var(--lp-ink)); color: #fff; font-size: .625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
 .lp-vcard__badge--amber { background: rgb(var(--lp-amber)); color: rgb(var(--lp-ink)); }
@@ -1350,9 +1353,8 @@ tolstoy-stories :is(.tolstoy-stories-previous-button, .tolstoy-stories-next-butt
 /* ---------- Gift offer (theme settings > Gift offer, D-178/D-179; snippets/lp-gift-offer.liquid, lp-cart-line.liquid) ----------
    Shown only to a shopper who came in through the offer's link: html[data-lp-gift-on] (set in <head> by
    snippets/lp-gift-offer-config.liquid); html[data-lp-gift-state="on"] while the chosen variant and plan earn the gift.
-   In the One-Time Purchase option it is two quiet rows under a hairline (D-187): the gift with its price struck and FREE, then
-   shipping and FREE, in the price column. No box in the box. The plus stands in the radio's column, before the image, and the rows line up
-   with the option's title; a plus between image and name read as two OMNIAs.
+   In the One-Time Purchase option it is two equal tiles with a plus between them (D-189): the gift (price struck, FREE)
+   and shipping (FREE). Never a "+" between the gift's own image and name: it read as two OMNIAs.
    The sticky bar shows the gift's image over the item's and "Free OMNIA Gift". */
 .lp-gift, .lp-gift-thumb, .lp-gift-tag { display: none; }
 html[data-lp-gift-on] .lp-gift { display: grid; }
@@ -1360,25 +1362,23 @@ html[data-lp-gift-on][data-lp-gift-state="on"] .lp-gift-thumb { display: block; 
 html[data-lp-gift-on][data-lp-gift-state="on"] .lp-gift-tag { display: inline-flex; }
 html[data-lp-gift-on][data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-tag) { display: none; }
 /* Fixed colours: inside the plan picker the --lp-* tokens are the component's own hex values (inherited through the slot) */
-.lp-gift { gap: .5rem; margin: .25rem 0 0; padding-block-start: .75rem; border-top: 1px solid rgba(65, 64, 66, .14); color: #414042; cursor: pointer; }
-.lp-gift__row { display: flex; align-items: center; gap: .625rem; min-width: 0; }
-.lp-gift__plus { flex: none; width: 20px; height: 12px; margin-inline-end: .25rem; background: linear-gradient(#ff8f00, #ff8f00) center / 12px 2.5px no-repeat, linear-gradient(#ff8f00, #ff8f00) center / 2.5px 12px no-repeat; }
-.lp-gift__media { flex: none; width: 48px; height: 48px; padding: 3px; border-radius: 10px; background: #fff; }
-.lp-gift__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.lp-gift__truck { flex: none; display: grid; place-items: center; width: 48px; height: 28px; color: #ff8f00; }
-.lp-gift__info { display: grid; gap: .0625rem; flex: 1; min-width: 0; }
-.lp-gift__name { font-size: .9375rem; font-weight: 600; line-height: 1.3; }
-.lp-gift__note { font-size: .8125rem; line-height: 1.3; color: #5f5e60; }
-.lp-gift__price { flex: none; display: grid; justify-items: end; gap: .0625rem; font-variant-numeric: tabular-nums; }
-.lp-gift__price s { font-size: .875rem; line-height: 1.3; color: #5f5e60; white-space: nowrap; }
-.lp-gift__free { flex: none; font-size: .9375rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #1f1e20; }
-.lp-gift--box { margin-block: .25rem .875rem; padding: .75rem 1rem; border: 1.5px solid #cfd1d2; border-radius: 16px; background: #fff; }
+.lp-gift { position: relative; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .625rem; margin: .5rem 0 0; color: #414042; cursor: pointer; }
+.lp-gift__item { display: flex; flex-direction: column; align-items: center; gap: .375rem; min-width: 0; padding: .75rem .5rem .875rem; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #e2e3e4; text-align: center; }
+.lp-gift__media { flex: none; display: grid; place-items: center; width: 68px; height: 68px; color: #ff8f00; }
+.lp-gift__media img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.2); }
+.lp-gift__info { display: grid; gap: .3125rem; min-width: 0; }
+.lp-gift__name { font-size: .9375rem; font-weight: 600; line-height: 1.25; }
+.lp-gift__price { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem .4375rem; font-size: .875rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.lp-gift__price s { color: #5f5e60; }
+.lp-gift__free { padding: .3125rem .5625rem; border-radius: 999px; background: #ff8f00; color: #1f1e20; font-size: .6875rem; font-weight: 800; letter-spacing: .1em; line-height: 1; text-transform: uppercase; }
+.lp-gift__plus { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(#1f1e20, #1f1e20) center / 10px 2px no-repeat, linear-gradient(#1f1e20, #1f1e20) center / 2px 10px no-repeat, #ff8f00; box-shadow: 0 0 0 3px #fff; transform: translate(-50%, -50%); }
+.lp-gift--box { margin-block: .25rem .875rem; }
 .lp-sticky__thumbs { position: relative; flex: none; display: block; }
 .lp-gift-thumb { position: absolute; right: -7px; bottom: -5px; width: 26px; height: 26px; padding: 2px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 2px #fff, 0 3px 8px -2px rgba(65, 64, 66, .28); }
 .lp-gift-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lp-gift-tag { align-items: center; gap: .375rem; font-weight: 600; color: #414042; }
-@media (max-width: 359px) { .lp-sticky__thumbs { display: none; } .lp-gift__note { display: none; } }
-@media screen and (min-width: 700px) { .lp-gift__price { display: flex; align-items: baseline; gap: .625rem; } .lp-gift-thumb { width: 30px; height: 30px; right: -9px; bottom: -6px; } }
+@media (max-width: 359px) { .lp-sticky__thumbs { display: none; } }
+@media screen and (min-width: 700px) { .lp-gift__item { flex-direction: row; gap: .75rem; padding: .75rem; text-align: start; } .lp-gift__media { width: 60px; height: 60px; } .lp-gift__price { justify-content: flex-start; } .lp-gift-thumb { width: 30px; height: 30px; right: -9px; bottom: -6px; } }
 /* The gift line in the cart drawer: a Free Gift label, "Free" for the price and no stepper (its quantity follows the item) */
 .lp-cline__gift { display: inline-flex; align-items: center; padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--lp-ink)); }
 .lp-cline__free { font-weight: 700; }

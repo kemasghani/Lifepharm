@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-18 · performance · Homepage videos without 22 font files, live on US, EU, UK (D-199)
+
+- Done: us a4a04e1, eu e93f81b, master 0f2e0f5, uk 053b0ab, staging b83cd6d (uploaded), uk-home-b 68056c6 (uploaded); one line in `templates/index.json`.
+- Evidence: real Chrome, live: EU and UK 22 TTF files (1,383 KB, from 1.2 s and 1.5 s) before, 0 after; US 22 before, 0 after. Carousel the same height with 24 videos on the three stores.
+- PageSpeed mobile, US: page weight 6,255 KiB before (one run, 2026-12-17, before D-196 too), 4,700 to 4,738 KiB after (three runs). Score 80 before, 74, 77 and 81 after; largest paint 3.0 s before, 3.2 to 3.4 s after: **no gain in the score**, the runs differ by 7 points on their own. Agentic Browsing 3/4 to 4/4 (D-196). Speed Index 15 to 17 s is still the Klaviyo popup.
+- Next: field data again in mid January (28-day average; LCP 2.5 s, FCP 2.4 s on 2026-12-18).
+
 ## 2026-12-18 · gift-offer, performance · Gift shows with 50 mL only, live (D-198); Tolstoy copy without fonts on the US draft (TD-050)
 
 - Done, live: us 985908a, eu ed16dc0, master fb13faa, uk 6e233e1, staging 8605f21 (uploaded), uk-home-b 8cdebaf (uploaded), promo-glowgift e2dd500 (uploaded).

@@ -42,7 +42,7 @@ Source: Dropbox "Branding Resources" > `LifePharm-QuickStyleGuide-2024.pdf`. Fon
 | Token | Value | Use |
 |---|---|---|
 | `--lp-ink` | **#414042** (Black 90%) | text. **Not for large panels**: the client finds dark panels too heavy |
-| Light grey (`--lp-sand`) | **#E2E3E4** (light tint of Pantone 423, the style guide's light grey) | every surface that used to be beige: footer, small surfaces, the PDP comparison panel (D-182, Letisha 2026-12-17: "change all the beige on the site to the light grey"; supersedes the sand footer of D-016). Faint tints (selected cards, cream grounds) use its half tint #F1F1F2; lines #CFD1D2. Ink text on it |
+| Light grey (`--lp-sand`) | **#E2E3E4** (light tint of Pantone 423, the style guide's light grey) | every surface that used to be beige: footer, small surfaces, the PDP comparison panel (D-182, Letisha 2026-12-17: "change all the beige on the site to the light grey"; supersedes the sand footer of D-016). Faint tints (cream grounds) use its half tint #F1F1F2; **a chosen option (size card, purchase option) is white with an amber outline, never a grey fill** (D-189); lines #CFD1D2. Ink text on it |
 | `--lp-amber` | **#FF8F00** (live-site orange, chosen by Letisha 2026-11-12; was Pantone 144 #F18A00) | brand accent, **all primary CTA buttons**, badges, icons |
 | `--lp-amber-deep` | #A65A00 | focus outlines, shadows and gradient depth only. **Not for text or icons**: on 2026-11-17 the developer asked for every orange accent to use `--lp-amber`, because the deep tone reads as brown/yellow |
 | Logo grey | #888B8D (Pantone 423) | logo and illustration only. Too dark as a panel background (tried and rejected) |

@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-17 · gift-offer · Gift tiles and amber selected state live on US, EU, UK (D-190)
+
+- Done: us 3e20e52, eu f13b99a, master b29e6c8, uk dab0c42, staging 12bc1d7 (uploaded), uk-home-b e5afda2 (uploaded).
+- Evidence: live at 390 and 1440 on the three stores through the offer link: two tiles, no horizontal scroll, no JS errors; Add to Cart gives LAMIDERM + OMNIA Free + GLOWGIFT, subtotal $172 / €195 / £189. LAMININE (3 sizes) checked on the US draft. `./init.sh --full`: 0 fail, theme check at baseline.
+- Next: after 2026-12-31 23:59 PT take the GLOWGIFT slide down and switch the gift offer off. Sold-out size card not seen in the new style.
+
 ## 2026-12-17 · gift-offer · Amber selected state and gift tiles on the US draft (D-189)
 
 - Done: `promo-glowgift` latest commit, uploaded to the US draft 194628845877. Nothing live changed.

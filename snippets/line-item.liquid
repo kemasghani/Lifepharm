@@ -43,7 +43,6 @@ Supported variables
       <p class="text-sm text-subdued">{{ line_item.selling_plan_allocation.selling_plan.name }}</p>
     {%- endif -%}
 
-    {%- render 'lp-hsa-line', line_item: line_item -%}
 
     {%- unless line_item.properties == blank -%}
       <ul class="list-disc">

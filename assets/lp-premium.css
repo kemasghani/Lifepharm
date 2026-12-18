@@ -732,8 +732,6 @@ a.lp-proof .lp-proof__text { text-decoration: underline; text-decoration-color: 
 .lp-pay-note { display: flex; align-items: center; gap: .5rem; margin: 1rem 0 0; }
 .lp-pay-note__icon { flex: none; width: 24px; height: 24px; object-fit: contain; }
 /* HSA/FSA in the cart (D-200): a tick under each qualifying line, one Truemed note above the subtotal */
-.lp-hsa-line { display: inline-flex; align-items: center; gap: .3rem; margin: .25rem 0 0; font-size: .75rem; font-weight: 600; line-height: 1.3; letter-spacing: .02em; color: rgb(var(--lp-ink)); }
-.lp-hsa-line svg { flex: none; color: rgb(var(--lp-amber)); }
 .lp-hsa-note { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .5rem .75rem; border-radius: 8px; background: #f1f1f2; font-size: .8125rem; font-weight: 600; line-height: 1.35; color: rgb(var(--lp-ink)); }
 .lp-hsa-note__icon { flex: none; width: 20px; height: 20px; object-fit: contain; }
 
@@ -977,16 +975,21 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
 
 /* Footer: referrer, one quiet line (free shipping, HSA/FSA), Checkout carrying the total (no subtotal row), trust line */
 .cart-drawer [slot="footer"] { gap: .75rem; }
+.lp-csum__row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.lp-csum__row--save { font-size: .75rem; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; }
+.lp-csum__save { padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-weight: 700; }
+.lp-csum__row--save.is-entering { overflow: hidden; animation: lp-save-in 450ms var(--lp-ease) both; }
+@keyframes lp-save-in { from { opacity: 0; max-height: 0; transform: translateY(-4px); } to { opacity: 1; max-height: 3rem; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-csum__row--save.is-entering { animation: none; } }
 .lp-ctax { margin: -.25rem 0 0; font-size: .6875rem; color: rgb(var(--lp-muted)); text-align: center; }
 .lp-cform { display: grid; grid-template-columns: 1fr; gap: .625rem; }
-.lp-cmeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem .625rem; }
+.lp-cmeta { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
 .lp-cmeta:not(:has(> :not([hidden]))) { display: none; }
 .lp-cmeta .lp-cfree { gap: .375rem; font-size: .75rem; }
 .lp-cmeta .lp-cfree__icon { width: 20px; height: 20px; }
 .lp-cmeta .lp-cfree__icon svg { width: 11px; height: 11px; }
 .lp-cmeta .lp-hsa-note { gap: .375rem; padding: 0; border-radius: 0; background: none; font-size: .75rem; font-weight: 500; color: rgb(var(--lp-muted)); }
 .lp-cmeta .lp-hsa-note__icon { width: 16px; height: 16px; }
-.lp-cmeta .lp-cfree:not([hidden]) + .lp-hsa-note::before { content: ""; flex: none; width: 3px; height: 3px; margin-inline-end: .25rem; border-radius: 50%; background: rgb(var(--lp-muted) / .6); }
 .lp-cform .lp-cbtn { padding-inline: 1rem; }
 .lp-cbtn > div { display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; white-space: nowrap; }
 .lp-cbtn__label { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }

@@ -192,7 +192,14 @@
             endcapture
             assign lp_was_total = lp_was_total | plus: lp_line_was
           endfor
+          assign lp_saving = lp_was_total | minus: cart.total_price
         -%}
+        {%- if lp_saving > 0 -%}
+          <div class="lp-csum__row lp-csum__row--save" data-lp-save-row>
+            <span>{{ 'lp.cart.savings' | t }}</span>
+            <span class="lp-csum__save">&minus;{{ lp_saving | money }}</span>
+          </div>
+        {%- endif -%}
         {%- comment -%}Referred by (D-175): the name changes the referrer (the app's search), the bin removes it after a confirm{%- endcomment -%}
         <div class="lp-cref" data-lp-ref-row hidden>
           <div class="lp-cref__bar" data-lp-ref-view>

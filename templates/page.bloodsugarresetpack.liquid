@@ -149,9 +149,13 @@
 .bsr .ocard .tot s{font-size:19px}
 .bsr .ocard .yours{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;padding:2px 0 6px}
 .bsr .ocard .yours b{font-size:44px;line-height:1;color:var(--o)}
+.bsr .ocard .yours b.split2{font-size:36px;white-space:nowrap}
+.bsr .ocard .yours span{white-space:nowrap;margin-right:10px}
+.bsr .ocard .ptotal{text-align:right;font-size:17px;font-weight:600;margin:-2px 0 4px}
+@media(max-width:420px){.bsr .ocard .yours b.split2{font-size:clamp(24px,8vw,32px)}}
 .bsr .ocard .savep{text-align:right;color:var(--od);font-weight:700;font-size:17px;margin-bottom:24px}
 .bsr .ocard .btn{margin-top:auto}
-.bsr .ocard .otitle{font-family:'Playfair Display',serif;font-weight:400;font-size:28px;line-height:1.2;margin:0 0 14px}
+.bsr .ocard .otitle{font-family:'Playfair Display',serif;font-weight:400;font-size:28px;line-height:1.2;margin:0 0 8px}
 .bsr .ocard .tag,.bsr .opt .tag{white-space:nowrap}
 .bsr .doctor{max-width:980px;margin:36px auto 0;display:flex;gap:20px;align-items:flex-start;background:#fff;border-radius:14px;padding:26px 30px;text-align:left;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
 .bsr .doctor svg{flex:0 0 44px;width:44px;height:44px;stroke:var(--o);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -202,7 +206,7 @@
   <div>
     <div class="gallery"><img id="bsrMain" src="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=1200" alt="Blood Sugar Reset Pack: 2 LAMININE, 2 DIGESTIVE+++ and a free CELLNERGY Bottle"></div>
     <div class="thumbs">
-      <button class="on" data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=1200" aria-label="1 Pack image"><img src="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=200" alt=""></button>
+      <button class="on" data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=1200" aria-label="Single pack image"><img src="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=200" alt=""></button>
       <button data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=1200" aria-label="2 Packs image"><img src="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=200" alt=""></button>
     </div>
   </div>
@@ -216,7 +220,7 @@
 
     <div class="opts" role="radiogroup" aria-label="Choose a pack">
       <button class="opt on" role="radio" aria-checked="true" data-v="{{ v1_id }}" data-p="{{ p1 }}" data-c="{{ c1 }}" data-s="Save {{ s1 }}" data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=1200">
-        <span class="dot"></span><span class="name">1 Pack</span>
+        <span class="dot"></span><span class="name">Single pack</span>
         <span class="what">2 LAMININE + 2 DIGESTIVE+++<br>Free CELLNERGY Bottle</span><span class="pr"><span class="amt">{{ p1 }}</span><span class="was"><s>{{ c1 }}</s><b>Save {{ s1 }}</b></span></span>
       </button>
       <button class="opt" role="radio" aria-checked="false" data-v="{{ v2_id }}" data-p="{{ p2 }}" data-c="{{ c2 }}" data-s="Save {{ s2 }}" data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=1200">
@@ -348,10 +352,9 @@
     <p class="lead">No subscription. No contract. 60-day money-back guarantee.</p>
     <div class="offers">
       <div class="ocard">
-        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/BloodSugarResetPack-NA-C-V4.jpg?width=900" alt="Blood Sugar Reset Pack, 1 Pack" loading="lazy"></div>
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/BloodSugarResetPack-NA-C-V4.jpg?width=900" alt="Blood Sugar Reset Pack, single pack" loading="lazy"></div>
         <div class="body">
-          <h3 class="otitle">1 Pack</h3>
-          <div class="ok">What you get</div>
+          <h3 class="otitle">Single pack</h3>
           <ul><li><span><b>2</b> LAMININE</span><span>$398</span></li><li><span><b>2</b> DIGESTIVE+++</span><span>$370</span></li><li class="free"><span><b>1</b> CELLNERGY Bottle</span><span>FREE</span></li></ul>
           <div class="tot"><span>Total value</span><s>{{ c1 }}</s></div>
           <div class="yours"><span>Your price</span><b>{{ p1 }}</b></div>
@@ -363,10 +366,10 @@
         <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=900" alt="Blood Sugar Reset Pack, 2 Packs" loading="lazy"></div>
         <div class="body">
           <h3 class="otitle">Buy 1, get the 2nd for&nbsp;{{ second }}</h3>
-          <div class="ok">What you get</div>
           <ul><li><span><b>4</b> LAMININE</span><span>$796</span></li><li><span><b>4</b> DIGESTIVE+++</span><span>$740</span></li><li class="free"><span><b>2</b> CELLNERGY Bottles</span><span>FREE</span></li></ul>
           <div class="tot"><span>Total value</span><s>{{ c2 }}</s></div>
-          <div class="yours"><span>Your price</span><b>{{ p2 }}</b></div>
+          <div class="yours"><span>Your price</span><b class="split2">{{ p1 }} + {{ second }}</b></div>
+          <div class="ptotal">{{ p2 }} total</div>
           <div class="savep">You save {{ s2 }}</div>
           <button type="button" class="btn" data-atc data-variant="{{ v2_id }}">Add to cart</button>
         </div>

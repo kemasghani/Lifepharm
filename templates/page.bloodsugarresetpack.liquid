@@ -25,7 +25,7 @@
   font-family:"CRP Metropolis",Metropolis,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;font-size:16px}
 .bsr *{box-sizing:border-box}
 .bsr img{max-width:100%;display:block}
-.bsr h1,.bsr h2,.bsr h3{font-family:"Playfair Display",serif !important;font-weight:400 !important;letter-spacing:normal;text-transform:none;line-height:1.2;margin:0 0 .5em}
+.bsr h1,.bsr h2,.bsr h3{font-family:"Playfair Display",serif !important;font-weight:400 !important;letter-spacing:normal;text-transform:none !important;line-height:1.2;margin:0 0 .5em}
 .bsr h1{font-size:clamp(38px,4.6vw,54px);font-weight:400}
 .bsr h2{font-size:clamp(32px,3.8vw,46px);text-align:center}
 .bsr h3{font-size:25px}
@@ -406,17 +406,29 @@
       setImg(o.dataset.img);
     });
   });
+  function bsrAdded(cart){
+    var a=(cart&&cart.attributes)||{};
+    var ibo=a.referrer_webalias||a.Referral;
+    if(ibo) document.cookie='refId='+encodeURIComponent(ibo)+'; path=/; max-age='+(30*24*60*60);
+  }
   root.querySelectorAll('[data-atc]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var vid=btn.dataset.variant, label=btn.textContent;
+      var drawer=document.getElementById('cart-drawer');
+      var sections=[];
+      document.documentElement.dispatchEvent(new CustomEvent('cart:prepare-bundled-sections',{bubbles:true,detail:{sections:sections}}));
       btn.disabled=true; btn.textContent='Adding…';
-      fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:Number(vid),quantity:1}]})})
-        .then(function(r){ if(!r.ok) throw new Error('add failed'); return fetch('/cart.js').then(function(c){return c.json();}); })
+      var added;
+      fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({items:[{id:Number(vid),quantity:1}],sections:sections.join(',')})})
+        .then(function(r){ if(!r.ok) throw new Error('add failed'); return r.json(); })
+        .then(function(res){ added=res; return fetch('/cart.js').then(function(c){return c.json();}); })
         .then(function(cart){
-          var a=(cart&&cart.attributes)||{};
-          var ibo=a.referrer_webalias||a.Referral;
-          if(ibo) document.cookie='refId='+encodeURIComponent(ibo)+'; path=/; max-age='+(30*24*60*60);
-          window.location.href='/cart';
+          bsrAdded(cart);
+          if(!drawer || !added.sections){ window.location.href='/cart'; return; }
+          cart.sections=added.sections;
+          document.dispatchEvent(new CustomEvent('variant:add',{bubbles:true,detail:{items:added.items,cart:cart}}));
+          document.documentElement.dispatchEvent(new CustomEvent('cart:change',{bubbles:true,detail:{baseEvent:'variant:add',cart:cart}}));
+          btn.disabled=false; btn.textContent=label;
         })
         .catch(function(){ window.location.href='/cart/add?id='+vid+'&quantity=1'; });
     });

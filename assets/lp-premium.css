@@ -976,19 +976,22 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
 /* Footer: referrer, one quiet line (free shipping, HSA/FSA), Checkout carrying the total (no subtotal row), trust line */
 .cart-drawer [slot="footer"] { gap: .75rem; }
 .lp-csum__row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.lp-csum__row--save { font-size: .75rem; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; }
+.lp-csum__row--save { margin-block-start: .25rem; font-size: .8125rem; color: rgb(var(--lp-ink)); font-variant-numeric: tabular-nums; }
+.lp-csum__savelabel { display: inline-flex; align-items: center; gap: .5rem; }
+.lp-csum__savelabel svg { flex: none; color: rgb(var(--lp-amber)); }
 .lp-csum__save { padding: .0625rem .4375rem; border-radius: 5px; background: rgb(var(--lp-amber) / .2); font-weight: 700; }
 .lp-csum__row--save.is-entering { overflow: hidden; animation: lp-save-in 450ms var(--lp-ease) both; }
 @keyframes lp-save-in { from { opacity: 0; max-height: 0; transform: translateY(-4px); } to { opacity: 1; max-height: 3rem; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-csum__row--save.is-entering { animation: none; } }
 .lp-ctax { margin: -.25rem 0 0; font-size: .6875rem; color: rgb(var(--lp-muted)); text-align: center; }
 .lp-cform { display: grid; grid-template-columns: 1fr; gap: .625rem; }
-.lp-cmeta { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+/* Benefit pills (D-207): HSA/FSA (US) and free shipping, side by side, centred */
+.lp-cmeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; }
 .lp-cmeta:not(:has(> :not([hidden]))) { display: none; }
-.lp-cmeta .lp-cfree { gap: .375rem; font-size: .75rem; }
-.lp-cmeta .lp-cfree__icon { width: 20px; height: 20px; }
-.lp-cmeta .lp-cfree__icon svg { width: 11px; height: 11px; }
-.lp-cmeta .lp-hsa-note { gap: .375rem; padding: 0; border-radius: 0; background: none; font-size: .75rem; font-weight: 500; color: rgb(var(--lp-muted)); }
+.lp-cmeta > :is(.lp-cfree, .lp-hsa-note) { display: inline-flex; align-items: center; gap: .375rem; height: 32px; margin: 0; padding: 0 .75rem; border: 1px solid rgb(var(--lp-sand)); border-radius: 999px; background: #fff; font-size: .75rem; font-weight: 600; line-height: 1; color: rgb(var(--lp-ink)); white-space: nowrap; }
+.lp-cmeta > .lp-cfree[hidden] { display: none; }
+.lp-cmeta .lp-cfree__icon { width: auto; height: auto; background: none; }
+.lp-cmeta .lp-cfree__icon svg { width: 14px; height: 14px; }
 .lp-cmeta .lp-hsa-note__icon { width: 16px; height: 16px; }
 .lp-cform .lp-cbtn { padding-inline: 1rem; }
 .lp-cbtn > div { display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; white-space: nowrap; }

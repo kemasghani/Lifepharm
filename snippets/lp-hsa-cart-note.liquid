@@ -2,6 +2,8 @@
   One "HSA/FSA eligible via Truemed" note for the cart drawer and the cart page, shown while at least one paid line
   qualifies (lp-hsa-eligible, D-200). Uses the Truemed icon from Theme settings > Payment notes.
 
+  @param {boolean} [chip] - Short pill label for the cart drawer ("HSA/FSA eligible", Truemed for screen readers)
+
   @example
   {% render 'lp-hsa-cart-note' %}
 {% enddoc %}
@@ -24,6 +26,10 @@
     {%- if settings.lp_hsa_icon != blank -%}
       {{- settings.lp_hsa_icon | image_url: width: 72 | image_tag: widths: '24,48,72', sizes: '24px', alt: '', loading: 'lazy', class: 'lp-hsa-note__icon' -}}
     {%- endif -%}
-    <span>{{ 'lp.pay.hsa_cart' | t }}</span>
+    {%- if chip -%}
+      <span>{{ 'lp.pay.hsa_chip' | t }}<span class="sr-only"> {{ 'lp.pay.hsa_chip_by' | t }}</span></span>
+    {%- else -%}
+      <span>{{ 'lp.pay.hsa_cart' | t }}</span>
+    {%- endif -%}
   </p>
 {%- endif -%}

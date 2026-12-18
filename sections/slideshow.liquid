@@ -108,6 +108,7 @@ LIQUID
                 <!--lp-head {% if mobile_srcset != blank %}<link rel="preload" as="image" fetchpriority="high" media="(max-width: 699px)" imagesrcset="{{ mobile_srcset | escape }}" imagesizes="{{ mobile_sizes }}">{% endif %}<link rel="preload" as="image" fetchpriority="high"{% if mobile_srcset != blank %} media="(min-width: 700px)"{% endif %} imagesrcset="{{ desktop_srcset }}" imagesizes="{{ sizes }}"> lp-head-->
               {%- endif -%}
 
+              {%- capture slide_picture -%}
               <picture>
                 {%- if mobile_srcset != blank -%}
                   <source
@@ -121,6 +122,8 @@ LIQUID
 
                 {{- slide_img -}}
               </picture>
+              {%- endcapture -%}
+              {%- if forloop.first -%}{{ slide_picture }}{%- else -%}{%- render 'lp-hold-img', html: slide_picture -%}{%- endif -%}
             {%- else -%}
               {%- capture placeholder_image -%}{% cycle 'placeholder': 'lifestyle-1', 'lifestyle-2' %}{%- endcapture -%}
               {{- placeholder_image | placeholder_svg_tag: 'placeholder' | replace: '<svg', '<svg preserveAspectRatio="xMinYMin slice"' -}}

@@ -377,13 +377,21 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     <script>
       (function () {
         var started = false;
-        function fill() { document.querySelectorAll('template[data-lp-after-view]').forEach(function (t) { t.replaceWith(t.content); }); }
+        function fill() {
+          document.querySelectorAll('template[data-lp-after-view]').forEach(function (t) { t.replaceWith(t.content); });
+          /* Pictures held by snippets/lp-hold-img (D-209): <source> comes before its <img>, srcset before src */
+          document.querySelectorAll('[data-lp-srcset], [data-lp-src]').forEach(function (el) {
+            if (el.dataset.lpSrcset) { el.srcset = el.dataset.lpSrcset; el.removeAttribute('data-lp-srcset'); }
+            if (el.dataset.lpSrc) { el.src = el.dataset.lpSrc; el.removeAttribute('data-lp-src'); }
+          });
+        }
         function start() {
           if (started) return; started = true;
           events.forEach(function (e) { removeEventListener(e, start, true); });
           fill();
           var s = document.createElement('script'); s.async = true; s.onload = myInit; s.src = 'https://cdn1.stamped.io/files/widget.min.js'; document.body.appendChild(s);
           document.addEventListener('product:rerender', function () { setTimeout(fill, 0); }, true);
+          document.addEventListener('shopify:section:load', fill); /* theme editor: a re-rendered section comes back held */
         }
         function afterImage() {
           var img = document.querySelector('main img[fetchpriority="high"]');

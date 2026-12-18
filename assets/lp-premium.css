@@ -1454,3 +1454,6 @@ html[data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-tag) { display: no
 .lp-gift-tag { align-items: center; gap: .375rem; font-weight: 600; color: #414042; }
 @media (max-width: 359px) { .lp-sticky__thumbs { display: none; } }
 @media screen and (min-width: 700px) { .lp-gift:not(.lp-gift--box) { margin-left: 30px; } .lp-gift-thumb { width: 30px; height: 30px; right: -9px; bottom: -6px; } }
+
+/* A picture held by snippets/lp-hold-img shows nothing (no alt text box) until the after-view loader gives it its source (D-209) */
+img[data-lp-src] { visibility: hidden; }

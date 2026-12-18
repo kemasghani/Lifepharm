@@ -498,7 +498,9 @@
     "pay": {
       "hsa_fsa": "Pay with HSA/FSA via Truemed",
       "hsa_line": "Pay with HSA/FSA",
-      "hsa_cart": "HSA/FSA eligible via Truemed"
+      "hsa_cart": "HSA/FSA eligible via Truemed",
+      "hsa_chip": "HSA/FSA eligible",
+      "hsa_chip_by": "via Truemed"
     },
     "box": {
       "view": "View photo: {{ item }}"
@@ -531,7 +533,8 @@
       "remove_cancel": "Cancel",
       "free_delivery_title": "Free Delivery Unlocked",
       "free_delivery_text": "Your order ships free, at no extra cost.",
-      "free_order_html": "<strong>Free delivery</strong> on this order"
+      "free_order_html": "<strong>Free delivery</strong> on this order",
+      "free_chip": "Free delivery"
     },
     "share": {
       "title": "Share Your Cart",

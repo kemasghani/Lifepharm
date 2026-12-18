@@ -77,7 +77,7 @@
     "social_facebook": "https://www.facebook.com/LifePharmOfficial",
     "social_instagram": "https://www.instagram.com/lifepharm",
     "social_whatsapp": "https://api.whatsapp.com/send/?phone=905446677907&text&type=phone_number&app_absent=0",
-    "lp_hsa_mode": "only",
+    "lp_hsa_mode": "all",
     "lp_hsa_products": [
       "cellnergy-diffuser-replacement",
       "cellnergy-hydration-system",

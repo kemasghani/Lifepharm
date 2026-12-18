@@ -192,14 +192,7 @@
             endcapture
             assign lp_was_total = lp_was_total | plus: lp_line_was
           endfor
-          assign lp_saving = lp_was_total | minus: cart.total_price
         -%}
-        {%- if lp_saving > 0 -%}
-          <div class="lp-csum__row lp-csum__row--save" data-lp-save-row>
-            <span>{{ 'lp.cart.savings' | t }}</span>
-            <span class="lp-csum__save">&minus;{{ lp_saving | money }}</span>
-          </div>
-        {%- endif -%}
         {%- comment -%}Referred by (D-175): the name changes the referrer (the app's search), the bin removes it after a confirm{%- endcomment -%}
         <div class="lp-cref" data-lp-ref-row hidden>
           <div class="lp-cref__bar" data-lp-ref-view>
@@ -233,23 +226,6 @@
           </div>
         </div>
         <p class="sr-only" data-lp-ref-note data-text="{{ 'lp.referral.removed' | t | escape }}" role="status"></p>
-        {%- render 'lp-hsa-cart-note' -%}
-        <div class="lp-csum__row">
-          <span class="lp-csum__label">{{ 'lp.cart.subtotal' | t }}</span>
-          <span class="lp-csum__total">{{- cart.total_price | money -}}</span>
-        </div>
-
-        {%- if section.settings.show_shipping_text -%}
-          {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
-            <p class="text-subdued text-sm">{{ 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}</p>
-          {%- elsif cart.taxes_included -%}
-            <p class="text-subdued text-sm">{{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}</p>
-          {%- elsif shop.shipping_policy.body != blank -%}
-            <p class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}</p>
-          {%- else -%}
-            <p class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
-          {%- endif -%}
-        {%- endif -%}
 
         {%- if section.settings.show_cart_note -%}
           <button type="button" class="justify-self-start" aria-controls="cart-drawer-note">
@@ -284,12 +260,15 @@
       </div>
 
       <form action="{{ routes.cart_url }}" method="POST" class="buy-buttons lp-cform">
+        <div class="lp-cmeta">
         {%- if settings.cart_show_free_shipping_threshold and cart.requires_shipping -%}
           <p class="lp-cfree" data-lp-ship-row{% unless lp_fd_reached %} hidden{% endunless %}>
             <span class="lp-cfree__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 6.25C2 5.56 2.56 5 3.25 5h9.5c.69 0 1.25.56 1.25 1.25V8h3.1c.4 0 .78.19 1.01.52l2.65 3.7c.15.21.24.47.24.73v3.3c0 .69-.56 1.25-1.25 1.25h-.6a2.75 2.75 0 0 1-5.3 0h-4.7a2.75 2.75 0 0 1-5.3 0h-.6C2.56 17.5 2 16.94 2 16.25v-10Zm14 2.75v3h3.2L17.05 9H16Zm-9.25 6.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm10 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/></svg></span>
             <span>{{ 'lp.cart.free_order_html' | t }}</span>
           </p>
         {%- endif -%}
+        {%- render 'lp-hsa-cart-note' -%}
+        </div>
         {%- assign checkout_label = 'cart.general.checkout' | t -%}
 
         {%- if section.settings.show_view_cart_button or section.settings.show_checkout_button == false -%}
@@ -299,9 +278,28 @@
         {%- endif -%}
 
         {%- if section.settings.show_checkout_button -%}
-          {%- render 'button', type: 'submit', content: checkout_label, icon: 'picto-lock', name: 'checkout', size: 'xl' -%}
+          {%- comment -%}LP: the total lives in the button (no subtotal row): Checkout | struck price before savings | total{%- endcomment -%}
+          <button type="submit" name="checkout" is="custom-button" class="button button--xl lp-cbtn" aria-label="{{ checkout_label | escape }}, {{ 'cart.general.total' | t | escape }} {{ cart.total_price | money | strip_html | escape }}">
+            <span class="lp-cbtn__label">{{ checkout_label }}</span>
+            <span class="lp-cbtn__rule" aria-hidden="true"></span>
+            <span class="lp-cbtn__price">
+              {%- if lp_was_total > cart.total_price -%}<s class="lp-cbtn__was">{{ lp_was_total | money }}</s>{%- endif -%}
+              <span class="lp-cbtn__now">{{ cart.total_price | money }}</span>
+            </span>
+          </button>
         {%- endif -%}
       </form>
+      {%- if section.settings.show_shipping_text -%}
+        {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+          <p class="lp-ctax">{{ 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}</p>
+        {%- elsif cart.taxes_included -%}
+          <p class="lp-ctax">{{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}</p>
+        {%- elsif shop.shipping_policy.body != blank -%}
+          <p class="lp-ctax">{{ 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}</p>
+        {%- else -%}
+          <p class="lp-ctax">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+        {%- endif -%}
+      {%- endif -%}
       <p class="lp-drawer-trust">
         <span>{% render 'lp-icon', name: 'shield', size: 14 %}{{ 'lp.trust.guarantee' | t }}</span>
         <span>{% render 'lp-icon', name: 'lock', size: 14 %}{{ 'lp.trust.secure' | t }}</span>

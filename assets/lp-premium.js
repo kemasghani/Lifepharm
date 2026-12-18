@@ -1995,22 +1995,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
-/* Cart drawer "You're saving" row (D-166): Liquid renders it only when there is a saving. It eases in when a saving
-   appears, not on every refresh: Impact swaps the drawer footer in one replaceChildren, so one observer sees the change. */
-(function () {
-  const start = () => {
-    const drawer = document.getElementById('cart-drawer');
-    if (!drawer) return;
-    let had = !!drawer.querySelector('[data-lp-save-row]');
-    new MutationObserver(() => {
-      const row = drawer.querySelector('[data-lp-save-row]');
-      if (row && !had) row.classList.add('is-entering');
-      had = !!row;
-    }).observe(drawer, { childList: true, subtree: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-})();
-
 /* What's in the Box (snippets/lp-box-list.liquid): a row opens its photo in the list's dialog.
    One delegated listener, so it keeps working after the buy box re-renders on a variant change. */
 (function () {

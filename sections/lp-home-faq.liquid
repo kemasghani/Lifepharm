@@ -25,13 +25,7 @@
   </div>
 </section>
 
-<script>
-  document.querySelectorAll('[data-lp-chat]').forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      if (window.GorgiasChat && typeof window.GorgiasChat.open === 'function') { e.preventDefault(); window.GorgiasChat.open(); }
-    });
-  });
-</script>
+{%- comment -%}The help button opens the Gorgias chat through snippets/lp-deferred-apps.liquid (data-lp-chat, D-208).{%- endcomment -%}
 
 {% stylesheet %}
 .lp-hfaq { padding-block: var(--lp-section-gap); background: rgb(var(--lp-page)); }

@@ -1,0 +1,12 @@
+{%- doc -%}
+  Holds a picture below the first view: src and srcset become data-lp-src and data-lp-srcset, so the browser does not
+  fetch it while the hero (LCP) is still loading. The after-view loader at the end of layout/theme.liquid puts them back
+  once the hero is shown, on the first touch, key or scroll, or after 4 s; from there the picture lazy-loads as usual (D-209).
+
+  @param {string} html - Markup from image_tag, or a <picture> holding <source> and <img>
+
+  @example
+  {%- capture img -%}{{ image | image_url: width: 800 | image_tag: loading: 'lazy' }}{%- endcapture -%}
+  {%- render 'lp-hold-img', html: img -%}
+{%- enddoc -%}
+{{- html | replace: '<img src="', '<img data-lp-src="' | replace: ' srcset="', ' data-lp-srcset="' -}}

@@ -1,0 +1,118 @@
+{%- doc -%}
+  Gorgias chat and Microsoft Clarity start on the visitor's first touch, key or scroll instead of with the page (D-208).
+  Their app embeds are switched off in config/settings_data.json; this snippet loads the same scripts the embeds did.
+  Until Gorgias loads, a stand-in bubble drawn like Gorgias's own sits in its place: a tap loads the chat and opens it.
+  Any [data-lp-chat] link does the same, and falls back to its href if the chat cannot load.
+  If a store switches an embed back on, that embed wins: the snippet sees its script or the clarity global and stands down.
+  Stores without an entry here (staging) load neither.
+
+  @example
+  {% render 'lp-deferred-apps' %}
+{%- enddoc -%}
+{%- liquid
+  assign lp_gorgias = false
+  assign lp_clarity = ''
+  case shop.permanent_domain
+    when 'lifepharm-usa.myshopify.com'
+      assign lp_gorgias = true
+      assign lp_clarity = 'zjb58dyddk'
+    when 'lifepharm-uk.myshopify.com'
+      assign lp_gorgias = true
+      assign lp_clarity = 'zeedag31mi'
+    when 'lifepharm-eu.myshopify.com'
+      assign lp_gorgias = true
+      assign lp_clarity = 'zee2lltlfz'
+  endcase
+-%}
+{%- if lp_gorgias or lp_clarity != blank -%}
+  {%- if lp_gorgias -%}
+    <button type="button" class="lp-chat-launcher" data-lp-chat aria-label="{{ 'lp.chat.open' | t }}" hidden>
+      <svg viewBox="0 0 56 56" width="28" height="28" aria-hidden="true" focusable="false">
+        <path fill="#FF8F00" d="M28 0c15.46 0 28 12.54 28 28S43.46 56 28 56c-4.46 0-8.68-1.05-12.42-2.9C10.3 55.34 4.6 56.1.69 55.99c-.73-.02-.94-.94-.35-1.36 3.46-2.47 5.65-5.06 6.93-7.83C2.76 41.83.02 35.24.02 28 .02 12.54 12.55 0 28 0Z"/>
+        <circle cx="18" cy="28" r="2.5" fill="#F4F4F6"/><circle cx="28" cy="28" r="2.5" fill="#F4F4F6"/><circle cx="38" cy="28" r="2.5" fill="#F4F4F6"/>
+      </svg>
+    </button>
+  {%- endif -%}
+  <script>
+    (() => {
+      const shop = {{ shop.permanent_domain | json }};
+      const gorgias = {{ lp_gorgias | json }};
+      const clarityId = {{ lp_clarity | json }};
+      const launcher = document.querySelector('.lp-chat-launcher');
+      const embedded = () => !!document.querySelector('script[data-gorgias-loader-chat]');
+      const add = (src, flag) => {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = src;
+        s.setAttribute(flag, '');
+        document.body.appendChild(s);
+        return s;
+      };
+
+      // One promise for the whole page: resolves once GorgiasChat is ready, rejects if it cannot load
+      let chat = null;
+      const loadChat = () => chat || (chat = new Promise((resolve, reject) => {
+        if (!gorgias) { reject(); return; }
+        const ready = () => window.GorgiasChat ? window.GorgiasChat.init().then(resolve, reject) : reject();
+        if (embedded()) { ready(); return; }
+        const loader = add('https://config.gorgias.chat/bundle-loader/shopify/' + shop, 'data-gorgias-loader-chat');
+        loader.onload = ready;
+        loader.onerror = reject;
+        add('https://content.9gtb.com/loader.js', 'data-gorgias-loader-convert');
+        add('https://config.gorgias.help/api/contact-forms/replace-mailto-script.js?shopName=' + shop.replace('.myshopify.com', ''), 'data-gorgias-loader-mailto-replace');
+      }));
+
+      // Same code as the Microsoft Clarity app embed, with its consent handling
+      const loadClarity = () => {
+        if (!clarityId || window.clarity) return;
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i + '?ref=shopify';
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          c.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '1.0' }], (error) => {
+            if (error) return;
+            c[a]('consentv2', {
+              ad_Storage: c.Shopify.customerPrivacy.marketingAllowed() ? 'granted' : 'denied',
+              analytics_Storage: c.Shopify.customerPrivacy.analyticsProcessingAllowed() ? 'granted' : 'denied',
+              source: 101,
+            });
+          });
+          l.addEventListener('visitorConsentCollected', (e) => {
+            c[a]('consentv2', {
+              ad_Storage: e.detail.marketingAllowed ? 'granted' : 'denied',
+              analytics_Storage: e.detail.analyticsAllowed ? 'granted' : 'denied',
+              source: 101,
+            });
+          });
+        })(window, document, 'clarity', 'script', clarityId);
+      };
+
+      const dropLauncher = () => { if (launcher) launcher.remove(); };
+      const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
+      const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      const start = () => {
+        events.forEach((type) => removeEventListener(type, start, true));
+        idle(() => {
+          loadClarity();
+          if (gorgias) loadChat().then(dropLauncher, () => {});
+        });
+      };
+      events.forEach((type) => addEventListener(type, start, { capture: true, passive: true }));
+
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-lp-chat]');
+        if (!el || !gorgias) return;
+        e.preventDefault();
+        el.setAttribute('aria-busy', 'true');
+        loadChat()
+          .then(() => { window.GorgiasChat.open(); dropLauncher(); }, () => { if (el.href) location.href = el.href; else dropLauncher(); })
+          .finally(() => el.removeAttribute('aria-busy'));
+      });
+
+      // The stand-in shows only when this snippet owns the chat (embed off)
+      const show = () => { if (launcher && !embedded()) launcher.hidden = false; else dropLauncher(); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show, { once: true });
+      else show();
+    })();
+  </script>
+{%- endif -%}

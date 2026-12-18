@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · cart · Checkout button carries the total, compact footer, live on every store (D-206)
+
+- Done: us cbc4a47, eu 0921f8d, master 775636d, uk 43a6059, staging 33f43d2 (uploaded), uk-home-b db85576 (uploaded). Live themes checked by Admin API (new footer present).
+- Checked on the US draft in Chrome: footer order, struck price and total in the button, You're saving, no per-line tick, no horizontal scroll; a $1,234.00 total still fits the button at 390.
+- Next: the owner finds the order odd; 3 orders x 5 designs are being drafted as mockups.
+
 ## 2026-12-19 · store data · HSA/FSA on every US product (D-204); laminine-product page hidden (D-205)
 
 - Done: us 9ba70ff, staging 4b41f35 (uploaded): `lp_hsa_mode` "only" to "all" in `config/settings_data.json`. Live US theme reads "all" (Admin API). Pages: `laminine-product` unpublished on US, UK, EU and staging; live storefronts answer 404.

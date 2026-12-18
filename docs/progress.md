@@ -5,7 +5,7 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 ## 2026-12-19 · store data · HSA/FSA on every US product (D-204); laminine-product page hidden (D-205)
 
 - Done: us 9ba70ff, staging 4b41f35 (uploaded): `lp_hsa_mode` "only" to "all" in `config/settings_data.json`. Live US theme reads "all" (Admin API). Pages: `laminine-product` unpublished on US, UK, EU and staging; live storefronts answer 404.
-- Not checked yet: the HSA/FSA line on the live US product pages (storefront answered 429).
+- Checked live in Chrome: "Pay with HSA/FSA via Truemed" on LAMININE, OMEGA+++, DIGESTIVE+++, IMMUNE+++, LAMIDERM APEX and CELLNERGY WELLNESS. Cart tick not re-checked (same eligibility snippet).
 - Next: owner picks a 301 target for `/pages/laminine-product` (`/pages/laminine` or `/products/laminine`).
 
 ## 2026-12-18 · performance · Skio starts after the first picture, live on US, EU, UK (D-202)

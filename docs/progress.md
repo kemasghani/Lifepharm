@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · store data · HSA/FSA on every US product (D-204); laminine-product page hidden (D-205)
+
+- Done: us 9ba70ff, staging 4b41f35 (uploaded): `lp_hsa_mode` "only" to "all" in `config/settings_data.json`. Live US theme reads "all" (Admin API). Pages: `laminine-product` unpublished on US, UK, EU and staging; live storefronts answer 404.
+- Not checked yet: the HSA/FSA line on the live US product pages (storefront answered 429).
+- Next: owner picks a 301 target for `/pages/laminine-product` (`/pages/laminine` or `/products/laminine`).
+
 ## 2026-12-18 · performance · Skio starts after the first picture, live on US, EU, UK (D-202)
 
 - Done: us 8605727, eu 729f38e, master 4dc47dd, uk e86a862, staging 1139c04 (uploaded), uk-home-b ce06555 (uploaded), promo-glowgift 6ce75dc (uploaded); one file, `layout/theme.liquid`.

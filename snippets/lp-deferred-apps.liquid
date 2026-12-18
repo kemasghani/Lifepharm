@@ -4,7 +4,8 @@
   Until Gorgias loads, a stand-in bubble drawn like Gorgias's own sits in its place: a tap loads the chat and opens it.
   Any [data-lp-chat] link does the same, and falls back to its href if the chat cannot load.
   If a store switches an embed back on, that embed wins: the snippet sees its script or the clarity global and stands down.
-  Stores without an entry here (staging) load neither.
+  Stores without an entry here (staging) load neither. The UK loads Gorgias through its old 1-click script tag
+  (content_for_header, outside the theme), so there the snippet only defers Clarity and lets links open that chat.
 
   @example
   {% render 'lp-deferred-apps' %}
@@ -17,7 +18,6 @@
       assign lp_gorgias = true
       assign lp_clarity = 'zjb58dyddk'
     when 'lifepharm-uk.myshopify.com'
-      assign lp_gorgias = true
       assign lp_clarity = 'zeedag31mi'
     when 'lifepharm-eu.myshopify.com'
       assign lp_gorgias = true
@@ -49,18 +49,22 @@
         return s;
       };
 
-      // One promise for the whole page: resolves once GorgiasChat is ready, rejects if it cannot load
+      // Resolves once GorgiasChat is ready, whoever loaded it; rejects if there is none to load (then the next try starts over)
       let chat = null;
-      const loadChat = () => chat || (chat = new Promise((resolve, reject) => {
-        if (!gorgias) { reject(); return; }
-        const ready = () => window.GorgiasChat ? window.GorgiasChat.init().then(resolve, reject) : reject();
-        if (embedded()) { ready(); return; }
-        const loader = add('https://config.gorgias.chat/bundle-loader/shopify/' + shop, 'data-gorgias-loader-chat');
-        loader.onload = ready;
-        loader.onerror = reject;
-        add('https://content.9gtb.com/loader.js', 'data-gorgias-loader-convert');
-        add('https://config.gorgias.help/api/contact-forms/replace-mailto-script.js?shopName=' + shop.replace('.myshopify.com', ''), 'data-gorgias-loader-mailto-replace');
-      }));
+      const loadChat = () => {
+        if (chat) return chat;
+        chat = new Promise((resolve, reject) => {
+          const ready = () => (window.GorgiasChat ? window.GorgiasChat.init().then(resolve, reject) : reject());
+          if (window.GorgiasChat || embedded() || !gorgias) { ready(); return; }
+          const loader = add('https://config.gorgias.chat/bundle-loader/shopify/' + shop, 'data-gorgias-loader-chat');
+          loader.onload = ready;
+          loader.onerror = reject;
+          add('https://content.9gtb.com/loader.js', 'data-gorgias-loader-convert');
+          add('https://config.gorgias.help/api/contact-forms/replace-mailto-script.js?shopName=' + shop.replace('.myshopify.com', ''), 'data-gorgias-loader-mailto-replace');
+        });
+        chat.catch(() => { chat = null; });
+        return chat;
+      };
 
       // Same code as the Microsoft Clarity app embed, with its consent handling
       const loadClarity = () => {
@@ -101,7 +105,7 @@
 
       document.addEventListener('click', (e) => {
         const el = e.target.closest('[data-lp-chat]');
-        if (!el || !gorgias) return;
+        if (!el || (!gorgias && !window.GorgiasChat)) return;
         e.preventDefault();
         el.setAttribute('aria-busy', 'true');
         loadChat()

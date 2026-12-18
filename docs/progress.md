@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · performance · Gorgias chat and Clarity load on first interaction (D-208)
+
+- Done: embeds off, `snippets/lp-deferred-apps.liquid` loads them on first touch, key or scroll; stand-in bubble opens the chat on tap. master 664cb0c, uk bb3f046, us 76d2d52, eu 9cc5846, staging and uk-home-b uploaded. Live themes checked by Admin API.
+- Live US homepage, Lighthouse mobile median of 3: score 60 to 78, TBT 1447 to 690 ms; no Gorgias or Clarity request before interaction, no console errors; tap on the stand-in opens the chat (US draft).
+- Open: the UK still loads Gorgias at once through its old 1-click script tag (L-116), removal is the owner's call in Gorgias. The Klaviyo popup inflates single PageSpeed runs. 390px size of the stand-in (50px) checked by CSS, not yet on a phone.
+
 ## 2026-12-19 · cart · Footer design 1C live on every store (D-207)
 
 - Done: owner picked 1C from the 15-option canvas (3 orders x 5 designs). Saving row has its tag icon on the left; HSA/FSA and free shipping are two pills above Checkout. us 919ff87, eu 264ee7b, master 5384688, uk a3f702b, staging 4605154 and uk-home-b 618c048 (uploaded). Live themes checked by Admin API.

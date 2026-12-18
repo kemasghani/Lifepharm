@@ -654,6 +654,7 @@
         "Hero request log on phone, fold-out, tablet and desktop: one hero file each"
       ],
       "evidence": [
+        "2026-12-19 D-208 live on US, EU, UK: Gorgias and Clarity wait for the first touch, key or scroll. Live US homepage, Lighthouse 13.9 mobile median of 3: score 60 to 78, TBT 1447 to 690 ms, SI 6.2 to 4.4 s, LCP 3.3 to 2.9 s, Gorgias requests at load 20 to 0. UK keeps an early Gorgias via its 1-click script tag (L-116).",
         "2026-12-18 D-202 live on US, EU, UK: Skio after the first view outside product, cart and account pages; simulated slow phone homepage LCP 2.70 to 2.45 s, cart ready 3.4 to 3.0 s",
         "master f677859, 6f5cc08, 4e754a5, 1d1aaac",
         "2026-11-24 US draft, eight pages after a full scroll: phone 9526 KB to 6106 KB, desktop 9434 KB to 7679 KB; two product pages still above the phone budget (1.1 MB), about a third of it third-party",

@@ -74,7 +74,6 @@
       {%- endfor -%}
     {%- endcapture -%}
     {%- if tags != blank -%}<ul class="lp-cline__deals" role="list">{{ tags }}</ul>{%- endif -%}
-    {%- render 'lp-hsa-line', line_item: line_item -%}
 
     <div class="lp-cline__foot">
       {%- capture lp_was -%}{%- render 'lp-line-was', line_item: line_item -%}{%- endcapture -%}

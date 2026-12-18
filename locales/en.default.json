@@ -576,6 +576,9 @@
       "save": "Save [percent]%",
       "never": "Don't ask me again"
     },
+    "chat": {
+      "open": "Chat with us"
+    },
     "promo_bar": {
       "ends": "Offer ends {{ date }}",
       "days": "d",

@@ -2,6 +2,11 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · cart · Footer design 1C live on every store (D-207)
+
+- Done: owner picked 1C from the 15-option canvas (3 orders x 5 designs). Saving row has its tag icon on the left; HSA/FSA and free shipping are two pills above Checkout. us 919ff87, eu 264ee7b, master 5384688, uk a3f702b, staging 4605154 and uk-home-b 618c048 (uploaded). Live themes checked by Admin API.
+- Checked on the US draft in Chrome at desktop width; not yet looked at on a real 390px phone.
+
 ## 2026-12-19 · cart · Checkout button carries the total, compact footer, live on every store (D-206)
 
 - Done: us cbc4a47, eu 0921f8d, master 775636d, uk 43a6059, staging 33f43d2 (uploaded), uk-home-b db85576 (uploaded). Live themes checked by Admin API (new footer present).

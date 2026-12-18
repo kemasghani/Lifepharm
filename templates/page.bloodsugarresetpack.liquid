@@ -1,24 +1,47 @@
 {%- assign bsr_product = all_products['blood-sugar-reset-pack'] -%}
-{%- assign bsr_sel = bsr_product.selected_or_first_available_variant -%}
+{%- assign v1_id = 68780282151221 -%}{%- assign p1c = 30000 -%}{%- assign c1c = 83300 -%}
+{%- assign v2_id = 68796187083061 -%}{%- assign p2c = 50000 -%}{%- assign c2c = 166600 -%}
+{%- if bsr_product.variants.size > 1 -%}
+  {%- assign bv1 = bsr_product.variants.first -%}
+  {%- assign bv2 = bsr_product.variants.last -%}
+  {%- assign v1_id = bv1.id -%}{%- assign p1c = bv1.price -%}{%- assign c1c = bv1.compare_at_price | default: bv1.price -%}
+  {%- assign v2_id = bv2.id -%}{%- assign p2c = bv2.price -%}{%- assign c2c = bv2.compare_at_price | default: bv2.price -%}
+{%- endif -%}
+{%- assign p1 = p1c | money_without_trailing_zeros -%}
+{%- assign c1 = c1c | money_without_trailing_zeros -%}
+{%- assign s1 = c1c | minus: p1c | money_without_trailing_zeros -%}
+{%- assign p2 = p2c | money_without_trailing_zeros -%}
+{%- assign c2 = c2c | money_without_trailing_zeros -%}
+{%- assign s2 = c2c | minus: p2c | money_without_trailing_zeros -%}
+{%- assign second = p2c | minus: p1c | money_without_trailing_zeros -%}
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Regular.woff2' | file_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Medium.woff2' | file_url }}") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-SemiBold.woff2' | file_url }}") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-  @font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Bold.woff2' | file_url }}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-  /* Everything is scoped under .bsr so the theme header, menu and footer are untouched. */
-
-.bsr{font-family:"CRP Metropolis",Metropolis,sans-serif;letter-spacing:.4px;--o:#FF8F00;--od:#A84B00;--ink:#0E0D0F;--mute:#5b5a5c;--line:#ececec;--soft:#fff7ec;color:var(--ink);line-height:1.55;font-size:16px}
+@font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Regular.woff2' | file_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Medium.woff2' | file_url }}") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-SemiBold.woff2' | file_url }}") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "CRP Metropolis"; src: url("{{ 'Metropolis-Bold.woff2' | file_url }}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+.bsr{--o:#FF8F00;--od:#A84B00;--ink:#0E0D0F;--mute:#0E0D0F;--line:#ececec;--soft:#fff7ec;--green:#2f7d4f;--blue:#2f5fd0;
+  font-family:"CRP Metropolis",Metropolis,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;font-size:16px}
 .bsr *{box-sizing:border-box}
-.bsr img{max-width:100%;display:block;height:auto}
-.bsr h1{font-family:"Playfair Display",serif;font-size:clamp(32px,4vw,44px);font-weight:400;line-height:1.2;margin:0 0 .5em}
+.bsr img{max-width:100%;display:block}
+.bsr h1,.bsr h2,.bsr h3{font-family:"Playfair Display",serif !important;font-weight:400 !important;letter-spacing:normal;text-transform:none;line-height:1.2;margin:0 0 .5em}
+.bsr h1{font-size:clamp(38px,4.6vw,54px);font-weight:400}
+.bsr h2{font-size:clamp(32px,3.8vw,46px);text-align:center}
+.bsr h3{font-size:25px}
 .bsr p{margin:0 0 1em}
-.bsr .wrap{max-width:1120px;margin:0 auto;padding:40px 20px 0}
-.bsr .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start}
+.bsr .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bsr section{padding:64px 0}
+.bsr .lead{text-align:center;color:var(--mute);max-width:640px;margin:0 auto 36px}
+.bsr .tint{background:var(--soft)}
+.bsr .star{color:var(--mute);font-size:12px}
+
+.bsr .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start;padding-top:40px;padding-bottom:72px}
 .bsr .gallery{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .bsr .thumbs{display:flex;gap:10px;margin-top:10px}
 .bsr .thumbs button{border:2px solid transparent;border-radius:10px;padding:0;background:#fff;cursor:pointer;width:84px;overflow:hidden}
 .bsr .thumbs button.on{border-color:var(--o)}
+.bsr .eyebrow{display:inline-block;background:var(--soft);color:var(--od);font-weight:600;font-size:13px;padding:6px 12px;border-radius:40px;margin-bottom:14px}
 .bsr .checks{list-style:none;padding:0;margin:18px 0 22px}
 .bsr .checks li{padding-left:28px;position:relative;margin:0 0 8px}
 .bsr .checks li:before{content:"✓";position:absolute;left:0;color:var(--o);font-weight:700}
@@ -34,121 +57,369 @@
 .bsr .opt .amt{font-weight:700;font-size:26px;line-height:1.1}
 .bsr .opt .what{grid-column:2 / 3;color:var(--mute);font-size:14px;line-height:1.4}
 .bsr .opt .was{font-size:14px;white-space:nowrap;display:flex;flex-direction:column;gap:2px;line-height:1.2}
-.bsr .opt .was s{color:var(--mute);font-size:15px}
+.bsr .opt .was s{color:var(--ink);font-size:15px}
 .bsr .opt .was b{color:var(--od)}
 .bsr .opt .tag{position:absolute;top:-13px;left:17px;background:var(--o);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1;text-transform:uppercase;padding:7px 14px;border-radius:20px}
-.bsr .btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;background:var(--o);color:#fff;font:inherit;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:17px 24px;border-radius:56px;font-size:15px}
+.bsr .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.bsr .price .now{font-size:34px;font-weight:700}
+.bsr .price s{color:var(--mute);font-size:18px}
+.bsr .price .save{color:var(--od);font-weight:700}
+.bsr .btn{display:block;width:100%;border:0;cursor:pointer;font-family:inherit;line-height:1.2;text-align:center !important;background:var(--o);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:17px 24px;border-radius:56px;font-size:15px}
 .bsr .btn:hover{background:#ef8300}
-.bsr .btn[disabled]{opacity:.5;cursor:not-allowed}
 .bsr .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px;text-align:center}
 .bsr .badges div{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;font-weight:500;line-height:1.3}
 .bsr .badges svg{width:34px;height:34px;stroke:var(--o);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.bsr .warn{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bsr .scale{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;overflow:hidden;text-align:center;color:#fff;font-weight:600}
+.bsr .scale div{padding:18px 8px}
+.bsr .scale small{display:block;font-weight:400;opacity:.9;margin-top:4px;font-size:13px}
+.bsr .note{font-size:12px;color:var(--mute);margin-top:8px}
+
+.bsr .causes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bsr .cause{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.bsr .cause .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
+.bsr .cause .arrow{margin:14px 0;display:inline-block;padding:8px 14px;border-radius:40px;color:#fff;font-weight:700;font-size:14px}
+
+.bsr .inside{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bsr .prod{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+.bsr .prod ul{padding-left:18px;margin:0}
+.bsr .prod li{margin-bottom:6px}
+.bsr .prod .qty{color:var(--od);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.bsr .bonus{grid-column:1/-1;display:flex;gap:18px;align-items:center;background:var(--soft);border:1px dashed var(--o)}
+.bsr .bonus .pill{background:#c8322b;color:#fff;font-weight:700;border-radius:40px;padding:8px 14px;white-space:nowrap}
+
+.bsr .habits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:h}
+.bsr .habit{background:#fff;border-radius:14px;padding:22px;border:1px solid var(--line)}
+.bsr .habit:before{counter-increment:h;content:"0" counter(h);display:block;font-family:"Playfair Display",serif;font-size:28px;color:var(--o);margin-bottom:6px}
+.bsr .habit b{display:block;margin-bottom:4px;font-size:16px}
+.bsr .habit span{color:var(--ink);font-size:16px;display:block}
+
+.bsr .value{max-width:560px;margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.bsr .value .row{display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line)}
+.bsr .value .row.total{font-weight:700;background:#fafafa}
+.bsr .value .row.you{background:var(--o);color:#fff;font-weight:700;font-size:20px;border:0}
+.bsr .value .free{color:#c8322b;font-weight:700}
+.bsr .perks{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:22px 0 0;font-weight:600}
+
+.bsr details{border-bottom:1px solid var(--line);padding:16px 0;max-width:760px;margin:0 auto}
+.bsr summary{cursor:pointer;font-weight:600;list-style:none}
+.bsr summary::-webkit-details-marker{display:none}
+.bsr summary:after{content:"+";float:right;color:var(--o);font-size:20px;line-height:1}
+.bsr details[open] summary:after{content:"–"}
+.bsr details p{margin:10px 0 0;color:var(--mute)}
 .bsr .disc{font-size:12px;color:var(--mute);text-align:center;padding:24px 20px 48px;max-width:800px;margin:0 auto}
+
 @media(max-width:860px){
-  .bsr .hero{grid-template-columns:1fr}
+  .bsr .hero,.bsr .warn,.bsr .inside{grid-template-columns:1fr}
+  .bsr .causes,.bsr .habits{grid-template-columns:1fr}
   .bsr .badges{grid-template-columns:repeat(2,1fr);row-gap:22px}
+  .bsr .bonus{flex-direction:column;align-items:flex-start}
+  .bsr section{padding:48px 0}
 }
-  .bsr button{font-family:inherit;letter-spacing:inherit}
-  .bsr h1{font-family:"Playfair Display",serif !important}
+
+.bsr .ph{border-radius:16px;overflow:hidden;background:#f3efe8}
+.bsr .ph img{width:100%;height:100%;object-fit:cover}
+.bsr .warn .ph{aspect-ratio:4/3;margin-bottom:22px}
+.bsr .cause{padding:0;overflow:hidden}
+.bsr .cause .ph{border-radius:0;aspect-ratio:4/3}
+.bsr .cause .txt{padding:22px 24px 26px}
+.bsr .cause h3{margin:6px 0 8px}
+.bsr .works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bsr .work{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-align:center}
+.bsr .work ul{text-align:left;padding-left:18px;margin:12px 0 0}
+.bsr .work li{margin-bottom:6px}
+.bsr .habitwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.bsr .habitwrap .ph{min-height:100%;position:relative}
+.bsr .habitwrap .ph img{position:absolute;inset:0;object-position:50% 40%}
+.bsr .habits2{display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:h}
+.bsr .offers{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:980px;margin:0 auto}
+.bsr .ocard{position:relative;background:#fff;border-radius:20px;border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(168,75,0,.10);display:flex;flex-direction:column}
+.bsr .ocard.best{border-color:var(--o)}
+.bsr .ocard .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--o);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1;text-transform:uppercase;padding:7px 14px;border-radius:20px;z-index:1}
+.bsr .ocard .ph{border-radius:20px 20px 0 0;background:#fff;padding:22px 22px 0;display:flex;justify-content:center}
+.bsr .ocard .ph img{width:auto;max-height:280px;object-fit:contain}
+.bsr .ocard .body{padding:20px 32px 30px;display:flex;flex-direction:column;flex:1}
+.bsr .ocard .ok{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--od);margin-bottom:4px}
+.bsr .ocard ul{list-style:none;padding:0;margin:0 0 4px}
+.bsr .ocard li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px}
+.bsr .ocard li b{color:var(--od);margin-right:6px}
+.bsr .ocard li.free span:last-child{color:var(--od);font-weight:700}
+.bsr .ocard .tot{display:flex;justify-content:space-between;padding:14px 0 4px;font-size:17px}
+.bsr .ocard .tot s{font-size:19px}
+.bsr .ocard .yours{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;padding:2px 0 6px}
+.bsr .ocard .yours b{font-size:44px;line-height:1;color:var(--o)}
+.bsr .ocard .savep{text-align:right;color:var(--od);font-weight:700;font-size:17px;margin-bottom:24px}
+.bsr .ocard .btn{margin-top:auto}
+.bsr .ocard .otitle{font-family:'Playfair Display',serif;font-weight:400;font-size:28px;line-height:1.2;margin:0 0 14px}
+.bsr .ocard .tag,.bsr .opt .tag{white-space:nowrap}
+.bsr .doctor{max-width:980px;margin:36px auto 0;display:flex;gap:20px;align-items:flex-start;background:#fff;border-radius:14px;padding:26px 30px;text-align:left;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.bsr .doctor svg{flex:0 0 44px;width:44px;height:44px;stroke:var(--o);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bsr .doctor h3{margin:0 0 6px}
+.bsr .doctor p{margin:0}
+@media(max-width:860px){
+  .bsr .works,.bsr .habitwrap,.bsr .offers{grid-template-columns:1fr}
+  .bsr .offers{gap:34px}
+  .bsr .habitwrap .ph{aspect-ratio:4/3}
+  .bsr .ocard .body{padding:18px 22px 26px}
+  .bsr .ocard .otitle{font-size:25px}
+  .bsr .doctor{padding:22px 20px;flex-direction:column;gap:10px}
+}
+
+.bsr .chart{background:#fff;border-radius:20px;padding:32px 28px 24px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(168,75,0,.08)}
+.bsr .chart-h{font-family:"Playfair Display",serif;font-size:26px;margin-bottom:24px}
+.bsr .ct .ch,.bsr .ct .cr{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:6px;align-items:stretch}
+.bsr .ct .ch{margin-bottom:10px;text-align:center;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.bsr .ct .ch span{padding-bottom:8px;border-bottom:3px solid transparent}
+.bsr .ct .ch .g{color:#2f7d4f;border-color:#3f9b5b}.bsr .ct .ch .o{color:var(--od);border-color:var(--o)}.bsr .ct .ch .r{color:#c8322b;border-color:#c8322b}
+.bsr .ct .ch span:first-child{border:0}
+.bsr .ct .cr{padding:14px 0;border-top:1px solid var(--line)}
+.bsr .ct .cl{display:flex;flex-direction:column;justify-content:center;font-size:16px;line-height:1.25}
+.bsr .ct .cl small{font-size:13px;margin-top:3px}
+.bsr .ct .cv{display:flex;align-items:center;justify-content:center;border-radius:12px;padding:14px 4px;font-weight:700;font-size:19px;line-height:1.1;white-space:nowrap}
+.bsr .ct .cv.g{background:#e6f3ea;color:#2f7d4f}
+.bsr .ct .cv.o{background:var(--o);color:#fff;box-shadow:0 4px 14px rgba(255,143,0,.35)}
+.bsr .ct .cv.r{background:#fbe5e3;color:#c8322b}
+.bsr .chart .note{margin-top:16px}
+@media(max-width:560px){
+  .bsr .chart{padding:26px 14px 18px}
+  .bsr .ct .ch,.bsr .ct .cr{grid-template-columns:repeat(3,1fr)}
+  .bsr .ct .ch span:first-child{display:none}
+  .bsr .ct .ch{font-size:12px;letter-spacing:.02em}
+  .bsr .ct .cl{grid-column:1/-1;margin-bottom:6px}
+  .bsr .ct .cv{font-size:17px;padding:13px 2px}
+}
+.bsr .work{padding:0;overflow:hidden;text-align:left}
+.bsr .work .ph{border-radius:0;aspect-ratio:4/3}
+.bsr .work .ph img{width:100%;height:100%;object-fit:cover;margin:0}
+.bsr .work .txt{padding:24px 26px 28px}
+.bsr .btn[disabled]{opacity:.7;cursor:default}
 </style>
 
-<div class="bsr" id="bsr">
-{%- if bsr_product == blank -%}
-  <div class="wrap"><p>Product "blood-sugar-reset-pack" not found.</p></div>
-{%- else -%}
-  <div class="wrap hero">
-    <div>
-      <div class="gallery">
-        {{ bsr_product.featured_media | image_url: width: 1200 | image_tag: data-main: '', alt: bsr_product.title, loading: 'eager' }}
-      </div>
-      {%- if bsr_product.media.size > 1 -%}
-      <div class="thumbs">
-        {%- for m in bsr_product.media -%}
-          {%- if m.media_type == 'image' -%}
-          <button type="button" class="{% if forloop.first %}on{% endif %}" data-img="{{ m | image_url: width: 1200 }}" aria-label="Image {{ forloop.index }}">{{ m | image_url: width: 200 | image_tag: alt: '' }}</button>
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-      {%- endif -%}
+<div class="bsr">
+
+<div class="wrap hero" id="bsr-top">
+  <div>
+    <div class="gallery"><img id="bsrMain" src="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=1200" alt="Blood Sugar Reset Pack: 2 LAMININE, 2 DIGESTIVE+++ and a free CELLNERGY Bottle"></div>
+    <div class="thumbs">
+      <button class="on" data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=1200" aria-label="1 Pack image"><img src="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=200" alt=""></button>
+      <button data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=1200" aria-label="2 Packs image"><img src="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=200" alt=""></button>
+    </div>
+  </div>
+  <div>
+    <h1>Blood Sugar Reset Pack</h1>
+    <p>Support for the two hidden causes of rising blood sugar: your gut and your stress.*</p>
+    <ul class="checks">
+      <li>Supports healthy blood sugar levels already in the normal range*</li>
+      <li>Supports a balanced gut and a healthy stress response*</li>
+    </ul>
+
+    <div class="opts" role="radiogroup" aria-label="Choose a pack">
+      <button class="opt on" role="radio" aria-checked="true" data-v="{{ v1_id }}" data-p="{{ p1 }}" data-c="{{ c1 }}" data-s="Save {{ s1 }}" data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-NA-C-V4.jpg?width=1200">
+        <span class="dot"></span><span class="name">1 Pack</span>
+        <span class="what">2 LAMININE + 2 DIGESTIVE+++<br>Free CELLNERGY Bottle</span><span class="pr"><span class="amt">{{ p1 }}</span><span class="was"><s>{{ c1 }}</s><b>Save {{ s1 }}</b></span></span>
+      </button>
+      <button class="opt" role="radio" aria-checked="false" data-v="{{ v2_id }}" data-p="{{ p2 }}" data-c="{{ c2 }}" data-s="Save {{ s2 }}" data-img="https://shop.lifepharm.com/cdn/shop/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=1200">
+        <span class="tag">Best value</span>
+        <span class="dot"></span><span class="name">Buy 1, get the 2nd for {{ second }}</span>
+        <span class="what">4 LAMININE + 4 DIGESTIVE+++<br>2 free CELLNERGY Bottles</span><span class="pr"><span class="amt">{{ p2 }}</span><span class="was"><s>{{ c2 }}</s><b>Save {{ s2 }}</b></span></span>
+      </button>
     </div>
 
+    <button type="button" class="btn" id="bsrBuy" data-atc data-variant="{{ v1_id }}">Add to cart</button>
+    <div class="badges">
+      <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg>60-Day<br>Guarantee</div>
+      <div><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Free Shipping</div>
+      <div><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>Non-GMO</div>
+      <div><svg viewBox="0 0 24 24"><path d="M10 2.5h4v3h-4z"/><path d="M10 5.5c0 1.5-2 2-2 4V20a1.5 1.5 0 001.5 1.5h5A1.5 1.5 0 0016 20V9.5c0-2-2-2.5-2-4"/><path d="M8 12h8"/></svg>BPA-Free</div>
+    </div>
+  </div>
+</div>
+
+<section class="tint">
+  <div class="wrap warn">
     <div>
-      <h1>{{ bsr_product.title }}</h1>
-      <p>Support for the two hidden causes of rising blood sugar: your gut and your stress.*</p>
-      <ul class="checks">
-        <li>Supports healthy blood sugar levels already in the normal range*</li>
-        <li>Supports a balanced gut and a healthy stress response*</li>
-      </ul>
-
-      <div class="opts" role="radiogroup" aria-label="Choose a pack">
-        {%- for v in bsr_product.variants -%}
-          {%- liquid
-            if forloop.index == 1
-              assign what = '2 LAMININE + 2 DIGESTIVE+++<br>Free CELLNERGY Bottle'
-            else
-              assign what = '4 LAMININE + 4 DIGESTIVE+++<br>2 free CELLNERGY Bottles'
-            endif
-            assign img_url = ''
-            if v.featured_media
-              assign img_url = v.featured_media | image_url: width: 1200
-            else
-              assign vm = bsr_product.media[forloop.index0]
-              if vm and vm.media_type == 'image'
-                assign img_url = vm | image_url: width: 1200
-              endif
-            endif
-          -%}
-          <button type="button" role="radio" class="opt{% if v.id == bsr_sel.id %} on{% endif %}" aria-checked="{% if v.id == bsr_sel.id %}true{% else %}false{% endif %}" data-variant="{{ v.id }}" data-img="{{ img_url }}" {% unless v.available %}disabled{% endunless %}>
-            {%- if forloop.index == 2 -%}<span class="tag">Best value</span>{%- endif -%}
-            <span class="dot"></span>
-            <span class="name">{{ v.title }}</span>
-            <span class="pr">
-              <span class="amt">{{ v.price | money_without_trailing_zeros }}</span>
-              {%- if v.compare_at_price > v.price -%}
-              <span class="was"><s>{{ v.compare_at_price | money_without_trailing_zeros }}</s><b>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</b></span>
-              {%- endif -%}
-            </span>
-            <span class="what">{{ what }}</span>
-          </button>
-        {%- endfor -%}
+      <h2 style="text-align:left">Prediabetes is your body's warning light</h2>
+      <p>Like a check-engine light, the car still drives. You feel fine, so it's easy to ignore. But blood sugar that sits in the "not quite normal" range is a signal to act now, while small changes still make a big difference.</p>
+      <p><b>And being slim doesn't mean you're safe.</b> Many people who aren't overweight and eat well still see their numbers rise.</p>
+    </div>
+    <div class="chart">
+      <div class="chart-h">Where do your numbers fall?</div>
+      <div class="ct">
+        <div class="ch"><span></span><span class="g">Normal</span><span class="o">Prediabetes</span><span class="r">Diabetes</span></div>
+        <div class="cr">
+          <div class="cl"><b>Fasting blood sugar</b><small>mg/dL, before eating</small></div>
+          <div class="cv g">&lt;100</div><div class="cv o">100–125</div><div class="cv r">≥126</div>
+        </div>
+        <div class="cr">
+          <div class="cl"><b>HbA1c</b><small>your 3-month average</small></div>
+          <div class="cv g">&lt;5.7%</div><div class="cv o">5.7–6.4%</div><div class="cv r">≥6.5%</div>
+        </div>
       </div>
+      <p class="note">Source: American Diabetes Association, Standards of Care in Diabetes.</p>
+    </div>
+  </div>
+</section>
 
-      <button type="button" class="btn" id="bsr-atc" data-variant="{{ bsr_sel.id }}">Add to cart</button>
-
-      <div class="badges">
-        <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg>60-Day<br>Guarantee</div>
-        <div><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Free Shipping</div>
-        <div><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>Non-GMO</div>
-        <div><svg viewBox="0 0 24 24"><path d="M10 2.5h4v3h-4z"/><path d="M10 5.5c0 1.5-2 2-2 4V20a1.5 1.5 0 001.5 1.5h5A1.5 1.5 0 0016 20V9.5c0-2-2-2.5-2-4"/><path d="M8 12h8"/></svg>BPA-Free</div>
+<section>
+  <div class="wrap">
+    <h2>Three hidden causes. Three simple answers.</h2>
+    <p class="lead">When blood sugar climbs, it's often less about weight and more about what you eat, how your gut is doing and how much stress you carry.</p>
+    <div class="causes">
+      <div class="cause">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1603903888012-5410a4bec63f?w=800&q=80&auto=format&fit=crop&h=600" alt="Fork lifting greens from a plate of fresh vegetables" loading="lazy"></div>
+        <div class="txt"><div class="k">Cause 1 · Food</div><h3>What's on your plate</h3><p>Eat your vegetables first and save carbs for last. Take a 10-minute walk after meals. Small changes, real impact.</p></div>
+      </div>
+      <div class="cause">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1769029174021-b305fa92f0ae?w=800&q=80&auto=format&fit=crop&h=600" alt="Woman holding her stomach" loading="lazy"></div>
+        <div class="txt"><div class="k">Cause 2 · Gut</div><h3>An unbalanced gut</h3><p>Your gut is home to trillions of bacteria. The good ones turn fiber into butyrate, which helps insulin do its job. When that balance slips, so can blood sugar.*</p></div>
+      </div>
+      <div class="cause">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1758598497429-6eb3895d5bfa?w=800&q=80&auto=format&fit=crop&h=600" alt="Tired man rubbing his face at his laptop" loading="lazy"></div>
+        <div class="txt"><div class="k">Cause 3 · Stress</div><h3>Everyday stress</h3><p>Stress releases cortisol, which tells your body to put more sugar into your blood. Short sleep adds to it. Stress is hard to avoid, so support how you respond to it.*</p></div>
       </div>
     </div>
   </div>
+</section>
 
-  <p class="disc">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary.</p>
-{%- endif -%}
+<section class="tint">
+  <div class="wrap">
+    <h2>Why it works</h2>
+    <p class="lead">Habits take care of the food. This pack supports the two causes that are hard to change with habits alone.*</p>
+    <div class="works">
+      <div class="work">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/lp-hover-digestive.jpg?width=800" alt="DIGESTIVE+++ bottle on a kitchen counter" loading="lazy"></div>
+        <div class="txt"><h3>Balances your gut</h3>
+        <p>DIGESTIVE+++ helps your good bacteria thrive so your body can keep blood sugar in check.*</p>
+        <ul>
+          <li>Probiotic that survives stomach acid</li>
+          <li>Prebiotics to feed good bacteria</li>
+          <li>11 enzymes for smoother digestion</li>
+        </ul>
+        </div>
+      </div>
+      <div class="work">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/lp-tl-laminine-1.jpg?width=800" alt="Couple enjoying breakfast with LAMININE on the table" loading="lazy"></div>
+        <div class="txt"><h3>Calms the stress response</h3>
+        <p>LAMININE helps your body handle stress, the hidden driver of cortisol and blood sugar spikes.*</p>
+        <ul>
+          <li>Supports a healthy stress response</li>
+          <li>Supports restful sleep</li>
+          <li>Studied for blood sugar over 12 weeks</li>
+        </ul>
+        </div>
+      </div>
+      <div class="work">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/lp-hover-cellnergy-hydration-system.jpg?width=800" alt="CELLNERGY bottle resting in clear water" loading="lazy"></div>
+        <div class="txt"><h3>Makes hydration easy</h3>
+        <p>CELLNERGY turns filtered water into alkaline, hydrogen-rich water in about 15 minutes.</p>
+        <ul>
+          <li>Take your capsules with it</li>
+          <li>Sip and refill all day</li>
+          <li>No batteries or electricity</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>6 things to remember</h2>
+    <p class="lead">A simple daily routine that works hand in hand with the pack.</p>
+    <div class="habitwrap">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1758874960056-07aa3d0afa3b?w=900&q=80&auto=format&fit=crop" alt="Woman preparing a fresh salad in her kitchen" loading="lazy"></div>
+      <div class="habits2">
+        <div class="habit"><b>Slim isn't the same as safe</b><span>Don't skip checkups just because you feel fine.</span></div>
+        <div class="habit"><b>Know your 3-month average</b><span>Ask your doctor for an HbA1c test. It shows your average blood sugar over the last 3 months.</span></div>
+        <div class="habit"><b>Veggies first, carbs last</b><span>Fill half your plate with vegetables and eat them first.</span></div>
+        <div class="habit"><b>Walk after meals</b><span>A light 10-minute walk, especially after dinner.</span></div>
+        <div class="habit"><b>Feed your gut</b><span>Fiber plus DIGESTIVE+++ to support your good bacteria.*</span></div>
+        <div class="habit"><b>Manage stress and sleep</b><span>Aim for more than 6 hours, with LAMININE for support.*</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2>Everything for less than half</h2>
+    <p class="lead">No subscription. No contract. 60-day money-back guarantee.</p>
+    <div class="offers">
+      <div class="ocard">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/BloodSugarResetPack-NA-C-V4.jpg?width=900" alt="Blood Sugar Reset Pack, 1 Pack" loading="lazy"></div>
+        <div class="body">
+          <h3 class="otitle">1 Pack</h3>
+          <div class="ok">What you get</div>
+          <ul><li><span><b>2</b> LAMININE</span><span>$398</span></li><li><span><b>2</b> DIGESTIVE+++</span><span>$370</span></li><li class="free"><span><b>1</b> CELLNERGY Bottle</span><span>FREE</span></li></ul>
+          <div class="tot"><span>Total value</span><s>{{ c1 }}</s></div>
+          <div class="yours"><span>Your price</span><b>{{ p1 }}</b></div>
+          <div class="savep">You save {{ s1 }}</div>
+          <button type="button" class="btn" data-atc data-variant="{{ v1_id }}">Add to cart</button>
+        </div>
+      </div>
+      <div class="ocard best"><span class="tag">Best value</span>
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0885/0128/9269/files/BloodSugarResetPack-2Pack-NA-V4-A.jpg?width=900" alt="Blood Sugar Reset Pack, 2 Packs" loading="lazy"></div>
+        <div class="body">
+          <h3 class="otitle">Buy 1, get the 2nd for&nbsp;{{ second }}</h3>
+          <div class="ok">What you get</div>
+          <ul><li><span><b>4</b> LAMININE</span><span>$796</span></li><li><span><b>4</b> DIGESTIVE+++</span><span>$740</span></li><li class="free"><span><b>2</b> CELLNERGY Bottles</span><span>FREE</span></li></ul>
+          <div class="tot"><span>Total value</span><s>{{ c2 }}</s></div>
+          <div class="yours"><span>Your price</span><b>{{ p2 }}</b></div>
+          <div class="savep">You save {{ s2 }}</div>
+          <button type="button" class="btn" data-atc data-variant="{{ v2_id }}">Add to cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="doctor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M5 3h2M13 3h2"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
+      <div><h3>Keep seeing your doctor</h3><p>If you take medication or are under a doctor's care for blood sugar, keep doing so. This pack is meant to support the healthy habits you build alongside your care, not replace it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>How do I take them?</summary><p>LAMININE: 1–4 capsules a day, with or without food. DIGESTIVE+++: follow the label. Take both with a glass of CELLNERGY water.</p></details>
+    <details><summary>Is this a subscription?</summary><p>No. It's a one-time purchase with no contract.</p></details>
+    <details><summary>What if it doesn't work for me?</summary><p>Every LifePharm product comes with a 60-day money-back guarantee. Let us know within 60 days of delivery and we'll refund you in full.</p></details>
+    <details><summary>I'm on medication. Can I take this?</summary><p>Talk to your doctor before starting any supplement, and keep up with your regular care.</p></details>
+  </div>
+</section>
+
+<p class="disc">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary.</p>
 </div>
 
 <script>
-(function () {
-  var root = document.getElementById('bsr'); if (!root) return;
-  var main = root.querySelector('[data-main]'), thumbs = root.querySelectorAll('.thumbs button'), atc = document.getElementById('bsr-atc');
-  function setImg(src) { if (!src || !main) return; main.src = src; main.removeAttribute('srcset');
-    thumbs.forEach(function (t) { t.classList.toggle('on', t.dataset.img === src); }); }
-  thumbs.forEach(function (t) { t.addEventListener('click', function () { setImg(t.dataset.img); }); });
-  root.querySelectorAll('.opt').forEach(function (o) {
-    o.addEventListener('click', function () {
-      root.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
-      o.classList.add('on'); o.setAttribute('aria-checked', 'true');
-      atc.dataset.variant = o.dataset.variant;
+(function(){
+  var root=document.querySelector('.bsr'); if(!root) return;
+  var main=root.querySelector('#bsrMain'), thumbs=root.querySelectorAll('.thumbs button');
+  function setImg(src){ main.src=src; thumbs.forEach(function(t){t.classList.toggle('on',t.dataset.img===src);}); }
+  thumbs.forEach(function(t){ t.addEventListener('click',function(){ setImg(t.dataset.img); }); });
+  root.querySelectorAll('.opt').forEach(function(o){
+    o.addEventListener('click',function(){
+      root.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-checked','false');});
+      o.classList.add('on'); o.setAttribute('aria-checked','true');
+      root.querySelector('#bsrBuy').dataset.variant=o.dataset.v;
       setImg(o.dataset.img);
     });
   });
-  /* Add to the shopper's existing cart (keeps the IBO referral), then open the cart. Falls back to /cart/add. */
-  if (atc) atc.addEventListener('click', function () {
-    var vid = atc.dataset.variant; atc.disabled = true;
-    fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: [{ id: Number(vid), quantity: 1 }] }) })
-      .then(function (r) { if (!r.ok) throw new Error('add failed'); window.location.href = '/cart'; })
-      .catch(function () { window.location.href = '/cart/add?id=' + vid + '&quantity=1'; });
+  root.querySelectorAll('[data-atc]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var vid=btn.dataset.variant, label=btn.textContent;
+      btn.disabled=true; btn.textContent='Adding…';
+      fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:Number(vid),quantity:1}]})})
+        .then(function(r){ if(!r.ok) throw new Error('add failed'); return fetch('/cart.js').then(function(c){return c.json();}); })
+        .then(function(cart){
+          var a=(cart&&cart.attributes)||{};
+          var ibo=a.referrer_webalias||a.Referral;
+          if(ibo) document.cookie='refId='+encodeURIComponent(ibo)+'; path=/; max-age='+(30*24*60*60);
+          window.location.href='/cart';
+        })
+        .catch(function(){ window.location.href='/cart/add?id='+vid+'&quantity=1'; });
+    });
   });
 })();
 </script>

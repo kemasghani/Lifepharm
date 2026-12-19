@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · product · Size picker: no stuck size, no price flicker; gift card chooses One-Time (D-214)
+
+- Done: `assets/theme.js` (failed variant fetch leaves the cache), `assets/lp-premium.js` (`syncUnits` before paint, plan from Skio), `assets/lp-premium.css` (gift link off while another plan is chosen). All branches pushed, staging and uk-home-b uploaded.
+- Live: LAMININE per-frame trace on US, EU, UK shows no in-between prices (Subscribe and One-Time); a failed preload no longer blocks 15 mL; gift tap with Subscribe chosen picks One-Time; One-Time, OMNIA, back, sizes switch; 1440px no horizontal scroll.
+- Open: "Cannot read properties of null (reading 'sequence')" comes now and then from a third-party script (seen on live before D-214). The OMNIA link carries the page's `selling_plan` (added by an app, not the theme).
+
 ## 2026-12-19 · offer · Gift row as a grey card with the struck price and Free (D-213)
 
 - Done: `snippets/lp-gift-offer.liquid` ("+ OMNIA", struck price, "Free"), `assets/lp-premium.css` (grey card, the cart's saving highlight on the struck price, orange FREE). All branches pushed, staging and uk-home-b uploaded.

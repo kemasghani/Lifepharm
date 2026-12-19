@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · offer · Gift row links to OMNIA, picture cut to the bottle (D-212)
+
+- Done: `snippets/lp-gift-offer.liquid` (link, CDN region crop for `omnia`, line from Theme settings > Gift offer), `assets/lp-premium.css` (picture sized to the bottle, line 12px), new setting `lp_offer_gift_note`. All branches pushed, staging and uk-home-b uploaded.
+- Live US, EU, UK at 390px and US at 1440px: picture 48 x 92 px, "for healthy and glowing skin" at 12px, tap opens /products/omnia, no horizontal scroll, no JS errors.
+- Dropped: narrowing Gorgias Convert's question strip on phones (tried on the draft, owner kept Gorgias as it is).
+
 ## 2026-12-19 · performance · Size taps paint before the re-render, INP (D-211)
 
 - Done: `assets/theme.js` `onOptionChanged_fn` waits one frame before `selectCombination`. All branches pushed, staging and uk-home-b uploaded; live UK, US, EU serve it (CDN file checked).

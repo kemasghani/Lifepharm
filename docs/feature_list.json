@@ -1406,6 +1406,7 @@
         "Checkout opens with the code applied and the gift free"
       ],
       "evidence": [
+        "2026-12-19 D-213 live on US, EU, UK: gift row is a grey card (+ OMNIA, line, struck price with the cart saving highlight, orange FREE), 25px clear of the badge at 390px and 1440px, no horizontal scroll, no JS errors",
         "2026-12-19 D-212 live on US, EU, UK: gift picture cut to the bottle, 31 x 60 px with room above and below, linked to /products/omnia, line \"for healthy and glowing skin\" at 12px from Theme settings > Gift offer; checked at 390px (all three) and 1440px (US), tap opens the OMNIA page, no horizontal scroll, no JS errors.",
         "2026-12-18 D-198 live on US, EU, UK at 390 and 1440: nothing of the offer on 15 mL, gift row and badge on 50 mL, promo link opens with the gift; cart checked on the US draft for both sizes",
         "2026-12-17 D-197 live on US, EU, UK at 360, 390, 1440: one gift row with the Free Shipping corner badge, says with 50 mL while 15 mL is chosen; cart flow rerun on the US draft",

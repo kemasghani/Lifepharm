@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · offer · Gift row as a grey card with the struck price and Free (D-213)
+
+- Done: `snippets/lp-gift-offer.liquid` ("+ OMNIA", struck price, "Free"), `assets/lp-premium.css` (grey card, the cart's saving highlight on the struck price, orange FREE). All branches pushed, staging and uk-home-b uploaded.
+- Live US, EU, UK at 390px and US at 1440px: card 25px clear of the Free Shipping badge, highlight and orange computed, no horizontal scroll, no JS errors.
+- Note: inside the plan picker `--lp-amber` is hex, so gift CSS uses plain colour values.
+
 ## 2026-12-19 · offer · Gift row links to OMNIA, picture cut to the bottle (D-212)
 
 - Done: `snippets/lp-gift-offer.liquid` (link, CDN region crop for `omnia`, line from Theme settings > Gift offer), `assets/lp-premium.css` (picture sized to the bottle, line 12px), new setting `lp_offer_gift_note`. All branches pushed, staging and uk-home-b uploaded.

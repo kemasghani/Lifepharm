@@ -3447,10 +3447,11 @@ onOptionChanged_fn = async function(event) {
   if (!event.target.name.includes("option")) {
     return;
   }
-  this.selectCombination({
-    optionValues: __privateMethod(this, _VariantPicker_instances, getActiveOptionValues_fn).call(this),
-    productChange: event.target.hasAttribute("data-product-url")
-  });
+  const optionValues = __privateMethod(this, _VariantPicker_instances, getActiveOptionValues_fn).call(this);
+  const productChange = event.target.hasAttribute("data-product-url");
+  /* LifePharm (D-211, INP): paint the chosen option first; the re-render and the apps reacting to it run after that frame */
+  await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  this.selectCombination({ optionValues, productChange });
 };
 /**
  * To improve the user experience, we preload a variant whenever the user hovers over a specific option

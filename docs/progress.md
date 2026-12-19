@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · performance · Size taps paint before the re-render, INP (D-211)
+
+- Done: `assets/theme.js` `onOptionChanged_fn` waits one frame before `selectCombination`. All branches pushed, staging and uk-home-b uploaded; live UK, US, EU serve it (CDN file checked).
+- Live US product page, INP median of 3 (CPU 4x mobile): 2nd size tap 472 to 96 ms; 1st tap 536 to 456 ms, the rest is Gorgias starting on the first interaction (owner keeps Gorgias as it is). Checked at 390px on all three stores and 1512px on US: variant, URL, picture follow; rapid taps end on the last; no horizontal scroll, no theme errors.
+- New tools: `tools/perf/inp.mjs` (INP per interaction), `tools/perf/prof.mjs` (CPU profile of one tap) (L-118).
+- Next: field INP (CrUX p75, 262 ms) updates over 28 days: re-check PageSpeed weekly. Lower-priority theme candidate: the language dialog `open()` forces a layout (184 ms, mostly Gorgias).
+
 ## 2026-12-19 · performance · Klaviyo loads on first interaction (D-210)
 
 - Done: Klaviyo onsite embed off on US and EU; `snippets/lp-deferred-apps.liquid` loads `klaviyo.js` on first touch, key or scroll, or at once for Klaviyo email clicks (`_kx`). All branches pushed, staging and uk-home-b uploaded; live US and EU checked in Chrome (0 Klaviyo requests on load, loads after a scroll, API answers, no console errors).

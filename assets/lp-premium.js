@@ -1105,10 +1105,12 @@
         const now = referrer();
         const open = appModalOpen();
         if (open) seenOpen = true;
+        document.documentElement.classList.toggle('lp-app-modal', open); // moves the chat aside (lp-premium.css, D-217)
         const picked = now && now !== before;
         const closed = seenOpen && !open;
         if (picked || closed || Date.now() - started > 300000) {
           clearInterval(watching);
+          document.documentElement.classList.remove('lp-app-modal');
           if (picked) reopenUntil = Date.now() + 15000;
           // The app closes its search and then reloads the page after a pick: wait a beat before treating it as "closed"
           setTimeout(() => {

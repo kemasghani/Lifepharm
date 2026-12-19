@@ -867,6 +867,12 @@
       },
       {
         "type": "text",
+        "id": "lp_offer_gift_note",
+        "label": "Line under the gift's name",
+        "info": "For example: for healthy and glowing skin. Empty shows the gift's value."
+      },
+      {
+        "type": "text",
         "id": "lp_offer_ends_at",
         "label": "Offer ends at",
         "info": "Date, time and time zone, for example 2026-12-31T23:59:00-08:00. The offer stops showing and stops adding the gift then."

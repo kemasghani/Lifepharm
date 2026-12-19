@@ -79,6 +79,12 @@
           endif
           assign p_heading = mf[heading_key].value | split: '<p' | first | strip_html | strip
           assign p_label = mf[label_key].value | default: p_heading
+          # LifePharm (D-216): a short title drawn from the phase's own text, per product, from the store's locale (lp.timeline.<handle>_<n>); the metafield heading stays the fallback
+          assign title_key = 'lp.timeline.' | append: product.handle | append: '_' | append: n | replace: '-', '_'
+          assign p_title = title_key | t
+          if p_title contains 'ranslation missing'
+            assign p_title = blank
+          endif
           assign ov_key = 'image_' | append: n
           assign p_image = section.settings[ov_key] | default: mf[image_key].value
           if p_image == blank
@@ -97,7 +103,7 @@
             {%- capture panel_id -%}lp-tl-{{ section.id }}-{{ n }}{%- endcapture -%}
             <h3 class="lp-tl__panel-title">
               <button type="button" class="lp-tl__toggle" aria-expanded="false" aria-controls="{{ panel_id }}" data-lp-tl-toggle>
-                <span class="lp-tl__toggle-text">{% if p_heading != blank and p_heading != p_label %}{{ p_heading | downcase | escape }}{% else %}{{ p_label | escape }}{% endif %}</span>
+                <span class="lp-tl__toggle-text">{% if p_title != blank %}{{ p_title | escape }}{% elsif p_heading != blank and p_heading != p_label %}{{ p_heading | downcase | escape }}{% else %}{{ p_label | escape }}{% endif %}</span>
                 <span class="lp-tl__chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               </button>
             </h3>

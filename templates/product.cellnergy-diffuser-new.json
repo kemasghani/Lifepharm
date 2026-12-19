@@ -459,7 +459,7 @@
           "settings": {
             "image": "shopify://shop_images/lp-tl-diffuser-1.jpg",
             "label": "Day 1",
-            "title": "Full Performance Restored",
+            "title": "Full Output",
             "text": "<p>Fresh minerals are active within 15 minutes. Hydrogen output, alkaline balance and water structuring are all back.</p>"
           }
         },
@@ -468,7 +468,7 @@
           "settings": {
             "image": "shopify://shop_images/lp-tl-diffuser-2.jpg",
             "label": "Months 1 to 2",
-            "title": "Peak Hydration",
+            "title": "Peak Output",
             "text": "<p>Every sip delivers hydrogen-rich, alkaline, structured water to support your daily routine.*</p>"
           }
         },
@@ -477,7 +477,7 @@
           "settings": {
             "image": "shopify://shop_images/lp-tl-diffuser-3.jpg",
             "label": "Month 3",
-            "title": "Output Begins to Decline",
+            "title": "Output Drops",
             "text": "<p>Performance drops gradually and quietly: hydrogen falls and the pH drifts. Most people do not notice for weeks.</p>"
           }
         },
@@ -486,7 +486,7 @@
           "settings": {
             "image": "shopify://shop_images/lp-tl-diffuser-4.jpg",
             "label": "Replace now",
-            "title": "Back to Full Performance",
+            "title": "Full Power",
             "text": "<p>Swap the diffuser and fill the bottle. Fifteen minutes later, your water is working as designed again.</p>"
           }
         }

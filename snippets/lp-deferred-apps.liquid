@@ -1,10 +1,12 @@
 {%- doc -%}
-  Gorgias chat and Microsoft Clarity start on the visitor's first touch, key or scroll instead of with the page (D-208).
-  Their app embeds are switched off in config/settings_data.json; this snippet loads the same scripts the embeds did.
+  Gorgias chat, Microsoft Clarity (D-208) and Klaviyo's onsite script (D-210) start on the visitor's first touch, key or
+  scroll instead of with the page. Their app embeds are switched off in config/settings_data.json; this snippet loads the
+  same scripts the embeds did. Klaviyo's loading snippet still runs with the page, so calls made before klaviyo.js arrives
+  (Pandectes consent, forms) wait in its queue, as Klaviyo documents.
   Until Gorgias loads, a stand-in bubble drawn like Gorgias's own sits in its place: a tap loads the chat and opens it.
   Any [data-lp-chat] link does the same, and falls back to its href if the chat cannot load.
   If a store switches an embed back on, that embed wins: the snippet sees its script or the clarity global and stands down.
-  Stores without an entry here (staging) load neither. The UK loads Gorgias through its old 1-click script tag
+  Stores without an entry here (staging) load none. The UK loads Gorgias through its old 1-click script tag
   (content_for_header, outside the theme), so there the snippet only defers Clarity and lets links open that chat.
 
   @example
@@ -13,18 +15,21 @@
 {%- liquid
   assign lp_gorgias = false
   assign lp_clarity = ''
+  assign lp_klaviyo = ''
   case shop.permanent_domain
     when 'lifepharm-usa.myshopify.com'
       assign lp_gorgias = true
       assign lp_clarity = 'zjb58dyddk'
+      assign lp_klaviyo = 'Q6ARxt'
     when 'lifepharm-uk.myshopify.com'
       assign lp_clarity = 'zeedag31mi'
     when 'lifepharm-eu.myshopify.com'
       assign lp_gorgias = true
       assign lp_clarity = 'zee2lltlfz'
+      assign lp_klaviyo = 'WyncQh'
   endcase
 -%}
-{%- if lp_gorgias or lp_clarity != blank -%}
+{%- if lp_gorgias or lp_clarity != blank or lp_klaviyo != blank -%}
   {%- if lp_gorgias -%}
     <button type="button" class="lp-chat-launcher" data-lp-chat aria-label="{{ 'lp.chat.open' | t }}" hidden>
       <svg viewBox="0 0 56 56" width="28" height="28" aria-hidden="true" focusable="false">
@@ -38,6 +43,7 @@
       const shop = {{ shop.permanent_domain | json }};
       const gorgias = {{ lp_gorgias | json }};
       const clarityId = {{ lp_clarity | json }};
+      const klaviyoId = {{ lp_klaviyo | json }};
       const launcher = document.querySelector('.lp-chat-launcher');
       const embedded = () => !!document.querySelector('script[data-gorgias-loader-chat]');
       const add = (src, flag) => {
@@ -91,6 +97,18 @@
         })(window, document, 'clarity', 'script', clarityId);
       };
 
+      // Klaviyo: the loading snippet (copied from Klaviyo's docs) now, klaviyo.js on the first interaction
+      if (klaviyoId) {
+        !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();
+        window.klaviyoReviewsProductDesignMode = {{ request.design_mode | json }};
+      }
+      const loadKlaviyo = () => {
+        if (!klaviyoId || document.querySelector('script[src*="static.klaviyo.com/onsite/js/"]')) return;
+        add('https://static.klaviyo.com/onsite/js/' + klaviyoId + '/klaviyo.js?company_id=' + klaviyoId, 'data-lp-klaviyo');
+      };
+      // A click from a Klaviyo email (_kx) identifies the visitor: load at once so it counts even without a scroll
+      if (/[?&]_kx=/.test(location.search)) loadKlaviyo();
+
       const dropLauncher = () => { if (launcher) launcher.remove(); };
       const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
       const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
@@ -98,6 +116,7 @@
         events.forEach((type) => removeEventListener(type, start, true));
         idle(() => {
           loadClarity();
+          loadKlaviyo();
           if (gorgias) loadChat().then(dropLauncher, () => {});
         });
       };

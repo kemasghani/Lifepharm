@@ -651,7 +651,8 @@
         "`tools/qa/image_weight_check.py` budgets: phone 900 KB, desktop 1600 KB per page after a full scroll",
         "Lighthouse mobile re-run after D-082",
         "`tools/perf/lh_run.py` median of five mobile runs before and after a change",
-        "Hero request log on phone, fold-out, tablet and desktop: one hero file each"
+        "Hero request log on phone, fold-out, tablet and desktop: one hero file each",
+        "D-210 Klaviyo deferred (US, EU): 0 Klaviyo requests before interaction on live; draft 10 v 10, popup-spoiled Lighthouse runs 4 to 0, score/TBT/LCP unchanged within noise"
       ],
       "evidence": [
         "2026-12-19 D-209 live on US, EU, UK: pictures below the hero held until it is shown. US Lighthouse mobile: images before LCP 431 to 70 KB; draft median of 5 LCP 3436 to 3275 ms, score 62 to 68; live LCP median unchanged (2902 v 2906 ms), FCP 1753 to 1583 ms.",

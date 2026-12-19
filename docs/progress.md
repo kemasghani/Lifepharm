@@ -2,6 +2,11 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · performance · Klaviyo loads on first interaction (D-210)
+
+- Done: Klaviyo onsite embed off on US and EU; `snippets/lp-deferred-apps.liquid` loads `klaviyo.js` on first touch, key or scroll, or at once for Klaviyo email clicks (`_kx`). All branches pushed, staging and uk-home-b uploaded; live US and EU checked in Chrome (0 Klaviyo requests on load, loads after a scroll, API answers, no console errors).
+- Draft, 10 v 10: popup no longer lands in Lighthouse runs (spoiled runs 4 of 10 to 0); score, TBT, LCP unchanged within noise. Per-app measurement (L-117): no single app moves LCP; GTM/Facebook and Weglot were left as they are (owner).
+
 ## 2026-12-19 · performance · Pictures below the hero wait for it (D-209)
 
 - Done: `snippets/lp-hold-img.liquid` on hero slides 2+, press logos, steps, product tab cards, science and life pictures; released by the after-view loader. All branches pushed, staging and uk-home-b uploaded; live UK, US, EU checked in Chrome (no picture left held, below-the-fold pictures start after the hero, no console errors, no horizontal scroll); PDP and collection unaffected.

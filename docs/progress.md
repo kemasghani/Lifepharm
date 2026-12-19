@@ -2,6 +2,11 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · performance · Scroll stutter measured, fixes tried, none shipped (D-215)
+
+- Done: `tools/perf/scroll-jank.mjs` (flicks with reading pauses, Long Animation Frames, BLOCK, INJECT, JSFILE). Phase 1 (apps staggered after the first touch) and Phase 2 (`lp-scrolled` by IntersectionObserver) measured no better; reverted, the draft restored. Nothing changed on the stores.
+- Open (owner's call): start the apps after load once the page is still, without waiting for a touch (stutter about -25% product page, -55% Home), against D-208 and at a Lighthouse cost.
+
 ## 2026-12-19 · product · Size picker: no stuck size, no price flicker; gift card chooses One-Time (D-214)
 
 - Done: `assets/theme.js` (failed variant fetch leaves the cache), `assets/lp-premium.js` (`syncUnits` before paint, plan from Skio), `assets/lp-premium.css` (gift link off while another plan is chosen). All branches pushed, staging and uk-home-b uploaded.

@@ -1444,6 +1444,8 @@ html[data-lp-gift-state="on"] .lp-sticky__sub > :not(.lp-gift-tag) { display: no
 .lp-gift__link { flex: 1; display: flex; align-items: center; gap: .875rem; min-width: 0; padding: .625rem 1rem; border-radius: 12px; background: #f1f1f2; color: inherit; text-decoration: none; }
 .lp-gift__link:hover .lp-gift__name { text-decoration: underline; text-underline-offset: .2em; }
 .lp-gift__link:focus-visible { outline: 2px solid #a65a00; outline-offset: 2px; }
+/* While another plan is chosen the card sits in the unchosen One-Time option: a tap there chooses that option, not the gift's page (D-214) */
+html[data-lp-gift-state="plan"] .lp-gift__link { pointer-events: none; }
 .lp-gift__media { flex: none; display: block; height: 60px; }
 .lp-gift__media img { display: block; width: auto; height: 100%; }
 .lp-gift__info { display: grid; gap: .1875rem; min-width: 0; }

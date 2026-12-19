@@ -3490,8 +3490,19 @@ renderForCombination_fn = async function(optionValues) {
   }
   if (!__privateGet(_VariantPicker, _preloadedHtml).has(hashKey)) {
     const sectionQueryParam = this.getAttribute("context") === "quick_buy" ? "" : `&section_id=${this.getAttribute("section-id")}`;
-    const promise = new Promise(async (resolve) => {
-      resolve(await (await fetch(`${productUrl}?option_values=${optionValuesAsString}${sectionQueryParam}`)).text());
+    /* LifePharm (D-214): a fetch that fails (a dropped phone connection, or the page left while a preload ran) used to leave a
+       promise that never settled in this cache, so that option never switched again until a reload; it now rejects and is
+       dropped, so the next tap fetches again */
+    const promise = fetch(`${productUrl}?option_values=${optionValuesAsString}${sectionQueryParam}`).then((response) => {
+      if (!response.ok) {
+        throw new Error(`Variant HTML: HTTP ${response.status}`);
+      }
+      return response.text();
+    });
+    promise.catch(() => {
+      if (__privateGet(_VariantPicker, _preloadedHtml).get(hashKey)?.htmlPromise === promise) {
+        __privateGet(_VariantPicker, _preloadedHtml).delete(hashKey);
+      }
     });
     __privateGet(_VariantPicker, _preloadedHtml).set(hashKey, { htmlPromise: promise, timestamp: Date.now() });
     if (__privateGet(_VariantPicker, _preloadedHtml).size > 100) {

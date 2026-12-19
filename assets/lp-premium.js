@@ -171,6 +171,28 @@
   });
 
 
+  // Size cards show the price per unit for the plan in effect (Skio's chosen plan, none for One-Time), the same number as
+  // the sticky bar. Run straight from the observer (before the next paint, D-214): a size tap swaps in cards rendered
+  // with one-time prices, and waiting for the timed sync showed those for a frame, so the numbers flickered.
+  const syncUnits = () => {
+    const picker = document.querySelector('.shopify-section--main-product skio-plan-picker');
+    const plan = picker ? picker.selectedSellingPlan : null;
+    const variants = picker && picker.product && Array.isArray(picker.product.variants) ? picker.product.variants : [];
+    document.querySelectorAll('.shopify-section--main-product [data-lp-vcard-unit]').forEach((el) => {
+      const count = Number(el.dataset.count) || 0;
+      let cents = Number(el.dataset.price) || 0;
+      if (plan) {
+        const variant = variants.find((v) => String(v.id) === el.dataset.variant);
+        const allocation = variant && (variant.selling_plan_allocations || []).find((x) => String(x.selling_plan_id) === String(plan.id));
+        if (allocation && allocation.price > 0) cents = allocation.price;
+      }
+      if (!count || !cents) return;
+      if (!el.dataset.format) el.dataset.format = el.textContent.trim();
+      const each = (Math.round(cents / count) / 100).toFixed(2);
+      const text = el.dataset.format.replace(/\d[\d.,]*/, /,\d{2}\D*$/.test(el.dataset.format) ? each.replace('.', ',') : each);
+      if (el.textContent !== text) el.textContent = text;
+    });
+  };
   const syncPrice = () => document.querySelectorAll('.lp-pdp-price').forEach((box) => {
     const now = box.querySelector('.lp-pdp-price__now');
     const was = box.querySelector('.lp-pdp-price__was');
@@ -185,8 +207,7 @@
     const toNum = (t) => parseFloat((t || '').replace(/[^0-9.,]/g, '').replace(/,(?=\d{3}\b)/g, '').replace(',', '.')) || 0;
     // Struck price = the variant's reference (compare-at, or the same quantity at the single-bottle price), on a
     // subscription plan too, as in the plan picker (D-091). Without a reference, data-base is the one-time price.
-    const a = toNum(now.textContent), base = toNum(was.dataset.base || was.textContent), oneTime = toNum(was.dataset.price) || base;
-    const onPlan = a > 0 && a < oneTime - 0.001;
+    const a = toNum(now.textContent), base = toNum(was.dataset.base || was.textContent);
     const b = base;
     const discounted = a > 0 && b > a + 0.001;
     const wasText = was.dataset.baseText;
@@ -209,26 +230,6 @@
       const text = count ? `${symbol}${each} / ${unit.dataset.unit}` : '';
       if (unit.textContent !== text) unit.textContent = text;
     }
-    // Size cards show the price per unit for the plan in effect, the same number as the sticky bar.
-    if (box.classList.contains('lp-pdp-price--atc')) {
-      const picker = document.querySelector('.shopify-section--main-product skio-plan-picker');
-      const plan = onPlan && picker ? picker.selectedSellingPlan : null;
-      const variants = picker && picker.product && Array.isArray(picker.product.variants) ? picker.product.variants : [];
-      document.querySelectorAll('.shopify-section--main-product [data-lp-vcard-unit]').forEach((el) => {
-        const count = Number(el.dataset.count) || 0;
-        let cents = Number(el.dataset.price) || 0;
-        if (plan) {
-          const variant = variants.find((v) => String(v.id) === el.dataset.variant);
-          const allocation = variant && (variant.selling_plan_allocations || []).find((x) => String(x.selling_plan_id) === String(plan.id));
-          if (allocation && allocation.price > 0) cents = allocation.price;
-        }
-        if (!count || !cents) return;
-        if (!el.dataset.format) el.dataset.format = el.textContent.trim();
-        const each = (Math.round(cents / count) / 100).toFixed(2);
-        const text = el.dataset.format.replace(/\d[\d.,]*/, /,\d{2}\D*$/.test(el.dataset.format) ? each.replace('.', ',') : each);
-        if (el.textContent !== text) el.textContent = text;
-      });
-    }
   });
   const priceRoot = document.querySelector('.shopify-section--main-product');
   if (priceRoot) {
@@ -238,7 +239,8 @@
       if (timer) return;
       timer = setTimeout(() => { timer = 0; last = performance.now(); syncPrice(); }, Math.max(0, 60 - (performance.now() - last)));
     };
-    new MutationObserver(schedule).observe(priceRoot, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => { syncUnits(); schedule(); }).observe(priceRoot, { childList: true, subtree: true, characterData: true });
+    syncUnits();
     syncPrice();
   }
   // Stamped keeps a hidden product thumbnail on every review, with the address saved by whichever store took the

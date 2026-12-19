@@ -190,6 +190,30 @@ def check_copy_and_brand() -> None:
     if deep:
         warn(f"--lp-amber-deep used as text/icon colour ({len(deep)}): {', '.join(deep[:5])}")
 
+    # Every lifepharm.com/media file is a 404 since the old site closed (L-104): link the copy in Shopify Files.
+    dead = []
+    pat = re.compile(r"lifepharm\.com(?:\\?/)media(?:\\?/)", re.I)
+    for d in ("templates", "sections", "snippets", "layout", "config"):
+        for p in glob.glob(os.path.join(ROOT, d, "**", "*.*"), recursive=True):
+            with open(p, encoding="utf-8", errors="ignore") as fh:
+                n = len(pat.findall(fh.read()))
+            if n:
+                dead.append(f"{os.path.relpath(p, ROOT)} ({n})")
+    if dead:
+        warn(f"dead lifepharm.com/media links: {', '.join(sorted(dead)[:8])}")
+
+    # An inline-style test inside :has() makes every inline style change on the page (animations, sticky elements)
+    # restyle the whole page each frame (D-217, L-121): mark the state with a class from JS instead.
+    has_style = []
+    pat = re.compile(r":has\([^{};]*\[style", re.I)
+    for p in glob.glob(os.path.join(ROOT, "assets", "lp-*.css")) + own:
+        with open(p, encoding="utf-8") as fh:
+            for i, line in enumerate(fh, 1):
+                if pat.search(line):
+                    has_style.append(f"{os.path.relpath(p, ROOT)}:{i}")
+    if has_style:
+        fail(f"[style] test inside :has() ({len(has_style)}): {', '.join(has_style[:5])}")
+
 
 SECRET_PATTERNS = [
     (re.compile(r"shp(at|ss|ca|pa)_[0-9a-fA-F]{32}"), "Shopify token"),

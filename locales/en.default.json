@@ -665,6 +665,38 @@
       "dermatest_text": "Clinically tested by Dermatest GmbH and awarded its 5-star seal.",
       "monde_label": "Monde Selection",
       "monde_text": "Gold Quality Award 2020 from the International Quality Institute in Brussels."
+    },
+    "timeline": {
+      "laminine_1": "More Energy",
+      "laminine_2": "Better Sleep",
+      "laminine_3": "Full Benefits Unfold",
+      "lamiderm_apex_smart_serum_1": "Collagen Support",
+      "lamiderm_apex_smart_serum_2": "Dark Spots Fade",
+      "lamiderm_apex_smart_serum_3": "Fewer Wrinkles",
+      "omnia_1": "Energy Boost",
+      "omnia_2": "Hair and Nails",
+      "omnia_3": "Skin and Joints",
+      "omega_1": "Mood and Focus",
+      "omega_2": "Heart Health Support",
+      "omega_3": "Bones and Heart",
+      "immune_1": "Antioxidant Support",
+      "immune_2": "Stress Resilience",
+      "immune_3": "Immune Support",
+      "digestive_1": "Less Bloating",
+      "digestive_2": "Better Gut Health",
+      "digestive_3": "Lasting Gut Health",
+      "extrim_shape_1": "Fewer Cravings",
+      "extrim_shape_2": "Metabolism Support",
+      "extrim_shape_3": "Blood Sugar Support",
+      "refive_1": "Energy and Sleep",
+      "refive_2": "Immune Support",
+      "refive_3": "Lasting Vitality",
+      "cellnergy_power_cream_1": "Warming Relief",
+      "cellnergy_power_cream_2": "Better Sleep",
+      "cellnergy_power_cream_3": "Lasting Relief",
+      "cellnergy_wellness_1": "Instant Warmth",
+      "cellnergy_wellness_2": "Slow, Steady Passes",
+      "cellnergy_wellness_3": "A Daily Wind-Down"
     }
   }
 }

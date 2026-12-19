@@ -86,9 +86,9 @@
                   assign crop_width = gift_image.width | times: 0.44 | round
                   assign crop_height = gift_image.height | times: 0.84 | round
                 -%}
-                {{- gift_image | image_url: width: 150, crop: 'region', crop_left: crop_left, crop_top: crop_top, crop_width: crop_width, crop_height: crop_height | image_tag: loading: 'lazy', sizes: '48px', widths: '50,100,150', alt: '' -}}
+                {{- gift_image | image_url: width: 100, crop: 'region', crop_left: crop_left, crop_top: crop_top, crop_width: crop_width, crop_height: crop_height | image_tag: loading: 'lazy', sizes: '32px', widths: '50,100', alt: '' -}}
               {%- else -%}
-                {{- gift_image | image_url: width: 288 | image_tag: loading: 'lazy', sizes: '92px', widths: '96,192,288', alt: '' -}}
+                {{- gift_image | image_url: width: 180 | image_tag: loading: 'lazy', sizes: '60px', widths: '60,120,180', alt: '' -}}
               {%- endif -%}
             </span>
           {%- endif -%}

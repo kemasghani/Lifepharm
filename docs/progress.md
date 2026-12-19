@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · product · Timeline step titles from each step's text and search data, live (D-216)
+
+- Done: `sections/lp-pdp-timeline.liquid` reads `lp.timeline.<handle>_<n>` from the locale (metafield heading as fallback); titles in `locales/en.default.json` (UK Wellness its own) and in the three Cellnergy block-mode templates. All branches pushed, staging and uk-home-b uploaded.
+- Live: every timeline product on US, EU and UK shows the new titles (13 products checked per store, fetched from the live theme); each fits one line by measurement in the live card (three cards 200 px, four cards 123 px at 1000 px). `./init.sh --full` READY, Shopify validation passed.
+- Note: the Chrome window could not be resized here, so 390 px was checked by measurement (text space 267 px) rather than by eye.
+
 ## 2026-12-19 · performance · Scroll stutter measured, fixes tried, none shipped (D-215)
 
 - Done: `tools/perf/scroll-jank.mjs` (flicks with reading pauses, Long Animation Frames, BLOCK, INJECT, JSFILE). Phase 1 (apps staggered after the first touch) and Phase 2 (`lp-scrolled` by IntersectionObserver) measured no better; reverted, the draft restored. Nothing changed on the stores.

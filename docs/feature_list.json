@@ -178,6 +178,7 @@
         "Default checks"
       ],
       "evidence": [
+        "2026-12-19 D-216 live on US, EU, UK: timeline step titles drawn from each step text and Google Trends/Search Console terms, from the locale (lp.timeline.<handle>_<n>) or the Cellnergy block titles; 13 products per store fetched live; one line by measurement (3 cards 200 px, 4 cards 123 px at 1000 px)",
         "b01d188",
         "440d009",
         "7acc104",

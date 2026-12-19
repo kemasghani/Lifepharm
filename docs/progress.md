@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · performance · Pictures below the hero wait for it (D-209)
+
+- Done: `snippets/lp-hold-img.liquid` on hero slides 2+, press logos, steps, product tab cards, science and life pictures; released by the after-view loader. All branches pushed, staging and uk-home-b uploaded; live UK, US, EU checked in Chrome (no picture left held, below-the-fold pictures start after the hero, no console errors, no horizontal scroll); PDP and collection unaffected.
+- Lighthouse US mobile: images before LCP 431 to 70 KB. Draft (5 v 5): LCP 3.44 to 3.28 s, score 62 to 68. Live (6 v 5): LCP median unchanged at 2.9 s, FCP 1.75 to 1.58 s.
+- Next for LCP: the 101 KB (gzip) HTML, half of it inline app code (Globo Form Builder, CustomerHub): owner's decision (L-117).
+
 ## 2026-12-19 · performance · Gorgias chat and Clarity load on first interaction (D-208)
 
 - Done: embeds off, `snippets/lp-deferred-apps.liquid` loads them on first touch, key or scroll; stand-in bubble opens the chat on tap. master 664cb0c, uk bb3f046, us 76d2d52, eu 9cc5846, staging and uk-home-b uploaded. Live themes checked by Admin API.

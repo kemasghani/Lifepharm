@@ -319,6 +319,7 @@
         "\"return policy\" opens the refund policy"
       ],
       "evidence": [
+        "2026-12-19 D-217 live on US, EU, UK: buy-box accordions no longer restyle the whole page each frame (chat rule without an inline-style :has test); accordion-jank.mjs desktop CPU 4x about 300 frames per run vs about 100 before, style and layout in long frames about 260 ms vs about 2,900 ms",
         "master b3bd762, 0e4855a, 573853c, e2b32fc",
         "us 832268a, eu f3ca7cd, uk 920bcad",
         "./init.sh --full READY (13 = baseline)",

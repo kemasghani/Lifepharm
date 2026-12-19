@@ -2,6 +2,11 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-19 · performance · Accordion stutter fixed: no inline-style test inside :has(), live (D-217)
+
+- Done: `assets/lp-premium.css` (chat rule uses `html.lp-app-modal`), `assets/lp-premium.js` (the app-search watcher sets that class), guard check in `tools/harness/check_theme.py`, `tools/perf/accordion-jank.mjs`. All branches pushed, staging and uk-home-b uploaded.
+- Live: desktop accordion toggles draw about 3 times as many frames, style and layout in long frames about 2,900 ms to about 260 ms at CPU 4x (US, EU, UK checked). Chat still hides under cart, dialogs and the app search; no JS errors; no horizontal scroll at 390 and 1440.
+
 ## 2026-12-19 · product · Timeline step titles from each step's text and search data, live (D-216)
 
 - Done: `sections/lp-pdp-timeline.liquid` reads `lp.timeline.<handle>_<n>` from the locale (metafield heading as fallback); titles in `locales/en.default.json` (UK Wellness its own) and in the three Cellnergy block-mode templates. All branches pushed, staging and uk-home-b uploaded.

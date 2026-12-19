@@ -3,10 +3,11 @@
   it, for every shopper.
 
   part 'slot'  one row inside the plan picker's One-Time Purchase option (slot "lp-gift" of
-               assets/skio-plan-picker-component.js, D-197): the gift's image, "Free OMNIA Gift" and its value, with
-               "Free Shipping" as a badge in the option's corner. Shown only while the qualifying size is chosen
-               (html[data-lp-gift-state], D-198). The badge is there only when that size on its own reaches the
-               free-shipping threshold (Theme settings > Cart).
+               assets/skio-plan-picker-component.js, D-197): the gift's image, "Free OMNIA Gift" and a line under it
+               (Theme settings > Gift offer, else its value), with "Free Shipping" as a badge in the option's corner;
+               the picture and name link to the gift's own product page (D-212). Shown only while the qualifying size
+               is chosen (html[data-lp-gift-state], D-198). The badge is there only when that size on its own reaches
+               the free-shipping threshold (Theme settings > Cart).
   part 'box'   the same row in its own frame above the buttons, for a product without the plan picker
   part 'thumb' the gift's image over the sticky Add to Cart image
   part 'tag'   "Free OMNIA Gift" for the sticky Add to Cart
@@ -73,22 +74,38 @@
         data-lp-gift
         data-form-id="{{ form_id }}"
       >
-        <span class="sr-only">
-          {{- label }}
-          {%- if ships_free %} {{ 'lp.gift.shipping' | t }}.{% endif -%}
-        </span>
-        {%- if gift_image != blank -%}
-          <span class="lp-gift__media" aria-hidden="true">
-            {{- gift_image | image_url: width: 324 | image_tag: loading: 'lazy', sizes: '108px', widths: '108,216,324', alt: '' -}}
+        <a class="lp-gift__link" href="{{ gift_product.url }}">
+          <span class="sr-only">{{ label }}</span>
+          {%- if gift_image != blank -%}
+            <span class="lp-gift__media" aria-hidden="true">
+              {%- if gift_product.handle == 'omnia' -%}
+                {%- comment -%}OMNIA's bottle shot stands in a square with clear space round it: the CDN cuts the picture to the bottle (D-212){%- endcomment -%}
+                {%- liquid
+                  assign crop_left = gift_image.width | times: 0.27 | round
+                  assign crop_top = gift_image.height | times: 0.06 | round
+                  assign crop_width = gift_image.width | times: 0.44 | round
+                  assign crop_height = gift_image.height | times: 0.84 | round
+                -%}
+                {{- gift_image | image_url: width: 150, crop: 'region', crop_left: crop_left, crop_top: crop_top, crop_width: crop_width, crop_height: crop_height | image_tag: loading: 'lazy', sizes: '48px', widths: '50,100,150', alt: '' -}}
+              {%- else -%}
+                {{- gift_image | image_url: width: 288 | image_tag: loading: 'lazy', sizes: '92px', widths: '96,192,288', alt: '' -}}
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+          <span class="lp-gift__info" aria-hidden="true">
+            <span class="lp-gift__name">{{ gift_name }}</span>
+            <span class="lp-gift__value">
+              {%- if settings.lp_offer_gift_note != blank -%}
+                {{- settings.lp_offer_gift_note | escape -}}
+              {%- else -%}
+                {{- 'lp.gift.value' | t: price: gift_price -}}
+              {%- endif -%}
+            </span>
           </span>
-        {%- endif -%}
-        <span class="lp-gift__info" aria-hidden="true">
-          <span class="lp-gift__name">{{ gift_name }}</span>
-          <span class="lp-gift__value">{{ 'lp.gift.value' | t: price: gift_price }}</span>
-        </span>
+        </a>
         {%- if ships_free -%}
-          <span class="lp-gift__ship" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg>
+          <span class="lp-gift__ship">
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg>
             <span>{{ 'lp.gift.shipping' | t }}</span>
           </span>
         {%- endif -%}

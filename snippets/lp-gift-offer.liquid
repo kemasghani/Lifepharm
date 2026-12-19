@@ -3,9 +3,10 @@
   it, for every shopper.
 
   part 'slot'  one row inside the plan picker's One-Time Purchase option (slot "lp-gift" of
-               assets/skio-plan-picker-component.js, D-197): the gift's image, "Free OMNIA Gift" and a line under it
-               (Theme settings > Gift offer, else its value), with "Free Shipping" as a badge in the option's corner;
-               the picture and name link to the gift's own product page (D-212). Shown only while the qualifying size
+               assets/skio-plan-picker-component.js, D-197): a light grey card with the gift's image, "+ OMNIA" and a line
+               under it (Theme settings > Gift offer, else its value), and on the right its price struck through and
+               "Free" (D-213); "Free Shipping" is a badge in the option's corner. The card links to the gift's own
+               product page (D-212). Shown only while the qualifying size
                is chosen (html[data-lp-gift-state], D-198). The badge is there only when that size on its own reaches
                the free-shipping threshold (Theme settings > Cart).
   part 'box'   the same row in its own frame above the buttons, for a product without the plan picker
@@ -93,7 +94,7 @@
             </span>
           {%- endif -%}
           <span class="lp-gift__info" aria-hidden="true">
-            <span class="lp-gift__name">{{ gift_name }}</span>
+            <span class="lp-gift__name">+ {{ gift_product.title }}</span>
             <span class="lp-gift__value">
               {%- if settings.lp_offer_gift_note != blank -%}
                 {{- settings.lp_offer_gift_note | escape -}}
@@ -101,6 +102,10 @@
                 {{- 'lp.gift.value' | t: price: gift_price -}}
               {%- endif -%}
             </span>
+          </span>
+          <span class="lp-gift__price" aria-hidden="true">
+            <s class="lp-gift__was">{{ gift_price }}</s>
+            <span class="lp-gift__free">{{ 'lp.gift.free' | t }}</span>
           </span>
         </a>
         {%- if ships_free -%}

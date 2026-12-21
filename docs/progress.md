@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-22 · bsr-pack-pricing · Blood Sugar Reset Pack: $300 first pack, $200 each after (US, D-219)
+
+- Done: Discount Function in a new app "LifePharm Pack Pricing" (`~/code/life-pharm-pack-pricing`), deployed, installed on the US by the owner, automatic discount active; interim Buy X Get Y deactivated. No theme change.
+- Evidence: 17 fixtures pass; live draft-order calculation 8/8; storefront cart 3 packs $700; another product stays full price.
+- Next: tell Letisha. The page still says "Buy 1, get the 2nd for $200" (true; she may want a line that every extra pack is $200).
+
 ## 2026-12-21 · pdp-plan-confirm · Purchase-choice dialog measured, US test without it, US Clarity to the owner's project (D-218)
 
 - Done: `assets/lp-premium.js` (Clarity events and the US split), `snippets/lp-plan-confirm.liquid` (`data-lp-planq-test` on the US), `snippets/lp-deferred-apps.liquid` (US Clarity `xo0ed259zq`). All branches pushed (master ba8c4ab, uk 28ec498, us 9d888af, eu 57d3970, staging f83c5a9, uk-home-b edb10db, promo-glowgift a2eff25); staging and uk-home-b uploaded.

@@ -1702,7 +1702,7 @@
     const pickerNow = () => document.querySelector('.shopify-section--main-product skio-plan-picker');
     if (!dialog || !pickerNow() || dialog.dataset.lpReady) return;
     dialog.dataset.lpReady = '1';
-    const ASK = 'lp-plan-ask', PREF = 'lp-plan-pref';
+    const ASK = 'lp-plan-ask', PREF = 'lp-plan-pref', TEST = 'lp-planq-test';
     const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
     const strings = {};
@@ -1717,6 +1717,21 @@
     };
     let chosen = false, touched = false, bypass = false, pendingSubmitter = null, lastGroup = null;
     document.addEventListener('lp:plan-chosen', () => { chosen = true; touched = true; });
+
+    // Measurement (D-218): Clarity events for each step, read per tag lp_planq. Clarity starts on the first touch, so a call
+    // made before it is there waits once for it. Where the snippet sets data-lp-planq-test (US), half of the shoppers who
+    // would be asked are not: the submit goes on with the picker's default, Subscribe & Save. The half is kept per browser.
+    const track = (...args) => {
+      if (window.clarity) window.clarity(...args);
+      else setTimeout(() => window.clarity?.(...args), 2500);
+    };
+    const testGroup = () => {
+      if (!('lpPlanqTest' in dialog.dataset)) return 'ask';
+      let group = read(TEST);
+      if (group !== 'ask' && group !== 'skip') { group = Math.random() < 0.5 ? 'ask' : 'skip'; write(TEST, group); }
+      return group;
+    };
+    document.addEventListener('variant:add', (event) => { if (event.target === formOf()) track('event', 'lp_atc_added'); });
 
     // Remember the last subscription group, so choosing Subscribe & Save after One-Time restores the same frequency.
     document.addEventListener('skio::update-selling-plan', () => {
@@ -1789,23 +1804,29 @@
     document.addEventListener('submit', (event) => {
       const form = formOf();
       if (bypass || !form || event.target !== form) return;
+      track('event', 'lp_atc_press');
       if (chosen || read(ASK) === 'off' || !canChoose()) return;
+      const group = testGroup();
+      track('set', 'lp_planq', group);
+      if (group === 'skip') { track('event', 'lp_planq_skip'); return; }
       // Hold this submit before Impact's product-form handler sees it.
       event.preventDefault();
       event.stopImmediatePropagation();
       pendingSubmitter = event.submitter || null;
       open();
+      track('event', 'lp_planq_shown');
     }, true);
 
     dialog.addEventListener('click', async (event) => {
       // A click on the backdrop lands on the dialog itself, outside its box; a click on the card's padding does not close it.
       const box = dialog.getBoundingClientRect();
       const outside = event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
-      if (outside || event.target.closest('[data-lp-planq-close]')) { close(); return; }
+      if (outside || event.target.closest('[data-lp-planq-close]')) { track('event', 'lp_planq_close'); close(); return; }
       const button = event.target.closest('[data-lp-planq-choice]');
       if (!button || button.getAttribute('aria-busy') === 'true') return;
       button.setAttribute('aria-busy', 'true');
       const kind = button.dataset.lpPlanqChoice;
+      track('event', kind === 'subscription' ? 'lp_planq_sub' : 'lp_planq_once');
       const picker = pickerNow();
       if (!picker) { close(); return; }
       if (kind === 'subscription') {
@@ -1829,7 +1850,7 @@
         pendingSubmitter = null;
       }
     });
-    dialog.addEventListener('cancel', () => { pendingSubmitter = null; });
+    dialog.addEventListener('cancel', () => { pendingSubmitter = null; track('event', 'lp_planq_close'); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPlanConfirm, { once: true });
   else initPlanConfirm();

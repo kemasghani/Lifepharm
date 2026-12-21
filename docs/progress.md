@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-21 · pdp-plan-confirm · Purchase-choice dialog measured, US test without it, US Clarity to the owner's project (D-218)
+
+- Done: `assets/lp-premium.js` (Clarity events and the US split), `snippets/lp-plan-confirm.liquid` (`data-lp-planq-test` on the US), `snippets/lp-deferred-apps.liquid` (US Clarity `xo0ed259zq`). All branches pushed (master ba8c4ab, uk 28ec498, us 9d888af, eu 57d3970, staging f83c5a9, uk-home-b edb10db, promo-glowgift a2eff25); staging and uk-home-b uploaded.
+- Draft then live: US draft in real Chrome at 1440: skip adds Subscribe & Save at once; ask shows the dialog; Subscribe, One-Time and Esc send the right events and the item lands in the cart. Live: the US page carries the test attribute and `xo0ed259zq`; EU and UK keep the dialog for everyone; the live `lp-premium.js` on all three has the events. Layout untouched (no CSS change); not rechecked at 390.
+- Findings: the EU JS error "cannot read properties of null (reading 'addEventListener')" (mostly collection pages) stopped on 15 Dec, when the EU redesign went live, and the share of EU sessions with errors fell by about three quarters; the rest is `importScripts` in a third-party worker (the theme starts none). The LAMININE add-to-cart drop from mid-November (US visitors 8.5% to 4.9%) happened on the old US theme; desktop add-to-cart fell site-wide in the same weeks and Black Friday shoppers landed on `/collections/all` instead; the LAMININE drop alone is not significant (p about 0.1).
+- Next: read the test in Clarity (US) after enough sessions; Shopify orders for Subscribe & Save share.
+
 ## 2026-12-19 · performance · Accordion stutter fixed: no inline-style test inside :has(), live (D-217)
 
 - Done: `assets/lp-premium.css` (chat rule uses `html.lp-app-modal`), `assets/lp-premium.js` (the app-search watcher sets that class), guard check in `tools/harness/check_theme.py`, `tools/perf/accordion-jank.mjs`. All branches pushed, staging and uk-home-b uploaded.

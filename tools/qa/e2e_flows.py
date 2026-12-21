@@ -131,14 +131,20 @@ async def flows(browser, store, width):
             await cards.nth(1).click(); await page.wait_for_timeout(1500)
             url = page.url
             changed = 'variant=' in url
-        await page.locator('form[action*="/cart/add"] button[type="submit"]:visible, buy-buttons button[type="submit"]:visible').first.click()
+        form_id = await page.locator('[data-lp-planq]').get_attribute('data-form') if await page.locator('[data-lp-planq]').count() else None
+        main = f'form[id="{form_id}"] button[type="submit"]' if form_id else 'form[action*="/cart/add"] button[type="submit"]:visible'
+        await page.locator(main).first.click()
+        await page.wait_for_timeout(1500)
+        asked = await page.evaluate("(()=>{const d=document.querySelector('[data-lp-planq]');return !!(d&&d.open)})()")
+        if asked:  # purchase choice (D-128): answer it, as a shopper does
+            await page.locator('[data-lp-planq] [data-lp-planq-choice="subscription"]').click()
         await page.wait_for_timeout(3500)
         c1 = await cart_count()
         plus = page.locator('#cart-drawer .lp-qty__btn--plus').first
         c2 = None
         if await plus.count():
             await plus.click(); await page.wait_for_timeout(3000); c2 = await cart_count()
-        return c1 > 0 and (c2 is None or c2 == c1 + 1), f'variant url changed={changed}, cart after add {c1}, after + {c2}'
+        return c1 > 0 and (c2 is None or c2 == c1 + 1), f'variant url changed={changed}, purchase question={asked}, cart after add {c1}, after + {c2}'
     await step('pdp add to cart + qty', pdp())
 
     async def remove():
@@ -160,9 +166,10 @@ async def flows(browser, store, width):
         vid = await page.evaluate("(document.querySelector('form[action*=\"/cart/add\"] [name=id]')||{}).value")
         await page.evaluate(f"fetch('/cart/add.js',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{items:[{{id:{vid},quantity:1}}]}})}})")
         await page.wait_for_timeout(1200)
-        await goto('/cart')
-        rows = await page.evaluate("document.querySelectorAll('main line-item, main .line-item, main [data-line-key], main .cart-item').length")
-        return rows > 0, f'{rows} line(s) on /cart'
+        await goto('/cart')  # /cart opens the cart drawer (D-172)
+        rows = await page.evaluate("document.querySelectorAll('main line-item, main .line-item, main [data-line-key], main .cart-item, #cart-drawer line-item, #cart-drawer .lp-cline').length")
+        drawer = await page.evaluate("(()=>{const d=document.getElementById('cart-drawer');return !!d && (d.open||d.hasAttribute('open'))})()")
+        return rows > 0, f'{rows} line(s) at /cart, cart drawer open={drawer}'
     await step('cart page', cart_page())
 
     # 7. Checkout from drawer -> referral question -> continue -> Shopify checkout

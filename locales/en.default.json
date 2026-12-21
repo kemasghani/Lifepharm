@@ -716,5 +716,15 @@
       "minutes": "Minutes",
       "seconds": "Seconds"
     }
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "store_credit": {
+          "label": "eWallet Balance",
+          "apply_label": "Apply eWallet Balance"
+        }
+      }
+    }
   }
 }

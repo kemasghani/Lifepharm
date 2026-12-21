@@ -5,6 +5,8 @@
   clear choice (UK/EU consumer rules, fewer chargebacks). "Don't ask me again" remembers the choice as the default.
   Prices, frequency and titles come from the Skio picker at the moment the dialog opens. Logic: initPlanConfirm in
   assets/lp-premium.js. Rendered only for products with a Skio plan that can also be bought once.
+  On the US, data-lp-planq-test runs the D-218 test: half of the shoppers who would be asked are not. UK and EU keep the
+  question for everyone (consumer rules above).
 
   @param {object} product - The product on the page
   @param {string} form_id - The id of the product form the picker writes to
@@ -16,7 +18,7 @@
   assign lp_skio_groups = product.selling_plan_groups | where: 'app_id', 'SKIO'
 -%}
 {%- if lp_skio_groups.size > 0 and product.requires_selling_plan == false -%}
-<dialog class="lp-planq" data-lp-planq data-form="{{ form_id }}" aria-labelledby="lp-planq-title">
+<dialog class="lp-planq" data-lp-planq data-form="{{ form_id }}"{% if shop.permanent_domain == 'lifepharm-usa.myshopify.com' %} data-lp-planq-test{% endif %} aria-labelledby="lp-planq-title">
   <button type="button" class="lp-planq__close" data-lp-planq-close aria-label="{{ 'general.accessibility.close' | t | escape }}">
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
   </button>

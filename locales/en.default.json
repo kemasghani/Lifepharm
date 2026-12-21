@@ -707,5 +707,24 @@
       "cellnergy_wellness_2": "Better Circulation",
       "cellnergy_wellness_3": "Repair and Renewal"
     }
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "store_credit": {
+          "label": "eWallet Balance",
+          "apply_label": "Apply eWallet Balance"
+        }
+      }
+    }
+  },
+  "sections": {
+    "design_pack_-_image_with_text": {
+      "success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    }
   }
 }

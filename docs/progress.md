@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-22 · pdp-b · LAMININE product page version B on an unpublished US theme (D-220)
+
+- Done: `themeDuplicate` of the US live theme into "Lifepharm/us PDP B (A/B test)" (194831057205, unpublished); branch `us-pdp-b` with the owner's picks from the 10-strategy PDF (2B, 3B, 4A + icon row, 5A, 6A, 7E, 8A + 8B, 9B, 10A + 10B) and no purchase dialog. Files: Skio picker component, `lp-premium.js`/`.css`, `product-info`, `buy-buttons`, `option-value`, `lp-trust-row`, `lp-pdp-summary`, new `lp-guarantee-line` and `lp-review-quotes`, `main-product` schema, LAMININE template, `en.default` strings.
+- Evidence: Shopify theme validator passes (two old warnings in `product-info`); the theme guard's 3 failures are on the US branch already (admin values). `tools/qa/pdp_b_check.py` at 1440 and 390: plan badge, card badges and Add to Cart agree (30: $13; 120: $49.75, $199.00 struck to $149.25; Family $114), Change opens the select, One-Time clears the badges, Choose 120 Count picks it, Details opens Shop Pay, HSA and Afterpay, sticky bar hidden until past the button and names the plan, quotes advance, sticky Add puts the chosen size and plan in the cart with no dialog, no horizontal scroll, no JS errors from theme code.
+- Preview: `https://shop.lifepharm.com/products/laminine?preview_theme_id=194831057205`.
+- Next: owner review; then decide the test tool and audience (stop the D-218 dialog test on the US first, both use the same pages). Afterpay's line keeps the 30 Count amount after a size change (the app's own widget, as on the live theme).
+
 ## 2026-12-22 · bsr-pack-pricing · Blood Sugar Reset Pack: $300 first pack, $200 each after (US, D-219)
 
 - Done: Discount Function in a new app "LifePharm Pack Pricing" (`~/code/life-pharm-pack-pricing`), deployed, installed on the US by the owner, automatic discount active; interim Buy X Get Y deactivated. No theme change.

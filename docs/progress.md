@@ -4,9 +4,9 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 
 ## 2026-12-23 · pdp-b · A/B test scheduled in Shopify Rollouts (D-220)
 
-- Done: Rollouts experiment "PDP B test (US, all products)" on the US store (rollout 18415925): Control = live theme Lifepharm/us, Treatment = "Lifepharm/us PDP B (A/B test)" (194831057205), 50/50, all eligible visitors, from 2026-12-22 15:00 PST to 2027-02-16 16:00 PST (8 weeks; Shopify estimates ~352 visitors a week, so only a large difference will show). Status Scheduled. Owner approved the launch in chat ("Approved, Submit now").
+- Done: Rollouts experiment "PDP B test (US, all products)" on the US store (rollout 18415925): Control = live theme Lifepharm/us, Treatment = "Lifepharm/us PDP B (A/B test)" (194831057205), 50/50, all eligible visitors, from 2026-12-22 14:00 PST (moved forward at the owner's request, "sekarang aja") to 2027-02-16 16:00 PST (8 weeks; Shopify estimates ~352 visitors a week, so only a large difference will show). Status Active; six fresh browsers on /products/laminine got 3 × live theme 193373995317 and 3 × B 194831057205 (B with its benefit line). Owner approved the launch in chat ("Approved, Submit now").
 - Owner's calls: control stays as the live site is, including the D-218 purchase-choice test ("variant a (current site) keep as is"); B has no purchase-choice popup because it opens on One-Time. The referral popup at checkout must stay in both ("pop up referal wajib ada"); it is unchanged in B (journey QA above).
-- Next: after the start, check that the experiment shows Running and that a visitor in the treatment group gets theme 194831057205. Read results in Rollouts and Clarity after the end date; D-218 is read inside the control group only.
+- Next: read results in Rollouts and Clarity after the end date; D-218 is read inside the control group only.
 
 ## 2026-12-23 · pdp-b · Version B layout on every product, no per-template switch (D-220)
 

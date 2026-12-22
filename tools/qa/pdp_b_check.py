@@ -17,7 +17,7 @@ PICKER_STATE = """() => { const p = document.querySelector('.shopify-section--ma
     badge: r ? (r.querySelector('.group-container--selected .savings, .savings') || {}).textContent?.trim() : null,
     points: r ? [...r.querySelectorAll('.group-content-additional li')].map(l => l.textContent.replace(/\\s+/g,' ').trim()) : [],
     selectHidden: r ? !!r.querySelector('.lp-freq__select[hidden]') : null,
-    cards: [...document.querySelectorAll('.lp-vcard')].map(c => (c.querySelector('.lp-vcard__name')||{}).textContent + ' | ' + ([...c.querySelectorAll('[data-lp-vcard-save]')].map(b => b.hidden ? '(hidden)' : b.textContent.trim()).join('') || '-') + ' | ' + ((c.querySelector('[data-lp-vcard-unit]')||{}).textContent||'')),
+    cards: [...document.querySelectorAll('.lp-vcard')].map(c => (c.querySelector('.lp-vcard__name')||{}).textContent + ' | ' + (([...c.querySelectorAll('.lp-vcard__badge')].map(b => b.textContent.trim()).join('')) || '-') + ' | ' + ((c.querySelector('[data-lp-vcard-unit]')||{}).textContent||'')),
     sticky: (document.querySelector('[data-lp-sticky-plan]')||{}).textContent, stickyVisible: !!document.querySelector('lp-sticky-atc.is-visible'),
     atc: (document.querySelector('.product-info__buy-buttons button[type=submit]')||{}).textContent?.replace(/\\s+/g,' ').trim() } }"""
 

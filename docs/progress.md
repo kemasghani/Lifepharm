@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-23 · pdp-b · Version B layout on every product, no per-template switch (D-220)
+
+- Done: owner's call ("semuanya untuk version b, tidak ada pengkondisian"). On `us-pdp-b` (fb8313e, theme 194831057205 by `theme_upload.py`): the Skio picker forces B's options in code (One-Time first and chosen, "Extra saving of $X on every order", interval line with Change); `product-info.liquid` adds the benefit line under the title (`lp-pdp-benefit`, the product's own short summary; LAMININE keeps its B line) and review quotes under the rating for the main product only; the summary no longer repeats the lead. Quotes live in `snippets/lp-review-quotes-data.liquid`: 22 excerpts from verified 5-star Stamped reviews, word for word, none with a disease or medical claim; products without suitable reviews show none. The unused `lp_review_quotes` block type is gone. `us` (D-221/D-222 ingredient labels) merged into B.
+- Evidence: Shopify theme validator passes on every changed file. Preview of B (theme id confirmed) on OMEGA+++, LAMININE, DIGESTIVE+++, LAMIDERM APEX and CELLNERGY FOOTCHARGE at 1440 and OMEGA+++, IMMUNE+++ at 390: benefit line and quotes in place, One-Time chosen, checklist and Change shown, no horizontal scroll, no JS errors; FOOTCHARGE (no subscription, no reviews, no short summary) unchanged.
+- Next: the size note ("New to LAMININE?") stays LAMININE only (dosing). Rollouts then tests B for the whole store; stop D-218 first.
+
 ## 2026-12-23 · pdp-b · Shopper journeys on PDP B, referral to checkout (D-220)
 
 - Done: `tools/qa/pdp_b_journey.py`: three shopper journeys on theme 194831057205 at 1440 and 390 (iPhone, touch), each in a fresh browser, stopping on Shopify's checkout page (no order). (1) IBO link `?ref=Jeans` -> 120 Count One-Time -> drawer shows Jean Standard, locked (D-144) -> Checkout goes straight on. (2) No link -> Subscribe & Save 8 weeks -> sticky bar -> Checkout -> referral question -> Add My Referrer -> the app's search -> pick -> drawer shows the name -> checkout. (3) No link -> 30 Count -> question -> "No, Continue to Checkout" -> checkout with the store default.

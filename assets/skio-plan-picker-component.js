@@ -626,6 +626,8 @@ position: relative;
       .lp-freq__change:focus-visible { outline: 2px solid var(--lp-amber); outline-offset: 2px; border-radius: 4px; }
       .lp-freq__select[hidden] { display: none; }
       /* The saving badge is filled amber only on the chosen option; otherwise white with an amber outline, same size */
+      .group-container:not(.group-container--last) + .group-container { margin-top: 8px; }
+      .group-container:not(.group-container--selected) .lp-group-content { pointer-events: auto; opacity: 1; max-height: none; visibility: visible; }
       .group-container:not(.group-container--selected) .savings.bubble { padding: 4px 9.5px; border: 1.5px solid var(--lp-amber); background: #fff; color: #1f1e20; }
       .group-input:focus-visible ~ .group-label { outline: 2px solid var(--lp-amber); outline-offset: 3px; border-radius: 16px; }
       @media (max-width: 420px) { .group-label { padding: 18px 16px; } .group-content { padding-left: 0; } .group-title { font-size: 16px; } .skio-price { font-size: 16px; gap: 6px; } .skio-price s { font-size: 13px; } .group-topline { gap: 8px; } .group-title-container { gap: 10px; } }
@@ -777,6 +779,7 @@ position: relative;
   /**
    * LifePharm (PDP B, D-220): the subscription's terms as a short checked list (the block's additional content, then
    * the delivery interval) and the frequency select behind a "Change" button, so the open option stays three lines.
+   * The list stays visible when Subscribe & Save is not the chosen option, so its terms are read before it is picked.
    */
   lpGroupContent(group) {
     const plans = this.getAvailableSellingPlans(group)
@@ -786,7 +789,7 @@ position: relative;
     const line = (this.options?.lp_frequency_text || 'Delivered every [frequency].').replaceAll('[frequency]', name)
     return html`
       <div class="group-content lp-group-content">
-        ${this.additionalContentText()}
+        ${this.additionalContentText(plan)}
         <div class="group-content-additional">
           <ul class="lp-freq-list">
             <li>
@@ -1467,15 +1470,15 @@ position: relative;
     return unsafeHTML(this.options?.additional_frequency_label)
   }
 
-  additionalContentText() {
+  additionalContentText(plan = this.selectedSellingPlan) {
     if (!this.options?.additional_subscription_content || this.options?.additional_subscription_content == '') return
 
     return html`
       <div class="group-content-additional">
         ${unsafeHTML(
           this.options?.additional_subscription_content
-            .replaceAll('[discount]', this.lpDiscountValue(this.selectedSellingPlan, this.discount(this.selectedSellingPlan)))
-            .replaceAll('[future_price_adjustments]', this.postCheckoutDiscountsText(this.selectedSellingPlan) || '')
+            .replaceAll('[discount]', this.lpDiscountValue(plan, this.discount(plan)))
+            .replaceAll('[future_price_adjustments]', this.postCheckoutDiscountsText(plan) || '')
         )}
       </div>
     `

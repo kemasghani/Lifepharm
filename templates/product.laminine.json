@@ -104,7 +104,7 @@
             "discount_text": "Extra [percent] off",
             "discount_color": "#e8890c",
             "discount_text_color": "#15171b",
-            "additional_subscription_content": "<ul><li>Save [discount] on every order</li><li>Skip or cancel any time</li></ul>",
+            "additional_subscription_content": "<ul><li><mark class=\"lp-save\">Extra saving of [discount]</mark> on every order</li><li>Skip or cancel any time</li></ul>",
             "selector_type": "dropdown",
             "button_plan_selector_width": 100,
             "default_subscription": "",

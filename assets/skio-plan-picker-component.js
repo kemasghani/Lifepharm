@@ -588,7 +588,7 @@ position: relative;
       .group-container { border: 1.5px solid var(--lp-stone); border-radius: 16px; background: #fff; transition: border-color .25s cubic-bezier(.22,1,.36,1), background-color .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1); }
       .group-container:hover { border-color: #a9abad; }
       /* The chosen option: white with an amber outline and radio (D-189), never a grey fill, which read as switched off */
-      .group-container--selected, .group-container--selected:hover { border-color: var(--lp-amber); background: #fff; box-shadow: 0 0 0 .5px var(--lp-amber), 0 14px 30px -18px rgba(255,143,0,.55); }
+      .group-container--selected, .group-container--selected:hover { border-color: var(--lp-amber); background: #fff; box-shadow: 0 0 0 .5px var(--lp-amber); }
       .group-label { padding: 18px 20px; gap: 8px; }
       .group-topline { flex-direction: row; align-items: center; gap: 12px; font-weight: 600; }
       .group-container--selected .group-topline { font-weight: 600; }
@@ -626,7 +626,8 @@ position: relative;
       .lp-freq__change:focus-visible { outline: 2px solid var(--lp-amber); outline-offset: 2px; border-radius: 4px; }
       .lp-freq__select[hidden] { display: none; }
       /* The saving badge is filled amber only on the chosen option; otherwise white with an amber outline, same size */
-      .group-container:not(.group-container--last) + .group-container { margin-top: 8px; }
+      .group-container:not(.group-container--last) + .group-container { margin-top: 14px; }
+      .lp-save { padding: 2px 8px; margin-left: -2px; border-radius: 6px; background: rgba(255, 143, 0, .14); box-shadow: inset 0 0 0 1px rgba(255, 143, 0, .22); color: #1f1e20; font-weight: 600; font-variant-numeric: tabular-nums; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
       .group-container:not(.group-container--selected) .lp-group-content { pointer-events: auto; opacity: 1; max-height: none; visibility: visible; }
       .group-container:not(.group-container--selected) .savings.bubble { padding: 4px 9.5px; border: 1.5px solid var(--lp-amber); background: #fff; color: #1f1e20; }
       .group-input:focus-visible ~ .group-label { outline: 2px solid var(--lp-amber); outline-offset: 3px; border-radius: 16px; }

@@ -99,12 +99,12 @@
             "onetime_title": "One-Time Purchase",
             "subscription_title": "Subscribe & Save",
             "prepaid_title": "Prepaid",
-            "discount_format": "percent",
+            "discount_format": "lp_reference",
             "discount_style": "bubble",
             "discount_text": "Save [discount]",
             "discount_color": "#e8890c",
             "discount_text_color": "#15171b",
-            "additional_subscription_content": "<p>Save [discount], skip or cancel any time</p>",
+            "additional_subscription_content": "<ul><li>Save [discount] on every order</li><li>Skip or cancel any time</li></ul>",
             "selector_type": "dropdown",
             "button_plan_selector_width": 100,
             "default_subscription": "",
@@ -112,7 +112,10 @@
             "element_name": "skio-plan-picker",
             "product_handle": "",
             "combine_groups": false,
-            "combined_group_name": "Subscription"
+            "combined_group_name": "Subscription",
+            "lp_frequency_link": true,
+            "lp_frequency_text": "Delivered every [frequency].",
+            "lp_frequency_change": "Change"
           }
         },
         "recharge_subscriptions_subscription_widget_JW4Fdr": {
@@ -363,7 +366,7 @@
         "lp_summary": {
           "type": "liquid",
           "settings": {
-            "liquid": "{% render 'lp-pdp-summary', product: product %}"
+            "liquid": "{% render 'lp-pdp-summary', product: product, lead: false %}"
           }
         },
         "lp_ugc_title": {
@@ -415,16 +418,43 @@
           "type": "shopify://apps/selleasy/blocks/lb-upsell-widget-bl/790c1a03-a71f-4bc1-9869-00dad526d3c2",
           "settings": {},
           "disabled": true
+        },
+        "lp_benefit": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<p class=\"lp-pdp-benefit\">Supports your body’s own renewal, every day.</p>"
+          }
+        },
+        "lp_quotes": {
+          "type": "lp_review_quotes",
+          "settings": {
+            "interval": 6,
+            "quote_1": "I feel more energetic in the day and get a better deeper sleep at night.",
+            "name_1": "Diana T.",
+            "quote_2": "I have been using this product for 10 years. I cannot imagine a day without my Laminine.",
+            "name_2": "Julia C.",
+            "quote_3": "I have taken Laminine off and on for about 4 years. … I am 74 years young.",
+            "name_3": "Yvonne C."
+          }
+        },
+        "lp_size_note": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%- assign lp_v = product.selected_or_first_available_variant -%}<p class=\"lp-size-note\"><strong>New to LAMININE?</strong> For the first month, take 2 capsules twice a day. 120 Count covers it.{%- unless lp_v.title == '120 Count' %} <button type=\"button\" class=\"lp-size-note__pick\" data-lp-pick-option=\"120 Count\">Choose 120 Count</button>{%- endunless -%}</p>"
+          }
         }
       },
       "block_order": [
         "lp_eyebrow",
         "title",
+        "lp_benefit",
         "badges",
         "lp_rating",
+        "lp_quotes",
         "lp_summary",
         "teqnavi_ibo_price",
         "variant_picker",
+        "lp_size_note",
         "separator",
         "stamped_product_reviews_ugc_star_rating_badge_8VPpGa",
         "price",

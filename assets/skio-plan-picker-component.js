@@ -30,6 +30,8 @@ export class SkioPlanPicker extends LitElement {
 
     disableUrl: { type: Boolean },
 
+    lpFreqOpen: { state: true },
+
     debug: { type: Boolean },
   }
 
@@ -607,6 +609,20 @@ position: relative;
       .selling-plan-dropdown { height: 46px; margin: 0; padding: 0 40px 0 14px; border: 1px solid var(--lp-stone); border-radius: 12px; background-color: #fff; background-position: right 14px top 50%; font-size: 15px; font-weight: 500; color: var(--lp-ink); cursor: pointer; transition: border-color .2s ease; }
       .selling-plan-dropdown:hover, .selling-plan-dropdown:focus { border-color: var(--lp-ink); outline: none; }
       .selling-plan-dropdown-label:empty { display: none; }
+      /* PDP B (D-220): checked terms, then the interval with a Change button that opens the frequency select */
+      .lp-group-content { flex-direction: column; gap: 6px; }
+      .lp-freq__select { margin-top: 4px; }
+      .lp-group-content .group-content-additional ul { gap: 6px; }
+      .lp-group-content .group-content-additional li { padding-left: 22px; }
+      .lp-group-content .group-content-additional li::before { width: 16px; height: 16px; top: .2em; left: 0; background-color: var(--lp-amber); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+      .lp-group-content .group-content-additional ul { margin: 0; padding: 0; }
+      .lp-group-content .group-content-additional p { margin: 0; }
+      .lp-freq-list li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+      .lp-freq__change { position: relative; min-height: 0; margin: 0; padding: 0 2px; border: 0; background: none; color: var(--lp-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .lp-freq__change:hover { color: #1f1e20; }
+      .lp-freq__change::after { content: ''; position: absolute; inset: -12px -8px; }
+      .lp-freq__change:focus-visible { outline: 2px solid var(--lp-amber); outline-offset: 2px; border-radius: 4px; }
+      .lp-freq__select[hidden] { display: none; }
       .group-input:focus-visible ~ .group-label { outline: 2px solid var(--lp-amber); outline-offset: 3px; border-radius: 16px; }
       @media (max-width: 420px) { .group-label { padding: 18px 16px; } .group-content { padding-left: 0; } .group-title { font-size: 16px; } .skio-price { font-size: 16px; gap: 6px; } .skio-price s { font-size: 13px; } .group-topline { gap: 8px; } .group-title-container { gap: 10px; } }
       @media (prefers-reduced-motion: reduce) { .group-container, .skio-radio { transition: none; } }
@@ -742,6 +758,7 @@ position: relative;
   }
 
   groupContent(group) {
+    if (this.options?.lp_frequency_link) return this.lpGroupContent(group)
     return html`
       <div class="group-content ${this.options?.layout == 'horizontal' ? '' : this.options?.show_radio_selector && this.options?.dropdownPosition == 'inside' ? '' : ''}">
         <span class="selling-plan-dropdown-label">${this.additionalFrequencyLabel()}</span>
@@ -749,6 +766,51 @@ position: relative;
 
         <!-- TODO: Make the label have the border instead of the group -->
         ${this.options?.selector_type == 'button' ? this.sellingPlanButtons(group) : ''} ${this.additionalContentText()}
+      </div>
+    `
+  }
+
+  /**
+   * LifePharm (PDP B, D-220): the subscription's terms as a short checked list (the block's additional content, then
+   * the delivery interval) and the frequency select behind a "Change" button, so the open option stays three lines.
+   */
+  lpGroupContent(group) {
+    const plans = this.getAvailableSellingPlans(group)
+    const plan = group?.selected_selling_plan || this.selectedSellingPlan
+    const name = (plan?.name || '').replace(/^Skio - /, '').replace(/^every\s+/i, '').trim()
+    const freqId = `lp-freq-${this.key}`
+    const line = (this.options?.lp_frequency_text || 'Delivered every [frequency].').replaceAll('[frequency]', name)
+    return html`
+      <div class="group-content lp-group-content">
+        ${this.additionalContentText()}
+        <div class="group-content-additional">
+          <ul class="lp-freq-list">
+            <li>
+              <span>${line}</span>
+              ${plans.length > 1
+                ? html`<button
+                    type="button"
+                    class="lp-freq__change"
+                    aria-expanded=${this.lpFreqOpen ? 'true' : 'false'}
+                    aria-controls=${freqId}
+                    @click=${e => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      this.lpFreqOpen = !this.lpFreqOpen
+                    }}
+                  >
+                    ${this.options?.lp_frequency_change || 'Change'}
+                  </button>`
+                : ''}
+            </li>
+          </ul>
+        </div>
+        ${plans.length > 1
+          ? html`<div class="lp-freq__select" id=${freqId} ?hidden=${!this.lpFreqOpen}>
+              <span class="selling-plan-dropdown-label">${this.additionalFrequencyLabel()}</span>
+              ${this.sellingPlanDropdown(group)}
+            </div>`
+          : ''}
       </div>
     `
   }
@@ -1366,6 +1428,8 @@ position: relative;
     const variant = this.selectedVariant
     if (!variant) return 0
     if (variant.compare_at_price > variant.price) return variant.compare_at_price
+    // PDP B (D-220): one base for every saving, the one-time price of the same size (no quantity reference)
+    if (this.options?.discount_format === 'lp_reference') return 0
     if (!this._lpReference) {
       try {
         this._lpReference = JSON.parse(this.dataset.lpReference || '{}')
@@ -1408,10 +1472,7 @@ position: relative;
       <div class="group-content-additional">
         ${unsafeHTML(
           this.options?.additional_subscription_content
-            .replaceAll(
-              '[discount]',
-              this.options?.discount_format === 'absolute' ? this.money(this.discount(this.selectedSellingPlan).absolute) : this.discount(this.selectedSellingPlan).percent + '%'
-            )
+            .replaceAll('[discount]', this.lpDiscountValue(this.selectedSellingPlan, this.discount(this.selectedSellingPlan)))
             .replaceAll('[future_price_adjustments]', this.postCheckoutDiscountsText(this.selectedSellingPlan) || '')
         )}
       </div>
@@ -1420,7 +1481,31 @@ position: relative;
 
   // SECTION: Discount Functions
   // Calculates discount based on selling_plan.price_adjustments, returns { percent, amount } of selling plan discount
+  /**
+   * LifePharm (PDP B, D-220): with discount_format "lp_reference" every saving is read against one base, the size's
+   * one-time price (or its compare-at price), which is also what the row, the size cards and the Add to Cart button
+   * strike through, so they always agree. Whole amounts drop their cents ($13, not $13.00).
+   */
+  lpSaving(selling_plan) {
+    if (!selling_plan || !this.selectedVariant) return 0
+    return Math.max(0, this.lpStrikePrice() - this.price(selling_plan, false))
+  }
+
+  lpMoney(cents) {
+    const text = this.money(cents)
+    return cents % 100 === 0 ? text.replace(/[.,]00(?=\D*$)/, '') : text
+  }
+
+  lpDiscountValue(selling_plan, discount) {
+    if (this.options?.discount_format === 'lp_reference') return this.lpMoney(this.lpSaving(selling_plan))
+    return this.options?.discount_format === 'absolute' ? this.money(discount.absolute) : discount.percent + '%'
+  }
+
   discountText(selling_plan) {
+    if (this.options?.discount_format === 'lp_reference') {
+      if (this.lpSaving(selling_plan) < 100) return ''
+      return unsafeHTML(this.options?.discount_text.replaceAll('[discount]', this.lpDiscountValue(selling_plan)).replaceAll('[future_price_adjustments]', ''))
+    }
     const discount = this.discount(selling_plan)
     const hasInvalidDiscount = Object.values(discount).some(value => value === 0 || value === Infinity || value.toString().includes('-'))
 

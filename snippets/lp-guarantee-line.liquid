@@ -1,0 +1,14 @@
+{% doc %}
+  PDP B (D-220): the money-back guarantee as one line under the Add to Cart button, with its terms in a sentence, so the
+  strongest reassurance sits where the shopper decides. The other reassurances follow as one icon row (lp-trust-row).
+
+  @example
+  {% render 'lp-guarantee-line' %}
+{% enddoc %}
+<div class="lp-buy-guarantee">
+  <span class="lp-buy-guarantee__icon">{%- render 'lp-icon', name: 'shield', size: 24 -%}</span>
+  <p class="lp-buy-guarantee__text">
+    <strong>{{ 'lp.trust.guarantee' | t }}</strong>
+    <span>{{ 'lp.pdpb.guarantee_note' | t }}</span>
+  </p>
+</div>

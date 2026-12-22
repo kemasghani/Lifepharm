@@ -19,6 +19,10 @@ Supported variables
   {%- assign inside_block_group_context = false -%}
   {%- assign current_block_group_name = '' -%}
 
+  {%- liquid
+    # PDP B (D-220): the Afterpay app block folds into the pay-later details only where that line exists
+    assign lp_pay_terms = section.blocks | where: 'type', 'payment_terms' | first
+  -%}
   {%- for block in section.blocks -%}
     {%- liquid
       assign previous_block_index = forloop.index0 | minus: 1
@@ -147,14 +151,47 @@ Supported variables
           {%- endif -%}
 
         {%- when 'payment_terms' -%}
-          <payment-terms class="product-info__payment-terms">
-            {%- capture product_installment_form_id -%}{{ product_form_id }}-product-installment-form{%- endcapture -%}
+          {%- comment -%}
+            PDP B (D-220): Shop Pay instalments, Afterpay and the HSA/FSA note fold into one line; "Details" opens the
+            providers' own messages (lp-premium.js initPayLater). The Afterpay app block is the block named afterpay.
+          {%- endcomment -%}
+          {%- liquid
+            assign lp_pay_app = null
+            for lp_b in section.blocks
+              if lp_b.type == '@app' and lp_b.id contains 'afterpay'
+                assign lp_pay_app = lp_b
+              endif
+            endfor
+            capture lp_hsa_ok
+              render 'lp-hsa-eligible', product: product
+            endcapture
+            assign lp_pay_names = 'lp.pdpb.shop_pay' | t
+            if lp_pay_app != null
+              assign lp_pay_names = 'lp.pdpb.pay_or' | t: first: lp_pay_names, second: 'Afterpay'
+            endif
+            assign lp_pay_ids = 'lp-paylater-terms-' | append: section.id
+            if lp_pay_app != null
+              assign lp_pay_ids = lp_pay_ids | append: ' lp-paylater-app-' | append: lp_pay_app.id
+            endif
+          -%}
+          <button type="button" class="lp-paylater" aria-expanded="false" aria-controls="{{ lp_pay_ids }}" data-lp-paylater-toggle>
+            <span class="lp-paylater__text">
+              {{- 'lp.pdpb.pay_later' | t: names: lp_pay_names -}}
+              {%- if lp_hsa_ok contains '1' %} {{ 'lp.pdpb.hsa' | t }}{%- endif -%}
+            </span>
+            <span class="lp-paylater__more">{{ 'lp.pdpb.details' | t }}</span>
+          </button>
+          <div class="lp-paylater__panel" id="lp-paylater-terms-{{ section.id }}" data-lp-paylater-panel>
+            <payment-terms class="product-info__payment-terms">
+              {%- capture product_installment_form_id -%}{{ product_form_id }}-product-installment-form{%- endcapture -%}
 
-            {%- form 'product', product, id: product_installment_form_id -%}
-              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-              {{- form | payment_terms -}}
-            {%- endform -%}
-          </payment-terms>
+              {%- form 'product', product, id: product_installment_form_id -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                {{- form | payment_terms -}}
+              {%- endform -%}
+            </payment-terms>
+            {%- render 'lp-hsa-fsa', product: product -%}
+          </div>
 
         {%- when 'separator' -%}
           <hr class="product-info__separator">
@@ -329,7 +366,8 @@ Supported variables
             <div class="product-info__buy-buttons">
               {%- render 'buy-buttons', product: product, form_id: product_form_id, show_payment_button: block.settings.show_payment_button, show_gift_card_recipient: block.settings.show_gift_card_recipient, atc_button_background: block.settings.atc_button_background, atc_button_text_color: block.settings.atc_button_text_color, payment_button_background: block.settings.payment_button_background, payment_button_text_color: block.settings.payment_button_text_color -%}
             </div>
-            {%- unless product.gift_card? -%}{%- render 'lp-trust-row', product: product -%}{%- render 'lp-hsa-fsa', product: product -%}{%- endunless -%}
+            {%- comment -%}PDP B (D-220): the guarantee line, then one icon row; the HSA/FSA note joins the pay-later details (payment_terms).{%- endcomment -%}
+            {%- unless product.gift_card? -%}{%- render 'lp-guarantee-line' -%}{%- render 'lp-trust-row', product: product -%}{%- endunless -%}
           {%- endif -%}
 
         {%- when 'pickup_availability' -%}
@@ -389,6 +427,9 @@ Supported variables
               {%- render 'button', content: block.settings.text, href: block.settings.link, size: block.settings.size, style: block.settings.style, stretch: block.settings.stretch, background: block.settings.background, text_color: block.settings.text_color -%}
             </div>
           {%- endif -%}
+
+        {%- when 'lp_review_quotes' -%}
+          {%- render 'lp-review-quotes', block: block -%}
 
         {%- when 'liquid' -%}
           {%- if block.settings.liquid != blank -%}
@@ -481,7 +522,7 @@ Supported variables
     {%- comment -%} lp_rating holds the Stamped badge (filled by Stamped JS once). It does not depend on the variant, so it must not be swapped on variant change, which would leave the badge empty. {%- endcomment -%}
     {%- assign lp_block_type = block.type | replace: '_', '-' -%}
     {%- if block.id == 'lp_rating' -%}{%- assign lp_block_type = 'liquid-static' -%}{%- endif -%}
-    <div class="product-info__block-item" data-block-id="{{ block.id }}" data-block-type="{{ lp_block_type }}" {% unless block.type == '@app' or block.type == 'accordion' %}{{ block.shopify_attributes }}{% endunless %}>
+    <div class="product-info__block-item" data-block-id="{{ block.id }}" data-block-type="{{ lp_block_type }}" {% if lp_pay_terms != blank and block.type == '@app' and block.id contains 'afterpay' %}id="lp-paylater-app-{{ block.id }}" data-lp-paylater-panel{% endif %} {% unless block.type == '@app' or block.type == 'accordion' %}{{ block.shopify_attributes }}{% endunless %}>
       {{- block_content -}}
     </div>
 

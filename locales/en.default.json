@@ -706,6 +706,21 @@
       "cellnergy_wellness_1": "Warmth and Calm",
       "cellnergy_wellness_2": "Better Circulation",
       "cellnergy_wellness_3": "Repair and Renewal"
+    },
+    "pdpb": {
+      "guarantee_note": "Try it. If it is not for you, tell us within 60 days of delivery and we refund you in full.",
+      "sticky_sub": "Subscribe, every {{ frequency }}",
+      "sticky_one": "One-Time Purchase",
+      "shop_pay": "Shop Pay",
+      "pay_or": "{{ first }} or {{ second }}",
+      "pay_later": "Pay later with {{ names }}.",
+      "hsa": "HSA/FSA eligible.",
+      "details": "Details",
+      "quotes_label": "What customers say",
+      "quotes_slide": "Review {{ index }} of {{ count }}",
+      "quotes_stars": "5 out of 5 stars",
+      "quotes_verified": "Verified Buyer",
+      "quotes_show": "Show review {{ index }}"
     }
   },
   "sections": {

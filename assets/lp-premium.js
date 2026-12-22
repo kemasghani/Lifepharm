@@ -192,7 +192,47 @@
       const text = el.dataset.format.replace(/\d[\d.,]*/, /,\d{2}\D*$/.test(el.dataset.format) ? each.replace('.', ',') : each);
       if (el.textContent !== text) el.textContent = text;
     });
+    // PDP B (D-220): each card's Save badge = its struck-price base less its price on the plan in effect.
+    document.querySelectorAll('.shopify-section--main-product [data-lp-vcard-save]').forEach((el) => {
+      const base = Number(el.dataset.reference) || 0;
+      let cents = Number(el.dataset.price) || 0;
+      if (plan) {
+        const variant = variants.find((v) => String(v.id) === el.dataset.variant);
+        const allocation = variant && (variant.selling_plan_allocations || []).find((x) => String(x.selling_plan_id) === String(plan.id));
+        if (allocation && allocation.price > 0) cents = allocation.price;
+      }
+      const save = base - cents;
+      const card = el.closest('.lp-vcard');
+      const input = card && card.htmlFor ? document.getElementById(card.htmlFor) : null;
+      const show = cents > 0 && save >= 100 && !(input && input.checked);
+      if (el.hidden === show) el.hidden = !show;
+      if (!show) return;
+      const format = el.dataset.format || '';
+      const amount = save % 100 === 0 ? String(save / 100) : (save / 100).toFixed(2);
+      const text = format.replace(/\d[\d.,]*/, /,\d{2}\D*$/.test(format) ? amount.replace('.', ',') : amount);
+      if (el.textContent !== text) el.textContent = text;
+    });
+    syncStickyPlan();
+    if (window.lpSyncPay) window.lpSyncPay();
   };
+  // PDP B (D-220): the sticky bar names the plan in effect ("Subscribe, every 4 weeks" or "One-Time Purchase"), so its
+  // Add needs no question. The bar is replaced on a size change (product-rerender): it calls this again when it arrives.
+  const syncStickyPlan = () => {
+    const el = document.querySelector('[data-lp-sticky-plan]');
+    if (!el) return;
+    const picker = document.querySelector('.shopify-section--main-product skio-plan-picker');
+    if (!picker || !picker.selectedVariant) return;
+    const plan = picker.selectedSellingPlan;
+    const name = plan ? String(plan.name || '').replace(/^Skio - /, '').replace(/^every\s+/i, '').trim() : '';
+    const text = plan ? (el.dataset.sub || '').replace('[frequency]', name) : (el.dataset.one || '');
+    if (text && el.textContent !== text) el.textContent = text;
+    if (text && el.hidden) {
+      el.hidden = false;
+      el.closest('.lp-sticky__sub')?.querySelector('[data-lp-sticky-unit]')?.setAttribute('hidden', '');
+    }
+  };
+  window.lpSyncStickyPlan = syncStickyPlan;
+  document.addEventListener('skio::update-selling-plan', () => requestAnimationFrame(syncStickyPlan));
   const syncPrice = () => document.querySelectorAll('.lp-pdp-price').forEach((box) => {
     const now = box.querySelector('.lp-pdp-price__now');
     const was = box.querySelector('.lp-pdp-price__was');
@@ -1567,12 +1607,22 @@
           requestAnimationFrame(() => requestAnimationFrame(() => { this.style.transition = ''; }));
         }
         this.seen = new Map();
-        const note = (entries) => { entries.forEach((e) => this.seen.set(e.target, e.isIntersecting)); this.update(); };
+        // PDP B (D-220): the bar waits until the page's own button has gone up past the top of the screen, so on first load it
+        // never covers the size cards or plan options the shopper is choosing from.
+        this.past = false;
+        const note = (entries) => {
+          entries.forEach((e) => {
+            this.seen.set(e.target, e.isIntersecting);
+            if (e.target === this.form) this.past = !e.isIntersecting && e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.top : 0);
+          });
+          this.update();
+        };
         // The page's button counts as on screen once 48px of it is in view, not at the first pixel.
         this.io = new IntersectionObserver(note, { rootMargin: '0px 0px -48px 0px' });
         this.io.observe(this.form);
         this.footerIo = new IntersectionObserver(note);
         if (this.footer) this.footerIo.observe(this.footer);
+        if (window.lpSyncStickyPlan) window.lpSyncStickyPlan();
       }
       disconnectedCallback() {
         this.io && this.io.disconnect();
@@ -1582,7 +1632,7 @@
       }
       update() {
         if (!this.seen.has(this.form)) return;
-        const show = this.seen.get(this.form) === false && !this.seen.get(this.footer);
+        const show = this.seen.get(this.form) === false && this.past && !this.seen.get(this.footer);
         this.classList.toggle('is-visible', show);
         this.toggleAttribute('inert', !show);
         syncStickyState();
@@ -2597,4 +2647,106 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   const scan = () => { widget.querySelectorAll('.stamped-review-reply:not([data-lp-reply])').forEach(build); page(); };
   new MutationObserver(scan).observe(widget, { childList: true, subtree: true });
   scan();
+})();
+
+/* PDP B (D-220): review quotes, the size note's shortcut, the pay-later line and the chat's suggested questions. */
+(() => {
+  const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Review quotes: one quote at a time in a scroll-snap track. They advance every few seconds only while the carousel is
+     on screen, the page is visible and nothing inside is hovered or focused; a swipe, a wheel or a dot stops them for
+     good; reduced motion never starts them. The dots follow the quote in view and move to the one they name. */
+  const initQuotes = (root) => {
+    if (root.dataset.lpQuotesReady) return;
+    root.dataset.lpQuotesReady = '1';
+    const track = root.querySelector('[data-lp-quotes-track]');
+    const slides = [...root.querySelectorAll('[data-lp-quotes-slide]')];
+    const dots = [...root.querySelectorAll('[data-lp-quotes-dot]')];
+    if (!track || slides.length < 2) return;
+    const interval = Math.max(4000, Number(root.dataset.interval) || 6000);
+    let index = 0, timer = 0, stopped = reduce.matches, inView = false, held = false;
+
+    const show = (i, smooth) => {
+      index = (i + slides.length) % slides.length;
+      // The track is position: relative, so a slide's offsetLeft is measured from the track's start
+      track.scrollTo({ left: slides[index].offsetLeft, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+    };
+    const mark = () => dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+    const plan = () => {
+      clearTimeout(timer);
+      if (stopped || held || !inView || document.hidden) return;
+      timer = setTimeout(() => { show(index + 1, true); plan(); }, interval);
+    };
+    const stop = () => { stopped = true; clearTimeout(timer); };
+
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; plan(); }).observe(root);
+    const slideIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.intersectionRatio > 0.6) { index = slides.indexOf(entry.target); mark(); } });
+    }, { root: track, threshold: 0.6 });
+    slides.forEach((slide) => slideIo.observe(slide));
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { stop(); show(i, true); }));
+    ['pointerdown', 'wheel', 'keydown'].forEach((type) => track.addEventListener(type, stop, { passive: true }));
+    // Hover pauses only with a real mouse: a phone has no hover, and a finger's last spot must not hold the quotes still
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { held = true; plan(); } });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { held = false; plan(); } });
+    root.addEventListener('focusin', () => { held = true; plan(); });
+    root.addEventListener('focusout', () => { held = false; plan(); });
+    document.addEventListener('visibilitychange', plan);
+    reduce.addEventListener?.('change', () => { if (reduce.matches) stop(); });
+  };
+
+  /* Size note: "Choose 120 Count" picks that size in the page's own variant picker (the same input a tap on the card
+     uses), so price, plan picker and sticky bar follow as usual. */
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-lp-pick-option]');
+    if (!button) return;
+    const value = button.dataset.lpPickOption;
+    const section = button.closest('.shopify-section') || document;
+    // The inputs hold option value ids; the size's name is the text of the card (label) that belongs to each input
+    const input = [...section.querySelectorAll('variant-picker input[type="radio"]')].find((el) => {
+      const label = section.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+      const name = label && (label.querySelector('.lp-vcard__name') || label).textContent.trim();
+      return name === value;
+    });
+    if (!input) return;
+    input.click();
+    input.closest('.variant-picker, variant-picker')?.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+
+  /* Pay-later line: one button opens the providers' own messages (Shop Pay instalments, Afterpay, HSA/FSA). The state
+     lives on <html>, so a variant change that swaps the line in again keeps it open or closed. */
+  const payOpen = () => document.documentElement.dataset.lpPaylater === 'open';
+  const syncPay = () => document.querySelectorAll('[data-lp-paylater-toggle]').forEach((button) => {
+    const value = String(payOpen());
+    if (button.getAttribute('aria-expanded') !== value) button.setAttribute('aria-expanded', value);
+  });
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-lp-paylater-toggle]');
+    if (!button) return;
+    if (payOpen()) delete document.documentElement.dataset.lpPaylater;
+    else document.documentElement.dataset.lpPaylater = 'open';
+    syncPay();
+  });
+  window.lpSyncPay = syncPay;
+
+  /* Chat (Gorgias): on a product page its suggested questions stay hidden until the shopper has scrolled past the buy box,
+     where they would cover the prices; the launcher stays. initChatYield still moves it off any buy button. */
+  const initChatHold = () => {
+    const box = document.querySelector('.shopify-section--main-product .product-info');
+    if (!box) return;
+    const root = document.documentElement;
+    new IntersectionObserver(([entry]) => {
+      const past = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      root.classList.toggle('lp-chat-hold-tips', !past);
+    }).observe(box);
+  };
+
+  ready(() => {
+    document.querySelectorAll('[data-lp-quotes]').forEach(initQuotes);
+    syncPay();
+    initChatHold();
+  });
+  document.addEventListener('shopify:section:load', (event) => event.target.querySelectorAll('[data-lp-quotes]').forEach(initQuotes));
 })();

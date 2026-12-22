@@ -1,15 +1,18 @@
 {%- comment -%}
   PDP summary under the rating: short lead + "Ideal for" benefits.
-  Benefits come from metafield custom.value_1 (comma list). Each one gets the brand's orange circle icon
-  (assets/lp-benefit-*.png, 132px: three times the 44px they are shown at; the CDN picks the format per browser, cut from Dropbox ICONS 2024; brain, bone, sugar, hair, circulation, foot, handsfree,
-  travel, face, relax, warmth, unwind and routine drawn in the same style because the set has none). All icons live in theme assets so every
-  store gets them. Unmatched terms get the regenerate icon so the row stays even.
+  Benefits come from metafield custom.value_1 (comma list).
   When value_1 is empty or holds something else (Hydration and Diffuser keep wash steps there), a theme default
   per product handle is used, so every product shows the row without touching merchant data.
+  PDP B (D-220): the benefits are one row of text chips that scrolls sideways, about a third of the height of the
+  icon grid; the orange icons stay in the benefits section further down the page. lead: false leaves out the short lead, for a template that shows its own
+  benefit line under the title.
 {%- endcomment -%}
 {%- liquid
   assign lp_mf = product.metafields.custom
   assign lp_s = lp_mf.product_short_summary.value | strip
+  if lead == false
+    assign lp_s = ''
+  endif
   assign lp_s_last = lp_s | slice: -1
   unless lp_s contains '. '
     if lp_s_last == '.'
@@ -71,75 +74,12 @@
     {%- if lp_s != blank -%}<p class="{{ lp_s_class }}">{{ lp_s | escape }}</p>{%- endif -%}
     {%- if lp_ideal != blank -%}
       {%- if lp_as_icons -%}
-        <div class="lp-ideal">
-          <p class="lp-ideal__label">Ideal for</p>
-          <ul class="lp-ideal__list" role="list">
+        <div class="lp-ideal lp-ideal--chips">
+          <p class="lp-ideal__label sr-only">Ideal for</p>
+          <ul class="lp-ideal__list" role="list" aria-label="Ideal for">
             {%- for t in lp_terms -%}
-              {%- liquid
-                assign term = t | strip
-                assign k = term | downcase
-                assign icon = ''
-                if k contains 'circulat' or k contains 'blood flow'
-                  assign icon = 'circulation'
-                elsif k contains 'foot' or k contains 'feet'
-                  assign icon = 'foot'
-                elsif k contains 'hands-free' or k contains 'hands free'
-                  assign icon = 'handsfree'
-                elsif k contains 'travel'
-                  assign icon = 'travel'
-                elsif k contains 'facial' or k contains 'massage' or k contains 'puff'
-                  assign icon = 'face'
-                elsif k contains 'brain' or k contains 'cognit' or k contains 'memory' or k contains 'focus'
-                  assign icon = 'brain'
-                elsif k contains 'bone'
-                  assign icon = 'bone'
-                elsif k contains 'sugar' or k contains 'glucose'
-                  assign icon = 'sugar'
-                elsif k contains 'hair'
-                  assign icon = 'hair'
-                elsif k contains 'nail'
-                  assign icon = 'beauty'
-                elsif k contains 'hydrat' or k contains 'moistur'
-                  assign icon = 'hydration'
-                elsif k contains 'elastic' or k contains 'firm'
-                  assign icon = 'elasticity'
-                elsif k contains 'spot' or k contains 'pigment' or k contains 'tone'
-                  assign icon = 'skin-renewal'
-                elsif k contains 'immun'
-                  assign icon = 'immune'
-                elsif k contains 'aging' or k contains 'ageing' or k contains 'young' or k contains 'youth'
-                  assign icon = 'healthy-aging'
-                elsif k contains 'joint' or k contains 'mobility'
-                  assign icon = 'joint'
-                elsif k contains 'sleep'
-                  assign icon = 'sleep'
-                elsif k contains 'relax'
-                  assign icon = 'relax'
-                elsif k contains 'stress' or k contains 'mood'
-                  assign icon = 'stress'
-                elsif k contains 'vitality' or k contains 'energy' or k contains 'stamina' or k contains 'fatigue'
-                  assign icon = 'energy'
-                elsif k contains 'heart' or k contains 'cardio' or k contains 'cholesterol' or k contains 'circulat'
-                  assign icon = 'heart'
-                elsif k contains 'gut' or k contains 'digest'
-                  assign icon = 'gut'
-                elsif k contains 'skin' or k contains 'collagen'
-                  assign icon = 'skin'
-                elsif k contains 'weight'
-                  assign icon = 'weight'
-                elsif k contains 'warm' or k contains 'heat'
-                  assign icon = 'warmth'
-                elsif k contains 'unwind' or k contains 'calm'
-                  assign icon = 'unwind'
-                elsif k contains 'routine' or k contains 'daily' or k contains 'ritual'
-                  assign icon = 'routine'
-                else
-                  assign icon = 'regenerate'
-                endif
-                assign icon_file = 'lp-benefit-' | append: icon | append: '.png'
-              -%}
+              {%- assign term = t | strip -%}
               <li class="lp-ideal__item">
-                <img src="{{ icon_file | asset_url }}" class="lp-ideal__icon" width="44" height="44" alt="" loading="eager" decoding="async">
                 <span class="lp-ideal__text">{{ term | escape }}</span>
               </li>
             {%- endfor -%}

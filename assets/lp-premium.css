@@ -1470,3 +1470,82 @@ html[data-lp-gift-state="plan"] .lp-gift__link { pointer-events: none; }
 
 /* A picture held by snippets/lp-hold-img shows nothing (no alt text box) until the after-view loader gives it its source (D-209) */
 img[data-lp-src] { visibility: hidden; }
+
+/* ==========================================================================================================
+   PDP B (D-220): unpublished A/B variant of the product page (US). See docs/DECISIONS.md D-220.
+   ========================================================================================================== */
+/* 6A: one benefit sentence under the title */
+.lp-pdp-benefit { margin: 0; max-width: 34rem; font-size: 1.0625rem; line-height: 1.45; color: rgb(var(--lp-ink)); }
+.shopify-section--main-product .product-info > .product-info__block-item[data-block-id="lp_benefit"] { --product-info-block-spacing: .375rem; }
+
+/* 5A: review quotes, one at a time */
+.lp-quotes { position: relative; }
+.lp-quotes__track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; outline: none; }
+.lp-quotes__track::-webkit-scrollbar { display: none; }
+.lp-quotes__slide { display: flex; flex-direction: column; flex: 0 0 100%; min-width: 0; margin: 0; padding: .75rem 1rem .75rem; border-radius: 12px; background: #f1f1f2; scroll-snap-align: start; scroll-snap-stop: always; }
+.lp-quotes__text { margin: 0; padding: 0; border: 0; font-size: .9375rem; font-style: normal; line-height: 1.45; color: rgb(var(--lp-ink)); }
+.lp-quotes__text p { margin: 0; }
+/* Slides share the tallest one's height; the name sits on the bottom line, level with the dots */
+.lp-quotes__by { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .5rem; margin-top: auto; padding-top: .375rem; padding-right: 5.5rem; font-size: .8125rem; font-weight: 600; line-height: 1.3; color: rgb(var(--lp-muted)); }
+.lp-quotes__stars { color: rgb(var(--lp-amber)); font-size: .75rem; letter-spacing: .08em; }
+/* The dots sit in the card's bottom right corner, on the line of the reviewer's name */
+.lp-quotes__dots { position: absolute; right: .5rem; bottom: calc(.75rem + 3px); display: flex; gap: 0; height: 12px; }
+/* Each dot is 8px to see and 44x44 to tap: the extra area overlaps the space around it, so the row stays 12px tall */
+.lp-quotes__dot { position: relative; width: 28px; height: 12px; padding: 0; border: 0; background: none; cursor: pointer; }
+.lp-quotes__dot::before { content: ''; position: absolute; inset: 2px 10px; border-radius: 50%; background: #cfd1d2; transition: background-color .2s ease; }
+.lp-quotes__dot::after { content: ''; position: absolute; inset: -16px -8px; }
+.lp-quotes__dot[aria-current="true"]::before { background: rgb(var(--lp-amber)); }
+.lp-quotes__dot:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep, 166 90 0)); outline-offset: 2px; border-radius: 6px; }
+
+/* 7E: benefits as one row of chips with the brand's orange icons */
+.lp-ideal.lp-ideal--chips { gap: 0; margin-top: 0; }
+.lp-ideal--chips .lp-ideal__list:not(#lp-none) { display: flex; flex-wrap: nowrap; gap: .5rem; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.lp-ideal--chips .lp-ideal__list::-webkit-scrollbar { display: none; }
+.lp-ideal--chips .lp-ideal__item:not(#lp-none) { display: inline-flex; flex: none; align-items: center; width: auto; min-width: 0; min-height: 36px; padding: .25rem .875rem; border: 1px solid #cfd1d2; border-radius: 999px; background: #fff; scroll-snap-align: start; }
+.lp-ideal--chips .lp-ideal__text:not(#lp-none) { max-width: none; font-size: .8125rem; font-weight: 600; line-height: 1.2; white-space: nowrap; text-wrap: nowrap; }
+@media (max-width: 999px) {
+  /* The row runs to the screen edge, so the last chip is cut and reads as "more" (developer's standard) */
+  .lp-ideal--chips .lp-ideal__list:not(#lp-none) { margin-inline: calc(-1 * var(--container-gutter, 1.25rem)); padding-inline: var(--container-gutter, 1.25rem); scroll-padding-inline: var(--container-gutter, 1.25rem); }
+}
+@media (min-width: 1000px) {
+  /* One row on a wide screen too; a soft fade at the edge shows that the row scrolls */
+  .lp-ideal--chips .lp-ideal__list:not(#lp-none) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); padding-right: 3rem; }
+}
+
+/* 9B: size note under the cards */
+.lp-size-note { padding: .75rem 1rem; border-radius: 12px; background: #f1f1f2; font-size: .875rem; line-height: 1.45; color: rgb(var(--lp-ink)); }
+.lp-size-note p { margin: 0; }
+.lp-size-note strong { font-weight: 600; }
+.lp-size-note__pick { display: inline; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: rgb(var(--lp-ink)); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lp-size-note__pick:hover { color: #1f1e20; }
+.lp-size-note__pick:focus-visible { outline: 2px solid rgb(var(--lp-amber)); outline-offset: 2px; border-radius: 4px; }
+.shopify-section--main-product .product-info > .product-info__block-item[data-block-id="lp_size_note"] { --product-info-block-spacing: .75rem; }
+
+/* 4A: guarantee line under the button, then 4C: one row of icons */
+.lp-buy-guarantee { display: flex; align-items: flex-start; gap: .625rem; margin: .875rem 0 0; }
+.lp-buy-guarantee__icon { display: grid; flex: none; place-items: center; width: 24px; height: 24px; color: rgb(var(--lp-amber)); }
+.lp-buy-guarantee__icon svg { width: 24px; height: 24px; }
+.lp-buy-guarantee__text { display: grid; gap: .125rem; margin: 0; font-size: .8125rem; line-height: 1.4; color: rgb(var(--lp-muted)); }
+.lp-buy-guarantee__text strong { font-size: .875rem; font-weight: 600; color: rgb(var(--lp-ink)); }
+.lp-trust-row.lp-trust-row--icons { grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: .5rem; margin: 1rem 0 0; padding: 0; }
+.lp-trust-row--icons .lp-trust-row__item:not(#lp-none) { display: grid; justify-items: center; align-content: start; gap: .375rem; padding: 0; border-radius: 0; background: none; font-size: .75rem; font-weight: 600; line-height: 1.25; text-align: center; text-wrap: balance; grid-column: auto; }
+/* Each icon in an amber ring, as in the brand's circle icons */
+.lp-trust-row--icons .lp-trust-row__icon:not(#lp-none) { width: 40px; height: 40px; border: 1.5px solid rgb(var(--lp-amber)); border-radius: 50%; }
+.lp-trust-row--icons .lp-trust-row__icon svg { width: 22px; height: 22px; }
+
+/* 10B: pay-later line; "Details" opens the providers' messages */
+.lp-paylater { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 44px; margin: 0; padding: .375rem 0; border: 0; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .875rem; line-height: 1.4; text-align: start; cursor: pointer; }
+.lp-paylater__more { display: inline-flex; flex: none; align-items: center; gap: .3rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lp-paylater:focus-visible { outline: 2px solid rgb(var(--lp-amber)); outline-offset: 2px; border-radius: 6px; }
+[data-lp-paylater-panel] { display: none; }
+html[data-lp-paylater="open"] [data-lp-paylater-panel] { display: block; }
+.lp-paylater__panel .lp-pay-note { margin-top: .5rem; }
+.shopify-section--main-product .product-info > .product-info__block-item[data-block-type="payment-terms"] { --product-info-block-spacing: .5rem; }
+@media (prefers-reduced-motion: reduce) { .lp-quotes__dot::before { transition: none; } }
+
+/* 10A: the chat's suggested questions wait until the shopper is past the buy box; the launcher stays */
+html.lp-chat-hold-tips #gorgias-chat-container iframe#mount-floating-engagement-widget { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* 8A: the plan in the sticky bar is read in full; it may take a second line on a phone */
+.lp-sticky__sub:has([data-lp-sticky-plan]:not([hidden])) { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; }
+

@@ -17,6 +17,8 @@ PICKER_STATE = """() => { const p = document.querySelector('.shopify-section--ma
     badge: r ? (r.querySelector('.group-container--selected .savings, .savings') || {}).textContent?.trim() : null,
     points: r ? [...r.querySelectorAll('.group-content-additional li')].map(l => l.textContent.replace(/\\s+/g,' ').trim()) : [],
     selectHidden: r ? !!r.querySelector('.lp-freq__select[hidden]') : null,
+    order: r ? [...r.querySelectorAll('.group-container')].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).map(g => (g.querySelector('.group-title')||{}).textContent.replace(/\s+/g,' ').trim() + (g.classList.contains('group-container--selected') ? ' [selected]' : '')) : [],
+    termsShown: r ? [...r.querySelectorAll('.lp-group-content')].map(c => getComputedStyle(c).visibility + ':' + c.offsetHeight) : [],
     cards: [...document.querySelectorAll('.lp-vcard')].map(c => (c.querySelector('.lp-vcard__name')||{}).textContent + ' | ' + (([...c.querySelectorAll('.lp-vcard__badge')].map(b => b.textContent.trim()).join('')) || '-') + ' | ' + ((c.querySelector('[data-lp-vcard-unit]')||{}).textContent||'')),
     sticky: (document.querySelector('[data-lp-sticky-plan]')||{}).textContent, stickyVisible: !!document.querySelector('lp-sticky-atc.is-visible'),
     atc: (document.querySelector('.product-info__buy-buttons button[type=submit]')||{}).textContent?.replace(/\\s+/g,' ').trim() } }"""
@@ -67,7 +69,7 @@ async def run(width, height, mobile):
         # Change link
         picker = page.locator('skio-plan-picker')
         # One-Time is the default in B: choose Subscribe & Save first, then open the interval
-        await picker.locator('label[for^="group-0"]').click()
+        await picker.locator('label[for^="group-0"] .group-title').click()
         await page.wait_for_timeout(600)
         log.append('subscribe ' + json.dumps(await page.evaluate(PICKER_STATE)))
         await picker.locator('.lp-freq__change').click()
@@ -82,7 +84,7 @@ async def run(width, height, mobile):
         await page.wait_for_timeout(800)
         log.append('one-time ' + json.dumps(await page.evaluate(PICKER_STATE)))
         # back to subscription
-        await picker.locator('label[for^="group-0"]').click()
+        await picker.locator('label[for^="group-0"] .group-title').click()
         await page.wait_for_timeout(800)
         # size note shortcut
         await page.locator('[data-lp-pick-option]').click()

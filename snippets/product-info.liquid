@@ -355,10 +355,23 @@ Supported variables
               endcapture
               assign lp_steps = lp_steps | strip
             endif
+            # LifePharm (D-221): the Ingredients dropdown shows this store's own label text when the locale has it; the metafield stays the fallback
+            assign lp_label_ing = ''
+            assign lp_title_dc = block.settings.title | downcase
+            if lp_title_dc contains 'ingredient'
+              capture lp_label_ing
+                render 'lp-label-ingredients', product: product
+              endcapture
+              assign lp_label_ing = lp_label_ing | strip
+            endif
           -%}
           {%- if lp_steps != blank and block.settings.title != blank -%}
             {%- assign icon = block.settings.custom_icon | default: block.settings.icon -%}
             {%- render 'accordion', title: block.settings.title, content: lp_steps, icon: icon, icon_width: block.settings.icon_width, class: 'product-info__accordion', block: block -%}
+          {%- elsif lp_label_ing != blank and block.settings.title != blank -%}
+            {%- capture accordion_content -%}<div class="prose">{{ lp_label_ing }}</div>{%- endcapture -%}
+            {%- assign icon = block.settings.custom_icon | default: block.settings.icon -%}
+            {%- render 'accordion', title: block.settings.title, content: accordion_content, icon: icon, icon_width: block.settings.icon_width, class: 'product-info__accordion', block: block -%}
           {%- elsif block.settings.title != blank and block.settings.content != blank or block.settings.page.content != blank -%}
             {%- capture accordion_content -%}<div class="prose">{{ block.settings.page.content | default: block.settings.content }}</div>{%- endcapture -%}
 

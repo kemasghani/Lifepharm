@@ -625,6 +625,8 @@ position: relative;
       .lp-freq__change::after { content: ''; position: absolute; inset: -12px -8px; }
       .lp-freq__change:focus-visible { outline: 2px solid var(--lp-amber); outline-offset: 2px; border-radius: 4px; }
       .lp-freq__select[hidden] { display: none; }
+      /* The saving badge is filled amber only on the chosen option; otherwise white with an amber outline, same size */
+      .group-container:not(.group-container--selected) .savings.bubble { padding: 4px 9.5px; border: 1.5px solid var(--lp-amber); background: #fff; color: #1f1e20; }
       .group-input:focus-visible ~ .group-label { outline: 2px solid var(--lp-amber); outline-offset: 3px; border-radius: 16px; }
       @media (max-width: 420px) { .group-label { padding: 18px 16px; } .group-content { padding-left: 0; } .group-title { font-size: 16px; } .skio-price { font-size: 16px; gap: 6px; } .skio-price s { font-size: 13px; } .group-topline { gap: 8px; } .group-title-container { gap: 10px; } }
       @media (prefers-reduced-motion: reduce) { .group-container, .skio-radio { transition: none; } }

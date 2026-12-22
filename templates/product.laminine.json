@@ -99,7 +99,7 @@
             "onetime_title": "One-Time Purchase",
             "subscription_title": "Subscribe & Save",
             "prepaid_title": "Prepaid",
-            "discount_format": "lp_reference",
+            "discount_format": "lp_dollars",
             "discount_style": "bubble",
             "discount_text": "Save [discount]",
             "discount_color": "#e8890c",

@@ -1430,8 +1430,6 @@ position: relative;
     const variant = this.selectedVariant
     if (!variant) return 0
     if (variant.compare_at_price > variant.price) return variant.compare_at_price
-    // PDP B (D-220): one base for every saving, the one-time price of the same size (no quantity reference)
-    if (this.options?.discount_format === 'lp_reference') return 0
     if (!this._lpReference) {
       try {
         this._lpReference = JSON.parse(this.dataset.lpReference || '{}')
@@ -1484,27 +1482,26 @@ position: relative;
   // SECTION: Discount Functions
   // Calculates discount based on selling_plan.price_adjustments, returns { percent, amount } of selling plan discount
   /**
-   * LifePharm (PDP B, D-220): with discount_format "lp_reference" every saving is read against one base, the size's
-   * one-time price (or its compare-at price), which is also what the row, the size cards and the Add to Cart button
-   * strike through, so they always agree. Whole amounts drop their cents ($13, not $13.00).
+   * LifePharm (PDP B, D-220): discount_format "lp_dollars" shows the same saving as the live theme's percent badge (the
+   * one-time price less the plan price) as an amount in whole dollars, rounded down ($49.75 reads $49).
    */
   lpSaving(selling_plan) {
     if (!selling_plan || !this.selectedVariant) return 0
-    return Math.max(0, this.lpStrikePrice() - this.price(selling_plan, false))
+    const cents = this.selectedVariant.price - this.price(selling_plan, false)
+    return Math.max(0, Math.floor(cents / 100) * 100)
   }
 
   lpMoney(cents) {
-    const text = this.money(cents)
-    return cents % 100 === 0 ? text.replace(/[.,]00(?=\D*$)/, '') : text
+    return this.money(cents).replace(/[.,]00(?=\D*$)/, '')
   }
 
   lpDiscountValue(selling_plan, discount) {
-    if (this.options?.discount_format === 'lp_reference') return this.lpMoney(this.lpSaving(selling_plan))
+    if (this.options?.discount_format === 'lp_dollars') return this.lpMoney(this.lpSaving(selling_plan))
     return this.options?.discount_format === 'absolute' ? this.money(discount.absolute) : discount.percent + '%'
   }
 
   discountText(selling_plan) {
-    if (this.options?.discount_format === 'lp_reference') {
+    if (this.options?.discount_format === 'lp_dollars') {
       if (this.lpSaving(selling_plan) < 100) return ''
       return unsafeHTML(this.options?.discount_text.replaceAll('[discount]', this.lpDiscountValue(selling_plan)).replaceAll('[future_price_adjustments]', ''))
     }

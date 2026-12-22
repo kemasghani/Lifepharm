@@ -192,26 +192,6 @@
       const text = el.dataset.format.replace(/\d[\d.,]*/, /,\d{2}\D*$/.test(el.dataset.format) ? each.replace('.', ',') : each);
       if (el.textContent !== text) el.textContent = text;
     });
-    // PDP B (D-220): each card's Save badge = its struck-price base less its price on the plan in effect.
-    document.querySelectorAll('.shopify-section--main-product [data-lp-vcard-save]').forEach((el) => {
-      const base = Number(el.dataset.reference) || 0;
-      let cents = Number(el.dataset.price) || 0;
-      if (plan) {
-        const variant = variants.find((v) => String(v.id) === el.dataset.variant);
-        const allocation = variant && (variant.selling_plan_allocations || []).find((x) => String(x.selling_plan_id) === String(plan.id));
-        if (allocation && allocation.price > 0) cents = allocation.price;
-      }
-      const save = base - cents;
-      const card = el.closest('.lp-vcard');
-      const input = card && card.htmlFor ? document.getElementById(card.htmlFor) : null;
-      const show = cents > 0 && save >= 100 && !(input && input.checked);
-      if (el.hidden === show) el.hidden = !show;
-      if (!show) return;
-      const format = el.dataset.format || '';
-      const amount = save % 100 === 0 ? String(save / 100) : (save / 100).toFixed(2);
-      const text = format.replace(/\d[\d.,]*/, /,\d{2}\D*$/.test(format) ? amount.replace('.', ',') : amount);
-      if (el.textContent !== text) el.textContent = text;
-    });
     syncStickyPlan();
     if (window.lpSyncPay) window.lpSyncPay();
   };

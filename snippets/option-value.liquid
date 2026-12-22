@@ -165,24 +165,24 @@ Color swatch specific parameters:
       assign lp_units = lp_units | strip | split: '|'
       assign unit_qty = lp_units[0] | plus: 0
       assign unit_label = lp_units[1] | default: ''
+      # The saving shown on the card and the struck price in the Add to Cart button come from one number
+      # (snippets/lp-variant-reference.liquid): the compare-at price when the merchant set one, otherwise the
+      # same quantity at the single-bottle unit price.
+      assign save_amount = 0
+      capture lp_reference
+        render 'lp-variant-reference', variant: variant
+      endcapture
+      assign lp_reference = lp_reference | plus: 0
+      if variant != blank and lp_reference > variant.price
+        assign save_amount = lp_reference | minus: variant.price | divided_by: 100 | floor | times: 100
+      endif
     -%}
     <{{ option_value_tag }} class="lp-vcard {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %}" {{ attributes }}>
-      {%- comment -%}
-        The saving sits as a badge on the card's top edge, so the card body stays short. PDP B (D-220): it follows the plan
-        in effect (lp-premium.js syncUnits): the size's one-time price (or compare-at) less its price on the chosen plan,
-        the same base as the plan picker's badge and the struck price in the Add to Cart button. The chosen card shows no
-        badge: its saving is the plan's own badge. A custom badge (lp_badges) shows while there is no saving.
-      {%- endcomment -%}
-      {%- if variant != blank -%}
-        {%- assign lp_save_base = variant.compare_at_price | at_least: variant.price -%}
-        {%- assign lp_save_now = lp_save_base | minus: variant.price -%}
-        {%- capture lp_save_format -%}Save {{ 100 | money_without_trailing_zeros }}{%- endcapture -%}
-        <span class="lp-vcard__badge lp-vcard__badge--amber" data-lp-vcard-save data-variant="{{ variant.id }}" data-reference="{{ lp_save_base }}" data-price="{{ variant.price }}" data-format="{{ lp_save_format | strip_html | escape }}"{% if lp_save_now < 100 or selected %} hidden{% endif %}>
-          {%- if lp_save_now >= 100 -%}Save {{ lp_save_now | money_without_trailing_zeros }}{%- endif -%}
-        </span>
-      {%- endif -%}
-      {%- if badge != blank -%}
-        <span class="lp-vcard__badge lp-vcard__badge--custom{% if badge_tone == 0 %} lp-vcard__badge--amber{% endif %}">{{ badge | escape }}</span>
+      {%- comment -%} The saving sits as a badge on the card's top edge, so the card body stays short. A custom badge (lp_badges) only shows when there is no saving. {%- endcomment -%}
+      {%- if save_amount >= 100 -%}
+        <span class="lp-vcard__badge lp-vcard__badge--amber">Save {{ save_amount | money_without_trailing_zeros }}</span>
+      {%- elsif badge != blank -%}
+        <span class="lp-vcard__badge{% if badge_tone == 0 %} lp-vcard__badge--amber{% endif %}">{{ badge | escape }}</span>
       {%- endif -%}
       <span class="lp-vcard__media">
         {%- if card_image != blank -%}

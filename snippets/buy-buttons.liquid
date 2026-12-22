@@ -61,11 +61,10 @@ Supported variables
       data-price is the one-time price: lp-premium.js uses it to tell whether a plan is selected. With no saving the <s>
       stays empty (lp-premium.js writes its text when a plan applies), so the page text never reads "$29.00 $29.00".
     {%- endcomment -%}
-    {%- comment -%}
-      PDP B (D-220): every saving is read against one base, the one-time price of the same size (or the merchant's
-      compare-at price where set), as in the plan picker and on the size cards.
-    {%- endcomment -%}
-    {%- assign lp_base = lp_v.compare_at_price | at_least: lp_v.price -%}
+    {%- capture lp_reference -%}{%- render 'lp-variant-reference', variant: lp_v -%}{%- endcapture -%}
+    {%- assign lp_reference = lp_reference | plus: 0 -%}
+    {%- assign lp_base = lp_v.price -%}
+    {%- if lp_reference > lp_v.price -%}{%- assign lp_base = lp_reference -%}{%- endif -%}
     {%- capture button_content -%}
       <span class="lp-atc">
         <span class="lp-atc__label">{{ lp_atc_label }}</span>

@@ -709,6 +709,7 @@
     },
     "pdpb": {
       "guarantee_note": "Try it. If it is not for you, tell us within 60 days of delivery and we refund you in full.",
+      "trust_shipping": "Ships Free Over {{ amount }}",
       "sticky_sub": "Subscribe, every {{ frequency }}",
       "sticky_one": "One-Time Purchase",
       "shop_pay": "Shop Pay",

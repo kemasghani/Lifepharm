@@ -5,9 +5,9 @@
 
   The three product claims (Fully NSF Tested, Made in the USA, Clinically Studied) show only on a
   product tagged "Nutritionals", the range those claims are made for.
-  PDP B (D-220): one row of icons with a short label under each. The guarantee has its own line above it
-  (lp-guarantee-line), and the checkout tile shows only where there are no product claims, so the row holds four
-  items at most. The delivery tile reads the store's own free delivery
+  PDP B (D-220): one quiet row in a hairline card, divided into equal cells: a plain line icon in brand orange over a
+  two-line label. The guarantee has its own line above it (lp-guarantee-line), and the checkout tile shows only where
+  there are no product claims, so the row holds four items at most. The delivery tile reads the store's own free delivery
   threshold (Theme settings > Cart) in the store's currency, so no store shows another market's line.
 
   @param {product} product - The product being viewed
@@ -17,7 +17,7 @@
 {% enddoc %}
 {%- liquid
   assign t_keys = 'tested|made|studied|shipping|secure' | split: '|'
-  assign t_icons = 'seal-nsf|seal-usa|seal-flask|truck|lock' | split: '|'
+  assign t_icons = 'badge|flag|flask|truck|lock' | split: '|'
   assign claim_keys = 'tested|made|studied'
 
   assign show_claims = false
@@ -31,7 +31,7 @@
   if shop.currency == 'GBP'
     assign shipping_key = 'lp.trust.shipping_gbp'
   elsif shop.currency == 'USD'
-    assign shipping_key = 'lp.trust.shipping_usd'
+    assign shipping_key = 'lp.pdpb.trust_shipping'
   endif
 -%}
 <ul class="lp-trust-row lp-trust-row--icons" role="list">
@@ -52,7 +52,7 @@
       endif
     -%}
     <li class="lp-trust-row__item">
-      <span class="lp-trust-row__icon">{% render 'lp-icon', name: t_icons[i], size: 22 %}</span>
+      <span class="lp-trust-row__icon">{% render 'lp-icon', name: t_icons[i], size: 20 %}</span>
       {%- if key == 'shipping' -%}
         <span>{{ shipping_key | t: amount: threshold_text }}</span>
       {%- else -%}

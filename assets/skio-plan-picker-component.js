@@ -610,15 +610,17 @@ position: relative;
       .selling-plan-dropdown:hover, .selling-plan-dropdown:focus { border-color: var(--lp-ink); outline: none; }
       .selling-plan-dropdown-label:empty { display: none; }
       /* PDP B (D-220): checked terms, then the interval with a Change button that opens the frequency select */
-      .lp-group-content { flex-direction: column; gap: 6px; }
-      .lp-freq__select { margin-top: 4px; }
+      .lp-group-content { flex-direction: column; gap: 0; }
+      /* The interval line continues the list above: same 6px step, same line height */
+      .lp-group-content > .group-content-additional + .group-content-additional { margin-top: 6px; }
+      .lp-freq__select { margin-top: 10px; }
       .lp-group-content .group-content-additional ul { gap: 6px; }
       .lp-group-content .group-content-additional li { padding-left: 22px; }
       .lp-group-content .group-content-additional li::before { width: 16px; height: 16px; top: .2em; left: 0; background-color: var(--lp-amber); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
       .lp-group-content .group-content-additional ul { margin: 0; padding: 0; }
       .lp-group-content .group-content-additional p { margin: 0; }
-      .lp-freq-list li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
-      .lp-freq__change { position: relative; min-height: 0; margin: 0; padding: 0 2px; border: 0; background: none; color: var(--lp-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .lp-freq-list li > span { margin-right: 6px; }
+      .lp-freq__change { position: relative; min-height: 0; margin: 0; padding: 0 2px; line-height: inherit; border: 0; background: none; color: var(--lp-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .lp-freq__change:hover { color: #1f1e20; }
       .lp-freq__change::after { content: ''; position: absolute; inset: -12px -8px; }
       .lp-freq__change:focus-visible { outline: 2px solid var(--lp-amber); outline-offset: 2px; border-radius: 4px; }

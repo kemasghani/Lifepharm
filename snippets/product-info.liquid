@@ -165,10 +165,6 @@ Supported variables
             capture lp_hsa_ok
               render 'lp-hsa-eligible', product: product
             endcapture
-            assign lp_pay_names = 'lp.pdpb.shop_pay' | t
-            if lp_pay_app != null
-              assign lp_pay_names = 'lp.pdpb.pay_or' | t: first: lp_pay_names, second: 'Afterpay'
-            endif
             assign lp_pay_ids = 'lp-paylater-terms-' | append: section.id
             if lp_pay_app != null
               assign lp_pay_ids = lp_pay_ids | append: ' lp-paylater-app-' | append: lp_pay_app.id
@@ -176,8 +172,22 @@ Supported variables
           -%}
           <button type="button" class="lp-paylater" aria-expanded="false" aria-controls="{{ lp_pay_ids }}" data-lp-paylater-toggle>
             <span class="lp-paylater__text">
-              {{- 'lp.pdpb.pay_later' | t: names: lp_pay_names -}}
-              {%- if lp_hsa_ok contains '1' %} {{ 'lp.pdpb.hsa' | t }}{%- endif -%}
+              <span class="lp-paylater__group">
+                {{- 'lp.pdpb.pay_later_with' | t }}
+                <span class="lp-paylater__logo">{{ 'shopify_pay' | payment_type_svg_tag }}</span>
+                {%- if lp_pay_app != null %}
+                  {{ 'lp.pdpb.or' | t }}
+                  <span class="lp-paylater__logo">{{ 'afterpay' | payment_type_svg_tag }}</span>
+                {%- endif -%}
+              </span>
+              {%- if lp_hsa_ok contains '1' -%}
+                <span class="lp-paylater__group">
+                  {%- if settings.lp_hsa_icon != blank -%}
+                    {{- settings.lp_hsa_icon | image_url: width: 72 | image_tag: widths: '24,48,72', sizes: '18px', alt: '', loading: 'lazy', class: 'lp-paylater__mark' -}}
+                  {%- endif -%}
+                  {{- 'lp.pdpb.hsa' | t -}}
+                </span>
+              {%- endif -%}
             </span>
             <span class="lp-paylater__more">{{ 'lp.pdpb.details' | t }}</span>
           </button>

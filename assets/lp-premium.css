@@ -1540,6 +1540,13 @@ img[data-lp-src] { visibility: hidden; }
 
 /* 10B: pay-later line; "Details" opens the providers' messages */
 .lp-paylater { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 44px; margin: 0; padding: .375rem 0; border: 0; background: none; color: rgb(var(--lp-ink)); font: inherit; font-size: .875rem; line-height: 1.4; text-align: start; cursor: pointer; }
+/* Each provider by its own mark, small and level with the text */
+.lp-paylater__text { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem 1rem; }
+.lp-paylater__group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
+.lp-paylater__logo { display: inline-flex; }
+.lp-paylater__logo svg { width: auto; height: 20px; }
+.lp-paylater__logo:empty { display: none; }
+.lp-paylater__mark { width: 18px; height: 18px; object-fit: contain; }
 .lp-paylater__more { display: inline-flex; flex: none; align-items: center; gap: .3rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .lp-paylater:focus-visible { outline: 2px solid rgb(var(--lp-amber)); outline-offset: 2px; border-radius: 6px; }
 [data-lp-paylater-panel] { display: none; }

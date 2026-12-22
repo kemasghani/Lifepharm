@@ -2,6 +2,13 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-23 · pdp-b · Shopper journeys on PDP B, referral to checkout (D-220)
+
+- Done: `tools/qa/pdp_b_journey.py`: three shopper journeys on theme 194831057205 at 1440 and 390 (iPhone, touch), each in a fresh browser, stopping on Shopify's checkout page (no order). (1) IBO link `?ref=Jeans` -> 120 Count One-Time -> drawer shows Jean Standard, locked (D-144) -> Checkout goes straight on. (2) No link -> Subscribe & Save 8 weeks -> sticky bar -> Checkout -> referral question -> Add My Referrer -> the app's search -> pick -> drawer shows the name -> checkout. (3) No link -> 30 Count -> question -> "No, Continue to Checkout" -> checkout with the store default.
+- Evidence: every step passes at both widths. Before checkout the cart carries `Referral=Jeans` + `Referrer Name=Jean Standard` (1, 2) or `RetailDirect` with no name (3); the line carries the size and the Skio plan "8 weeks" at $39; checkout shows the same product and amount. B changes no referral code (diff with `origin/us`), and its Teqnavi Sync Engine and Enrollment Handler embeds and header group equal the live US theme's. No express checkout button on the LAMININE page. Real US orders since 2026-11-26 (Admin API): new customers who came with an IBO referral carry that IBO as their Exigo enroller (metafield `Exigo.Referral`), one exception that is likely an existing Exigo customer (L-042); web orders without `Referral` are a handful, the rest are Skio renewals, POS and the Claude connector.
+- Note: the storefront answers 429 after a few fresh sessions; the script blocks images and fonts and waits 150 s between journeys. On mobile the checkout folds the order summary; the script opens it.
+- Next: unchanged from 2026-12-22 (owner review, test tool and audience, stop D-218 first).
+
 ## 2026-12-22 · ingredients-labels · Ingredient lists from each country's label, US draft (D-221)
 
 - Done: Priscillia's ingredient findings checked: the errors are in product data from 2024 (not the redesign), confirmed against Letisha's Dropbox labels (EU and US, 2020–2021). US draft 194628845877 shows the US label text for IMMUNE+++, DIGESTIVE+++ and LAMININE (buy-box dropdown and "Full ingredient list"); US LAMININE copy says phyto protein. Worktree branch `ingredients-by-label-us`, not committed, not live.

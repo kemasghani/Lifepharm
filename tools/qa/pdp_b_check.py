@@ -66,6 +66,10 @@ async def run(width, height, mobile):
         log.append('sticky after scroll to cards: ' + str(await page.evaluate("() => !!document.querySelector('lp-sticky-atc.is-visible')")))
         # Change link
         picker = page.locator('skio-plan-picker')
+        # One-Time is the default in B: choose Subscribe & Save first, then open the interval
+        await picker.locator('label[for^="group-0"]').click()
+        await page.wait_for_timeout(600)
+        log.append('subscribe ' + json.dumps(await page.evaluate(PICKER_STATE)))
         await picker.locator('.lp-freq__change').click()
         await page.wait_for_timeout(300)
         sel = picker.locator('.lp-freq__select select')

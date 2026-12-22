@@ -1,0 +1,73 @@
+{
+  "store": "us",
+  "domain": "shop.lifepharm.com",
+  "branch": "us",
+  "source": "Letisha's Dropbox folder \"Products\" (current packaging), sent 2026-12-22. The text below is the label word for word, except the two box typos listed in docs/knowledge/product-labels.md.",
+  "products": {
+    "immune": {
+      "label": "IMMUNE+++ US 30 and 120 count, label 2026-06-23 V2",
+      "handles": [
+        "immune",
+        "immune-120-count"
+      ],
+      "html": "<p>Vitamin C (as Ascorbic Acid). Opti-Shield Blend: Maitake Mushroom (Grifola Frondosus, fruiting body), Reishi Mushroom (Ganoderma Lucidum, fruiting body), Turkey Tail Mushroom (Trametes Versicolor, fruiting body). Herb and Botanical Blend: Acerola Ext. (Malpighia Glabra, fruit), Ashwagandha (Withania Somnifera, root), Camu Camu Ext. (Myciaria Dubia, fruit), Pomegranate (Punica Granatum, fruit), Sea Buckthorn (Hippophae Rhamnoides, fruit). Citrus Bioflavonoids (Citrus Aurantium, fruit) and Lipid Metabolites.</p><p>Other Ingredients: Microcrystalline Cellulose, Stearic Acid, Calcium Carbonate, Vegetarian Magnesium Stearate, Silica, and Coating (Hypromellose, Polyethylene Glycol/Macrogol, Acrylates Copolymer, Polysorbate 80, Sodium Lauryl Sulfate, Glycerol Monostearate, Triethyl Citrate, Propylene Glycol).</p>",
+      "must_not_contain": [
+        "Rice Bran",
+        "Arctic Root",
+        "Rhodiola",
+        "Caviar",
+        "Ginkgo",
+        "Polyvinyl Alcohol",
+        "Ammonium Acrylates",
+        "Sodium Laurate"
+      ]
+    },
+    "digestive": {
+      "label": "DIGESTIVE+++ US 30 and 120 count, label 2024-01-10 V1",
+      "handles": [
+        "digestive"
+      ],
+      "html": "<p>Probiotic Blend: Bacillus Coagulans (1.5 Billion CFU). Prebiotic Blend: Short-chain Fructooligosaccharides, Jerusalem Artichoke (Helianthus tuberosus, flower) (90% inulin), Dandelion (Taraxacum officinale, leaf), Yacon (Smallanthus sonchifolius, root). Enzyme Blend: Amylase (1,750 DU), Protease (10,500 HUT), Protease (2,000 PC), Alpha-galactosidase (75 GalU), Glucoamylase (4.5 AGU), Lactase (500 ALU), Protease (25 SAPU), Invertase (200 SU), Lipase (250 FIP), Acid Maltase (7 MaltU), Peptidase (1AP). Flaxseed (Linum Usitatissimum).</p><p>Other Ingredients: Cellulose Capsule, Rice Flour, Silica, Vegetable Magnesium Stearate.</p><p><strong>Contains gluten, wheat, and soy.</strong></p>",
+      "must_not_contain": [
+        "Gelatin",
+        "Chlorophyll",
+        "Titanium Dioxide",
+        "15 Billion",
+        "45 AGU",
+        "Silicon Dioxide"
+      ]
+    },
+    "laminine": {
+      "label": "LAMININE US 30 count, label 2024-10-18 V1",
+      "handles": [
+        "laminine"
+      ],
+      "html": "<p>OPT9 Proprietary Blend: Fertilized Avian Egg Extract, Fish Protein, Phyto Protein.</p><p>Other Ingredients: Vegetable Capsule, Silica, Vegetable Magnesium Stearate, Spirulina.</p><p><strong>Contains eggs and fish.</strong></p>",
+      "must_not_contain": [
+        "Pea Protein"
+      ]
+    },
+    "omnia": {
+      "label": "OMNIA US 30 count, label 2024-01-10 V1",
+      "handles": [
+        "omnia"
+      ],
+      "html": "<p>Vitamin A (as Beta Carotene), Vitamin C (as Ascorbic Acid), Calcium (as Tricalcium Phosphate), Vitamin D (as Cholecalciferol), Thiamine (as Thiamine HCl), Riboflavin, Niacin, Vitamin B6 (as Pyridoxal Hydrochloride), Folate (as Folic Acid), Vitamin B12 (as Cyanocobalamin), Biotin (as D-Biotin), Pantothenic Acid (as D-Calcium Pantothenate), Magnesium (as Magnesium Gluconate), Zinc (as Zinc Gluconate), Selenium (as Selenium Yeast). Super Food Complex: Spirulina Powder (Spirulina Platensis), L-Cysteine, Fertilized Avian Egg Extract, Red Clover Extract (Trifolium Pretense Flowers), Hyaluronic Acid, Grape Seed Extract, Fish Collagen, and Soy Extract.</p><p>Other Ingredients: Gelatin Capsule, Vegetable Magnesium Stearate, Silica.</p><p><strong>Contains eggs, fish and soy.</strong></p>",
+      "must_not_contain": []
+    },
+    "cellnergy_power_cream": {
+      "label": "Cellnergy Power Cream box, 2026-07-30 V1 (one box for every market)",
+      "handles": [
+        "cellnergy-power-cream",
+        "cellnergy-power-cream-promotion"
+      ],
+      "html": "<p>Water (Aqua), Caprylic/Capric Triglyceride, Isopropyl Palmitate, Arnica Montana Flower Extract, Helianthus Annuus (Sunflower) Seed Oil, Glycerin, Butyrospermum Parkii (Shea) Butter, Propanediol, Cetearyl Olivate, Cetearyl Alcohol, Cetyl Palmitate, Sorbitan Olivate, Tourmaline, Egg Powder, Ethoxydiglycol, Methylpropanediol, 2,3-Butanediol, Phenoxyethanol, Glyceryl Stearate, Tribehenin, Tocopherol, Hydroxyacetophenone, Tridecyl Stearate, Cetearyl Glucoside, Neopentyl Glycol Dicaprylate/Dicaprate, Vanillyl Butyl Ether, Tridecyl Trimellitate, Sclerotium Gum, Tetrasodium Glutamate Diacetate, Acacia Senegal Gum, Fragrance (Parfum-Natural), Jojoba Esters, Xanthan Gum, Ethylhexylglycerin, Acacia Decurrens (Mimosa) Flower Wax, Dimethyl Isosorbide, Xylityl Sesquicaprylate, Helianthus Annuus (Sunflower) Seed Wax, Sodium Phytate, Avena Sativa (Oat) Kernel Extract, Polyglycerin-3, Sodium Hyaluronate, Calendula Officinalis (Marigold) Flower Extract, Biosaccharide Gum-1, Sodium Stearoyl Lactylate, Cannabis Sativa Leaf/Stem Water, Pentylene Glycol, Sodium Acetylated Hyaluronate, Hemp Protein Extract, Sodium Hyaluronate Crosspolymer, Hydrolyzed Sodium Hyaluronate, Lactic Acid.</p>",
+      "must_not_contain": [
+        "Hemp) Seed Oil"
+      ]
+    }
+  },
+  "no_label_yet": {
+    "extrim_shape": "Not in the \"Products\" folder (2026-12-22). The site still shows the product data, which lists Croscarmellose twice (Priscillia: the second is Sodium Carboxymethylcellulose). Asked Letisha for the label."
+  }
+}

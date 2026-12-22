@@ -74,6 +74,7 @@ Source: Dropbox "Branding Resources" > `LifePharm-QuickStyleGuide-2024.pdf`. Fon
   - LAMININE review count: the live Stamped number through the `[reviews]` placeholder (`snippets/lp-review-count.liquid`), never typed (D-071)
 - Never invent ratings, numbers or testimonials.
 - Do not edit merchant product data (metafields). Adapt presentation in the theme instead.
+- **Ingredient lists are the store's own product label, word for word** (US label on US, EU label on EU, UK follows EU; D-221, D-222). Any change starts from the label Letisha sends, goes into `tools/qa/labels/<store>.json` and the store's locale, and must pass `tools/qa/label_check.py` on the draft and again on live. Routine: `docs/knowledge/product-labels.md`.
 
 ## 4. Motion and UX
 

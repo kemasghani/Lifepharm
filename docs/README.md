@@ -37,6 +37,7 @@ The repository is the system of record. If a fact is not in here (or in CLAUDE.m
 | Where quality is weak | [QUALITY_SCORE.md](QUALITY_SCORE.md), [tech-debt.md](tech-debt.md) |
 | Deploy, preview, Files upload, QA tooling | [knowledge/theme-workflow.md](knowledge/theme-workflow.md) |
 | Homepage, PDP, content pages, cart, referral | [knowledge/storefront.md](knowledge/storefront.md) |
+| Ingredient lists, product labels, the label fact check | [knowledge/product-labels.md](knowledge/product-labels.md) |
 | Image sources and rules | [knowledge/imagery-and-files.md](knowledge/imagery-and-files.md) |
 | Exigo, apps, GA4, Clarity | [knowledge/integrations.md](knowledge/integrations.md) |
 | Store branches and the sync routine | [knowledge/multi-store-ops.md](knowledge/multi-store-ops.md), [multi-store/ARCHITECTURE.md](multi-store/ARCHITECTURE.md) |
@@ -53,6 +54,7 @@ The repository is the system of record. If a fact is not in here (or in CLAUDE.m
 | `./init.sh --full` | Plus the `shopify theme check` ratchet (~45 s). Run before every push |
 | `python3 tools/harness/theme_check_ratchet.py --update` | Accept the current theme-check state after reviewing it |
 | `tools/store-audit/*` | Store audit, Files sync, handle remap, branch sync, template port, Files upload/replace (see [knowledge/multi-store-ops.md](knowledge/multi-store-ops.md)) |
+| `python3 tools/qa/label_check.py --store us --root <checkout>` (add `--render [--theme ID]` under `uv run --no-project --with playwright python`) | Ingredient lists equal the store's labels in the locale and on the pages (D-222) |
 | `python3 tools/perf/lh_run.py URL --runs 5` | Lighthouse mobile on this machine, each run and the median; compare medians, never single runs (L-078) |
 | `uv run --no-project --with playwright python tools/perf/psi_run.py --report <PageSpeed link>` | Read a PageSpeed report: what the score is made of, simulated and observed |
 | `uv run --no-project --with playwright python tools/perf/hero_requests.py URL` | One hero file per device, and how sharp (D-083, L-077) |

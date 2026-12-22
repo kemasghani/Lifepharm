@@ -9,11 +9,17 @@ Session-to-session continuity. **Read the snapshot and the top entry at the star
 - Note: the storefront answers 429 after a few fresh sessions; the script blocks images and fonts and waits 150 s between journeys. On mobile the checkout folds the order summary; the script opens it.
 - Next: unchanged from 2026-12-22 (owner review, test tool and audience, stop D-218 first).
 
+## 2026-12-23 · ingredients-labels · US ingredient lists live, label fact check (D-222)
+
+- Done: Letisha approved the draft. `us` 1b84f59 pushed: IMMUNE+++ (+120), DIGESTIVE+++, LAMININE, OMNIA and Power Cream (+promotion) show the US label text on shop.lifepharm.com; US LAMININE pages say phyto protein. Label fact check added: `tools/qa/labels/us.json` (the text the site must show, from the labels) and `tools/qa/label_check.py` (locale and rendered pages); rule in CLAUDE.md §3 and `docs/knowledge/product-labels.md` (routine, EU label transcriptions).
+- Evidence: before the push the live render check failed 7/7 pages (40 problems) and the draft passed 7/7; after the push live passes 7/7 (theme 193373995317). Live US theme files were compared with `origin/us` before pushing (same content). 390 and 1440 px: scrollWidth equals the viewport on the five products and /pages/laminine; only page errors are "Variant HTML: HTTP 429" from fast repeated requests. Theme guard: only the 3 old US FAILs.
+- Next: Extrim Shape label from Letisha. EU locale from the EU labels on an EU draft theme, then UK (follows EU). Merge into `us-pdp-b` before PDP B is published. Carry the snippet to `master`/`eu`/`staging` with the EU work.
+
 ## 2026-12-22 · ingredients-labels · Ingredient lists from each country's label, US draft (D-221)
 
-- Done: Priscillia's ingredient findings checked: the errors are in product data from 2024 (not the redesign), confirmed against Letisha's Dropbox labels (EU and US, 2020–2021). US draft 194628845877 shows the US label text for IMMUNE+++, DIGESTIVE+++ and LAMININE (buy-box dropdown and "Full ingredient list"); US LAMININE copy says phyto protein. Worktree branch `ingredients-by-label-us`, not committed, not live.
-- Evidence: draft pages fetched in Chrome: no Rhodiola, Ginkgo, Caviar, Rice Bran, 15 Billion, 45 AGU or Pea Protein left on IMMUNE, IMMUNE 120, DIGESTIVE, LAMININE, LAMININE FAQs; 390 px (Playwright) no horizontal scroll, no page errors; Shopify validator: no new errors; theme guard: only the 3 old US FAILs.
-- Next: Letisha confirms the labels are current (DIGESTIVE+++ differs from Priscillia's list), says which label the UK follows, sends Extrim Shape, Power Cream and US OMNIA labels. Then EU (needs a draft theme), UK, live.
+- Done: Priscillia's ingredient findings checked: the errors are in product data from 2024 (not the redesign). The US draft 194628845877 shows the current US packaging text Letisha sent (Dropbox "Products"): IMMUNE+++ (label 2026-06-23), DIGESTIVE+++, LAMININE, OMNIA and Cellnergy Power Cream, with each label's allergen line, in the buy-box dropdown, "Full ingredient list" and the PDP FAQ. US LAMININE copy says phyto protein. Worktree branch `ingredients-by-label-us`, not committed, nothing live.
+- Evidence: draft pages fetched in Chrome (theme 194628845877 confirmed): IMMUNE, IMMUNE 120, DIGESTIVE, LAMININE, OMNIA, Power Cream and its promotion copy show the new terms and none of the old ones (Rice Bran, Ginkgo, Caviar, Arctic Root, 15 Billion, 45 AGU, Pea Protein, Polyvinyl Alcohol, Silicon Dioxide, Titanium Dioxide, Chlorophyll, Hemp Seed Oil); 390 px (Playwright) scrollWidth 390; Shopify validator: no new errors; theme guard: only the 3 old US FAILs.
+- Next: Letisha confirms the draft; Extrim Shape label (not in the folder). Then EU locale from the EU labels (needs an EU draft theme), UK the same as EU (Letisha), merge with `us-pdp-b`, live after the owner's go-ahead.
 
 ## 2026-12-22 · pdp-b · LAMININE product page version B on an unpublished US theme (D-220)
 

@@ -1,0 +1,46 @@
+{% doc %}
+  PDP B (D-220): the review excerpts shown under the rating, per product handle. Each is copied word for word from a
+  verified 5-star Stamped review on the US/EU account (spelling as the customer wrote it); "…" marks left-out words
+  only where the meaning stays the same. No excerpt makes a disease, cure or medical claim (CLAUDE.md §3).
+  Output: rows "excerpt|name" separated by "¶". Chosen 2026-12-23 with Stamped's widget API.
+
+  @param {string} handle - The product handle
+
+  @example
+  {% render 'lp-review-quotes-data', handle: product.handle %}
+{% enddoc %}
+{%- case handle -%}
+  {%- when 'laminine' -%}
+    I feel more energetic in the day and get a better deeper sleep at night.|Diana T.¶
+    I have been using this product for 10 years. I cannot imagine a day without my Laminine.|Julia C.¶
+    I have taken Laminine off and on for about 4 years. … I am 74 years young.|Yvonne C.
+  {%- when 'omega' -%}
+    I definitely have more energy and more stamina!|Danny S.¶
+    My circulation improved, I sleep more peacefully and have more stamina.|Damian¶
+    OMEGA+++ is my favorite LifePharm product because it supports strong circulatory health!|Roxana
+  {%- when 'lamiderm-apex-smart-serum' -%}
+    I've been using this for a couple weeks, it's giving my skin a nice glow, things are starting to look smoother.|Jacki D.¶
+    I love the way this serum absorbs into my skin.|Mark T.¶
+    Skin is noticeably smoother and some darker spots seem lighter|Rosa N.
+  {%- when 'immune' -%}
+    It's one of the few supplements that actually work.|Garshel K.¶
+    Excellent product. I highly recommend it. Thank you all.|Marius N.
+  {%- when 'digestive' -%}
+    I feel completely normal on my stomach.|Susan P.
+  {%- when 'extrim-shape' -%}
+    ive tried many and this one really works to help suppress appetite...|elaine¶
+    The product is great. Keeps me regular. Thx.|Anita F.
+  {%- when 'omnia' -%}
+    My fingernails grow like crazy and are strong, seems like I need to shave every day now than before.|Adrian M.¶
+    OMNIA and LAMIDERMAPEX is the perfect duo for your inner beauty, healthy & beautiful skin, perfect strong nails & hair.|Kristen S.
+  {%- when 'refive' -%}
+    My body feels like everything is balanced.|Berlinda D.¶
+    Great products and using for traveling.|Mariya J.
+  {%- when 'cellnergy-wellness' -%}
+    Life Changing product! Would recommend for everyone!!|Tat A.
+  {%- when 'cellnergy-power-cream' -%}
+    Top notch product, works as described! I love it!|Aisha¶
+    I workout 5-6 days a week and stand at work 40+ hours a week and this really helps to get me through the day.|Margaret U.
+  {%- when 'cellnergy-hydration-system' -%}
+    I have noticed a much greater sense of feeling hydrated and literally a bit pumped up!|Julia C.
+{%- endcase -%}

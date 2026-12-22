@@ -4,15 +4,15 @@
   When value_1 is empty or holds something else (Hydration and Diffuser keep wash steps there), a theme default
   per product handle is used, so every product shows the row without touching merchant data.
   PDP B (D-220): the benefits are one row of text chips that scrolls sideways, about a third of the height of the
-  icon grid; the orange icons stay in the benefits section further down the page. lead: false leaves out the short lead, for a template that shows its own
-  benefit line under the title.
+  icon grid; the orange icons stay in the benefits section further down the page. The short lead now shows as the
+  benefit line under the title on every product (lp-pdp-benefit), so it is left out here unless lead: true is passed.
 {%- endcomment -%}
 {%- liquid
   assign lp_mf = product.metafields.custom
   assign lp_s = lp_mf.product_short_summary.value | strip
-  if lead == false
+  unless lead == true
     assign lp_s = ''
-  endif
+  endunless
   assign lp_s_last = lp_s | slice: -1
   unless lp_s contains '. '
     if lp_s_last == '.'

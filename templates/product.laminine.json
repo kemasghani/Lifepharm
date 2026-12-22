@@ -419,24 +419,6 @@
           "settings": {},
           "disabled": true
         },
-        "lp_benefit": {
-          "type": "liquid",
-          "settings": {
-            "liquid": "<p class=\"lp-pdp-benefit\">Supports your body’s own renewal, every day.</p>"
-          }
-        },
-        "lp_quotes": {
-          "type": "lp_review_quotes",
-          "settings": {
-            "interval": 6,
-            "quote_1": "I feel more energetic in the day and get a better deeper sleep at night.",
-            "name_1": "Diana T.",
-            "quote_2": "I have been using this product for 10 years. I cannot imagine a day without my Laminine.",
-            "name_2": "Julia C.",
-            "quote_3": "I have taken Laminine off and on for about 4 years. … I am 74 years young.",
-            "name_3": "Yvonne C."
-          }
-        },
         "lp_size_note": {
           "type": "liquid",
           "settings": {
@@ -447,10 +429,8 @@
       "block_order": [
         "lp_eyebrow",
         "title",
-        "lp_benefit",
         "badges",
         "lp_rating",
-        "lp_quotes",
         "lp_summary",
         "teqnavi_ibo_price",
         "variant_picker",

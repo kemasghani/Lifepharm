@@ -7,6 +7,22 @@ import { LitElement, html, css, unsafeHTML } from 'https://cdn.jsdelivr.net/gh/l
  * Uses LitJS (<5kb) https://lit.dev/ for reactive web components
  */
 
+/**
+ * LifePharm (PDP B, D-220): version B's purchase options on every product, whatever its template's block settings say:
+ * One-Time Purchase listed first and chosen, the saving in dollars, the subscription terms as a checked list with
+ * "Extra saving of $X on every order", and the interval as a line with a Change button.
+ */
+const LP_PDP_B_OPTIONS = {
+  start_onetime: true,
+  onetime_first: true,
+  discount_format: 'lp_dollars',
+  discount_text: 'Extra [percent] off',
+  additional_subscription_content: '<ul><li><mark class="lp-save">Extra saving of [discount]</mark> on every order</li><li>Skip or cancel any time</li></ul>',
+  lp_frequency_link: true,
+  lp_frequency_text: 'Delivered every [frequency].',
+  lp_frequency_change: 'Change',
+}
+
 export class SkioPlanPicker extends LitElement {
   static properties = {
     key: { type: String },
@@ -15,7 +31,13 @@ export class SkioPlanPicker extends LitElement {
     productHandle: { type: String },
     selectedVariant: { type: Object },
 
-    options: { type: Object },
+    options: {
+      type: Object,
+      converter: {
+        fromAttribute: value => ({ ...(value ? JSON.parse(value) : {}), ...LP_PDP_B_OPTIONS }),
+        toAttribute: value => JSON.stringify(value),
+      },
+    },
 
     moneyFormat: { type: String },
 

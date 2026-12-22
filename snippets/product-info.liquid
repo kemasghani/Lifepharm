@@ -451,9 +451,6 @@ Supported variables
             </div>
           {%- endif -%}
 
-        {%- when 'lp_review_quotes' -%}
-          {%- render 'lp-review-quotes', block: block -%}
-
         {%- when 'liquid' -%}
           {%- if block.settings.liquid != blank -%}
             <div class="product-info__liquid">
@@ -548,6 +545,28 @@ Supported variables
     <div class="product-info__block-item" data-block-id="{{ block.id }}" data-block-type="{{ lp_block_type }}" {% if lp_pay_terms != blank and block.type == '@app' and block.id contains 'afterpay' %}id="lp-paylater-app-{{ block.id }}" data-lp-paylater-panel{% endif %} {% unless block.type == '@app' or block.type == 'accordion' %}{{ block.shopify_attributes }}{% endunless %}>
       {{- block_content -}}
     </div>
+
+    {%- comment -%}PDP B (D-220): every product gets the benefit line under its title and real review quotes under its rating, without template blocks. Static on variant change.{%- endcomment -%}
+    {%- if context == 'main_product' -%}
+      {%- liquid
+        assign lp_extra = ''
+        assign lp_extra_id = ''
+        if block.type == 'title'
+          capture lp_extra
+            render 'lp-pdp-benefit', product: product
+          endcapture
+          assign lp_extra_id = 'lp_benefit'
+        elsif block.id == 'lp_rating'
+          capture lp_extra
+            render 'lp-review-quotes', product: product
+          endcapture
+          assign lp_extra_id = 'lp_quotes'
+        endif
+      -%}
+      {%- if lp_extra != blank -%}
+        <div class="product-info__block-item" data-block-id="{{ lp_extra_id }}" data-block-type="lp-static">{{- lp_extra -}}</div>
+      {%- endif -%}
+    {%- endif -%}
 
     {%- if inside_block_group_context and allow_block_group == false -%}
       {%- assign inside_block_group_context = false -%}

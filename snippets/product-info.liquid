@@ -174,10 +174,10 @@ Supported variables
             <span class="lp-paylater__text">
               <span class="lp-paylater__group">
                 {{- 'lp.pdpb.pay_later_with' | t }}
-                <span class="lp-paylater__logo">{{ 'shopify_pay' | payment_type_svg_tag }}</span>
+                {%- render 'lp-pay-mark', name: 'shop' -%}
                 {%- if lp_pay_app != null %}
                   {{ 'lp.pdpb.or' | t }}
-                  <span class="lp-paylater__logo">{{ 'afterpay' | payment_type_svg_tag }}</span>
+                  {%- render 'lp-pay-mark', name: 'afterpay' -%}
                 {%- endif -%}
               </span>
               {%- if lp_hsa_ok contains '1' -%}

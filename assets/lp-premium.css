@@ -1543,9 +1543,9 @@ img[data-lp-src] { visibility: hidden; }
 /* Each provider by its own mark, small and level with the text */
 .lp-paylater__text { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem 1rem; }
 .lp-paylater__group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
-.lp-paylater__logo { display: inline-flex; }
-.lp-paylater__logo svg { width: auto; height: 20px; }
-.lp-paylater__logo:empty { display: none; }
+.lp-pay-mark-wrap { display: inline-flex; align-items: center; }
+.lp-pay-mark { display: block; width: auto; height: 20px; }
+.lp-pay-mark--shop { height: 15px; color: #5a31f4; }
 .lp-paylater__mark { width: 18px; height: 18px; object-fit: contain; }
 .lp-paylater__more { display: inline-flex; flex: none; align-items: center; gap: .3rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .lp-paylater:focus-visible { outline: 2px solid rgb(var(--lp-amber)); outline-offset: 2px; border-radius: 6px; }

@@ -101,7 +101,7 @@
             "prepaid_title": "Prepaid",
             "discount_format": "lp_dollars",
             "discount_style": "bubble",
-            "discount_text": "Save [discount]",
+            "discount_text": "Extra [percent] off",
             "discount_color": "#e8890c",
             "discount_text_color": "#15171b",
             "additional_subscription_content": "<ul><li>Save [discount] on every order</li><li>Skip or cancel any time</li></ul>",

@@ -1503,7 +1503,13 @@ position: relative;
   discountText(selling_plan) {
     if (this.options?.discount_format === 'lp_dollars') {
       if (this.lpSaving(selling_plan) < 100) return ''
-      return unsafeHTML(this.options?.discount_text.replaceAll('[discount]', this.lpDiscountValue(selling_plan)).replaceAll('[future_price_adjustments]', ''))
+      // [percent] keeps the badge in percent ("Extra 25% off", PDP B) while [discount] elsewhere reads in dollars
+      return unsafeHTML(
+        this.options?.discount_text
+          .replaceAll('[discount]', this.lpDiscountValue(selling_plan))
+          .replaceAll('[percent]', this.discount(selling_plan).percent + '%')
+          .replaceAll('[future_price_adjustments]', '')
+      )
     }
     const discount = this.discount(selling_plan)
     const hasInvalidDiscount = Object.values(discount).some(value => value === 0 || value === Infinity || value.toString().includes('-'))

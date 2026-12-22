@@ -2,6 +2,12 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-23 · pdp-b · A/B test scheduled in Shopify Rollouts (D-220)
+
+- Done: Rollouts experiment "PDP B test (US, all products)" on the US store (rollout 18415925): Control = live theme Lifepharm/us, Treatment = "Lifepharm/us PDP B (A/B test)" (194831057205), 50/50, all eligible visitors, from 2026-12-22 15:00 PST to 2027-02-16 16:00 PST (8 weeks; Shopify estimates ~352 visitors a week, so only a large difference will show). Status Scheduled. Owner approved the launch in chat ("Approved, Submit now").
+- Owner's calls: control stays as the live site is, including the D-218 purchase-choice test ("variant a (current site) keep as is"); B has no purchase-choice popup because it opens on One-Time. The referral popup at checkout must stay in both ("pop up referal wajib ada"); it is unchanged in B (journey QA above).
+- Next: after the start, check that the experiment shows Running and that a visitor in the treatment group gets theme 194831057205. Read results in Rollouts and Clarity after the end date; D-218 is read inside the control group only.
+
 ## 2026-12-23 · pdp-b · Version B layout on every product, no per-template switch (D-220)
 
 - Done: owner's call ("semuanya untuk version b, tidak ada pengkondisian"). On `us-pdp-b` (fb8313e, theme 194831057205 by `theme_upload.py`): the Skio picker forces B's options in code (One-Time first and chosen, "Extra saving of $X on every order", interval line with Change); `product-info.liquid` adds the benefit line under the title (`lp-pdp-benefit`, the product's own short summary; LAMININE keeps its B line) and review quotes under the rating for the main product only; the summary no longer repeats the lead. Quotes live in `snippets/lp-review-quotes-data.liquid`: 22 excerpts from verified 5-star Stamped reviews, word for word, none with a disease or medical claim; products without suitable reviews show none. The unused `lp_review_quotes` block type is gone. `us` (D-221/D-222 ingredient labels) merged into B.

@@ -1497,7 +1497,7 @@ img[data-lp-src] { visibility: hidden; }
 /* Each dot is 8px to see, 8px apart, and 44x44 to tap: the extra area overlaps the space around it, so the row stays small */
 .lp-quotes__dot { position: relative; width: 16px; height: 12px; padding: 0; border: 0; background: none; cursor: pointer; }
 .lp-quotes__dot::before { content: ''; position: absolute; inset: 2px 4px; border-radius: 50%; background: #cfd1d2; transition: background-color .2s ease; }
-.lp-quotes__dot::after { content: ''; position: absolute; inset: -16px -14px; }
+.lp-quotes__dot::after { content: ''; position: absolute; inset: -16px 0; }
 .lp-quotes__dot[aria-current="true"]::before { background: rgb(var(--lp-amber)); }
 .lp-quotes__dot:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep, 166 90 0)); outline-offset: 2px; border-radius: 6px; }
 

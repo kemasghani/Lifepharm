@@ -2634,9 +2634,10 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* Review quotes: one quote at a time in a scroll-snap track. They advance every few seconds only while the carousel is
-     on screen, the page is visible and nothing inside is hovered or focused; a swipe, a wheel or a dot stops them for
-     good; reduced motion never starts them. The dots follow the quote in view and move to the one they name. */
+  /* Review quotes: one quote at a time in a scroll-snap track that loops: a copy of the last quote sits before the first and
+     a copy of the first after the last, and when a scroll comes to rest on a copy the track jumps to the real quote. They
+     advance every few seconds while the carousel is on screen, the page is visible and no mouse or focus is inside; a swipe
+     or a dot pauses them and they go on once the quote has settled. Reduced motion never starts them. */
   const initQuotes = (root) => {
     if (root.dataset.lpQuotesReady) return;
     root.dataset.lpQuotesReady = '1';
@@ -2644,37 +2645,61 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     const slides = [...root.querySelectorAll('[data-lp-quotes-slide]')];
     const dots = [...root.querySelectorAll('[data-lp-quotes-dot]')];
     if (!track || slides.length < 2) return;
+    const n = slides.length;
     const interval = Math.max(4000, Number(root.dataset.interval) || 6000);
-    let index = 0, timer = 0, stopped = reduce.matches, inView = false, held = false;
-
-    const show = (i, smooth) => {
-      index = (i + slides.length) % slides.length;
-      // The track is position: relative, so a slide's offsetLeft is measured from the track's start
-      track.scrollTo({ left: slides[index].offsetLeft, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+    const copy = (slide) => {
+      const clone = slide.cloneNode(true);
+      clone.removeAttribute('data-lp-quotes-slide');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.inert = true;
+      return clone;
     };
+    const head = copy(slides[n - 1]);
+    const tail = copy(slides[0]);
+    track.prepend(head);
+    track.append(tail);
+    let index = 0, timer = 0, settle = 0, touching = false, inView = false, held = false;
+
+    // The track is position: relative, so a slide's offsetLeft is measured from the track's start
+    const jump = (el) => track.scrollTo({ left: el.offsetLeft, behavior: 'instant' });
     const mark = () => dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+    const show = (i) => {
+      const el = i >= n ? tail : i < 0 ? head : slides[i];
+      index = (i + n) % n;
+      mark();
+      track.scrollTo({ left: el.offsetLeft, behavior: reduce.matches ? 'instant' : 'smooth' });
+    };
     const plan = () => {
       clearTimeout(timer);
-      if (stopped || held || !inView || document.hidden) return;
-      timer = setTimeout(() => { show(index + 1, true); plan(); }, interval);
+      if (reduce.matches || held || touching || !inView || document.hidden) return;
+      timer = setTimeout(() => show(index + 1), interval);
     };
-    const stop = () => { stopped = true; clearTimeout(timer); };
+    const rest = () => {
+      if (touching) return;
+      const near = (el) => Math.abs(track.scrollLeft - el.offsetLeft) < track.clientWidth / 2;
+      if (near(tail)) jump(slides[0]);
+      else if (near(head)) jump(slides[n - 1]);
+      index = slides.findIndex(near);
+      if (index < 0) index = 0;
+      mark();
+      plan();
+    };
+    const later = () => { clearTimeout(settle); settle = setTimeout(rest, 150); };
 
+    jump(slides[0]);
+    track.addEventListener('scroll', () => { clearTimeout(timer); later(); }, { passive: true });
+    track.addEventListener('touchstart', () => { touching = true; clearTimeout(timer); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((type) => track.addEventListener(type, () => { touching = false; later(); }, { passive: true }));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; plan(); }).observe(root);
-    const slideIo = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.intersectionRatio > 0.6) { index = slides.indexOf(entry.target); mark(); } });
-    }, { root: track, threshold: 0.6 });
-    slides.forEach((slide) => slideIo.observe(slide));
-
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { stop(); show(i, true); }));
-    ['pointerdown', 'wheel', 'keydown'].forEach((type) => track.addEventListener(type, stop, { passive: true }));
     // Hover pauses only with a real mouse: a phone has no hover, and a finger's last spot must not hold the quotes still
     root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { held = true; plan(); } });
     root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { held = false; plan(); } });
-    root.addEventListener('focusin', () => { held = true; plan(); });
+    // Focus holds them only from the keyboard: a tapped dot keeps focus too, and must not stop them
+    root.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { held = true; plan(); } });
     root.addEventListener('focusout', () => { held = false; plan(); });
     document.addEventListener('visibilitychange', plan);
-    reduce.addEventListener?.('change', () => { if (reduce.matches) stop(); });
+    reduce.addEventListener?.('change', plan);
   };
 
   /* Size note: "Choose 120 Count" picks that size in the page's own variant picker (the same input a tap on the card

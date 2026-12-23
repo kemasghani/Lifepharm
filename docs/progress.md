@@ -2,6 +2,11 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-23 · pdp-b · Review quotes loop and go on after a swipe (D-220)
+
+- Done: owner's request. The quote carousel under the rating loops (a copy of the last quote before the first and of the first after the last; resting on a copy jumps to the real quote), and autoplay goes on 6 s after a swipe or a dot instead of stopping for good. Focus pauses it only from the keyboard (a tapped dot keeps focus). Each dot's tap area no longer spills over its neighbour (tapping dot 2 opened quote 3). `us-pdp-b` 10b31cd, uploaded to theme 194831057205 and read back.
+- Evidence: /products/omega at 390 on theme B: swipe past the last quote lands on the first and back past the first on the last, dots follow, autoplay moves on 6 s after a swipe and after a dot tap, a tap on dot 2 shows quote 2, no horizontal scroll, no theme JS errors (the test's synthetic touches raise `clientX` errors in another listener only).
+
 ## 2026-12-23 · pdp-b · Chat suggested questions show on B as on the live theme (D-220)
 
 - Done: owner's call ("saya gamau itu"): B no longer hides Gorgias's suggested questions while the buy box is on screen (`initChatHold` and the `lp-chat-hold-tips` rule removed from `assets/lp-premium.js` / `lp-premium.css`, `us-pdp-b` 888214a, uploaded to theme 194831057205 and read back). A and B now differ in layout only, not in the chat.

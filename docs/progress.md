@@ -2,6 +2,11 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-23 · pdp-b · Chat suggested questions show on B as on the live theme (D-220)
+
+- Done: owner's call ("saya gamau itu"): B no longer hides Gorgias's suggested questions while the buy box is on screen (`initChatHold` and the `lp-chat-hold-tips` rule removed from `assets/lp-premium.js` / `lp-premium.css`, `us-pdp-b` 888214a, uploaded to theme 194831057205 and read back). A and B now differ in layout only, not in the chat.
+- Evidence: /products/omega at 390 on B and on the live theme: the question bubble shows about 6 s after the first scroll on both, no new JS errors.
+
 ## 2026-12-23 · pdp-b · Shopper journey on every product of PDP B (D-220)
 
 - Done: `tools/qa/pdp_b_products.py`: on theme 194831057205 (preview), 16 products at 390 (iPhone, touch) and 1440. Per product: open state (benefit line, quotes, chips, size cards, picker, checklist, button price), another size, Subscribe then Change interval then back to One-Time, sticky bar, Add to Cart from the main button, drawer line and price, quantity + and -, remove (confirms "Remove Item?", D-191), cart cleared. Report in `tools/qa/reports/pdp-b-products-latest.json` (not committed).

@@ -2,6 +2,15 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-23 · pdp-b · Shopper journey on every product of PDP B (D-220)
+
+- Done: `tools/qa/pdp_b_products.py`: on theme 194831057205 (preview), 16 products at 390 (iPhone, touch) and 1440. Per product: open state (benefit line, quotes, chips, size cards, picker, checklist, button price), another size, Subscribe then Change interval then back to One-Time, sticky bar, Add to Cart from the main button, drawer line and price, quantity + and -, remove (confirms "Remove Item?", D-191), cart cleared. Report in `tools/qa/reports/pdp-b-products-latest.json` (not committed).
+- Evidence: LAMININE, OMEGA+++, DIGESTIVE+++, IMMUNE+++, REFIVE, OMNIA, Power Cream pass the whole journey at both widths; One-Time chosen on open, "Extra saving of $X on every order", button price follows size and plan, drawer line price equals the button, no horizontal scroll. Quick buy on collection cards does not use the picker or the B blocks (`snippets/product-quick-buy.liquid`).
+- Found, B only: CELLNERGY DIFFUSER has two identical "Every 3 Months" Skio plans, so B shows "Change" with a dropdown of two identical options (fix ready: count distinct plan names in `lpGroupContent`; not uploaded, waiting for the owner since B is live for half the US visitors).
+- Found, A and B alike (apps, not the theme): the sign-up popup ("10% Off Your First Order" on mobile, "SIGN ME UP" on desktop) opens mid-visit over the buy box; the script closes it like a shopper. CELLNERGY WELLNESS asks to confirm the voltage before adding (intended). Short pages (Enrollment Kit) never show the sticky bar. `powerhouse` does not exist. JS errors `shouldShowBanner` / `t is not a function` come from apps.
+- Note: the storefront answers 429 after ~8 fresh product pages; the script waits 90 s between products. A cart.js reply of `<!DOCTYPE` or "Failed to fetch" is that limit, not a theme fault.
+- Next: owner's go for the Diffuser fix; raise the sign-up popup on product pages with Letisha; tidy the duplicate Diffuser plan in Skio (admin).
+
 ## 2026-12-23 · pdp-b · A/B test scheduled in Shopify Rollouts (D-220)
 
 - Done: Rollouts experiment "PDP B test (US, all products)" on the US store (rollout 18415925): Control = live theme Lifepharm/us, Treatment = "Lifepharm/us PDP B (A/B test)" (194831057205), 50/50, all eligible visitors, from 2026-12-22 14:00 PST (moved forward at the owner's request, "sekarang aja") to 2027-02-16 16:00 PST (8 weeks; Shopify estimates ~352 visitors a week, so only a large difference will show). Status Active; six fresh browsers on /products/laminine got 3 × live theme 193373995317 and 3 × B 194831057205 (B with its benefit line). Owner approved the launch in chat ("Approved, Submit now").

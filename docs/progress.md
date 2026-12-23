@@ -2,6 +2,11 @@
 
 Session-to-session continuity. **Read the snapshot and the top entry at the start of every session; update both before ending one.** Newest entry first. Keep entries short: what changed, evidence, what is next. Long-form history goes to [PROJECT_HISTORY.md](PROJECT_HISTORY.md) at milestones.
 
+## 2026-12-23 · pdp · LAMININE opens on 120 Count through a variant metafield (D-223)
+
+- Done: variant metafield `custom.pre_selected` (True or false) created on the US store and set true on LAMININE 120 Count; the product page opens on it when the URL names no variant (A `us` 8c21b06, B `us-pdp-b` 933c035 uploaded and read back).
+- Evidence: A and B at 390 and 1440: /products/laminine opens on 120 Count, cards 30 / 120 / Family, button and Skio picker on 120 (B One-Time $199, A Subscribe $149.25), Add to Cart puts 120 Count in the cart (A with its plan); `?variant=` (30 Count) is kept; OMEGA unchanged; no horizontal scroll, no theme JS errors.
+
 ## 2026-12-23 · pdp-b · Review quotes loop and go on after a swipe (D-220)
 
 - Done: owner's request. The quote carousel under the rating loops (a copy of the last quote before the first and of the first after the last; resting on a copy jumps to the real quote), and autoplay goes on 6 s after a swipe or a dot instead of stopping for good. Focus pauses it only from the keyboard (a tapped dot keeps focus). Each dot's tap area no longer spills over its neighbour (tapping dot 2 opened quote 3). `us-pdp-b` 10b31cd, uploaded to theme 194831057205 and read back.

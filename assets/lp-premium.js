@@ -2629,7 +2629,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   scan();
 })();
 
-/* PDP B (D-220): review quotes, the size note's shortcut, the pay-later line and the chat's suggested questions. */
+/* PDP B (D-220): review quotes, the size note's shortcut and the pay-later line. */
 (() => {
   const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn());
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2711,22 +2711,9 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   });
   window.lpSyncPay = syncPay;
 
-  /* Chat (Gorgias): on a product page its suggested questions stay hidden until the shopper has scrolled past the buy box,
-     where they would cover the prices; the launcher stays. initChatYield still moves it off any buy button. */
-  const initChatHold = () => {
-    const box = document.querySelector('.shopify-section--main-product .product-info');
-    if (!box) return;
-    const root = document.documentElement;
-    new IntersectionObserver(([entry]) => {
-      const past = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
-      root.classList.toggle('lp-chat-hold-tips', !past);
-    }).observe(box);
-  };
-
   ready(() => {
     document.querySelectorAll('[data-lp-quotes]').forEach(initQuotes);
     syncPay();
-    initChatHold();
   });
   document.addEventListener('shopify:section:load', (event) => event.target.querySelectorAll('[data-lp-quotes]').forEach(initQuotes));
 })();

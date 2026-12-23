@@ -1557,9 +1557,6 @@ html[data-lp-paylater="open"] [data-lp-paylater-panel] { display: block; }
 .shopify-section--main-product .product-info > .product-info__block-item[data-block-type="buy-buttons"]:not(#lp-none) { margin-block-end: .5rem; }
 @media (prefers-reduced-motion: reduce) { .lp-quotes__dot::before { transition: none; } }
 
-/* 10A: the chat's suggested questions wait until the shopper is past the buy box; the launcher stays */
-html.lp-chat-hold-tips #gorgias-chat-container iframe#mount-floating-engagement-widget { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-
 /* 8A: the plan in the sticky bar is read in full; it may take a second line on a phone */
 .lp-sticky__sub:has([data-lp-sticky-plan]:not([hidden])) { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; }
 

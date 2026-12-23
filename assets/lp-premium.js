@@ -2742,3 +2742,20 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   });
   document.addEventListener('shopify:section:load', (event) => event.target.querySelectorAll('[data-lp-quotes]').forEach(initQuotes));
 })();
+
+/* Pre-selected variant (snippets/variant-picker.liquid, variant metafield custom.pre_selected): a product page opened without
+   ?variant= picks that variant's option values the way a tap on them would, so price, plan picker and sticky bar follow. It waits
+   for the Skio plan picker to load, which otherwise misses the change and keeps the first variant's price. */
+(() => {
+  const pick = () => document.querySelectorAll('variant-picker[data-lp-preselect]').forEach((picker) => {
+    const ids = picker.dataset.lpPreselect.split(' ');
+    picker.removeAttribute('data-lp-preselect');
+    ids.forEach((id) => {
+      const input = picker.querySelector(`input[value="${CSS.escape(id)}"]`);
+      if (input && !input.checked) input.click();
+    });
+  });
+  if (!document.querySelector('variant-picker[data-lp-preselect]')) return;
+  const loaded = ['variant-picker', 'skio-plan-picker'].filter((tag) => tag === 'variant-picker' || document.querySelector(tag));
+  Promise.all(loaded.map((tag) => customElements.whenDefined(tag))).then(pick);
+})();

@@ -23,8 +23,31 @@ Supported variables
 {%- assign variant_image_options = block.settings.variant_image_options | replace: ', ', ',' | downcase | split: ',' -%}
 {%- assign lp_badge_lines = block.settings.lp_badges | newline_to_br | split: '<br />' -%}
 
+{%- comment -%}
+  Pre-selected variant: a product page opened without ?variant= opens on the variant whose metafield custom.pre_selected is
+  true (lp-premium.js picks its option values as a tap would). With none set, the first available variant stays.
+{%- endcomment -%}
+{%- liquid
+  assign lp_preselect = ''
+  if update_url and product.selected_variant == blank
+    for lp_variant in product.variants
+      if lp_variant.metafields.custom.pre_selected.value == true and lp_variant.available and lp_variant.id != product.selected_or_first_available_variant.id
+        for lp_option in product.options_with_values
+          assign lp_option_name = lp_variant.options[forloop.index0]
+          for lp_value in lp_option.values
+            if lp_value.name == lp_option_name
+              assign lp_preselect = lp_preselect | append: lp_value.id | append: ' '
+            endif
+          endfor
+        endfor
+        break
+      endif
+    endfor
+  endif
+-%}
+
 {%- unless product.has_only_default_variant -%}
-  <variant-picker class="variant-picker" section-id="{{ section.id }}" handle="{{ product.handle }}" form-id="{{ form_id }}" {% if update_url %}update-url{% endif %}>
+  <variant-picker class="variant-picker" section-id="{{ section.id }}" handle="{{ product.handle }}" form-id="{{ form_id }}" {% if update_url %}update-url{% endif %}{% if lp_preselect != blank %} data-lp-preselect="{{ lp_preselect | strip }}"{% endif %}>
     {%- comment -%}
     The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
     {%- endcomment -%}

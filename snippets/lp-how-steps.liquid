@@ -30,7 +30,7 @@
         <li class="lp-howto__step">
           <span class="lp-howto__marker">{% render 'lp-icon', name: 'clock', size: 18 %}</span>
           <div class="lp-howto__body">
-            <p class="lp-howto__title">{{ mf.header_3.value | default: 'When to Take' | remove: ':' | strip | escape }}</p>
+            <p class="lp-howto__title">{%- assign lp_when = 'lp.ui.when_to_take' | t -%}{{ mf.header_3.value | default: lp_when | remove: ':' | strip | escape }}</p>
             <p class="lp-howto__text">{{ mf.value_3.value | replace: ' — ', ', ' | replace: '—', ', ' | escape }}</p>
           </div>
         </li>

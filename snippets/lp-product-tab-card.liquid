@@ -40,7 +40,9 @@
       <span>{{ variant.price | money }}</span>
     </p>
     {%- assign lp_volt = product.options | join: ' ' | downcase -%}
-    {%- if variant.available and lp_volt contains 'volt' -%}
+    {%- assign lp_is_volt = false -%}
+    {%- if lp_volt contains 'volt' or lp_volt contains 'spannung' or lp_volt contains 'tensiun' or lp_volt contains 'feszült' -%}{%- assign lp_is_volt = true -%}{%- endif -%}
+    {%- if variant.available and lp_is_volt -%}
       {%- comment -%}A voltage product is never added from the card: the voltage is chosen and confirmed on its page (D-140).{%- endcomment -%}
       <a class="button lp-pt__add" href="{{ product.url }}">{{ 'lp.voltage.choose' | t }}</a>
     {%- elsif variant.available -%}

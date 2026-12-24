@@ -1938,10 +1938,16 @@ var CartDrawer = class extends Drawer {
    * Force a complete refresh of the cart drawer (this is called by dispatching the 'cart:refresh' on the document)
    */
   async _onCartRefresh() {
-    const html = await (await fetch(`${window.Shopify.routes.root}?section_id=${extractSectionId(this)}`)).text();
-    // An inert document, as in _onCartChanged: innerHTML would start a second cart drawer off the page, whose focus trap swallows the next click.
-    this.replaceChildren(...new DOMParser().parseFromString(html, "text/html").querySelector("#cart-drawer").children);
-    this._endPending();
+    try {
+      const html = await (await fetch(`${window.Shopify.routes.root}?section_id=${extractSectionId(this)}`)).text();
+      // An inert document, as in _onCartChanged: innerHTML would start a second cart drawer off the page, whose focus trap swallows the next click.
+      const fresh = new DOMParser().parseFromString(html, "text/html").querySelector("#cart-drawer");
+      if (fresh) {
+        this.replaceChildren(...fresh.children);
+      }
+    } finally {
+      this._endPending();
+    }
   }
 };
 var CartNotificationDrawer = class extends Drawer {
@@ -2953,7 +2959,14 @@ var ProductForm = class extends HTMLFormElement {
       if (window.themeVariables.settings.cartType === "page" || window.themeVariables.settings.pageType === "cart") {
         return window.location.href = `${Shopify.routes.root}cart`;
       }
-      const cartContent = await (await fetch(`${Shopify.routes.root}cart.js`)).json();
+      let cartContent;
+      try {
+        cartContent = await (await fetch(`${Shopify.routes.root}cart.js`)).json();
+      } catch (error) {
+        // LP: the item is in the cart but the cart could not be read: the drawer reloads itself instead of waiting
+        document.dispatchEvent(new CustomEvent("cart:refresh"));
+        return;
+      }
       cartContent["sections"] = responseJson["sections"];
       this.dispatchEvent(new CustomEvent("variant:add", {
         bubbles: true,

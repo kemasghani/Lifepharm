@@ -1773,7 +1773,10 @@
       const percent = plan && typeof picker.discount === 'function' ? Math.round(picker.discount(plan).percent || 0) : 0;
       const options = picker.options || {};
       const title = (picker.product && picker.product.title) || '';
-      dialog.querySelector('[data-lp-planq-item]').textContent = variant.title && variant.title !== 'Default Title' ? `${title} · ${variant.title.replace(/ \/ /g, ' · ')}` : title;
+      // other languages: the chosen size card already shows the size in the shopper's language (snippets/lp-size-name.liquid)
+      const card = document.documentElement.lang.startsWith('en') ? null : document.querySelector('.product-info input:checked + label .lp-vcard__name, .product-info label:has(input:checked) .lp-vcard__name');
+      const size = card ? card.textContent.trim() : (variant.title || '').replace(/ \/ /g, ' · ');
+      dialog.querySelector('[data-lp-planq-item]').textContent = variant.title && variant.title !== 'Default Title' ? `${title} · ${size}` : title;
       if (options.subscription_title) dialog.querySelector('[data-lp-planq-sub-title]').textContent = options.subscription_title;
       if (options.onetime_title) dialog.querySelector('[data-lp-planq-one-title]').textContent = options.onetime_title;
       dialog.querySelector('[data-lp-planq-sub-price]').textContent = subPrice;

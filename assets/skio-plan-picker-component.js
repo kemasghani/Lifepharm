@@ -711,7 +711,7 @@ position: relative;
       >
         ${group
           ? this.getAvailableSellingPlans(group).map(
-              selling_plan => html` <option ?selected=${group.selected_selling_plan.id === selling_plan.id} value=${selling_plan.id}>${selling_plan.name}</option> `
+              selling_plan => html` <option ?selected=${group.selected_selling_plan.id === selling_plan.id} value=${selling_plan.id}>${this.lpPlanName(selling_plan.name)}</option> `
             )
           : ''}
       </select>
@@ -1474,6 +1474,11 @@ position: relative;
    */
   lpGiftShown() {
     return !!this.querySelector('[slot="lp-gift"]')
+  }
+
+  /** LifePharm: "4 weeks" in the page's language; the plan itself keeps its English name (D-226). */
+  lpPlanName(name) {
+    return this.options?.lp_weeks ? name.replace(/^(\d+) weeks?$/i, (match, count) => this.options.lp_weeks.replace('[count]', count)) : name
   }
 
   /** LifePharm: what a subscription row strikes: the reference price, or the one-time price when there is none. */

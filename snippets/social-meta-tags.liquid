@@ -42,7 +42,10 @@ Validate your Pinterest rich pins
 {%- endif -%}
 
 <meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:site_name" content="{{ shop.name }}">
+{%- comment -%}LP: one name per store in titles, og:site_name and structured data (D-227). A store outside the map keeps its own name.{%- endcomment -%}
+{%- capture lp_site_name -%}{%- render 'lp-store-map', part: 'site_name' -%}{%- endcapture -%}
+{%- assign lp_site_name = lp_site_name | strip | default: shop.name %}
+<meta property="og:site_name" content="{{ lp_site_name | escape }}">
 
 {%- comment -%}
 This snippet renders meta data needed to create a Twitter card

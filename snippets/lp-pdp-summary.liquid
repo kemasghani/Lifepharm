@@ -75,8 +75,8 @@
     {%- if lp_ideal != blank -%}
       {%- if lp_as_icons -%}
         <div class="lp-ideal lp-ideal--chips">
-          <p class="lp-ideal__label sr-only">Ideal for</p>
-          <ul class="lp-ideal__list" role="list" aria-label="Ideal for">
+          <p class="lp-ideal__label sr-only">{{ 'lp.ui.ideal_for' | t }}</p>
+          <ul class="lp-ideal__list" role="list" aria-label="{{ 'lp.ui.ideal_for' | t }}">
             {%- for t in lp_terms -%}
               {%- assign term = t | strip -%}
               <li class="lp-ideal__item">
@@ -86,7 +86,7 @@
           </ul>
         </div>
       {%- else -%}
-        <p class="lp-pdp-summary__meta"><span>Ideal for</span> {{ lp_ideal | escape }}</p>
+        <p class="lp-pdp-summary__meta"><span>{{ 'lp.ui.ideal_for' | t }}</span> {{ lp_ideal | escape }}</p>
       {%- endif -%}
     {%- endif -%}
   </div>

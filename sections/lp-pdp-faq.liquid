@@ -16,7 +16,7 @@
             <a href="{{ faq_url }}" class="button">{{ section.settings.button_label | escape }}</a>
           {%- endif -%}
           {%- if section.settings.contact_label != blank -%}
-            <a href="{{ section.settings.contact_url | default: '/pages/contact' }}" class="lp-faq__link">{{ section.settings.contact_label | escape }}</a>
+            <a href="{%- assign lp_contact = routes.root_url | append: '/pages/contact' | replace: '//', '/' -%}{{ section.settings.contact_url | default: lp_contact }}" class="lp-faq__link">{{ section.settings.contact_label | escape }}</a>
           {%- endif -%}
         </div>
       </div>

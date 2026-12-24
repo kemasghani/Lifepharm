@@ -2928,19 +2928,27 @@ var ProductForm = class extends HTMLFormElement {
     this.#submitting = true;
     // LP: the cart drawer opens on the press, with a skeleton line until the cart answers (cart drawer improvement)
     this.dispatchEvent(new CustomEvent("cart:pending", { bubbles: true }));
-    const response = await fetch(`${Shopify.routes.root}cart/add.js`, {
-      body: formData,
-      method: "POST",
-      headers: {
-        "X-Requested-With": "XMLHttpRequest"
-        // Needed for Shopify to check inventory
-      }
-    });
-    submitButtons.forEach((submitButton) => {
-      submitButton.removeAttribute("aria-busy");
-    });
-    this.#submitting = false;
-    const responseJson = await response.json();
+    let response, responseJson;
+    try {
+      response = await fetch(`${Shopify.routes.root}cart/add.js`, {
+        body: formData,
+        method: "POST",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest"
+          // Needed for Shopify to check inventory
+        }
+      });
+      responseJson = await response.json();
+    } catch (error) {
+      // LP: offline, or an answer that is not JSON (rate limit page): the same path as a refused add, never a stuck button
+      response = { ok: false };
+      responseJson = { description: window.themeVariables.strings.lpAddError };
+    } finally {
+      submitButtons.forEach((submitButton) => {
+        submitButton.removeAttribute("aria-busy");
+      });
+      this.#submitting = false;
+    }
     if (response.ok) {
       if (window.themeVariables.settings.cartType === "page" || window.themeVariables.settings.pageType === "cart") {
         return window.location.href = `${Shopify.routes.root}cart`;

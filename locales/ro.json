@@ -84,10 +84,10 @@
       "discount_badge_html": "Economisește {{ savings }}",
       "sku": "SKU:",
       "variant": "Variantă",
-      "view_in_space": "Vizualizați în spațiul dvs.",
+      "view_in_space": "Vezi în spațiul tău",
       "taxes_included": "Taxă inclusă.",
       "taxes_excluded": "Fără taxă.",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Costul de livrare este calculat<\/a> la finalizarea comenzii",
+      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Costul de livrare este calculat</a> la finalizarea comenzii",
       "size_chart": "Tabel de mărimi",
       "available_colors_count": {
         "one": "{{ count }} culoare disponibilă",
@@ -161,6 +161,11 @@
       "sort_by": "Sortează după",
       "remove_filter": "Elimină filtrul „{{ name }}”",
       "no_results": "Nu există niciun produs care să corespundă cu aceste filtre.",
+      "filtered_count": "Produse: {{ count }} din {{ total }}",
+      "show_results": {
+        "one": "Arată {{ count }} produs",
+        "other": "Arată produsele ({{ count }})"
+      },
       "price_range_to": "până la",
       "price_filter_from": "Preț minim",
       "price_filter_to": "Preț maxim",
@@ -309,25 +314,25 @@
       "title": "Coș",
       "empty": "Coșul tău este gol",
       "item_count": {
+        "zero": "Produse: {{ count }}",
         "one": "{{ count }} articol",
-        "few": "{{ count }} articole",
         "other": "{{ count }} articole"
       },
       "continue_shopping": "Continuă cumpărăturile",
       "weight": "Greutate",
       "subtotal": "Subtotal",
       "total": "Total",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxele și <a href=\"{{ link }}\" class=\"link\">costul de livrare</a> sunt calculate la finalizarea comenzii",
+      "taxes_included_but_shipping_at_checkout": "Taxa este inclusă și costul de livrare este calculat la finalizarea comenzii",
+      "taxes_included_and_shipping_policy_html": "Taxa este inclusă. <a href=\"{{ link }}\" class=\"link\">Costul de livrare</a> este calculat la finalizarea comenzii.",
+      "taxes_and_shipping_at_checkout": "Taxele și costul de livrare sunt calculate la finalizarea comenzii",
       "add_order_note": "Adaugă observații la comandă",
       "edit_order_note": "Editează observațiile la comandă",
       "order_note": "Observații la comandă",
       "save_note": "Salvează",
       "view_cart": "Vezi coșul",
       "checkout": "Finalizează comanda",
-      "we_accept": "Acceptăm",
-      "taxes_and_shipping_policy_at_checkout_html": "Taxele și <a href=\"{{ link }}\" class=\"link\">costul de livrare<\/a> sunt calculate la finalizarea comenzii",
-      "taxes_included_but_shipping_at_checkout": "Taxa este inclusă și costul de livrare este calculat la finalizarea comenzii",
-      "taxes_included_and_shipping_policy_html": "Taxa este inclusă. <a href=\"{{ link }}\" class=\"link\">Costul de livrare<\/a> este calculat la finalizarea comenzii.",
-      "taxes_and_shipping_at_checkout": "Taxele și costul de livrare sunt calculate la finalizarea comenzii"
+      "we_accept": "Acceptăm"
     },
     "order": {
       "product": "Produs",
@@ -337,7 +342,7 @@
       "increase_quantity": "Crește cantitatea",
       "decrease_quantity": "Scade cantitatea",
       "remove": "Elimină",
-      "remove_with_title": "Eliminați {{ title }}"
+      "remove_with_title": "Elimină {{ title }}"
     },
     "free_shipping_bar": {
       "limit_unreached_html": "Cheltuie încă {{ remaining_amount }} și vei obține livrare gratuită!",
@@ -356,7 +361,7 @@
     },
     "discount": {
       "label": "Cod de reducere",
-      "error": "Introduceți un cod de reducere valid"
+      "error": "Introdu un cod de reducere valid"
     }
   },
   "404": {
@@ -435,6 +440,290 @@
         "one": "A primit {{ count }} recenzie.",
         "other": "A primit {{ count }} recenzii."
       }
+    }
+  },
+  "lp": {
+    "ui": {
+      "yes": "Da",
+      "previous_products": "Produsele anterioare",
+      "next_products": "Produsele următoare",
+      "when_to_take": "Când se ia?",
+      "best_seller": "Cel mai vândut",
+      "menu_heading": "Categorii",
+      "menu_all": "Toate produsele",
+      "ideal_for": "Ideal pentru",
+      "save_percent": "−[percent]%",
+      "save_amount": "−{{ amount }}",
+      "save_discount": "−[discount]",
+      "plan_note": "Economisești [discount], poți sări peste o livrare sau anula oricând",
+      "weeks": "[count] săptămâni",
+      "count": "{{ count }} capsule",
+      "family_pack": "Pachet pentru familie",
+      "per_unit": "per {{ unit }}",
+      "unit_capsule": "capsulă",
+      "unit_softgel": "capsulă moale",
+      "unit_tablet": "comprimat",
+      "add": "Adaugă",
+      "add_rest": "în coș",
+      "in_stock": "În stoc"
+    },
+    "trust": {
+      "guarantee": "60 de zile garanție de returnare a banilor",
+      "shipping": "Livrare gratuită peste {{ amount }}",
+      "shipping_gbp": "Livrare gratuită în Regatul Unit peste {{ amount }}",
+      "shipping_usd": "Livrare gratuită peste {{ amount }}",
+      "tested": "Testat integral de NSF",
+      "made": "Fabricat în SUA",
+      "studied": "Studiat clinic",
+      "secure": "Plată sigură, criptată"
+    },
+    "buy": {
+      "not_sold_separately": "Nu se vinde separat"
+    },
+    "voltage": {
+      "label": "Tensiune",
+      "match": "Se potrivește cu rețeaua electrică din {{ country }}.",
+      "mismatch": "În {{ country }} ai nevoie, de obicei, de {{ voltage }}.",
+      "switch": "Alege {{ voltage }}",
+      "confirm": "Confirm că {{ voltage }} este tensiunea potrivită pentru locul în care voi folosi dispozitivul.",
+      "error": "Confirmă tensiunea ca să poți adăuga produsul în coș.",
+      "choose": "Alege tensiunea"
+    },
+    "seo": {
+      "collection_description": "Descoperă {{ title }} de la LifePharm. Comanzi online, primești acasă și ai 60 de zile garanție de returnare a banilor la fiecare comandă.",
+      "home_h1": "Magazinul oficial LifePharm Europe",
+      "home_description": "LifePharm creează LAMININE și alte suplimente cu bază științifică, care susțin reînnoirea naturală a corpului. 60 de zile garanție de returnare a banilor.",
+      "pages": {
+        "science": {
+          "title": "Știința din spatele LAMININE | LifePharm",
+          "description": "Cum susține LAMININE reînnoirea naturală a corpului: ingredientele, cercetările care stau la bază și studiile publicate, toate într-un singur loc."
+        },
+        "company": {
+          "title": "Despre LifePharm: povestea și echipa de conducere",
+          "description": "Cunoaște LifePharm: istoria noastră, misiunea care ne ghidează și familia Suyanto, care conduce compania și îi duce mai departe viziunea."
+        },
+        "join_us": {
+          "title": "Devino partener independent | LifePharm",
+          "description": "Devino partener independent LifePharm (IBO) și recomandă celor din jur produse în care ai încredere. Află cum începi și ce avantaje ai."
+        },
+        "contact": {
+          "title": "Contact și asistență clienți | LifePharm",
+          "description": "Contactează echipa LifePharm prin telefon, e-mail sau chat și găsește răspunsuri la cele mai frecvente întrebări despre produse și comenzi."
+        },
+        "faq": {
+          "title": "Întrebări frecvente | LifePharm",
+          "description": "Răspunsuri la întrebările frecvente despre comenzile LifePharm, livrare, abonamente, retururi, rambursări și contul tău de client."
+        },
+        "reviews": {
+          "title": "Recenziile clienților | LifePharm",
+          "description": "Citește recenzii verificate despre LAMININE și celelalte produse LifePharm și află ce spun clienții înainte să alegi produsul potrivit."
+        }
+      }
+    },
+    "pay": {
+      "hsa_fsa": "Plătește cu HSA/FSA prin Truemed",
+      "hsa_line": "Plătește cu HSA/FSA",
+      "hsa_cart": "Eligibil HSA/FSA prin Truemed",
+      "hsa_chip": "Eligibil HSA/FSA",
+      "hsa_chip_by": "prin Truemed"
+    },
+    "box": {
+      "view": "Vezi fotografia: {{ item }}"
+    },
+    "locked": {
+      "title": "Nu am găsit produsul"
+    },
+    "proof": {
+      "included": "Include {{ product }} (recenzii: {{ count }})",
+      "rating": "Nota {{ rating }} din 5",
+      "brand": "Recenzii pentru produsele LifePharm: {{ count }}+"
+    },
+    "cart": {
+      "title": "Coșul tău",
+      "items": {
+        "one": "{{ count }} produs",
+        "other": "Produse: {{ count }}"
+      },
+      "subtotal": "Subtotal",
+      "share": "Trimite coșul mai departe",
+      "share_short": "Trimite",
+      "empty_title": "Coșul este gol",
+      "empty_text": "Descoperă suplimentele alimentare, produsele de îngrijire a pielii și dispozitivele Cellnergy.",
+      "shop_all": "Vezi toate produsele",
+      "discover_laminine": "Descoperă LAMININE",
+      "savings": "Economisești",
+      "saving": "Economisești",
+      "remove_title": "Elimini produsul?",
+      "remove_text_html": "Elimini <strong data-lp-rmv-name>acest produs</strong> din coș?",
+      "remove_cancel": "Renunță",
+      "free_delivery_title": "Ai livrare gratuită",
+      "free_delivery_text": "Îți trimitem comanda fără niciun cost de livrare.",
+      "free_order_html": "<strong>Livrare gratuită</strong> la această comandă",
+      "free_chip": "Livrare gratuită",
+      "adding": "Se adaugă în coș",
+      "add_error": "Nu am putut adăuga produsul în coș. Încearcă din nou."
+    },
+    "share": {
+      "title": "Trimite coșul mai departe",
+      "text": "Oricine deschide linkul găsește aceleași produse în coș.",
+      "creating": "Se creează linkul…",
+      "copy": "Copiază linkul",
+      "copied": "Copiat",
+      "copied_status": "Linkul a fost copiat",
+      "failed": "Nu am putut crea linkul. Încearcă din nou.",
+      "retry": "Încearcă din nou",
+      "on": "Trimite prin"
+    },
+    "country": {
+      "label": "Caută o țară",
+      "placeholder": "Caută o țară",
+      "clear": "Șterge căutarea",
+      "empty": "Nicio țară nu corespunde cu „[terms]”. Încearcă numele în engleză sau codul, de exemplu US ori GB.",
+      "count": {
+        "one": "1 țară",
+        "other": "Țări: [count]"
+      }
+    },
+    "plan_confirm": {
+      "eyebrow": "Mai ai de ales un lucru",
+      "title": "Cum vrei să cumperi?",
+      "subscribe": "Abonează-te și economisești",
+      "one_time": "Achiziție unică",
+      "one_time_detail": "O singură comandă, fără abonament.",
+      "every": "Livrare la fiecare [frequency]. Poți sări peste o livrare sau anula oricând.",
+      "save": "Economisești [percent]%",
+      "never": "Nu mă mai întreba"
+    },
+    "chat": {
+      "open": "Scrie-ne pe chat"
+    },
+    "promo_bar": {
+      "ends": "Oferta se încheie pe {{ date }}",
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s"
+    },
+    "gift": {
+      "eyebrow": "Cadou",
+      "free": "Gratuit",
+      "item": "Cadou: {{ gift }}",
+      "shipping": "Livrare gratuită",
+      "value": "în valoare de {{ price }}",
+      "label": "Cadou la o achiziție unică de {{ item }}: {{ gift }}, în valoare de {{ price }}.",
+      "line": "Cadou la {{ item }}"
+    },
+    "referral": {
+      "eyebrow": "Înainte să finalizezi comanda",
+      "title": "Ți-a recomandat cineva LifePharm?",
+      "text": "Adaugă numele persoanei, ca recomandarea să îi fie recunoscută. Durează doar o clipă.",
+      "add": "Adaugă numele",
+      "skip": "Nu, continuă comanda",
+      "never": "Nu mai arăta acest mesaj",
+      "referred_by": "Recomandare de la",
+      "change_label": "Schimbă persoana care ți-a recomandat LifePharm",
+      "remove_label": "Elimină persoana care ți-a recomandat LifePharm",
+      "remove_question": "Elimini această recomandare?",
+      "keep": "Păstrează",
+      "remove": "Elimină",
+      "removed": "Recomandarea a fost eliminată.",
+      "pick_note": "Ai mai comandat? Persoana care ți-a recomandat LifePharm rămâne aceeași.",
+      "add_question": "Vii la recomandarea cuiva?",
+      "add_short": "Adaugă numele"
+    },
+    "region": {
+      "eyebrow": "Regiunea ta",
+      "title": "Comanzi din [country]?",
+      "away": "Acest magazin nu livrează în [country].",
+      "text_uk": "În magazinul din Regatul Unit, prețurile sunt în lire sterline, iar livrarea în Regatul Unit este gratuită peste [amount].",
+      "text_eu": "În magazinul pentru Europa, prețurile sunt în euro, iar livrarea este gratuită peste [amount].",
+      "text_us": "În magazinul din SUA, prețurile sunt în dolari, iar livrarea este gratuită peste [amount].",
+      "text_any": "[store] livrează în [country].",
+      "go": "Mergi la [store]",
+      "stay": "Rămân aici",
+      "store_uk": "Magazinul din Regatul Unit",
+      "store_eu": "Magazinul pentru Europa",
+      "store_us": "Magazinul din SUA",
+      "the_countries": "-",
+      "nav": "Magazinele LifePharm pe regiuni",
+      "region": "Regiune",
+      "name_uk": "Regatul Unit",
+      "name_eu": "Europa",
+      "name_us": "Statele Unite"
+    },
+    "certs": {
+      "patentpending_label": "Brevet în curs de înregistrare",
+      "patentpending_text": "Pentru acest produs a fost depusă o cerere de brevet, aflată în curs de examinare.",
+      "ce_label": "CE",
+      "ce_text": "Respectă cerințele Uniunii Europene privind sănătatea, siguranța și protecția mediului pentru produsele vândute în Spațiul Economic European.",
+      "ul_label": "UL",
+      "ul_text": "Testat și certificat de UL Solutions, organizație independentă specializată în siguranță, conform standardelor sale de siguranță electrică, inclusiv protecția împotriva electrocutării și a incendiilor.",
+      "iso9001_label": "ISO 9001",
+      "iso9001_text": "Fabricat conform unui sistem de management al calității certificat ISO 9001, standardul internațional pentru o calitate constantă a produselor.",
+      "iso14001_label": "ISO 14001",
+      "iso14001_text": "Fabricat conform unui sistem de management de mediu certificat ISO 14001, standardul internațional pentru gestionarea impactului asupra mediului.",
+      "pse_label": "PSE",
+      "pse_text": "Respectă legea japoneză privind siguranța aparatelor și materialelor electrice (PSE), certificare obligatorie pentru produsele electrice vândute în Japonia.",
+      "rohs_label": "RoHS",
+      "rohs_text": "Respectă directiva privind restricționarea substanțelor periculoase, care limitează plumbul, mercurul, cadmiul și alte substanțe periculoase din echipamentele electrice și electronice.",
+      "fcc_label": "FCC",
+      "fcc_text": "Respectă regulile Comisiei Federale pentru Comunicații din SUA, care limitează interferențele electromagnetice emise de dispozitivele electronice.",
+      "cleanlabel_label": "Clean Label",
+      "cleanlabel_text": "Certificat de Clean Label Project, organizație care testează produsele pentru metale grele, reziduuri de pesticide și alți contaminanți.",
+      "haccp_label": "HACCP",
+      "haccp_text": "Fabricat conform HACCP (analiza riscurilor și punctele critice de control), un sistem de siguranță alimentară care identifică și ține sub control riscurile în fiecare etapă de producție.",
+      "nsf_label": "NSF",
+      "nsf_text": "Testat integral de NSF, organizație independentă pentru sănătate publică și siguranță.",
+      "cgmp_label": "cGMP",
+      "cgmp_text": "Fabricat conform bunelor practici de fabricație în vigoare (cGMP), standardul de calitate stabilit de FDA din SUA pentru suplimentele alimentare.",
+      "nongmo_label": "Fără OMG",
+      "nongmo_text": "Fabricat fără ingrediente modificate genetic.",
+      "vegan_label": "Vegan",
+      "vegan_text": "Fabricat fără ingrediente de origine animală.",
+      "halal_label": "Halal",
+      "halal_text": "Certificat halal.",
+      "fos_label": "Friend of the Sea",
+      "fos_text": "Certificat de Friend of the Sea, organizație care stabilește standarde pentru pescuit și acvacultură sustenabile.",
+      "goed_label": "GOED",
+      "goed_text": "Respectă standardele de calitate ale GOED, organizația mondială pentru acizii grași omega-3 EPA și DHA.",
+      "crueltyfree_label": "Netestat pe animale",
+      "crueltyfree_text": "Produsul nu a fost testat pe animale.",
+      "dermatest_label": "5 stele Dermatest",
+      "dermatest_text": "Testat clinic de Dermatest GmbH și distins cu sigiliul de 5 stele.",
+      "monde_label": "Monde Selection",
+      "monde_text": "Premiul de Aur pentru calitate în 2020, acordat de International Quality Institute din Bruxelles."
+    },
+    "timeline": {
+      "laminine_1": "Mai multă energie",
+      "laminine_2": "Somn mai bun",
+      "laminine_3": "Beneficii depline",
+      "lamiderm_apex_smart_serum_1": "Susține colagenul",
+      "lamiderm_apex_smart_serum_2": "Pete mai estompate",
+      "lamiderm_apex_smart_serum_3": "Mai puține riduri",
+      "omnia_1": "Plus de energie",
+      "omnia_2": "Păr și unghii",
+      "omnia_3": "Piele și articulații",
+      "omega_1": "Dispoziție și concentrare",
+      "omega_2": "Susține inima",
+      "omega_3": "Oase și inimă",
+      "immune_1": "Aport de antioxidanți",
+      "immune_2": "Rezistență la stres",
+      "immune_3": "Susține imunitatea",
+      "digestive_1": "Mai puțină balonare",
+      "digestive_2": "Digestie mai bună",
+      "digestive_3": "Echilibru intestinal de durată",
+      "extrim_shape_1": "Mai puține pofte",
+      "extrim_shape_2": "Susține metabolismul",
+      "extrim_shape_3": "Susține echilibrul glicemic",
+      "refive_1": "Energie și somn",
+      "refive_2": "Susține imunitatea",
+      "refive_3": "Vitalitate de durată",
+      "cellnergy_power_cream_1": "Căldură care relaxează",
+      "cellnergy_power_cream_2": "Somn mai bun",
+      "cellnergy_power_cream_3": "Confort de durată",
+      "cellnergy_wellness_1": "Căldură și calm",
+      "cellnergy_wellness_2": "Circulație mai bună",
+      "cellnergy_wellness_3": "Refacere și reînnoire"
     }
   }
 }

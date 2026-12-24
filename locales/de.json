@@ -87,7 +87,7 @@
       "view_in_space": "In deinem Bereich ansehen",
       "taxes_included": "inkl. MwSt.",
       "taxes_excluded": "zzgl. MwSt.",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Versandkosten<\/a> werden an der Kasse berechnet",
+      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Versandkosten</a> werden an der Kasse berechnet",
       "size_chart": "Größentabelle",
       "available_colors_count": {
         "one": "{{ count }} Farbe verfügbar",
@@ -161,6 +161,11 @@
       "sort_by": "Sortieren nach",
       "remove_filter": "Filter \"{{ name }}\" entfernen",
       "no_results": "Keine Produkte, die diesen Filterkriterien entsprechen.",
+      "filtered_count": "{{ count }} von {{ total }} Produkten",
+      "show_results": {
+        "one": "{{ count }} Produkt anzeigen",
+        "other": "{{ count }} Produkte anzeigen"
+      },
       "price_range_to": "bis",
       "price_filter_from": "Preis von",
       "price_filter_to": "Preis bis",
@@ -309,6 +314,7 @@
       "title": "Warenkorb",
       "empty": "Dein Warenkorb ist leer",
       "item_count": {
+        "zero": "{{ count }} Artikel",
         "one": "{{ count }} Artikel",
         "other": "{{ count }} Artikel"
       },
@@ -434,6 +440,290 @@
         "one": "Es hat {{ count }} Bewertung erhalten.",
         "other": "Es hat {{ count }} Bewertungen erhalten."
       }
+    }
+  },
+  "lp": {
+    "ui": {
+      "yes": "Ja",
+      "previous_products": "Vorherige Produkte",
+      "next_products": "Nächste Produkte",
+      "when_to_take": "Wann einnehmen?",
+      "best_seller": "Bestseller",
+      "menu_heading": "Nach Kategorie",
+      "menu_all": "Alle Produkte",
+      "ideal_for": "Ideal für",
+      "save_percent": "[percent] % sparen",
+      "save_amount": "{{ amount }} sparen",
+      "save_discount": "[discount] sparen",
+      "plan_note": "[discount] sparen, jederzeit aussetzen oder kündigen",
+      "weeks": "[count] Wochen",
+      "count": "{{ count }} Kapseln",
+      "family_pack": "Familienpackung",
+      "per_unit": "pro {{ unit }}",
+      "unit_capsule": "Kapsel",
+      "unit_softgel": "Softgel-Kapsel",
+      "unit_tablet": "Tablette",
+      "add": "In den Korb",
+      "add_rest": "legen",
+      "in_stock": "Auf Lager"
+    },
+    "trust": {
+      "guarantee": "60-Tage-Geld-zurück-Garantie",
+      "shipping": "Versandkostenfrei ab {{ amount }}",
+      "shipping_gbp": "Versandkostenfrei in UK ab {{ amount }}",
+      "shipping_usd": "Versandkostenfrei ab {{ amount }}",
+      "tested": "Vollständig NSF-getestet",
+      "made": "Hergestellt in den USA",
+      "studied": "Klinisch untersucht",
+      "secure": "Sicher und verschlüsselt bezahlen"
+    },
+    "buy": {
+      "not_sold_separately": "Nicht einzeln erhältlich"
+    },
+    "voltage": {
+      "label": "Spannung",
+      "match": "Passt zum Stromnetz in deinem Land ({{ country }}).",
+      "mismatch": "Für dein Land ({{ country }}) brauchst du in der Regel {{ voltage }}.",
+      "switch": "Zu {{ voltage }} wechseln",
+      "confirm": "Ich bestätige, dass {{ voltage }} für meinen Einsatzort die richtige Spannung ist.",
+      "error": "Bitte bestätige zuerst die Spannung, dann kommt das Gerät in den Warenkorb.",
+      "choose": "Spannung wählen"
+    },
+    "seo": {
+      "collection_description": "{{ title }} von LifePharm online kaufen, mit 60-Tage-Geld-zurück-Garantie auf jede Bestellung.",
+      "home_h1": "LifePharm Europe: offizieller Onlineshop",
+      "home_description": "LifePharm ist die Marke hinter LAMININE: forschungsbasierte Nahrungsergänzung für die natürliche Erneuerung, mit 60-Tage-Geld-zurück-Garantie.",
+      "pages": {
+        "science": {
+          "title": "LAMININE und die Forschung dahinter | LifePharm",
+          "description": "Wie LAMININE die natürliche Erneuerung des Körpers unterstützt: die Inhaltsstoffe, die Forschung dahinter und die veröffentlichten Studien im Überblick."
+        },
+        "company": {
+          "title": "Über LifePharm: Geschichte und Unternehmensführung",
+          "description": "Lerne LifePharm kennen: woher wir kommen, was uns antreibt und welche Familie hinter dem Unternehmen steht und es heute führt."
+        },
+        "join_us": {
+          "title": "IBO werden: selbstständig mit LifePharm",
+          "description": "Mach dich als LifePharm-IBO (Independent Business Owner) selbstständig und empfiehl Produkte, von denen du überzeugt bist, den Menschen in deinem Umfeld."
+        },
+        "contact": {
+          "title": "Kontakt zum LifePharm-Kundenservice",
+          "description": "So erreichst du den LifePharm-Kundenservice: per Telefon, E-Mail oder Live-Chat. Dazu findest du hier Antworten auf häufige Fragen."
+        },
+        "faq": {
+          "title": "Häufige Fragen an den Kundenservice | LifePharm",
+          "description": "Antworten auf häufige Fragen zu LifePharm: alles Wichtige zu Bestellung, Lieferung, Abo, Rückgabe und Kundenkonto auf einen Blick."
+        },
+        "reviews": {
+          "title": "Kundenbewertungen | LifePharm",
+          "description": "Verifizierte Kundenbewertungen zu LAMININE und weiteren LifePharm-Produkten: Lies hier, welche Erfahrungen andere damit gemacht haben."
+        }
+      }
+    },
+    "pay": {
+      "hsa_fsa": "Mit HSA/FSA über Truemed bezahlen",
+      "hsa_line": "Mit HSA/FSA bezahlen",
+      "hsa_cart": "HSA/FSA-fähig über Truemed",
+      "hsa_chip": "HSA/FSA-fähig",
+      "hsa_chip_by": "über Truemed"
+    },
+    "box": {
+      "view": "Foto ansehen: {{ item }}"
+    },
+    "locked": {
+      "title": "Produkt nicht gefunden"
+    },
+    "proof": {
+      "included": "Enthält {{ product }} ({{ count }} Bewertungen)",
+      "rating": "Mit {{ rating }} von 5 Sternen bewertet",
+      "brand": "Über {{ count }} Bewertungen für LifePharm-Produkte"
+    },
+    "cart": {
+      "title": "Dein Warenkorb",
+      "items": {
+        "one": "{{ count }} Artikel",
+        "other": "{{ count }} Artikel"
+      },
+      "subtotal": "Zwischensumme",
+      "share": "Warenkorb teilen",
+      "share_short": "Teilen",
+      "empty_title": "Dein Warenkorb ist leer",
+      "empty_text": "Stöbere in unserer Nahrungsergänzung, der Hautpflege und den Cellnergy-Geräten.",
+      "shop_all": "Alle Produkte ansehen",
+      "discover_laminine": "LAMININE entdecken",
+      "savings": "Du sparst",
+      "saving": "Du sparst",
+      "remove_title": "Artikel entfernen?",
+      "remove_text_html": "<strong data-lp-rmv-name>Diesen Artikel</strong> aus dem Warenkorb entfernen?",
+      "remove_cancel": "Abbrechen",
+      "free_delivery_title": "Kostenloser Versand gesichert",
+      "free_delivery_text": "Wir liefern deine Bestellung ohne Versandkosten.",
+      "free_order_html": "<strong>Kostenloser Versand</strong> für diese Bestellung",
+      "free_chip": "Kostenloser Versand",
+      "adding": "Wird in den Warenkorb gelegt",
+      "add_error": "Das Produkt konnte nicht in den Warenkorb gelegt werden. Bitte versuch es noch einmal."
+    },
+    "share": {
+      "title": "Warenkorb teilen",
+      "text": "Wer diesen Link öffnet, findet dieselben Produkte im eigenen Warenkorb.",
+      "creating": "Link wird erstellt …",
+      "copy": "Link kopieren",
+      "copied": "Kopiert",
+      "copied_status": "Link in die Zwischenablage kopiert",
+      "failed": "Der Link konnte nicht erstellt werden. Bitte versuch es noch einmal.",
+      "retry": "Noch einmal versuchen",
+      "on": "Teilen über"
+    },
+    "country": {
+      "label": "Länder durchsuchen",
+      "placeholder": "Land suchen",
+      "clear": "Suche löschen",
+      "empty": "Kein Land passt zu „[terms]“. Versuch es mit dem englischen Namen oder dem Kürzel, zum Beispiel US oder GB.",
+      "count": {
+        "one": "1 Land",
+        "other": "[count] Länder"
+      }
+    },
+    "plan_confirm": {
+      "eyebrow": "Nur noch eine Frage",
+      "title": "Wie möchtest du kaufen?",
+      "subscribe": "Spar-Abo",
+      "one_time": "Einmalkauf",
+      "one_time_detail": "Eine einzelne Bestellung, kein Abo.",
+      "every": "Lieferung alle [frequency]. Jederzeit aussetzen oder kündigen.",
+      "save": "[percent] % sparen",
+      "never": "Nicht mehr fragen"
+    },
+    "chat": {
+      "open": "Mit uns chatten"
+    },
+    "promo_bar": {
+      "ends": "Angebot gültig bis {{ date }}",
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s"
+    },
+    "gift": {
+      "eyebrow": "Gratisgeschenk",
+      "free": "Gratis",
+      "item": "{{ gift }} gratis dazu",
+      "shipping": "Kostenloser Versand",
+      "value": "Wert: {{ price }}",
+      "label": "Gratisgeschenk beim Einmalkauf von {{ item }}: {{ gift }} im Wert von {{ price }}.",
+      "line": "Gratis zu {{ item }}"
+    },
+    "referral": {
+      "eyebrow": "Bevor du zur Kasse gehst",
+      "title": "Hat dir jemand LifePharm empfohlen?",
+      "text": "Gib den Namen an, damit deine Bestellung der richtigen Person zugeordnet wird. Das dauert nur einen Moment.",
+      "add": "Empfehlung angeben",
+      "skip": "Nein, weiter zur Kasse",
+      "never": "Nicht mehr anzeigen",
+      "referred_by": "Empfohlen von",
+      "change_label": "Empfehlung ändern",
+      "remove_label": "Empfehlung entfernen",
+      "remove_question": "Diese Empfehlung entfernen?",
+      "keep": "Behalten",
+      "remove": "Entfernen",
+      "removed": "Empfehlung entfernt.",
+      "pick_note": "Schon einmal bestellt? Dann bleibt deine bisherige Empfehlung bestehen.",
+      "add_question": "Hat dir jemand LifePharm empfohlen?",
+      "add_short": "Empfehlung angeben"
+    },
+    "region": {
+      "eyebrow": "Deine Region",
+      "title": "Dein Standort: [country]?",
+      "away": "Dieser Shop liefert nicht in dein Land ([country]).",
+      "text_uk": "In unserem UK-Shop gelten alle Preise in Pfund. Innerhalb des Vereinigten Königreichs liefern wir ab [amount] versandkostenfrei.",
+      "text_eu": "In unserem Europa-Shop gelten alle Preise in Euro. Ab [amount] liefern wir versandkostenfrei.",
+      "text_us": "In unserem US-Shop gelten alle Preise in Dollar. Ab [amount] liefern wir versandkostenfrei.",
+      "text_any": "Unser [store] liefert in dein Land ([country]).",
+      "go": "Zum [store]",
+      "stay": "Hier bleiben",
+      "store_uk": "UK-Shop",
+      "store_eu": "Europa-Shop",
+      "store_us": "US-Shop",
+      "the_countries": "GB US NL PH",
+      "nav": "LifePharm-Shops nach Region",
+      "region": "Region",
+      "name_uk": "Vereinigtes Königreich",
+      "name_eu": "Europa",
+      "name_us": "USA"
+    },
+    "certs": {
+      "patentpending_label": "Patent angemeldet",
+      "patentpending_text": "Für dieses Produkt wurde ein Patent angemeldet, die Entscheidung steht noch aus.",
+      "ce_label": "CE",
+      "ce_text": "Erfüllt die Anforderungen der Europäischen Union an Gesundheit, Sicherheit und Umweltschutz, die für Produkte im Europäischen Wirtschaftsraum gelten.",
+      "ul_label": "UL",
+      "ul_text": "Von UL Solutions, dem unabhängigen Unternehmen für Sicherheitsforschung, nach dessen Normen für elektrische Sicherheit geprüft und zertifiziert. Dazu gehört der Schutz vor Stromschlag und Brand.",
+      "iso9001_label": "ISO 9001",
+      "iso9001_text": "Hergestellt unter einem Qualitätsmanagementsystem, das nach ISO 9001 zertifiziert ist, der internationalen Norm für gleichbleibende Produktqualität.",
+      "iso14001_label": "ISO 14001",
+      "iso14001_text": "Hergestellt unter einem Umweltmanagementsystem, das nach ISO 14001 zertifiziert ist, der internationalen Norm für den Umgang mit Umweltauswirkungen.",
+      "pse_label": "PSE",
+      "pse_text": "Entspricht dem japanischen Gesetz zur Sicherheit elektrischer Geräte und Materialien (PSE). Diese Zertifizierung ist für Elektroprodukte in Japan Pflicht.",
+      "rohs_label": "RoHS",
+      "rohs_text": "Entspricht der RoHS-Richtlinie, die Blei, Quecksilber, Cadmium und andere gefährliche Stoffe in Elektro- und Elektronikgeräten beschränkt.",
+      "fcc_label": "FCC",
+      "fcc_text": "Entspricht den Vorgaben der US-Behörde FCC (Federal Communications Commission), die elektromagnetische Störungen durch elektronische Geräte begrenzen.",
+      "cleanlabel_label": "Clean Label",
+      "cleanlabel_text": "Zertifiziert vom Clean Label Project, das Produkte auf Schwermetalle, Pestizidrückstände und andere Verunreinigungen testet.",
+      "haccp_label": "HACCP",
+      "haccp_text": "Hergestellt nach HACCP (Hazard Analysis and Critical Control Points), einem System der Lebensmittelsicherheit, das Gefahren in jedem Produktionsschritt erkennt und beherrscht.",
+      "nsf_label": "NSF",
+      "nsf_text": "Vollständig getestet von NSF, der unabhängigen Organisation für öffentliche Gesundheit und Sicherheit.",
+      "cgmp_label": "cGMP",
+      "cgmp_text": "Hergestellt nach der aktuellen Guten Herstellungspraxis (cGMP), dem Qualitätsstandard der US-Behörde FDA für Nahrungsergänzungsmittel.",
+      "nongmo_label": "Ohne GVO",
+      "nongmo_text": "Ohne gentechnisch veränderte Zutaten hergestellt.",
+      "vegan_label": "Vegan",
+      "vegan_text": "Ohne Zutaten tierischen Ursprungs hergestellt.",
+      "halal_label": "Halal",
+      "halal_text": "Halal-zertifiziert.",
+      "fos_label": "Friend of the Sea",
+      "fos_text": "Zertifiziert von Friend of the Sea, einer Organisation, die Standards für nachhaltige Fischerei und Aquakultur setzt.",
+      "goed_label": "GOED",
+      "goed_text": "Erfüllt die Qualitätsstandards der GOED, der Global Organization for EPA and DHA Omega-3s.",
+      "crueltyfree_label": "Tierversuchsfrei",
+      "crueltyfree_text": "Nicht an Tieren getestet.",
+      "dermatest_label": "5 Sterne von Dermatest",
+      "dermatest_text": "Von der Dermatest GmbH klinisch getestet und mit dem 5-Sterne-Siegel ausgezeichnet.",
+      "monde_label": "Monde Selection",
+      "monde_text": "Gold Quality Award 2020 des International Quality Institute in Brüssel."
+    },
+    "timeline": {
+      "laminine_1": "Mehr Energie",
+      "laminine_2": "Besserer Schlaf",
+      "laminine_3": "Volle Entfaltung",
+      "lamiderm_apex_smart_serum_1": "Unterstützung fürs Kollagen",
+      "lamiderm_apex_smart_serum_2": "Dunkle Flecken verblassen",
+      "lamiderm_apex_smart_serum_3": "Weniger Falten",
+      "omnia_1": "Neue Energie",
+      "omnia_2": "Haare und Nägel",
+      "omnia_3": "Haut und Gelenke",
+      "omega_1": "Stimmung und Fokus",
+      "omega_2": "Unterstützung fürs Herz",
+      "omega_3": "Knochen und Herz",
+      "immune_1": "Antioxidative Unterstützung",
+      "immune_2": "Gelassener bei Stress",
+      "immune_3": "Unterstützung fürs Immunsystem",
+      "digestive_1": "Weniger Blähungen",
+      "digestive_2": "Mehr Darmgesundheit",
+      "digestive_3": "Darmgesundheit auf Dauer",
+      "extrim_shape_1": "Weniger Heißhunger",
+      "extrim_shape_2": "Unterstützung für den Stoffwechsel",
+      "extrim_shape_3": "Unterstützung für den Blutzucker",
+      "refive_1": "Energie und Schlaf",
+      "refive_2": "Unterstützung fürs Immunsystem",
+      "refive_3": "Vitalität auf Dauer",
+      "cellnergy_power_cream_1": "Wohltuende Wärme",
+      "cellnergy_power_cream_2": "Besserer Schlaf",
+      "cellnergy_power_cream_3": "Anhaltend wohltuend",
+      "cellnergy_wellness_1": "Wärme und Ruhe",
+      "cellnergy_wellness_2": "Bessere Durchblutung",
+      "cellnergy_wellness_3": "Regeneration und Erneuerung"
     }
   }
 }

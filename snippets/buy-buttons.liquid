@@ -73,7 +73,7 @@ Supported variables
           <span class="lp-pdp-price lp-pdp-price--atc">
             <span class="lp-pdp-price__now price-item--regular">{{ lp_v.price | money }}</span>
             <s class="lp-pdp-price__was" data-base="{{ lp_base | money_without_currency }}" data-base-text="{{ lp_base | money | strip_html | escape }}" data-price="{{ lp_v.price | money_without_currency }}" {% unless lp_base > lp_v.price %}hidden{% endunless %}>{% if lp_base > lp_v.price %}{{ lp_base | money }}{% endif %}</s>
-            <span class="lp-pdp-price__tag" hidden></span>
+            <span class="lp-pdp-price__tag" data-save="{{ 'lp.ui.save_percent' | t | escape }}" hidden></span>
           </span>
         {%- endif -%}
       </span>

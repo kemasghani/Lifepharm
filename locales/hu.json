@@ -1,0 +1,729 @@
+{
+  "general": {
+    "page": "{{ page }}. oldal",
+    "home": "Kezdőlap",
+    "accessibility": {
+      "skip_to_content": "Ugrás a tartalomhoz",
+      "pagination": "Oldalszámozás",
+      "go_to_page": "Ugrás ide: {{ index }}. oldal",
+      "go_to_item": "Ugrás ide: {{ index }}. elem",
+      "item_nth_of_count": "{{ index }}. elem, összesen {{ count }}",
+      "drag": "Húzás",
+      "close": "Bezárás",
+      "next": "Következő",
+      "previous": "Előző",
+      "play_video": "Videó lejátszása",
+      "read_more": "Tovább"
+    },
+    "label": {
+      "color": "Szín,Color,Colour",
+      "white": "Fehér",
+      "size": "Kiszerelés"
+    },
+    "social": {
+      "follow_on": "Kövessen minket: {{ social_media }}",
+      "share": "Megosztás",
+      "share_on": "Megosztás: {{ social_media }}",
+      "share_email": "Megosztás e-mailben"
+    },
+    "rating": {
+      "info": "{{ rating_max }} csillagból {{ rating_value }}"
+    },
+    "newsletter": {
+      "email": "E-mail-cím",
+      "subscribe": "Feliratkozás",
+      "notify_me": "Értesítést kérek",
+      "subscribed_successfully": "Sikeresen feliratkozott hírlevelünkre."
+    },
+    "localization": {
+      "country": "Ország",
+      "language": "Nyelv",
+      "change_country_accessibility_text": "Ország vagy pénznem módosítása",
+      "change_language_accessibility_text": "Nyelv módosítása"
+    },
+    "privacy_bar": {
+      "accept": "Elfogadom",
+      "decline": "Elutasítom"
+    },
+    "form": {
+      "max_characters": "Legfeljebb {{ max_chars }} karakter"
+    },
+    "on_boarding": {
+      "blog_post_category": "Kategória",
+      "blog_post_title": "Cikk",
+      "blog_post_excerpt": "Ide kerül a blogbejegyzés szövege.",
+      "product_vendor": "Gyártó",
+      "product_title": "Termék",
+      "product_description": "Ide kerül a termék leírása.",
+      "collection_title": "Kollekció"
+    }
+  },
+  "header": {
+    "general": {
+      "account": "Fiók",
+      "login": "Bejelentkezés",
+      "menu": "Menü",
+      "search": "Keresés",
+      "cart": "Kosár"
+    }
+  },
+  "product": {
+    "general": {
+      "description": "Leírás",
+      "view_product": "Megnézem",
+      "quick_add": "+ Kosárba",
+      "add_to_cart_short": "+ Kosárba",
+      "add_to_cart_button": "Kosárba",
+      "pre_order_button": "Előrendelés",
+      "sold_out_button": "Elfogyott",
+      "unavailable_button": "Nem elérhető",
+      "added_to_cart": "A termék a kosárba került.",
+      "added_to_cart_with_title": "A kosárba került: {{ product_title }}",
+      "sold_out_badge": "Elfogyott",
+      "on_sale_badge": "Akció",
+      "discount_badge_html": "Különleges ajánlat: {{ savings }} megtakarítás",
+      "sku": "Cikkszám:",
+      "variant": "Változat",
+      "view_in_space": "Megnézem az otthonomban",
+      "taxes_included": "Az ár tartalmazza az áfát.",
+      "taxes_excluded": "Az ár nem tartalmazza az áfát.",
+      "shipping_policy_html": "A <a href=\"{{ link }}\" class=\"link\">szállítási költséget</a> a pénztárnál számítjuk ki",
+      "size_chart": "Mérettáblázat",
+      "available_colors_count": {
+        "one": "{{ count }} szín kapható",
+        "other": "{{ count }} szín kapható"
+      }
+    },
+    "gallery": {
+      "close": "Galéria bezárása",
+      "zoom": "Nagyítás",
+      "error": "A kép nem tölthető be"
+    },
+    "price": {
+      "regular_price": "Normál ár",
+      "sale_price": "Akciós ár",
+      "from_price_html": "Kezdőár: {{ price_min }}"
+    },
+    "quantity": {
+      "label": "Mennyiség",
+      "increase_quantity": "Mennyiség növelése",
+      "decrease_quantity": "Mennyiség csökkentése",
+      "minimum_of": "Legalább {{ min }} db",
+      "maximum_of": "Legfeljebb {{ max }} db",
+      "increment_of": "{{ step }} darabonként rendelhető"
+    },
+    "volume_pricing": {
+      "title": "Mennyiségi kedvezmény",
+      "minimum": "{{ minimum_quantity }}+",
+      "price_at_each": "{{ price }}/db"
+    },
+    "rating_count": {
+      "zero": "Még nincs vélemény",
+      "one": "{{ count }} vélemény",
+      "other": "{{ count }} vélemény"
+    },
+    "inventory": {
+      "in_stock": "Raktáron",
+      "oversell_stock": "Hamarosan újra kapható",
+      "incoming_stock": "Újra kapható: {{ next_incoming_date }}",
+      "low_stock_with_quantity_count": {
+        "one": "Már csak {{count}} db van raktáron",
+        "other": "Már csak {{count}} db van raktáron"
+      }
+    },
+    "store_availability": {
+      "view_store_info": "Az üzlet adatai",
+      "check_other_stores": "Készlet más üzletekben",
+      "pick_up_available": "Személyesen átvehető",
+      "pick_up_currently_unavailable": "Személyes átvétel jelenleg nem lehetséges",
+      "pick_up_available_at": "Személyesen átvehető itt: {{ location_name }}",
+      "pick_up_unavailable_at": "Jelenleg nem vehető át itt: {{ location_name }}"
+    }
+  },
+  "collection": {
+    "general": {
+      "empty_collection": "Ebben a kollekcióban még nincs termék",
+      "all_collections": "Összes kollekció",
+      "no_collections": "Ebben az üzletben még nincs kollekció.",
+      "continue_shopping": "Vásárlás folytatása"
+    },
+    "products_count": {
+      "zero": "0 termék",
+      "one": "1 termék",
+      "other": "{{ count }} termék"
+    },
+    "faceting": {
+      "filters": "Szűrők",
+      "filter_and_sort": "Szűrés és rendezés",
+      "filter_button": "Szűrés",
+      "clear_filters": "Szűrők törlése",
+      "apply_filters": "Alkalmazás",
+      "sort_by": "Rendezés",
+      "remove_filter": "„{{ name }}” szűrő törlése",
+      "no_results": "Nincs a szűrésnek megfelelő termék.",
+      "filtered_count": "{{ count }} / {{ total }} termék",
+      "show_results": {
+        "one": "{{ count }} termék megjelenítése",
+        "other": "{{ count }} termék megjelenítése"
+      },
+      "price_range_to": "–",
+      "price_filter_from": "Legalacsonyabb ár",
+      "price_filter_to": "Legmagasabb ár",
+      "price_filter": "{{ min_price }} – {{ max_price }}",
+      "availability_label": "Csak raktáron lévő termékek"
+    }
+  },
+  "blog": {
+    "general": {
+      "empty_blog": "Még nincs bejegyzés a blogban",
+      "back_to_home": "Vissza a kezdőlapra",
+      "view": "Megnézem",
+      "all_posts": "Összes bejegyzés"
+    },
+    "post": {
+      "written_by": "Szerző: {{ author }}",
+      "share": "Megosztás",
+      "tags": "Címkék",
+      "continue_reading": "Olvasson tovább"
+    },
+    "comments": {
+      "leave_comment": "Szóljon hozzá",
+      "moderated": "A hozzászólások moderálás után jelennek meg.",
+      "name": "Név",
+      "email": "E-mail-cím",
+      "message": "Üzenet",
+      "submit": "Küldés",
+      "comment_sent": "Hozzászólását megkaptuk. Moderálás után, rövid időn belül közzétesszük.",
+      "comment_published": "Hozzászólása megjelent.",
+      "count": {
+        "zero": "{{ count }} hozzászólás",
+        "one": "{{ count }} hozzászólás",
+        "other": "{{ count }} hozzászólás"
+      }
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Név",
+      "email": "E-mail-cím",
+      "message": "Üzenet",
+      "submit": "Üzenet küldése",
+      "success_message": "Üzenetét elküldtük."
+    }
+  },
+  "customer": {
+    "account": {
+      "welcome": "Üdvözöljük, {{first_name}}",
+      "tagline": "Itt megtekintheti rendeléseit, és kezelheti fiókja adatait.",
+      "orders": "Rendelések",
+      "addresses": "Címek",
+      "logout": "Kijelentkezés",
+      "no_orders": "Még nincs leadott rendelése.",
+      "continue_shopping": "Vásárlás folytatása"
+    },
+    "login": {
+      "title": "Bejelentkezés",
+      "email": "E-mail-cím",
+      "password": "Jelszó",
+      "submit": "Bejelentkezés",
+      "forgot_password": "Elfelejtette a jelszavát?",
+      "sign_up": "Regisztráció"
+    },
+    "recover_password": {
+      "title": "Elfelejtett jelszó",
+      "email": "E-mail-cím",
+      "submit": "Új jelszót kérek",
+      "back_to_login": "Vissza a bejelentkezéshez",
+      "success_message": "E-mailben elküldtük a jelszó visszaállításához szükséges tudnivalókat."
+    },
+    "register": {
+      "title": "Regisztráció",
+      "first_name": "Keresztnév",
+      "last_name": "Vezetéknév",
+      "email": "E-mail-cím",
+      "password": "Jelszó",
+      "accepts_marketing": "Feliratkozom a hírlevélre",
+      "submit": "Fiók létrehozása",
+      "login": "Bejelentkezés"
+    },
+    "activate_account": {
+      "title": "Fiók aktiválása",
+      "instructions": "Fiókja létrehozásához adjon meg egy jelszót:",
+      "password": "Jelszó",
+      "password_confirmation": "Jelszó megerősítése",
+      "submit": "Aktiválás",
+      "cancel": "Mégse"
+    },
+    "reset_password": {
+      "title": "Új jelszó megadása",
+      "password": "Jelszó",
+      "password_confirmation": "Jelszó megerősítése",
+      "submit": "Jelszó mentése"
+    },
+    "order": {
+      "order": "Rendelés",
+      "order_name": "Rendelés: {{name}}",
+      "view_details": "Rendelés részletei",
+      "back": "Vissza",
+      "date": "Dátum",
+      "payment_status": "Fizetés állapota",
+      "fulfillment_status": "Teljesítés állapota",
+      "cancelled_on": "Lemondva: {{date}}. Ok: {{reason}}",
+      "product": "Termék",
+      "quantity": "Mennyiség",
+      "fulfillment_with_number": "Rendelését feladtuk: {{date}}. A csomagot ezzel a számmal követheti: {{tracking_number}}.",
+      "fulfillment": "Rendelését feladtuk: {{date}}.",
+      "track_shipment": "Csomagkövetés",
+      "subtotal": "Részösszeg",
+      "discount": "Kedvezmény",
+      "shipping": "Szállítás",
+      "taxes_included": "Áfával együtt",
+      "taxes_excluded": "Áfa nélkül",
+      "total_duties": "Vám",
+      "refunded_amount": "Visszatérített összeg",
+      "total": "Végösszeg",
+      "shipping_address": "Szállítási cím",
+      "billing_address": "Számlázási cím"
+    },
+    "addresses": {
+      "no_addresses": "Még nincs mentett címe.",
+      "add_address": "Új cím",
+      "edit_address": "Cím szerkesztése",
+      "save_address": "Cím mentése",
+      "edit": "Szerkesztés",
+      "delete": "Törlés",
+      "default_address": "Alapértelmezett cím",
+      "address_title": "{{ position }}. cím",
+      "delete_confirm": "Törli ezt a címet? A művelet nem vonható vissza.",
+      "fill_form": "Kérjük, töltse ki az alábbi mezőket:",
+      "first_name": "Keresztnév",
+      "last_name": "Vezetéknév",
+      "company": "Cég",
+      "phone": "Telefonszám",
+      "address1": "Utca, házszám",
+      "address2": "Emelet, ajtó",
+      "city": "Település",
+      "zip": "Irányítószám",
+      "country": "Ország",
+      "province": "Megye",
+      "set_default": "Legyen ez az alapértelmezett cím"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Kosár",
+      "empty": "A kosár üres",
+      "item_count": {
+        "zero": "{{ count }} termék",
+        "one": "{{ count }} termék",
+        "other": "{{ count }} termék"
+      },
+      "continue_shopping": "Vásárlás folytatása",
+      "weight": "Súly",
+      "subtotal": "Részösszeg",
+      "total": "Végösszeg",
+      "taxes_and_shipping_policy_at_checkout_html": "Az adót és a <a href=\"{{ link }}\" class=\"link\">szállítási költséget</a> a pénztárnál számítjuk ki",
+      "taxes_included_but_shipping_at_checkout": "Az ár tartalmazza az áfát, a szállítási költséget a pénztárnál számítjuk ki",
+      "taxes_included_and_shipping_policy_html": "Az ár tartalmazza az áfát. A <a href=\"{{ link }}\" class=\"link\">szállítási költséget</a> a pénztárnál számítjuk ki.",
+      "taxes_and_shipping_at_checkout": "Az adót és a szállítási költséget a pénztárnál számítjuk ki",
+      "add_order_note": "Megjegyzés hozzáadása",
+      "edit_order_note": "Megjegyzés szerkesztése",
+      "order_note": "Megjegyzés a rendeléshez",
+      "save_note": "Mentés",
+      "view_cart": "Kosár megtekintése",
+      "checkout": "Tovább a pénztárhoz",
+      "we_accept": "Elfogadott fizetési módok"
+    },
+    "order": {
+      "product": "Termék",
+      "total": "Végösszeg",
+      "quantity": "Mennyiség",
+      "change_quantity": "Mennyiség módosítása",
+      "increase_quantity": "Mennyiség növelése",
+      "decrease_quantity": "Mennyiség csökkentése",
+      "remove": "Eltávolítás",
+      "remove_with_title": "Eltávolítás: {{ title }}"
+    },
+    "free_shipping_bar": {
+      "limit_unreached_html": "Még {{ remaining_amount }}, és ingyenes a szállítás",
+      "limit_reached_html": "A szállítás ingyenes"
+    },
+    "shipping_estimator": {
+      "estimate_shipping": "Szállítási költség becslése",
+      "country": "Ország",
+      "province": "Megye",
+      "zip": "Irányítószám",
+      "estimate": "Számítás",
+      "no_results": "Sajnáljuk, erre a címre nem szállítunk.",
+      "one_result": "Erre a címre egy szállítási díj érhető el:",
+      "multiple_results": "Erre a címre több szállítási díj közül választhat:",
+      "error": "Hiba történt a szállítási díjak lekérésekor:"
+    },
+    "discount": {
+      "label": "Kedvezménykód",
+      "error": "Kérjük, érvényes kedvezménykódot adjon meg"
+    }
+  },
+  "404": {
+    "general": {
+      "title": "Az oldal nem található",
+      "continue_shopping": "Vásárlás folytatása"
+    }
+  },
+  "search": {
+    "general": {
+      "title": "Keresés",
+      "terms": "Találatok erre: „{{ terms }}”",
+      "search_placeholder": "Mit keres?",
+      "products": "Termékek",
+      "suggestions": "Javaslatok",
+      "collections": "Kollekciók",
+      "articles": "Blogbejegyzések",
+      "pages": "Oldalak",
+      "clear": "Törlés",
+      "view_all": "Összes megtekintése",
+      "view_all_results": "Összes találat megtekintése",
+      "no_results": "Nincs találat."
+    },
+    "results_count": {
+      "zero": "0 találat erre: „{{ terms }}”",
+      "one": "1 találat erre: „{{ terms }}”",
+      "other": "{{ count }} találat erre: „{{ terms }}”"
+    }
+  },
+  "gift_card": {
+    "general": {
+      "title": "Íme az ajándékkártyája",
+      "copy": "Másolás",
+      "print": "Nyomtatás",
+      "scan": "vagy olvassa be ezt a QR-kódot",
+      "back_to_store": "Vissza az üzletbe"
+    },
+    "issued": {
+      "remaining_amount": "Fennmaradó összeg",
+      "out_of_html": "/ {{ initial_value }}",
+      "redeem_instructions": "Az ajándékkártyát ezzel a kóddal válthatja be a pénztárnál:",
+      "code": "Ajándékkártya kódja",
+      "expires_on": "Lejárat: {{ expires_on }}",
+      "expired": "Ajándékkártyája lejárt, vagy már nem használható fel.",
+      "add_to_apple_wallet": "Hozzáadás az Apple Wallethoz"
+    },
+    "recipient": {
+      "checkbox": "Ajándékba szeretném küldeni",
+      "email_label": "A címzett e-mail-címe",
+      "name_label": "A címzett neve (nem kötelező)",
+      "send_on_label": "Küldés napja (nem kötelező)",
+      "message_label": "Üzenet (nem kötelező)"
+    }
+  },
+  "password": {
+    "general": {
+      "follow_us": "Kövessen minket",
+      "powered_by": "Az üzletet működteti:",
+      "store_owner": "Ön az üzlet tulajdonosa?",
+      "login": "Bejelentkezés"
+    },
+    "storefront_access": {
+      "enter_password": "Belépés jelszóval",
+      "store_access": "Belépés az üzletbe",
+      "instructions": "Az üzlet megtekintéséhez adja meg a jelszót",
+      "password": "Jelszó",
+      "enter_store": "Belépés"
+    }
+  },
+  "apps": {
+    "shopify_reviews": {
+      "review_info": "A termék értékelése: {{ rating_max }} csillagból {{ rating_value }}.",
+      "leave_review": "Értékelem a terméket",
+      "review_count": {
+        "zero": "Erről a termékről még nem érkezett vélemény.",
+        "one": "Eddig {{ count }} vélemény érkezett.",
+        "other": "Eddig {{ count }} vélemény érkezett."
+      }
+    }
+  },
+  "lp": {
+    "ui": {
+      "yes": "Igen",
+      "previous_products": "Előző termékek",
+      "next_products": "Következő termékek",
+      "when_to_take": "Mikor szedje?",
+      "best_seller": "Legnépszerűbb",
+      "menu_heading": "Kategóriák",
+      "menu_all": "Összes termék",
+      "ideal_for": "Kinek ajánljuk?",
+      "save_percent": "−[percent]%",
+      "save_amount": "−{{ amount }}",
+      "save_discount": "−[discount]",
+      "plan_note": "[discount] kedvezmény, bármikor kihagyható vagy lemondható",
+      "weeks": "[count] hét",
+      "count": "{{ count }} kapszula",
+      "family_pack": "Családi csomag",
+      "per_unit": "/ {{ unit }}",
+      "unit_capsule": "kapszula",
+      "unit_softgel": "lágyzselatin kapszula",
+      "unit_tablet": "tabletta",
+      "add": "Kosárba",
+      "add_rest": "teszem",
+      "in_stock": "Raktáron"
+    },
+    "trust": {
+      "guarantee": "60 napos pénzvisszafizetési garancia",
+      "shipping": "Ingyenes szállítás {{ amount }} felett",
+      "shipping_gbp": "Az Egyesült Királyságban ingyenes szállítás {{ amount }} felett",
+      "shipping_usd": "Ingyenes szállítás {{ amount }} felett",
+      "tested": "Az NSF által teljeskörűen bevizsgálva",
+      "made": "Az USA-ban készült",
+      "studied": "Klinikailag vizsgált",
+      "secure": "Biztonságos, titkosított fizetés"
+    },
+    "buy": {
+      "not_sold_separately": "Külön nem kapható"
+    },
+    "voltage": {
+      "label": "Hálózati feszültség",
+      "match": "Megfelel a helyi hálózati feszültségnek ({{ country }}).",
+      "mismatch": "{{ country }}: itt általában {{ voltage }} szükséges.",
+      "switch": "Váltás erre: {{ voltage }}",
+      "confirm": "Megerősítem, hogy a használat helyén {{ voltage }} a megfelelő feszültség.",
+      "error": "Mielőtt a kosárba teszi, kérjük, erősítse meg a feszültséget.",
+      "choose": "Válassza ki a feszültséget"
+    },
+    "seo": {
+      "collection_description": "{{ title }} a LifePharm kínálatából: prémium termékek, minden rendelésre 60 napos pénzvisszafizetési garanciával.",
+      "home_h1": "LifePharm Europe hivatalos webáruház",
+      "home_description": "Ismerje meg a LAMININE-t és a LifePharm többi tudományos alapú étrend-kiegészítőjét a természetes megújulásért, 60 napos pénzvisszafizetési garanciával.",
+      "pages": {
+        "science": {
+          "title": "A LAMININE tudományos háttere | LifePharm",
+          "description": "Hogyan segíti a LAMININE a szervezet természetes megújulását? Ismerje meg az összetevőket, a mögöttük álló kutatásokat és a publikált vizsgálatokat."
+        },
+        "company": {
+          "title": "A LifePharm története és vezetői",
+          "description": "Ismerje meg a LifePharmot: honnan indultunk, mi a célunk, és kik azok a családtagok, akik ma is együtt vezetik a vállalatot."
+        },
+        "join_us": {
+          "title": "Csatlakozzon független üzlettulajdonosként | LifePharm",
+          "description": "Legyen LifePharm független üzlettulajdonos (IBO), és ajánljon a környezetében élőknek olyan termékeket, amelyekben Ön is hisz."
+        },
+        "contact": {
+          "title": "Kapcsolat és ügyfélszolgálat | LifePharm",
+          "description": "Írjon vagy telefonáljon a LifePharm ügyfélszolgálatának, vagy kérdezzen élő chaten. A leggyakoribb kérdésekre itt azonnal választ is talál."
+        },
+        "faq": {
+          "title": "Gyakori kérdések és ügyfélszolgálat | LifePharm",
+          "description": "Válaszok a leggyakoribb kérdésekre: LifePharm-rendelés, szállítás, előfizetés, visszaküldés és fiókkezelés. Ha elakadt, itt gyorsan segítséget talál."
+        },
+        "reviews": {
+          "title": "Vásárlói vélemények | LifePharm",
+          "description": "Olvassa el a LAMININE és a többi LifePharm-termék ellenőrzött vásárlói véleményeit, és ismerje meg mások tapasztalatait, mielőtt a kosárba tenné őket."
+        }
+      }
+    },
+    "pay": {
+      "hsa_fsa": "Fizetés HSA/FSA számláról a Truemeden keresztül",
+      "hsa_line": "Fizetés HSA/FSA számláról",
+      "hsa_cart": "HSA/FSA számláról is fizethető a Truemeden keresztül",
+      "hsa_chip": "HSA/FSA számláról is fizethető",
+      "hsa_chip_by": "a Truemeden keresztül"
+    },
+    "box": {
+      "view": "Fotó megtekintése: {{ item }}"
+    },
+    "locked": {
+      "title": "A termék nem található"
+    },
+    "proof": {
+      "included": "Tartalma: {{ product }} ({{ count }} vélemény)",
+      "rating": "Értékelés: 5-ből {{ rating }}",
+      "brand": "{{ count }}+ vélemény a LifePharm termékeiről"
+    },
+    "cart": {
+      "title": "Kosár",
+      "items": {
+        "one": "{{ count }} termék",
+        "other": "{{ count }} termék"
+      },
+      "subtotal": "Részösszeg",
+      "share": "Kosár megosztása",
+      "share_short": "Megosztás",
+      "empty_title": "A kosár üres",
+      "empty_text": "Nézzen szét étrend-kiegészítőink, bőrápolóink és Cellnergy készülékeink között.",
+      "shop_all": "Összes termék",
+      "discover_laminine": "Ismerje meg a LAMININE-t",
+      "savings": "Megtakarítása",
+      "saving": "Megtakarítás",
+      "remove_title": "Eltávolítja a terméket?",
+      "remove_text_html": "<strong data-lp-rmv-name>Ez a termék</strong> kikerül a kosárból. Folytatja?",
+      "remove_cancel": "Mégse",
+      "free_delivery_title": "Ingyenes a szállítás",
+      "free_delivery_text": "Rendelését szállítási költség nélkül küldjük.",
+      "free_order_html": "<strong>Ingyenes szállítás</strong> erre a rendelésre",
+      "free_chip": "Ingyenes szállítás",
+      "adding": "Kosárba helyezés folyamatban",
+      "add_error": "A terméket nem sikerült a kosárba tenni. Kérjük, próbálja újra."
+    },
+    "share": {
+      "title": "Kosár megosztása",
+      "text": "Aki megnyitja ezt a linket, ugyanezeket a termékeket látja majd a kosarában.",
+      "creating": "A link készül…",
+      "copy": "Link másolása",
+      "copied": "Kimásolva",
+      "copied_status": "A linket a vágólapra másoltuk",
+      "failed": "A linket nem sikerült létrehozni. Kérjük, próbálja újra.",
+      "retry": "Újra",
+      "on": "Megosztás itt:"
+    },
+    "country": {
+      "label": "Ország keresése",
+      "placeholder": "Keressen országot",
+      "clear": "Keresés törlése",
+      "empty": "Nincs találat erre: „[terms]”. Próbálja az ország angol nevével vagy kódjával, például: US vagy GB.",
+      "count": {
+        "one": "1 ország",
+        "other": "[count] ország"
+      }
+    },
+    "plan_confirm": {
+      "eyebrow": "Még egy gyors döntés",
+      "title": "Hogyan szeretné megvenni?",
+      "subscribe": "Előfizetés kedvezménnyel",
+      "one_time": "Egyszeri vásárlás",
+      "one_time_detail": "Egyetlen rendelés, előfizetés nélkül.",
+      "every": "Szállítás gyakorisága: [frequency]. Bármikor kihagyható vagy lemondható.",
+      "save": "[percent]% megtakarítás",
+      "never": "Ne kérdezze meg többet"
+    },
+    "chat": {
+      "open": "Írjon nekünk chaten"
+    },
+    "promo_bar": {
+      "ends": "Az ajánlat vége: {{ date }}",
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s"
+    },
+    "gift": {
+      "eyebrow": "Ajándék",
+      "free": "Ingyenes",
+      "item": "Ajándék {{ gift }}",
+      "shipping": "Ingyenes szállítás",
+      "value": "{{ price }} értékben",
+      "label": "Egyszeri vásárlás esetén ajándék jár a termék mellé ({{ item }}): {{ gift }}, {{ price }} értékben.",
+      "line": "Ajándék e termék mellé: {{ item }}"
+    },
+    "referral": {
+      "eyebrow": "Mielőtt fizet",
+      "title": "Ajánlotta Önnek valaki a LifePharmot?",
+      "text": "Adja meg a nevét, hogy a rendelést az ajánlójához köthessük. Csak egy pillanat.",
+      "add": "Ajánló megadása",
+      "skip": "Nem, tovább a pénztárhoz",
+      "never": "Ne jelenjen meg többet",
+      "referred_by": "Ajánló:",
+      "change_label": "Ajánló módosítása",
+      "remove_label": "Ajánló törlése",
+      "remove_question": "Törli az ajánlót?",
+      "keep": "Megtartom",
+      "remove": "Eltávolítás",
+      "removed": "Az ajánlót töröltük.",
+      "pick_note": "Rendelt már nálunk? Korábbi ajánlója nem változik.",
+      "add_question": "Ajánlotta valaki?",
+      "add_short": "Ajánló megadása"
+    },
+    "region": {
+      "eyebrow": "Az Ön régiója",
+      "title": "Innen vásárol: [country]?",
+      "away": "Ez az áruház ide nem szállít: [country].",
+      "text_uk": "Brit áruházunkban fontban láthatók az árak, és [amount] felett ingyenes a szállítás az Egyesült Királyságban.",
+      "text_eu": "Európai áruházunkban euróban láthatók az árak, és [amount] felett ingyenes a szállítás.",
+      "text_us": "Amerikai áruházunkban dollárban láthatók az árak, és [amount] felett ingyenes a szállítás.",
+      "text_any": "Ide is szállítunk: [country] ([store]).",
+      "go": "Tovább: [store]",
+      "stay": "Itt maradok",
+      "store_uk": "Brit áruház",
+      "store_eu": "Európai áruház",
+      "store_us": "Amerikai áruház",
+      "the_countries": "XX",
+      "nav": "LifePharm-áruházak régiónként",
+      "region": "Régió",
+      "name_uk": "Egyesült Királyság",
+      "name_eu": "Európa",
+      "name_us": "Egyesült Államok"
+    },
+    "certs": {
+      "patentpending_label": "Szabadalmi eljárás alatt",
+      "patentpending_text": "A termékre szabadalmi bejelentést tettünk, az elbírálás folyamatban van.",
+      "ce_label": "CE",
+      "ce_text": "Megfelel az Európai Gazdasági Térségben forgalmazott termékekre vonatkozó uniós egészségügyi, biztonsági és környezetvédelmi követelményeknek.",
+      "ul_label": "UL",
+      "ul_text": "A UL Solutions független biztonságtechnikai vállalat bevizsgálta és tanúsította, hogy megfelel elektromos biztonsági szabványainak, beleértve az áramütés és a tűz elleni védelmet.",
+      "iso9001_label": "ISO 9001",
+      "iso9001_text": "ISO 9001 szerint tanúsított minőségirányítási rendszerben készült. Ez az egyenletes termékminőség nemzetközi szabványa.",
+      "iso14001_label": "ISO 14001",
+      "iso14001_text": "ISO 14001 szerint tanúsított környezetirányítási rendszerben készült. Ez a környezeti hatások kezelésének nemzetközi szabványa.",
+      "pse_label": "PSE",
+      "pse_text": "Megfelel az elektromos készülékek és anyagok biztonságáról szóló japán törvénynek (PSE). Ez a Japánban forgalmazott elektromos termékek kötelező biztonsági tanúsítása.",
+      "rohs_label": "RoHS",
+      "rohs_text": "Megfelel a veszélyes anyagok alkalmazását korlátozó irányelvnek, amely határt szab az elektromos és elektronikus berendezések ólom-, higany-, kadmium- és egyéb veszélyesanyag-tartalmának.",
+      "fcc_label": "FCC",
+      "fcc_text": "Megfelel az amerikai Szövetségi Távközlési Bizottság (FCC) szabályainak, amelyek korlátozzák az elektronikus eszközök által keltett elektromágneses zavart.",
+      "cleanlabel_label": "Clean Label",
+      "cleanlabel_text": "A Clean Label Project tanúsítványával. A szervezet nehézfémekre, növényvédőszer-maradványokra és más szennyező anyagokra vizsgálja a termékeket.",
+      "haccp_label": "HACCP",
+      "haccp_text": "HACCP-rendszerben készült. Ez az élelmiszer-biztonsági rendszer a gyártás minden szakaszában feltárja és kezeli a veszélyeket.",
+      "nsf_label": "NSF",
+      "nsf_text": "Az NSF független közegészségügyi és biztonsági szervezet teljeskörűen bevizsgálta.",
+      "cgmp_label": "cGMP",
+      "cgmp_text": "A jelenlegi helyes gyártási gyakorlat (cGMP) szerint készült. Ezt a minőségi előírást az amerikai FDA határozza meg az étrend-kiegészítőkre.",
+      "nongmo_label": "GMO-mentes",
+      "nongmo_text": "Géntechnológiával módosított összetevők nélkül készült.",
+      "vegan_label": "Vegán",
+      "vegan_text": "Állati eredetű összetevők nélkül készült.",
+      "halal_label": "Halal",
+      "halal_text": "Halal tanúsítvánnyal.",
+      "fos_label": "Friend of the Sea",
+      "fos_text": "A Friend of the Sea tanúsítványával. A szervezet a fenntartható halászat és akvakultúra követelményeit határozza meg.",
+      "goed_label": "GOED",
+      "goed_text": "Megfelel a GOED minőségi előírásainak. A GOED az EPA és DHA omega-3-zsírsavak nemzetközi szervezete.",
+      "crueltyfree_label": "Állatkísérlet-mentes",
+      "crueltyfree_text": "Nem tesztelik állatokon.",
+      "dermatest_label": "5 csillagos Dermatest",
+      "dermatest_text": "A Dermatest GmbH klinikailag vizsgálta, és 5 csillagos minősítéssel ismerte el.",
+      "monde_label": "Monde Selection",
+      "monde_text": "A brüsszeli nemzetközi minőségügyi intézet 2020-as arany minőségi díja."
+    },
+    "timeline": {
+      "laminine_1": "Több energia",
+      "laminine_2": "Jobb alvás",
+      "laminine_3": "A teljes hatás kibontakozik",
+      "lamiderm_apex_smart_serum_1": "A kollagén támogatása",
+      "lamiderm_apex_smart_serum_2": "Halványuló pigmentfoltok",
+      "lamiderm_apex_smart_serum_3": "Kevesebb ránc",
+      "omnia_1": "Több lendület",
+      "omnia_2": "Haj és köröm",
+      "omnia_3": "Bőr és ízületek",
+      "omega_1": "Hangulat és figyelem",
+      "omega_2": "A szív támogatása",
+      "omega_3": "Csontok és szív",
+      "immune_1": "Antioxidáns támogatás",
+      "immune_2": "Stressztűrő képesség",
+      "immune_3": "Az immunrendszer támogatása",
+      "digestive_1": "Kevesebb puffadás",
+      "digestive_2": "Kiegyensúlyozottabb bélműködés",
+      "digestive_3": "Tartós bélegyensúly",
+      "extrim_shape_1": "Kevesebb sóvárgás",
+      "extrim_shape_2": "Az anyagcsere támogatása",
+      "extrim_shape_3": "A vércukorszint támogatása",
+      "refive_1": "Energia és alvás",
+      "refive_2": "Az immunrendszer támogatása",
+      "refive_3": "Tartós vitalitás",
+      "cellnergy_power_cream_1": "Melegítő, jóleső érzés",
+      "cellnergy_power_cream_2": "Jobb alvás",
+      "cellnergy_power_cream_3": "Tartósan jóleső érzés",
+      "cellnergy_wellness_1": "Melegség és nyugalom",
+      "cellnergy_wellness_2": "Jobb keringés",
+      "cellnergy_wellness_3": "Regeneráció és megújulás"
+    }
+  }
+}

@@ -3,6 +3,10 @@
   place and keeps the URL. The list comes from Weglot itself, so languages added in the Weglot dashboard appear
   here without a theme change. The element stays hidden until Weglot has loaded.
 
+  A language published in Shopify has its own address (/de/) and reviewed copy, so it opens that address instead of
+  Weglot (D-226). On such a page Weglot is held on the original text, and its other languages start from the
+  primary-language page.
+
   The list opens in a modal <dialog>, which sits in the browser's top layer: above the header, app widgets
   (chat, badges, the referral tab) and any z-index, with the page dimmed behind it. Phones get a bottom sheet;
   larger screens get a dropdown under the button.
@@ -15,7 +19,8 @@
 {% enddoc %}
 {%- assign uid = id | default: 'lp-lang' -%}
 
-<lp-lang-switch class="lp-lang" data-align="{{ align | default: 'end' }}" hidden>
+<lp-lang-switch class="lp-lang" data-align="{{ align | default: 'end' }}"
+  {%- if localization.available_languages.size > 1 %} data-locale="{{ request.locale.iso_code }}" data-roots="{% for language in localization.available_languages %}{{ language.iso_code }}={{ language.root_url }}{% unless forloop.last %};{% endunless %}{% endfor %}"{% endif %} hidden>
   <button type="button" class="lp-lang__btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{ uid }}-dialog">
     <span class="lp-lang__current" data-lp-lang-current data-wg-notranslate>EN</span>
     <svg class="lp-lang__caret" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true" focusable="false"><path d="M0 0h8L4 5z" fill="currentColor"/></svg>
@@ -107,7 +112,10 @@ if (!customElements.get('lp-lang-switch')) {
       this.ready = true;
       this.wg = wg;
       const from = wg.options.language_from;
-      const others = (wg.options.languages || []).filter((l) => l.enabled !== false && l.public !== false).map((l) => l.language_to);
+      this.from = from;
+      this.roots = Object.fromEntries((this.dataset.roots || '').split(';').filter(Boolean).map((pair) => pair.split('=')));
+      this.native = this.dataset.locale && this.dataset.locale !== from ? this.dataset.locale : '';
+      const others = (wg.options.languages || []).filter((l) => l.enabled !== false && l.public !== false).map((l) => l.language_to).filter((code) => !this.roots[code]).concat(Object.keys(this.roots).filter((code) => code !== from));
       const name = (code) => { try { return wg.getLanguageName(code) || code.toUpperCase(); } catch (e) { return code.toUpperCase(); } };
       const codes = [from].concat(others.sort((a, b) => name(a).localeCompare(name(b))));
       const check = '<svg class="lp-lang__check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg>';
@@ -126,8 +134,12 @@ if (!customElements.get('lp-lang-switch')) {
         this.list.append(li);
       });
       this.options = [...this.list.children];
-      this.sync(wg.getCurrentLang());
-      if (typeof wg.on === 'function') wg.on('languageChanged', (lang) => this.sync(lang));
+      let asked = '';
+      try { asked = sessionStorage.getItem('lp-lang-next') || ''; sessionStorage.removeItem('lp-lang-next'); } catch (e) {}
+      if ((this.native || this.roots[wg.getCurrentLang()]) && wg.getCurrentLang() !== from) wg.switchTo(from);
+      else if (asked && !this.native) wg.switchTo(asked);
+      this.sync(this.native || wg.getCurrentLang());
+      if (typeof wg.on === 'function') wg.on('languageChanged', (lang) => this.sync(this.native || lang));
 
       this.button.addEventListener('click', (event) => this.open(event.detail === 0));
       this.querySelector('[data-lp-lang-close]').addEventListener('click', () => this.close());
@@ -185,7 +197,21 @@ if (!customElements.get('lp-lang-switch')) {
 
     choose(code) {
       this.close();
-      if (code && this.wg && code !== this.wg.getCurrentLang()) this.wg.switchTo(code);
+      if (!code || !this.wg || code === (this.native || this.wg.getCurrentLang())) return;
+      if (!this.roots[code] && !this.native) { this.wg.switchTo(code); return; }
+      if (this.roots[code] && code === this.from && !this.native) { this.wg.switchTo(code); return; }
+      if (!this.roots[code]) { try { sessionStorage.setItem('lp-lang-next', code); } catch (e) {} }
+      else if (this.wg.getCurrentLang() !== this.from) this.wg.switchTo(this.from);
+      window.location.assign(this.address(this.roots[code] ? code : this.from));
+    }
+
+    /* The same page under another language's root: /de/products/omega to /products/omega. */
+    address(code) {
+      const base = (root) => (root || '/').replace(/\/$/, '');
+      const here = base(this.roots[this.native]);
+      let path = window.location.pathname;
+      if (here && (path === here || path.startsWith(`${here}/`))) path = path.slice(here.length);
+      return `${base(this.roots[code])}${path || '/'}${window.location.search}`;
     }
 
     onKey(event) {

@@ -83,7 +83,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
         assign lp_seo_title = 'lp.locked.title' | t | append: ' | LifePharm'
       endif
     -%}
-    <title>{% if lp_seo_title != blank %}{{ lp_seo_title }}{% elsif page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% if page_title.size < 52 %}{% unless page_title contains 'LifePharm' %} | LifePharm{% if request.page_type == 'collection' and page_title.size < 30 %} Official Store{% endif %}{% endunless %}{% endif %}{% endif %}</title>
+    <title>{% if lp_seo_title != blank %}{{ lp_seo_title }}{% elsif page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% if page_title.size < 52 %}{% unless page_title contains 'LifePharm' %} | LifePharm{% if request.page_type == 'collection' and page_title.size < 30 and request.locale.primary %} Official Store{% endif %}{% endunless %}{% endif %}{% endif %}</title>
 
     {%- comment -%}LP: a collection or a homepage with no description of its own gets one line made of real facts; a description longer than a search result shows is cut at a word.{%- endcomment -%}
     {%- liquid
@@ -353,6 +353,10 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
           </div>
         </div>
       {%- else -%}
+        {%- comment -%}LP (D-227): a homepage without a main heading of its own (the banner is an image) still names the store and its region for search engines and screen readers. It steps aside when a section prints an h1.{%- endcomment -%}
+        {%- if request.page_type == 'index' -%}
+          {%- unless content_for_layout contains '<h1' -%}<h1 class="sr-only">{{ 'lp.seo.home_h1' | t }}</h1>{%- endunless -%}
+        {%- endif -%}
         {{ content_for_layout }}
       {%- endif -%}
 

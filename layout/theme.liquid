@@ -75,7 +75,21 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
       endif
       # Our Studies shows the Science page (the two were merged); it names Science as the original.
       if request.page_type == 'page' and template.suffix == 'our-studies'
-        assign lp_seo_alias = shop.url | append: routes.root_url | append: 'pages/science' | replace: '//pages', '/pages'
+        assign lp_seo_alias = shop.url | append: routes.root_url | append: '/pages/science' | replace: '//pages', '/pages'
+      endif
+      # A page without a reviewed translation repeats the English text under /de/: it names the English page as the original (D-228).
+      if request.locale.primary == false and lp_seo_alias == blank
+        capture lp_here
+          render 'lp-store-map', part: 'store'
+        endcapture
+        capture lp_page_twins
+          render 'lp-store-map', part: 'twins'
+        endcapture
+        assign lp_lang_entry = lp_here | strip | append: '-' | append: request.locale.iso_code | append: '>'
+        unless lp_page_twins contains lp_lang_entry
+          assign lp_lang_root = shop.url | append: routes.root_url
+          assign lp_seo_alias = canonical_url | replace_first: lp_lang_root, shop.url
+        endunless
       endif
       if lp_locked
         assign lp_seo_title = 'lp.locked.title' | t | append: ' | LifePharm'

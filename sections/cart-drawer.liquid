@@ -12,7 +12,7 @@
       <div class="lp-cempty__actions">
         {%- assign button_content = 'lp.cart.shop_all' | t -%}
         {%- render 'button', href: settings.cart_empty_button_link, size: 'xl', content: button_content -%}
-        <a class="lp-cempty__link" href="{{ routes.root_url | append: 'products/laminine' | replace: '//', '/' }}">{{ 'lp.cart.discover_laminine' | t }}</a>
+        <a class="lp-cempty__link" href="{{ routes.root_url | append: '/products/laminine' | replace: '//', '/' }}">{{ 'lp.cart.discover_laminine' | t }}</a>
       </div>
     </div>
   {%- else -%}

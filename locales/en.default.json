@@ -443,6 +443,30 @@
     }
   },
   "lp": {
+    "ui": {
+      "yes": "Yes",
+      "previous_products": "Previous products",
+      "next_products": "Next products",
+      "when_to_take": "When to Take",
+      "best_seller": "Best seller",
+      "menu_heading": "Shop by category",
+      "menu_all": "Shop all",
+      "ideal_for": "Ideal for",
+      "save_percent": "Save [percent]%",
+      "save_amount": "Save {{ amount }}",
+      "save_discount": "Save [discount]",
+      "plan_note": "Save [discount], skip or cancel any time",
+      "weeks": "[count] weeks",
+      "count": "{{ count }} Count",
+      "family_pack": "Family Pack",
+      "per_unit": "per {{ unit }}",
+      "unit_capsule": "capsule",
+      "unit_softgel": "softgel",
+      "unit_tablet": "tablet",
+      "add": "Add",
+      "add_rest": "to Cart",
+      "in_stock": "In stock"
+    },
     "trust": {
       "guarantee": "60-Day Money-Back Guarantee",
       "shipping": "Free Delivery Over {{ amount }}",
@@ -467,6 +491,7 @@
     },
     "seo": {
       "collection_description": "Shop {{ title }} from LifePharm, with a 60-day money-back guarantee on every order.",
+      "home_h1": "LifePharm UK Official Store",
       "home_description": "LifePharm is the home of LAMININE: science-led supplements that support your body's natural renewal, with a 60-day money-back guarantee.",
       "pages": {
         "science": {

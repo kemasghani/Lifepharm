@@ -63,10 +63,10 @@
             {%- if block.settings.product != blank and block.settings.product.id != product.id -%}{%- continue -%}{%- endif -%}
             <div class="lp-cmp__row" role="row" {{ block.shopify_attributes }}>
               <span role="cell" class="lp-cmp__feat">{{ block.settings.feature | escape }}</span>
-              <span role="cell" class="lp-cmp__us"><span class="lp-cmp__yes">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">Yes</span></span></span>
+              <span role="cell" class="lp-cmp__us"><span class="lp-cmp__yes">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">{{ 'lp.ui.yes' | t }}</span></span></span>
               <span role="cell" class="lp-cmp__them">
                 {%- if block.settings.other_yes -%}
-                  <span class="lp-cmp__yes lp-cmp__yes--them">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">Yes</span></span>
+                  <span class="lp-cmp__yes lp-cmp__yes--them">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">{{ 'lp.ui.yes' | t }}</span></span>
                 {%- elsif block.settings.other != blank -%}
                   <span class="lp-cmp__them-text">{{ block.settings.other | escape }}</span>
                 {%- else -%}
@@ -79,14 +79,14 @@
           {%- for cert in certs limit: 7 -%}
             <div class="lp-cmp__row" role="row">
               <span role="cell" class="lp-cmp__feat">{{ cert | strip | escape }}</span>
-              <span role="cell" class="lp-cmp__us"><span class="lp-cmp__yes">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">Yes</span></span></span>
+              <span role="cell" class="lp-cmp__us"><span class="lp-cmp__yes">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">{{ 'lp.ui.yes' | t }}</span></span></span>
               <span role="cell" class="lp-cmp__them"><span class="lp-cmp__no" aria-hidden="true"></span><span class="sr-only">{{ section.settings.other_value | escape }}</span></span>
             </div>
           {%- endfor -%}
           {%- if section.settings.guarantee_row != blank -%}
             <div class="lp-cmp__row" role="row">
               <span role="cell" class="lp-cmp__feat">{{ section.settings.guarantee_row | escape }}</span>
-              <span role="cell" class="lp-cmp__us"><span class="lp-cmp__yes">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">Yes</span></span></span>
+              <span role="cell" class="lp-cmp__us"><span class="lp-cmp__yes">{% render 'lp-icon', name: 'check', size: 14 %}<span class="sr-only">{{ 'lp.ui.yes' | t }}</span></span></span>
               <span role="cell" class="lp-cmp__them"><span class="lp-cmp__no" aria-hidden="true"></span><span class="sr-only">{{ section.settings.other_value | escape }}</span></span>
             </div>
           {%- endif -%}

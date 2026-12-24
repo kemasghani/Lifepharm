@@ -27,7 +27,7 @@
         {%- endif -%}
       </span>
       <span class="lp-menu__product-body">
-        {%- if is_best -%}<span class="lp-menu__badge">Best seller</span>{%- endif -%}
+        {%- if is_best -%}<span class="lp-menu__badge">{{ 'lp.ui.best_seller' | t }}</span>{%- endif -%}
         <span class="lp-menu__product-title">{{ product.title | escape }}</span>
         <span class="lp-menu__price">
           {%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif %}

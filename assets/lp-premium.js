@@ -216,7 +216,7 @@
     if (tag) {
       tag.hidden = !discounted;
       // Write only on a change: this runs from a MutationObserver on the same section, so an equal write would start it again, for ever.
-      const save = discounted ? 'Save ' + Math.round((1 - a / b) * 100) + '%' : tag.textContent;
+      const save = discounted ? (tag.dataset.save || 'Save [percent]%').replace('[percent]', Math.round((1 - a / b) * 100)) : tag.textContent;
       if (tag.textContent !== save) tag.textContent = save;
     }
     const sticky = document.querySelector('[data-lp-sticky-price]');
@@ -1782,7 +1782,8 @@
       const save = dialog.querySelector('[data-lp-planq-save]');
       save.hidden = !(percent > 0);
       save.textContent = (strings.save || 'Save [percent]%').replace('[percent]', percent);
-      const frequency = plan ? plan.name.toLowerCase() : '';
+      const weeks = plan && options.lp_weeks ? plan.name.match(/^(\d+) weeks?$/i) : null;
+      const frequency = weeks ? options.lp_weeks.replace('[count]', weeks[1]) : (plan ? plan.name.toLowerCase() : '');
       dialog.querySelector('[data-lp-planq-sub-detail]').textContent = (strings.every || '').replace('[frequency]', frequency);
       return group;
     };

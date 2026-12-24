@@ -110,7 +110,7 @@
     {%- if product.selected_or_first_available_variant.available -%}
       <lp-sticky-atc form="{{ product_form_id }}" class="product-quick-add" inert>
         {%- comment -%}Short visible label; the full action name stays in the accessible name.{%- endcomment -%}
-        {%- assign button_label = 'Add<span class="sr-only"> to Cart</span>' -%}
+        {%- capture button_label -%}{{ 'lp.ui.add' | t }}<span class="sr-only"> {{ 'lp.ui.add_rest' | t }}</span>{%- endcapture -%}
 
         {%- liquid
           assign lp_sv = product.selected_or_first_available_variant
@@ -121,8 +121,13 @@
           assign lp_units = lp_units | strip | split: '|'
           assign lp_unit = lp_units[1] | default: ''
           assign lp_count = 0
+          assign lp_unit_text = lp_unit
           if lp_unit != ''
             assign lp_count = lp_units[0] | plus: 0
+            if lp_unit != 'ml'
+              assign lp_unit_key = 'lp.ui.unit_' | append: lp_unit
+              assign lp_unit_text = lp_unit_key | t
+            endif
           endif
         -%}
         {%- assign image = lp_sv.featured_media | default: product.featured_media -%}
@@ -138,14 +143,14 @@
           {%- endif -%}
           <div class="lp-sticky__info">
             <span class="lp-sticky__title">
-              {%- if product.has_only_default_variant -%}{{ product.title | escape }}{%- else -%}{{ lp_sv.title | replace: ' / ', ' · ' | escape }}{%- endif -%}
+              {%- if product.has_only_default_variant -%}{{ product.title | escape }}{%- else -%}{%- assign lp_sv_title = lp_sv.title | replace: ' / ', ' · ' -%}{%- render 'lp-size-name', title: lp_sv_title -%}{%- endif -%}
             </span>
             <span class="lp-sticky__sub">
               {%- render 'lp-gift-offer', product: product, part: 'tag' -%}
               {%- if lp_count > 0 -%}
-                <span data-lp-sticky-unit data-count="{{ lp_count }}" data-unit="{{ lp_unit }}">{{ lp_sv.price | times: 1.0 | divided_by: lp_count | round | money }} / {{ lp_unit }}</span>
+                <span data-lp-sticky-unit data-count="{{ lp_count }}" data-unit="{{ lp_unit_text | escape }}">{{ lp_sv.price | times: 1.0 | divided_by: lp_count | round | money }} / {{ lp_unit_text }}</span>
               {%- else -%}
-                <span>In stock</span>
+                <span>{{ 'lp.ui.in_stock' | t }}</span>
               {%- endif -%}
             </span>
           </div>

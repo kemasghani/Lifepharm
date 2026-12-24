@@ -72,7 +72,7 @@
     {%- if lp_ideal != blank -%}
       {%- if lp_as_icons -%}
         <div class="lp-ideal">
-          <p class="lp-ideal__label">Ideal for</p>
+          <p class="lp-ideal__label">{{ 'lp.ui.ideal_for' | t }}</p>
           <ul class="lp-ideal__list" role="list">
             {%- for t in lp_terms -%}
               {%- liquid
@@ -146,7 +146,7 @@
           </ul>
         </div>
       {%- else -%}
-        <p class="lp-pdp-summary__meta"><span>Ideal for</span> {{ lp_ideal | escape }}</p>
+        <p class="lp-pdp-summary__meta"><span>{{ 'lp.ui.ideal_for' | t }}</span> {{ lp_ideal | escape }}</p>
       {%- endif -%}
     {%- endif -%}
   </div>

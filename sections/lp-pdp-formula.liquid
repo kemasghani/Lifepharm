@@ -23,7 +23,11 @@
       assign a_title = plain | truncatewords: 5
       assign a_body = plain
     endif
-    assign a_title = a_title | downcase | capitalize | remove: sep
+    # German nouns keep their capitals, so only English titles are evened out (D-226).
+    if request.locale.iso_code contains 'en'
+      assign a_title = a_title | downcase | capitalize
+    endif
+    assign a_title = a_title | remove: sep
     assign ing_titles = ing_titles | append: sep | append: a_title
     assign ing_bodies = ing_bodies | append: sep | append: a_body
   endfor
@@ -117,9 +121,9 @@
 .lp-fx__img { position: relative; width: 58%; height: auto; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 30px 40px rgb(var(--lp-ink) / .18)); pointer-events: none; }
 .lp-fx .lp-fx__node { position: absolute; z-index: 2; left: calc(50% + 50% * cos(var(--a))); top: calc(50% + 50% * sin(var(--a))); width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; color: rgb(var(--lp-ink)); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lp-fx__node-dot { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: rgb(var(--lp-amber)); box-shadow: 0 0 0 1.5px rgb(var(--lp-amber)), var(--lp-shadow-1); transition: background-color 250ms ease-out, color 250ms ease-out, box-shadow 250ms ease-out, transform 300ms cubic-bezier(.16, 1, .3, 1); }
-.lp-fx__node-label { position: absolute; left: 50%; top: calc(100% + .5rem); padding: .4rem .75rem; border-radius: 999px; background: #fff; box-shadow: var(--lp-shadow-1); font-size: .8125rem; font-weight: 600; line-height: 1.25; text-align: center; text-transform: capitalize; white-space: nowrap; transform: translateX(-50%); transition: background-color 250ms ease-out, color 250ms ease-out; }
+.lp-fx__node-label { position: absolute; left: 50%; top: calc(100% + .5rem); padding: .4rem .75rem; border-radius: 999px; background: #fff; box-shadow: var(--lp-shadow-1); font-size: .8125rem; font-weight: 600; line-height: 1.25; text-align: center; text-transform: var(--lp-title-case, capitalize); white-space: nowrap; transform: translateX(-50%); transition: background-color 250ms ease-out, color 250ms ease-out; }
 .lp-fx__node--up .lp-fx__node-label { top: auto; bottom: calc(100% + .5rem); }
-.lp-fx__sum, .lp-fx__item > summary { text-transform: capitalize; }
+.lp-fx__sum, .lp-fx__item > summary { text-transform: var(--lp-title-case, capitalize); }
 .lp-fx__node[aria-expanded="true"] .lp-fx__node-dot { background: rgb(var(--lp-amber)); color: #1f1e20; box-shadow: 0 0 0 1.5px rgb(var(--lp-amber)), 0 0 0 8px rgb(var(--lp-amber) / .2), var(--lp-shadow-1); transform: scale(1.08); }
 .lp-fx__node[aria-expanded="true"] .lp-fx__node-label { background: rgb(var(--lp-ink)); color: #fff; }
 @media (hover: hover) { .lp-fx__node:hover .lp-fx__node-dot { transform: scale(1.08); } }

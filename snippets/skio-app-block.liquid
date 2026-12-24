@@ -1,3 +1,17 @@
+{%- comment -%}
+  LifePharm: Shopify offers these two Skio settings for translation nowhere, and plan names must stay English for Skio.
+  On a translated page the theme's own words replace them; the later key wins in JSON (D-226).
+{%- endcomment -%}
+{%- assign lp_skio_options = block.settings | json -%}
+{%- unless request.locale.iso_code contains 'en' -%}
+  {%- assign lp_skio_end = lp_skio_options.size | minus: 1 -%}
+  {%- capture lp_skio_extra -%}
+    {%- if block.settings.discount_text != blank -%},"discount_text":{{ 'lp.ui.save_discount' | t | json }}{%- endif -%}
+    {%- if block.settings.additional_subscription_content contains 'skip or cancel' -%}{%- capture lp_skio_note -%}<p>{{ 'lp.ui.plan_note' | t }}</p>{%- endcapture -%},"additional_subscription_content":{{ lp_skio_note | json }}{%- endif -%}
+    ,"lp_weeks":{{ 'lp.ui.weeks' | t | json }}}
+  {%- endcapture -%}
+  {%- assign lp_skio_options = lp_skio_options | slice: 0, lp_skio_end | append: lp_skio_extra -%}
+{%- endunless -%}
 {% comment %}
   This block is intended to be rendered in product detail sections of OS 2.0 themes.
   Usage:
@@ -43,7 +57,7 @@
   <{{ block.settings.element_name }}
     key='{{ block.id }}'
     data-lp-reference='{ {{- lp_reference_map | strip -}} }'
-    options='{{ block.settings | json | escape }}'
+    options='{{ lp_skio_options | escape }}'
     layout='{{ block.settings.layout }}'
     
     {% if settings.currency_code_enabled %}

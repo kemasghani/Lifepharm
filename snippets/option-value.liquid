@@ -180,7 +180,8 @@ Color swatch specific parameters:
     <{{ option_value_tag }} class="lp-vcard {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %}" {{ attributes }}>
       {%- comment -%} The saving sits as a badge on the card's top edge, so the card body stays short. A custom badge (lp_badges) only shows when there is no saving. {%- endcomment -%}
       {%- if save_amount >= 100 -%}
-        <span class="lp-vcard__badge lp-vcard__badge--amber">Save {{ save_amount | money_without_trailing_zeros }}</span>
+        {%- assign lp_save_money = save_amount | money_without_trailing_zeros -%}
+        <span class="lp-vcard__badge lp-vcard__badge--amber">{{ 'lp.ui.save_amount' | t: amount: lp_save_money }}</span>
       {%- elsif badge != blank -%}
         <span class="lp-vcard__badge{% if badge_tone == 0 %} lp-vcard__badge--amber{% endif %}">{{ badge | escape }}</span>
       {%- endif -%}
@@ -189,12 +190,12 @@ Color swatch specific parameters:
           {{- card_image | image_url: width: 320 | image_tag: loading: 'lazy', sizes: '120px', widths: '160,240,320', alt: '' -}}
         {%- endif -%}
       </span>
-      <span class="lp-vcard__name">{{ label | escape }}</span>
+      <span class="lp-vcard__name">{% render 'lp-size-name', title: label %}</span>
       {%- if variant != blank -%}
         <span class="lp-vcard__meta">
           {%- if unit_qty > 0 and unit_label != blank -%}
             {%- assign unit_price = variant.price | times: 1.0 | divided_by: unit_qty | round -%}
-            <strong data-lp-vcard-unit data-variant="{{ variant.id }}" data-count="{{ unit_qty }}" data-price="{{ variant.price }}">{{ unit_price | money }}</strong> per {{ unit_label }}
+            <strong data-lp-vcard-unit data-variant="{{ variant.id }}" data-count="{{ unit_qty }}" data-price="{{ variant.price }}">{{ unit_price | money }}</strong> {% assign unit_key = 'lp.ui.unit_' | append: unit_label %}{% if unit_label == 'ml' %}{% assign unit_text = 'ml' %}{% else %}{% assign unit_text = unit_key | t %}{% endif %}{{ 'lp.ui.per_unit' | t: unit: unit_text }}
           {%- else -%}
             <strong>{{ variant.price | money }}</strong>
           {%- endif -%}

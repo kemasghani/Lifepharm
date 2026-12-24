@@ -1944,6 +1944,12 @@ var CartDrawer = class extends Drawer {
       const fresh = new DOMParser().parseFromString(html, "text/html").querySelector("#cart-drawer");
       if (fresh) {
         this.replaceChildren(...fresh.children);
+      } else if (this.hasAttribute("data-lp-adding")) {
+        this.hide(); // never show an old or empty cart after an add that went through
+      }
+    } catch (error) {
+      if (this.hasAttribute("data-lp-adding")) {
+        this.hide();
       }
     } finally {
       this._endPending();

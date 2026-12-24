@@ -639,6 +639,7 @@
         const routeRoot = window.Shopify?.routes?.root || '/';
         const sections = [];
         document.documentElement.dispatchEvent(new CustomEvent('cart:prepare-bundled-sections', { bubbles: true, detail: { sections } }));
+        button.dispatchEvent(new CustomEvent('cart:pending', { bubbles: true })); // the cart drawer opens with a skeleton line at once
         const response = await fetch(`${routeRoot}cart/add.js`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },

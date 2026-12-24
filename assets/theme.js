@@ -1777,6 +1777,8 @@ var CartDrawer = class extends Drawer {
     this._onCartChangedListener = this._onCartChanged.bind(this);
     this._onCartRefreshListener = this._onCartRefresh.bind(this);
     this._onVariantAddedListener = this._onVariantAdded.bind(this);
+    this._onCartPendingListener = this._onCartPending.bind(this);
+    this._onCartErrorListener = this._onCartError.bind(this);
     window.addEventListener("pageshow", this._onPageShow.bind(this));
   }
   connectedCallback() {
@@ -1785,6 +1787,8 @@ var CartDrawer = class extends Drawer {
     document.addEventListener("cart:change", this._onCartChangedListener);
     document.addEventListener("cart:refresh", this._onCartRefreshListener);
     document.addEventListener("variant:add", this._onVariantAddedListener);
+    document.addEventListener("cart:pending", this._onCartPendingListener);
+    document.addEventListener("cart:error", this._onCartErrorListener);
   }
   disconnectedCallback() {
     super.disconnectedCallback();
@@ -1792,9 +1796,65 @@ var CartDrawer = class extends Drawer {
     document.removeEventListener("cart:change", this._onCartChangedListener);
     document.removeEventListener("cart:refresh", this._onCartRefreshListener);
     document.removeEventListener("variant:add", this._onVariantAddedListener);
+    document.removeEventListener("cart:pending", this._onCartPendingListener);
+    document.removeEventListener("cart:error", this._onCartErrorListener);
   }
   get shouldAppendToBody() {
     return false;
+  }
+  /**
+   * LP (cart drawer improvement): an add has started. The drawer opens at once with a skeleton line where the new item
+   * will be (or a skeleton cart when it was empty) and Checkout waits, so nobody pays for a cart that is still changing.
+   * The skeleton goes when the drawer content is replaced (cart:change or cart:refresh); on an error the drawer closes
+   * again and the buy box shows the message. If no answer comes in 12 s the drawer reloads its content from the server.
+   * Adds from a quick-buy drawer or modal keep the theme's behaviour, so two dialogs never open at once.
+   */
+  _onCartPending(event) {
+    if (window.themeVariables.settings.cartType !== "drawer" || event.target.closest?.("quick-buy-drawer, x-modal, x-popover")) {
+      return;
+    }
+    clearTimeout(this._pendingTimer);
+    this._pendingTimer = setTimeout(() => {
+      this._endPending();
+      document.dispatchEvent(new CustomEvent("cart:refresh"));
+    }, 12e3);
+    if (!this.hasAttribute("data-lp-adding")) {
+      this.setAttribute("data-lp-adding", "");
+      const bone = (name) => `<span class="lp-cskel__b lp-cskel__${name}"></span>`;
+      const row = `<div class="lp-cskel__row" aria-hidden="true">${bone("img")}<span class="lp-cskel__lines">${bone("title")}${bone("meta")}<span class="lp-cskel__foot">${bone("price")}${bone("qty")}</span></span></div>`;
+      const list = this.querySelector(".cart-drawer__line-items");
+      if (list) {
+        list.insertAdjacentHTML("afterbegin", row);
+      } else {
+        this.insertAdjacentHTML("beforeend", `<div class="lp-cskel" aria-hidden="true">${bone("head")}${row}</div>`);
+      }
+      this.querySelector('[slot="footer"]')?.setAttribute("inert", "");
+      const status = document.createElement("p");
+      status.className = "sr-only lp-cskel__status";
+      status.setAttribute("role", "status");
+      this.append(status);
+      requestAnimationFrame(() => status.textContent = this.dataset.addingText || "");
+    }
+    this.show();
+  }
+  _endPending() {
+    if (!this.hasAttribute("data-lp-adding")) {
+      return;
+    }
+    clearTimeout(this._pendingTimer);
+    this.removeAttribute("data-lp-adding");
+    this.querySelectorAll(".lp-cskel, .lp-cskel__row, .lp-cskel__status").forEach((element) => element.remove());
+    this.querySelector('[slot="footer"]')?.removeAttribute("inert");
+    if (this.open && !this.contains(document.activeElement)) {
+      this.querySelector('.drawer__close-icon, [is="close-button"]')?.focus({ preventScroll: true });
+    }
+  }
+  _onCartError() {
+    if (!this.hasAttribute("data-lp-adding")) {
+      return;
+    }
+    this.hide();
+    this._endPending();
   }
   get openFrom() {
     return "right";
@@ -1841,15 +1901,18 @@ var CartDrawer = class extends Drawer {
       const currentInner = this.querySelector(".cart-drawer__inner"), updatedInner = updatedDrawerContent.querySelector(".cart-drawer__inner");
       if (!currentInner) {
         this.replaceChildren(document.createRange().createContextualFragment(updatedDrawerContent.querySelector(".cart-drawer").innerHTML));
+        this._endPending();
       } else {
         setTimeout(() => {
           currentInner.innerHTML = updatedInner.innerHTML;
+          this._endPending();
         }, event.detail.baseEvent === "variant:add" ? 0 : 1250);
         this.querySelector('[slot="footer"]').replaceChildren(...updatedDrawerContent.querySelector('[slot="footer"]').childNodes);
       }
     } else {
       await animate4(this.children, { opacity: 0 }, { duration: 0.15 }).finished;
       this.replaceChildren(...updatedDrawerContent.querySelector(".cart-drawer").childNodes);
+      this._endPending();
       animate4(this.querySelector(".empty-state"), { opacity: [0, 1], transform: ["translateY(20px)", "translateY(0)"] }, { duration: 0.15 });
     }
   }
@@ -1878,6 +1941,7 @@ var CartDrawer = class extends Drawer {
     const html = await (await fetch(`${window.Shopify.routes.root}?section_id=${extractSectionId(this)}`)).text();
     // An inert document, as in _onCartChanged: innerHTML would start a second cart drawer off the page, whose focus trap swallows the next click.
     this.replaceChildren(...new DOMParser().parseFromString(html, "text/html").querySelector("#cart-drawer").children);
+    this._endPending();
   }
 };
 var CartNotificationDrawer = class extends Drawer {
@@ -2862,6 +2926,8 @@ var ProductForm = class extends HTMLFormElement {
     formData.set("sections", sectionsToBundle.join(","));
     formData.set("sections_url", `${Shopify.routes.root}variants/${this.id.value}`);
     this.#submitting = true;
+    // LP: the cart drawer opens on the press, with a skeleton line until the cart answers (cart drawer improvement)
+    this.dispatchEvent(new CustomEvent("cart:pending", { bubbles: true }));
     const response = await fetch(`${Shopify.routes.root}cart/add.js`, {
       body: formData,
       method: "POST",

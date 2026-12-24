@@ -534,7 +534,8 @@
       "free_delivery_title": "Free Delivery Unlocked",
       "free_delivery_text": "Your order ships free, at no extra cost.",
       "free_order_html": "<strong>Free delivery</strong> on this order",
-      "free_chip": "Free delivery"
+      "free_chip": "Free delivery",
+      "adding": "Adding to your cart"
     },
     "share": {
       "title": "Share Your Cart",

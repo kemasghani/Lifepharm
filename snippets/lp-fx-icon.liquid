@@ -1,5 +1,5 @@
 {% doc %}
-  Picks an ingredient icon from the ingredient name.
+  Picks an ingredient icon from the ingredient name (English, German, Hungarian, Romanian).
 
   @param {string} title - Ingredient name
 
@@ -10,15 +10,15 @@
 {%- liquid
   assign t = title | downcase
   assign icon = 'flask'
-  if t contains 'egg' or t contains 'growth' or t contains 'stem' or t contains 'cell'
+  if t contains 'egg' or t contains 'growth' or t contains 'stem' or t contains 'cell' or t contains 'zell' or t contains 'wachstum' or t contains 'tojás' or t contains 'sejt' or t contains 'növekedés' or t contains 'celul' or t contains 'creștere'
     assign icon = 'cell'
-  elsif t contains 'marine' or t contains 'fish' or t contains 'omega' or t contains 'algae' or t contains 'oil' or t contains 'sea'
+  elsif t contains 'marine' or t contains 'fish' or t contains 'omega' or t contains 'algae' or t contains 'oil' or t contains 'sea' or t contains 'tenger' or t contains 'halolaj' or t contains 'fisch' or t contains 'pește'
     assign icon = 'drop'
-  elsif t contains 'plant' or t contains 'phyto' or t contains 'herb' or t contains 'botan' or t contains 'leaf' or t contains 'extract'
+  elsif t contains 'plant' or t contains 'phyto' or t contains 'herb' or t contains 'botan' or t contains 'leaf' or t contains 'extract' or t contains 'pflanz' or t contains 'kräuter' or t contains 'növény' or t contains 'plante' or t contains 'vegetal'
     assign icon = 'leaf'
-  elsif t contains 'vitamin' or t contains 'mineral' or t contains 'antioxid'
+  elsif t contains 'vitamin' or t contains 'mineral' or t contains 'antioxid' or t contains 'ásvány'
     assign icon = 'sparkle'
-  elsif t contains 'peptide' or t contains 'protein' or t contains 'collagen' or t contains 'amino'
+  elsif t contains 'peptide' or t contains 'protein' or t contains 'collagen' or t contains 'amino' or t contains 'kollagen' or t contains 'kollagén' or t contains 'colagen' or t contains 'fehérje'
     assign icon = 'dna'
   endif
   render 'lp-icon', name: icon, size: 18

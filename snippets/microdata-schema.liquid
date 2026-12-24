@@ -108,43 +108,76 @@ managed at the theme level.
 </script>
 
 {%- if request.page_type == 'index' -%}
-  {%- assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" -%}
-
+  {%- comment -%}LP (D-227): the three stores name one organisation (same @id everywhere) and one OnlineStore each, with the countries it sells to. Names and countries come from the generated store map; a store outside the map (staging) uses its own name.{%- endcomment -%}
+  {%- capture lp_name -%}{%- render 'lp-store-map', part: 'name' -%}{%- endcapture -%}
+  {%- capture lp_alternate -%}{%- render 'lp-store-map', part: 'alternate' -%}{%- endcapture -%}
+  {%- capture lp_site_name -%}{%- render 'lp-store-map', part: 'site_name' -%}{%- endcapture -%}
+  {%- capture lp_countries -%}{%- render 'lp-store-map', part: 'countries' -%}{%- endcapture -%}
+  {%- liquid
+    assign lp_name = lp_name | strip | default: shop.name
+    assign lp_site_name = lp_site_name | strip | default: shop.name
+    assign lp_alternate = lp_alternate | strip
+    assign lp_countries = lp_countries | strip
+    assign lp_org_id = 'https://shop.lifepharm.com/#organization'
+    assign lp_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}'
+  -%}
   <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": {{ shop.name | json }},
-      "url": {{ shop.url | append: page.url | json }},
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {{ potential_action_target | json }},
-        "query-input": "required name=search_term_string"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": {{ shop.url | append: '/#website' | json }},
+        "name": {{ lp_name | json }},
+        {%- if lp_alternate != blank -%}
+          "alternateName": {{ lp_alternate | split: '|' | json }},
+        {%- endif -%}
+        "url": {{ shop.url | append: '/' | json }},
+        "publisher": { "@id": {{ lp_org_id | json }} },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {{ lp_action_target | json }},
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": {{ lp_org_id | json }},
+        "name": "LifePharm",
+        {%- if shop.brand.logo -%}
+          "logo": {{ shop.brand.logo | image_url: width: shop.brand.logo.width | prepend: 'https:' | json }},
+        {%- endif -%}
+        {%- if shop.brand.short_description != blank -%}
+          "description": {{ shop.brand.short_description | json }},
+        {%- endif -%}
+        {%- if shop.brand.slogan != blank -%}
+          "slogan": {{ shop.brand.slogan | json }},
+        {%- endif -%}
+        {%- if shop.brand.metafields.social_links.size > 0 -%}
+          "sameAs": [
+            {%- for social_link in shop.brand.metafields.social_links -%}
+              {{- social_link.last.value | json -}}{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ],
+        {%- endif -%}
+        "url": "https://shop.lifepharm.com/"
+      },
+      {
+        "@type": "OnlineStore",
+        "@id": {{ shop.url | append: '/#store' | json }},
+        "name": {{ lp_site_name | json }},
+        "url": {{ shop.url | append: '/' | json }},
+        {%- if lp_countries != blank -%}
+          "areaServed": [
+            {%- assign lp_countries = lp_countries | split: ' ' -%}
+            {%- for lp_country in lp_countries -%}
+              {"@type":"Country","name":{{ lp_country | json }}}{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ],
+        {%- endif -%}
+        "parentOrganization": { "@id": {{ lp_org_id | json }} }
       }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": {{ shop.name | json }},
-      {%- if shop.brand.logo -%}
-        "logo": {{ shop.brand.logo | image_url: width: shop.brand.logo.width | prepend: "https:" | json }},
-      {%- endif -%}
-      {%- if shop.brand.short_description -%}
-        "description": {{ shop.brand.short_description | json }},
-      {%- endif -%}
-      {%- if shop.brand.slogan -%}
-        "slogan": {{ shop.brand.slogan | json }},
-      {%- endif -%}
-      {%- if shop.brand.metafields.social_links.size > 0 -%}
-        "sameAs": [
-          {%- for social_link in shop.brand.metafields.social_links -%}
-            {{- social_link.last.value | json -}}{%- unless forloop.last -%},{%- endunless -%}
-          {%- endfor -%}
-        ],
-      {%- endif -%}
-      "url": {{ shop.url | append: page.url | json }}
-    }
-  ]
+    ]
+  }
   </script>
 {%- endif -%}

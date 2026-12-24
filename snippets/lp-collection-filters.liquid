@@ -253,7 +253,7 @@
 /* Chip: a quiet white pill, like the product cards on the cream page. The touch area is 44px tall whatever the pill's height. */
 .lp-filters .lp-chip { position: relative; display: inline-flex; align-items: center; gap: .375rem; min-height: 38px; padding: 0 .875rem; border: 1px solid rgb(var(--lp-stone)); border-radius: 999px; background: #fff; color: rgb(var(--lp-ink)); font: inherit; font-size: .8125rem; font-weight: 600; line-height: 1; letter-spacing: .005em; white-space: nowrap; text-decoration: none; text-transform: none; cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out; }
 .lp-filters .lp-chip::after { content: ""; position: absolute; inset: -4px 0; }
-.lp-filters .lp-chip:lang(en) .lp-chip__text { text-transform: capitalize; }
+.lp-filters .lp-chip:lang(en) .lp-chip__text { text-transform: var(--lp-title-case, capitalize); }
 @media (hover: hover) { .lp-filters .lp-chip:not(.is-active, .is-disabled):hover { border-color: rgb(var(--lp-ink) / .55); } }
 .lp-filters .lp-chip:focus-visible, .lp-filters__clear:focus-visible, .lp-filters__reset:focus-visible, .lp-sort__select:focus-visible, .lp-fsheet__close:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
 /* Chosen: amber outline, a light amber wash and a tick (three cues, never colour alone) */

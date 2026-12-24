@@ -20,7 +20,8 @@
   assign volt_option = nil
   for option in product.options_with_values
     assign option_name = option.name | downcase
-    if option_name contains 'volt'
+    # The option name is translated on the Europe store: German, Romanian and Hungarian words for voltage (D-226).
+    if option_name contains 'volt' or option_name contains 'spannung' or option_name contains 'tensiun' or option_name contains 'feszült'
       assign volt_option = option
       break
     endif

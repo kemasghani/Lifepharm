@@ -1,0 +1,22 @@
+{% doc %}
+  A size name for the shopper. Shopify keeps "30 Count" and "Family Pack" in English on every language, because
+  snippets/lp-variant-units.liquid reads the quantity and unit from the name; this only changes what is shown (D-226).
+
+  @param {string} title - The size name (variant title or option value)
+
+  @example
+  {% render 'lp-size-name', title: variant.title %}
+{% enddoc %}
+{%- liquid
+  assign size_name = title | strip
+  unless request.locale.iso_code contains 'en'
+    assign size_down = size_name | downcase
+    assign size_words = size_down | split: ' '
+    if size_down == 'family pack'
+      assign size_name = 'lp.ui.family_pack' | t
+    elsif size_words.size == 2 and size_words[1] == 'count'
+      assign size_name = 'lp.ui.count' | t: count: size_words[0]
+    endif
+  endunless
+  echo size_name | escape
+-%}

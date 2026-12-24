@@ -957,6 +957,28 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 @media (min-width: 700px) { .cart-drawer .lp-cline { --lp-cline-img: 112px; gap: 1.25rem; padding-block: 1.25rem; } .lp-cline__price { font-size: 1.0625rem; } }
 @media (max-width: 374px) { .lp-cline__foot { flex-wrap: wrap; } }
 @media (max-width: 359px) { .cart-drawer .lp-cline { --lp-cline-img: 72px; } }
+
+/* Cart drawer improvement: Add to Cart opens the drawer at once with a skeleton line (built in theme.js CartDrawer._onCartPending)
+   until the cart answers. Same grid and sizes as .lp-cline, so nothing jumps when the real line replaces it. The sweep moves
+   only a transform (compositor, no repaint), runs only while an add is in flight, and is static under reduced motion. */
+.lp-cskel__row { --lp-cline-img: 96px; display: grid; grid-template-columns: var(--lp-cline-img) minmax(0, 1fr); gap: .875rem; padding: 1.125rem 0; border-top: 1px solid rgb(var(--lp-sand)); }
+.lp-cskel__lines { display: flex; flex-direction: column; gap: .5rem; min-width: 0; padding-block-start: .25rem; }
+.lp-cskel__foot { display: flex; align-items: center; justify-content: space-between; margin-block-start: auto; }
+.lp-cskel__b { position: relative; display: block; overflow: hidden; border-radius: 6px; background: #f1f1f2; }
+.lp-cskel__b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75), transparent); transform: translateX(-100%); animation: lp-cskel 1.2s var(--lp-ease-in-out) infinite; }
+.lp-cskel__img { width: var(--lp-cline-img); aspect-ratio: 1; border-radius: 12px; }
+.lp-cskel__title { width: 72%; height: 14px; }
+.lp-cskel__meta { width: 44%; height: 11px; }
+.lp-cskel__price { width: 64px; height: 16px; }
+.lp-cskel__qty { width: 96px; height: 34px; border-radius: 999px; }
+.lp-cskel__head { width: 40%; height: 28px; margin-block-end: 1rem; }
+.lp-cskel { align-self: start; padding-block-start: .5rem; }
+@keyframes lp-cskel { to { transform: translateX(100%); } }
+@media (min-width: 700px) { .lp-cskel__row { --lp-cline-img: 112px; gap: 1.25rem; padding-block: 1.25rem; } }
+@media (max-width: 359px) { .lp-cskel__row { --lp-cline-img: 72px; } }
+@media (prefers-reduced-motion: reduce) { .lp-cskel__b::after { animation: none; display: none; } }
+.cart-drawer[data-lp-adding] .lp-cempty { display: none; }
+.cart-drawer[data-lp-adding] [slot="footer"] { opacity: .5; transition: opacity var(--lp-dur-1) var(--lp-ease); }
 /* "Remove Item?" (snippets/lp-remove-confirm.liquid): a small centred card over the drawer */
 .lp-rmv { width: min(22.5rem, calc(100vw - 40px)); max-width: none; margin: auto; padding: 1.5rem; border: 0; border-radius: 22px; background: #fff; color: rgb(var(--lp-ink)); box-shadow: 0 30px 80px -24px rgb(var(--lp-ink) / .5); }
 .lp-rmv::backdrop { background: rgb(var(--lp-ink) / .45); }

@@ -1,5 +1,5 @@
 {%- comment -%}LP: open with focus on the close button, never the quantity field, so no keyboard pops up{%- endcomment -%}
-<cart-drawer {% if request.design_mode %}handle-section-events{% endif %} class="cart-drawer drawer drawer--lg" id="cart-drawer" initial-focus=".drawer__close-icon">
+<cart-drawer {% if request.design_mode %}handle-section-events{% endif %} class="cart-drawer drawer drawer--lg" id="cart-drawer" initial-focus=".drawer__close-icon" data-adding-text="{{ 'lp.cart.adding' | t | escape }}">
   {%- if cart.item_count == 0 -%}
     <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">
       {%- render 'icon' with 'close' -%}

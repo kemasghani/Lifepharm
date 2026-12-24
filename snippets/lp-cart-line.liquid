@@ -37,7 +37,7 @@
         {%- endif -%}
 
         {%- capture meta -%}
-          {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}<span>{{ line_item.variant.title }}</span>{%- endunless -%}
+          {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}<span>{% render 'lp-size-name', title: line_item.variant.title %}</span>{%- endunless -%}
           {%- if line_item.selling_plan_allocation -%}<span class="lp-cline__plan">{% render 'lp-icon', name: 'refresh', size: 13 %}{{ line_item.selling_plan_allocation.selling_plan.name }}</span>{%- endif -%}
           {%- if lp_gift -%}<span>{{ 'lp.gift.line' | t: item: settings.lp_offer_buy_label }}</span>{%- endif -%}
         {%- endcapture -%}

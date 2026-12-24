@@ -535,7 +535,8 @@
       "free_delivery_text": "Your order ships free, at no extra cost.",
       "free_order_html": "<strong>Free delivery</strong> on this order",
       "free_chip": "Free delivery",
-      "adding": "Adding to your cart"
+      "adding": "Adding to your cart",
+      "add_error": "We could not add this to your cart. Please try again."
     },
     "share": {
       "title": "Share Your Cart",

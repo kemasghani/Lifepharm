@@ -445,7 +445,7 @@
         "help_heading": "Still Unsure?",
         "help_text": "Our team is happy to help you choose the right products.",
         "help_label": "Chat with our team",
-        "help_url": "/pages/contact"
+        "help_url": "shopify://pages/contact"
       }
     },
     "lp_home_offer": {

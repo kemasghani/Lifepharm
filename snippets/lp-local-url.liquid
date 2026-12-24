@@ -1,0 +1,20 @@
+{%- doc -%}
+  Prints a link from a theme setting in the shopper's language. Shopify adds /de, /hu or /ro to links picked from the
+  store, but not to a typed address with parameters ("/collections/all?sort_by=best-selling").
+
+  @param {string} [url] - the setting's value
+
+  @example
+  <a href="{% render 'lp-local-url', url: section.settings.link %}">
+{%- enddoc -%}
+{%- liquid
+  assign lp_first = url | slice: 0, 1
+  assign lp_two = url | slice: 0, 2
+  assign lp_root = routes.root_url | append: '/'
+  assign lp_size = lp_root.size
+  assign lp_start = url | slice: 0, lp_size
+  if request.locale.primary == false and lp_first == '/' and lp_two != '//' and lp_start != lp_root
+    echo routes.root_url
+  endif
+  echo url
+-%}

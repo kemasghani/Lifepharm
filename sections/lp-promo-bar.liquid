@@ -34,7 +34,7 @@
       <div class="lp-pbar__inner container">
         <p class="lp-pbar__msg">
           {%- if section.settings.link != blank -%}
-            <a class="lp-pbar__link" href="{{ section.settings.link }}">
+            <a class="lp-pbar__link" href="{% render 'lp-local-url', url: section.settings.link %}">
               <span>{{ section.settings.message | escape }}</span>
               <svg class="lp-pbar__arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>

@@ -675,6 +675,12 @@ position: relative;
   async connectedCallback() {
     super.connectedCallback()
 
+    // LP: Weglot cannot reach this shadow root; the bridge (snippets/lp-wg-bridge.liquid, D-236) translates it after each render.
+    if (window.lpWg && !this.lpWgHooked) {
+      this.lpWgHooked = true
+      window.lpWg.on(() => this.requestUpdate())
+    }
+
     this.log('Mounted')
 
     if (this.productHandle) {
@@ -1253,6 +1259,7 @@ position: relative;
   }
 
   updated(changed) {
+    if (window.lpWg && this.renderRoot) window.lpWg.dom(this.renderRoot)
     if (!this.viable()) return
 
     if (changed.has('product') && this.product) {

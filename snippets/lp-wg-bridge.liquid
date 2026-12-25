@@ -1,0 +1,149 @@
+{%- comment -%}
+  Weglot bridge (D-236, interim until the Weglot dashboard settings in that decision are set; then remove it).
+  Weglot (JavaScript integration) does not translate, with its current settings:
+  - text inside a shadow root: the Skio plan picker (Subscribe & Save, One-Time Purchase, Save 25%, frequencies);
+  - text inside blocks excluded in the Weglot dashboard to keep prices untouched: "From" (marked [data-lp-wg]);
+  - text an app writes after Weglot's first pass, when it is not one of Weglot's dynamic elements: Stamped reviews.
+  This asks Weglot for those strings through its public JavaScript API (Weglot.translate), so they come from the same
+  translation memory as the rest of the page, and keeps them in sessionStorage per language.
+    window.lpWg.t(text)   the translation when known, else the text (the translation is then fetched)
+    window.lpWg.dom(root) translates the text nodes under root (a shadow root too) in place, keeping the English,
+                          so switching back to English restores it
+    window.lpWg.on(fn)    fn runs when the language changes or new translations arrive
+  Reviewers' own words, names and dates are not sent. Without Weglot, or in the source language, it does nothing and
+  watches nothing. Inline in the head so it exists before the plan picker module runs.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (window.lpWg) return;
+    var ROOTS = '[data-lp-wg], .stamped-product-reviews-badge, #stamped-main-widget';
+    var SKIP = 'script, style, noscript, template, [data-wg-notranslate], .stamped-review-content-body, .stamped-review-header-title, .stamped-review-header, .stamped-review-reply-body, .stamped-review-variant, .author, .created';
+    var cache = {}, pending = {}, subs = [], timer = 0, hooked = false, watching = false;
+    var outputs = new WeakMap(), english = new WeakMap();
+    var rootObserver = null, used = false;
+
+    function wg() {
+      var w = window.Weglot;
+      return w && typeof w.translate === 'function' && typeof w.getCurrentLang === 'function' ? w : null;
+    }
+    function lang() {
+      var w = wg();
+      if (!w) return null;
+      var l = w.getCurrentLang(), from = (w.options && w.options.language_from) || 'en';
+      return l && l !== from ? l : null;
+    }
+    function store(l) {
+      if (!cache[l]) {
+        try { cache[l] = JSON.parse(sessionStorage.getItem('lp-wg-' + l)) || {}; } catch (e) { cache[l] = {}; }
+      }
+      return cache[l];
+    }
+    function notify() {
+      subs.slice().forEach(function (fn) { try { fn(); } catch (e) {} });
+    }
+    function hook() {
+      var w = window.Weglot;
+      if (hooked || !w || typeof w.on !== 'function') return;
+      hooked = true;
+      w.on('languageChanged', notify);
+      w.on('initialized', function () { setTimeout(notify, 0); });
+    }
+    function flush() {
+      timer = 0;
+      var l = lang();
+      var list = l && pending[l] ? Object.keys(pending[l]) : [];
+      if (l) pending[l] = {};
+      if (!list.length) return;
+      var settled = false;
+      var take = function (res) {
+        if (settled || !Array.isArray(res)) return;
+        settled = true;
+        var c = store(l);
+        list.forEach(function (s, i) { if (typeof res[i] === 'string' && res[i]) c[s] = res[i]; });
+        try { sessionStorage.setItem('lp-wg-' + l, JSON.stringify(c)); } catch (e) {}
+        notify();
+      };
+      try {
+        var p = wg().translate({ words: list.map(function (s) { return { t: 1, w: s }; }), languageTo: l }, take);
+        if (p && typeof p.then === 'function') p.then(take, function () {});
+      } catch (e) {}
+    }
+    function t(s) {
+      hook();
+      var l = lang();
+      if (!l || !s || !/[A-Za-z]{2}/.test(s)) return s;
+      var c = store(l);
+      if (Object.prototype.hasOwnProperty.call(c, s)) return c[s];
+      (pending[l] = pending[l] || {})[s] = 1;
+      if (!timer) timer = setTimeout(flush, 40);
+      return s;
+    }
+    function dom(root) {
+      if (!root) return;
+      var l = lang();
+      // Nothing was ever translated on this page: English is already in place.
+      if (!l && !used) return;
+      used = true;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var el = node.parentElement;
+        if (!el || el.closest(SKIP)) continue;
+        // Text this bridge did not write was set by the node's owner (Lit, Stamped, Liquid): it is the new English.
+        if (!outputs.has(node) || node.data !== outputs.get(node)) english.set(node, node.data);
+        var src = english.get(node), core = src.trim();
+        if (!core) continue;
+        var tr = l ? t(core) : core;
+        var out = src.replace(core, function () { return tr; });
+        outputs.set(node, out);
+        if (node.data !== out) node.data = out;
+      }
+    }
+    function scan() {
+      document.querySelectorAll(ROOTS).forEach(function (r) {
+        if (r.parentElement && r.parentElement.closest(ROOTS)) return;
+        dom(r);
+        if (rootObserver && !r.lpWgWatched) {
+          r.lpWgWatched = true;
+          rootObserver.observe(r, { childList: true, subtree: true, characterData: true });
+        }
+      });
+    }
+    // Observers start only once a translated language is in use, so English pages carry no extra work.
+    function watch() {
+      if (watching || !lang() || !('MutationObserver' in window) || !document.body) return;
+      watching = true;
+      var queued = false;
+      var later = function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; scan(); });
+      };
+      rootObserver = new MutationObserver(later);
+      // New roots (product cards from section renders, Stamped badges) are looked for in added nodes only.
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          for (var j = 0; j < list[i].addedNodes.length; j++) {
+            var n = list[i].addedNodes[j];
+            if (n.nodeType === 1 && (n.matches(ROOTS) || n.querySelector(ROOTS))) return later();
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    subs.push(function () {
+      watch();
+      if (watching) scan();
+    });
+    window.lpWg = {
+      t: t,
+      dom: dom,
+      on: function (fn) { subs.push(fn); }
+    };
+    // Weglot loads after this script and may pick the language on load: hook it then, and run once more after it.
+    window.addEventListener('load', function () {
+      hook();
+      notify();
+      setTimeout(notify, 1500);
+    });
+  })();
+</script>

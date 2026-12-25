@@ -652,8 +652,8 @@
         "item_DAzibc": {
           "type": "item",
           "settings": {
-            "title": " How many DIGESTIVE+++ softgels should I take?",
-            "content": "<p> The suggested usage for DIGESTIVE+++ is 1 to 2 softgels daily.</p>"
+            "title": " How many DIGESTIVE+++ capsules should I take?",
+            "content": "<p> The suggested usage for DIGESTIVE+++ is 1 to 2 capsules daily.</p>"
           }
         },
         "item_bAb8Ud": {
@@ -666,8 +666,8 @@
         "item_i9J7Vd": {
           "type": "item",
           "settings": {
-            "title": "How many softgels are in each bottle of DIGESTIVE+++?",
-            "content": "<p>Each bottle of DIGESTIVE+++ contains 30 softgels</p>"
+            "title": "How many capsules are in each bottle of DIGESTIVE+++?",
+            "content": "<p>Each bottle of DIGESTIVE+++ contains 30 capsules</p>"
           }
         },
         "item_Ba834Q": {

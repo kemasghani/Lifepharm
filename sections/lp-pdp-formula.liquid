@@ -90,10 +90,18 @@
             </details>
           {%- endfor -%}
 
-          {%- if mf.ingredients != blank -%}
+          {%- capture lp_label_ing -%}{%- render 'lp-label-ingredients', product: product -%}{%- endcapture -%}
+          {%- assign lp_label_ing = lp_label_ing | strip -%}
+          {%- if lp_label_ing != blank or mf.ingredients != blank -%}
             <details class="lp-fx__item" name="lp-fx-{{ section.id }}">
               <summary><span>{{ section.settings.full_list_label | escape }}</span><span class="lp-fx__plus" aria-hidden="true"></span></summary>
-              <div class="lp-fx__body">{{ mf.ingredients | metafield_tag | replace: ' — ', ', ' | replace: '—', ', ' }}</div>
+              <div class="lp-fx__body">
+                {%- if lp_label_ing != blank -%}
+                  {{ lp_label_ing }}
+                {%- else -%}
+                  {{ mf.ingredients | metafield_tag | replace: ' — ', ', ' | replace: '—', ', ' }}
+                {%- endif -%}
+              </div>
             </details>
           {%- endif -%}
 

@@ -493,6 +493,20 @@
       "collection_description": "{{ title }} von LifePharm online kaufen, mit 60-Tage-Geld-zurück-Garantie auf jede Bestellung.",
       "home_h1": "LifePharm Europe: offizieller Onlineshop",
       "home_description": "LifePharm ist die Marke hinter LAMININE: forschungsbasierte Nahrungsergänzung für die natürliche Erneuerung, mit 60-Tage-Geld-zurück-Garantie.",
+      "faqs": {
+        "laminine": "Was LAMININE ist, wie und wann du es einnimmst, woher die Inhaltsstoffe stammen und wer vorher ärztlichen Rat einholen sollte.",
+        "omega": "Wie du OMEGA+++ einnimmst, aus welchem Fisch das Öl stammt, warum es zu LAMININE passt und was du zu Geschmack und Allergien wissen solltest.",
+        "digestive": "Wie viel DIGESTIVE+++ du wann einnimmst, wie du es aufbewahrst und was Präbiotika von Probiotika unterscheidet.",
+        "immune": "Wie viele Tabletten IMMUNE+++ du wann einnimmst, wie du sie lagerst und was du zu Vitamin C und zum Schlucken wissen solltest.",
+        "refive": "Das steckt in einer Packung REFIVE: 30 Sachets mit LAMININE, OMEGA+++, DIGESTIVE+++ und IMMUNE+++. Dazu die empfohlene Menge pro Tag.",
+        "extrim_shape": "Wie du Extrim Shape einnimmst, worauf es für gute Ergebnisse ankommt und was bei Milch, Gluten, Schwangerschaft und Stillzeit gilt.",
+        "lamiderm_apex": "Was LAMIDERM APEX ist, was im Serum steckt und wie du es morgens und abends Schritt für Schritt aufträgst.",
+        "omnia": "Was in OMNIA steckt, wie du es einnimmst und aufbewahrst und wer darauf verzichten sollte, etwa bei Allergien gegen Fisch, Ei oder Soja.",
+        "cellnergy": "Das Cellnergy-Wellness-Gerät im Überblick: Stufen, Spannung, Garantie und Reparatur, Herstellungsort und wann du es nicht verwenden solltest.",
+        "cellnergy_power_cream": "Was die Cellnergy Wellness Power Cream ist, warum sie von selbst warm wird, wie oft du sie verwendest und ob sie zu anderen Cremes passt.",
+        "cellnergy_footcharge": "Hilfe zum Cellnergy FootCharge: Ladezeit, automatische Abschaltung nach 15 Minuten, Kribbeln oder Wärme bei der Anwendung und ein Jahr Garantie.",
+        "cellnergy_water_bottle": "Wie du die CELLNERGY-Trinkflasche füllst, verwendest und reinigst, welches Wasser passt und wann du den Mineral-Diffuser austauschst."
+      },
       "pages": {
         "science": {
           "title": "LAMININE und die Forschung dahinter | LifePharm",

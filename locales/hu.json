@@ -493,6 +493,20 @@
       "collection_description": "{{ title }} a LifePharm kínálatából: prémium termékek, minden rendelésre 60 napos pénzvisszafizetési garanciával.",
       "home_h1": "LifePharm Europe hivatalos webáruház",
       "home_description": "Ismerje meg a LAMININE-t és a LifePharm többi tudományos alapú étrend-kiegészítőjét a természetes megújulásért, 60 napos pénzvisszafizetési garanciával.",
+      "faqs": {
+        "laminine": "Mi az a LAMININE, hogyan és mikor érdemes szedni, honnan származnak az összetevői, és kinek ajánlott előbb orvossal egyeztetnie.",
+        "omega": "Hogyan szedje az OMEGA+++ lágykapszulát, milyen halból készül, miért illik a LAMININE mellé, és mit érdemes tudni az ízéről és az allergiákról.",
+        "digestive": "Mennyi DIGESTIVE+++ kapszulát vegyen be és mikor, hogyan tárolja, és miben különbözik a prebiotikum a probiotikumtól.",
+        "immune": "Hány IMMUNE+++ tablettát vegyen be és mikor, hogyan tárolja, és mit érdemes tudni a C-vitaminról és a tabletta lenyeléséről.",
+        "refive": "Mit tartalmaz egy doboz REFIVE: 30 tasak, bennük LAMININE, OMEGA+++, DIGESTIVE+++ és IMMUNE+++. Azt is megtudja, hány tasak ajánlott naponta.",
+        "extrim_shape": "Hogyan szedje az Extrim Shape tablettát, mire figyeljen a jó eredményért, és mit érdemes tudni a tejről, a gluténról, a várandósságról és a szoptatásról.",
+        "lamiderm_apex": "Mi az a LAMIDERM APEX, mit tartalmaz a szérum, és hogyan vigye fel reggel és este, lépésről lépésre.",
+        "omnia": "Mit tartalmaz az OMNIA, hogyan szedje és tárolja, és kinek nem ajánlott, például hal-, tojás- vagy szójaallergia esetén.",
+        "cellnergy": "A Cellnergy Wellness készülék fokozatai, feszültsége, garanciája és javítása, a gyártás helye, és az, hogy mikor ne használja.",
+        "cellnergy_power_cream": "Mi az a Cellnergy Wellness Power Cream, mitől önmelegítő, milyen gyakran használja, és használható-e más krémek mellett.",
+        "cellnergy_footcharge": "Segítség a Cellnergy FootCharge használatához: töltési idő, 15 perces automatikus kikapcsolás, bizsergés vagy melegedés használat közben, egyéves garancia.",
+        "cellnergy_water_bottle": "Hogyan töltse meg, használja és tisztítsa a Cellnergy palackot, milyen víz való bele, és mikor cserélje az ásványi diffúzort."
+      },
       "pages": {
         "science": {
           "title": "A LAMININE tudományos háttere | LifePharm",

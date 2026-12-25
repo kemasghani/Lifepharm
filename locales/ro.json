@@ -493,6 +493,20 @@
       "collection_description": "Descoperă {{ title }} de la LifePharm. Comanzi online, primești acasă și ai 60 de zile garanție de returnare a banilor la fiecare comandă.",
       "home_h1": "Magazinul oficial LifePharm Europe",
       "home_description": "LifePharm creează LAMININE și alte suplimente cu bază științifică, care susțin reînnoirea naturală a corpului. 60 de zile garanție de returnare a banilor.",
+      "faqs": {
+        "laminine": "Ce este LAMININE, cum și când se ia, de unde provin ingredientele și cine ar trebui să ceară mai întâi sfatul medicului.",
+        "omega": "Cum iei OMEGA+++, din ce pește provine uleiul, de ce merge bine cu LAMININE și ce e bine să știi despre gust și alergii.",
+        "digestive": "Cât DIGESTIVE+++ iei și când, cum îl păstrezi și prin ce se deosebesc prebioticele de probiotice.",
+        "immune": "Câte comprimate IMMUNE+++ iei și când, cum le păstrezi și ce e bine să știi despre vitamina C și despre înghițirea comprimatelor.",
+        "refive": "Ce conține o cutie REFIVE: 30 de plicuri cu LAMININE, OMEGA+++, DIGESTIVE+++ și IMMUNE+++. Află și câte plicuri se recomandă pe zi.",
+        "extrim_shape": "Cum iei Extrim Shape, cum obții rezultate bune și ce e bine să știi despre lactate, gluten, sarcină și alăptare.",
+        "lamiderm_apex": "Ce este LAMIDERM APEX, ce conține serul și cum îl aplici dimineața și seara, pas cu pas.",
+        "omnia": "Ce conține OMNIA, cum se ia, cum se păstrează și cine ar trebui să o evite, inclusiv persoanele alergice la pește, ou sau soia.",
+        "cellnergy": "Treptele dispozitivului CELLNERGY WELLNESS, tensiunea, garanția și reparațiile, locul de fabricație și situațiile în care nu ar trebui să îl folosești.",
+        "cellnergy_power_cream": "Ce este Cellnergy Wellness Power Cream, de ce se încălzește singură, cât de des o folosești și dacă merge împreună cu alte creme.",
+        "cellnergy_footcharge": "Ajutor pentru Cellnergy FootCharge: timpul de încărcare, oprirea automată după 15 minute, furnicături sau căldură în timpul folosirii și garanția de un an.",
+        "cellnergy_water_bottle": "Cum umpli, folosești și cureți sticla CELLNERGY, ce apă este potrivită și când înlocuiești difuzorul mineral."
+      },
       "pages": {
         "science": {
           "title": "Știința din spatele LAMININE | LifePharm",

@@ -493,6 +493,20 @@
       "collection_description": "Shop {{ title }} from LifePharm, with a 60-day money-back guarantee on every order.",
       "home_h1": "LifePharm Europe Official Store",
       "home_description": "LifePharm is the home of LAMININE: science-led supplements that support your body's natural renewal, with a 60-day money-back guarantee.",
+      "faqs": {
+        "laminine": "What LAMININE is, how and when to take it, where its ingredients come from, and who should ask a doctor first.",
+        "omega": "How to take OMEGA+++, which fish its oil comes from, why it goes with LAMININE, and what to know about taste and allergies.",
+        "digestive": "How much DIGESTIVE+++ to take and when, how to store it, and how a prebiotic differs from a probiotic.",
+        "immune": "How many IMMUNE+++ tablets to take and when, how to store them, and what to know about vitamin C and swallowing tablets.",
+        "refive": "What is in a box of REFIVE: 30 sachets with LAMININE, OMEGA+++, DIGESTIVE+++ and IMMUNE+++, and how many to take a day.",
+        "extrim_shape": "How to take Extrim Shape, how to get the best results, and what to know about dairy, gluten, pregnancy and breastfeeding.",
+        "lamiderm_apex": "What LAMIDERM APEX is, what the serum contains, and how to apply it morning and evening, step by step.",
+        "omnia": "What is in OMNIA, how to take and store it, and who should avoid it, including anyone allergic to fish, egg or soy.",
+        "cellnergy": "The CELLNERGY WELLNESS device: settings, voltage, warranty and repairs, where it is made, and when not to use it.",
+        "cellnergy_power_cream": "What Cellnergy Wellness Power Cream is, why it heats itself, how often to use it, and whether it goes with other creams.",
+        "cellnergy_footcharge": "Help with CELLNERGY FOOTCHARGE: charging time, the 15-minute automatic shut-off, tingling or heat during use, and the one-year warranty.",
+        "cellnergy_water_bottle": "How to fill, use and clean the CELLNERGY Water Bottle, which water suits it, and when to replace the mineral diffuser."
+      },
       "pages": {
         "science": {
           "title": "The Science Behind LAMININE | LifePharm",

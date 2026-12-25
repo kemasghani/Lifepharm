@@ -68,6 +68,15 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
             assign lp_seo_title = 'lp.seo.pages.reviews.title' | t
             assign lp_seo_description = 'lp.seo.pages.reviews.description' | t
         endcase
+        # a product FAQ page (/pages/<product>-faqs) has its description in lp.seo.faqs.<product>
+        if lp_seo_description == '' and page.handle contains '-faqs'
+          assign lp_faq_name = page.handle | remove: '-faqs' | replace: '-', '_'
+          assign lp_faq_key = 'lp.seo.faqs.' | append: lp_faq_name
+          assign lp_faq_text = lp_faq_key | t
+          unless lp_faq_text contains 'ranslation missing'
+            assign lp_seo_description = lp_faq_text
+          endunless
+        endif
         # a title the merchant has already written out in full stays
         if page_title.size >= 30
           assign lp_seo_title = ''

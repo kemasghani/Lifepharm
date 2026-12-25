@@ -49,7 +49,8 @@
             # LifePharm (D-221): an ingredients question shows this store's own label text when the locale has it
             assign lp_answer = block.settings.answer
             assign lp_q_dc = block.settings.question | downcase
-            if lp_q_dc contains 'ingredient'
+            # the German and Hungarian titles do not contain the English word
+            if lp_q_dc contains 'ingredient' or lp_q_dc contains 'inhaltsstoff' or lp_q_dc contains 'sszetev'
               capture lp_label_ing
                 render 'lp-label-ingredients', product: product
               endcapture

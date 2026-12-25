@@ -406,7 +406,8 @@ Supported variables
             # LifePharm (D-221): the Ingredients dropdown shows this store's own label text when the locale has it; the metafield stays the fallback
             assign lp_label_ing = ''
             assign lp_title_dc = block.settings.title | downcase
-            if lp_title_dc contains 'ingredient'
+            # the German and Hungarian titles do not contain the English word
+            if lp_title_dc contains 'ingredient' or lp_title_dc contains 'inhaltsstoff' or lp_title_dc contains 'sszetev'
               capture lp_label_ing
                 render 'lp-label-ingredients', product: product
               endcapture

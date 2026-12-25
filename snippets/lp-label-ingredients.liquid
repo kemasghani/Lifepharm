@@ -1,0 +1,26 @@
+{% doc %}
+  Outputs the ingredient list for a product as it is printed on this store's own label,
+  from the store's locale (lp.ingredients.<handle>_html). Outputs nothing when the store
+  has no label text for the product, so the caller keeps its metafield content (D-221).
+  120-count, IBO and promotion copies of a product share the base product's key.
+  Shopify caps a locale value at 1000 characters: a longer list continues in <handle>_2_html.
+
+  @param {product} product - The product whose ingredient list is wanted
+
+  @example
+  {% render 'lp-label-ingredients', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign lp_base = product.handle | remove: '-120-count' | remove: '-ibo-autodelivery' | remove: '-promotion' | replace: '-', '_'
+  assign lp_key = 'lp.ingredients.' | append: lp_base | append: '_html'
+  assign lp_text = lp_key | t
+  unless lp_text contains 'ranslation missing'
+    echo lp_text
+    assign lp_key_2 = 'lp.ingredients.' | append: lp_base | append: '_2_html'
+    assign lp_text_2 = lp_key_2 | t
+    unless lp_text_2 contains 'ranslation missing'
+      echo lp_text_2
+    endunless
+  endunless
+-%}

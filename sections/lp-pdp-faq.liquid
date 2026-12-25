@@ -45,9 +45,24 @@
           </details>
         {%- endif -%}
         {%- for block in section.blocks -%}
+          {%- liquid
+            # LifePharm (D-221): an ingredients question shows this store's own label text when the locale has it
+            assign lp_answer = block.settings.answer
+            assign lp_q_dc = block.settings.question | downcase
+            # the German and Hungarian titles do not contain the English word
+            if lp_q_dc contains 'ingredient' or lp_q_dc contains 'inhaltsstoff' or lp_q_dc contains 'sszetev'
+              capture lp_label_ing
+                render 'lp-label-ingredients', product: product
+              endcapture
+              assign lp_label_ing = lp_label_ing | strip
+              if lp_label_ing != blank
+                assign lp_answer = lp_label_ing
+              endif
+            endif
+          -%}
           <details class="lp-fx__item" {{ block.shopify_attributes }}>
             <summary><span>{{ block.settings.question | escape }}</span><span class="lp-fx__plus" aria-hidden="true"></span></summary>
-            <div class="lp-fx__body">{{ block.settings.answer }}</div>
+            <div class="lp-fx__body">{{ lp_answer }}</div>
           </details>
         {%- endfor -%}
       </div>

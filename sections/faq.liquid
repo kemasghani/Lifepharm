@@ -17,9 +17,12 @@
       {%- endif -%}
 
       {%- if section.settings.title != blank -%}
-        <h2 class="h2">
+        {%- comment -%}LP: the section that shows the page's own title carries the page's H1; the look stays h2.{%- endcomment -%}
+        {%- assign lp_heading_tag = 'h2' -%}
+        {%- if request.page_type == 'page' and section.settings.title == page.title -%}{%- assign lp_heading_tag = 'h1' -%}{%- endif -%}
+        <{{ lp_heading_tag }} class="h2">
           {%- render 'styled-text', content: section.settings.title, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}
-        </h2>
+        </{{ lp_heading_tag }}>
       {%- endif -%}
 
       {{- section.settings.content -}}

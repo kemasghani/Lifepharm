@@ -216,7 +216,9 @@
     if (tag) {
       tag.hidden = !discounted;
       // Write only on a change: this runs from a MutationObserver on the same section, so an equal write would start it again, for ever.
-      const save = discounted ? (tag.dataset.save || 'Save [percent]%').replace('[percent]', Math.round((1 - a / b) * 100)) : tag.textContent;
+      const pct = (tag.dataset.save || 'Save [percent]%').replace('[percent]', Math.round((1 - a / b) * 100));
+      // Weglot does not reach text written here after its pass: the bridge translates it (D-236).
+      const save = discounted ? (window.lpWg ? window.lpWg.t(pct) : pct) : tag.textContent;
       if (tag.textContent !== save) tag.textContent = save;
     }
     const sticky = document.querySelector('[data-lp-sticky-price]');
@@ -242,6 +244,8 @@
     new MutationObserver(() => { syncUnits(); schedule(); }).observe(priceRoot, { childList: true, subtree: true, characterData: true });
     syncUnits();
     syncPrice();
+    // A translated "Save n%" (snippets/lp-wg-bridge.liquid, D-236) arrives after the first run.
+    if (window.lpWg) window.lpWg.on(schedule);
   }
   // Stamped keeps a hidden product thumbnail on every review, with the address saved by whichever store took the
   // review (another store's CDN, or none). Point it at this store's own product image.

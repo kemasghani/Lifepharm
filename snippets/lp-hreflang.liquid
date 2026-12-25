@@ -2,7 +2,7 @@
   Cross-store hreflang links (D-118). The US, UK and Europe stores are separate shops serving the same English pages, so
   each page names its twins on the other stores: en-GB for the UK store, en-<country> for every country the Europe store
   sells to, en and en-<country> for the US store. No x-default (see tools/seo/store_map.py).
-  Printed only on the home page, products, collections and pages, only when the page is its own canonical, and only
+  Printed only on the home page, products, collections, pages, blogs and articles (D-230), only when the page is its own canonical, and only
   when the page has a twin on another store. The caller leaves it out for locked pages and canonical aliases.
 
   @example
@@ -11,10 +11,13 @@
 {%- liquid
   assign lp_ok = false
   case request.page_type
-    when 'index', 'product', 'collection', 'page'
+    when 'index', 'product', 'collection', 'page', 'article', 'blog'
       assign lp_ok = true
   endcase
   if canonical_url contains '?'
+    assign lp_ok = false
+  endif
+  if request.page_type == 'blog' and current_tags != blank
     assign lp_ok = false
   endif
   if request.page_type == 'product' and product.price_max == 0

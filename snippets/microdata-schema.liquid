@@ -6,8 +6,18 @@ managed at the theme level.
 {%- endcomment -%}
 
 {%- if request.page_type == 'product' -%}
+  {%- comment -%}LP (D-230): two devices keep a handling fee on a return; their offers say so, and an offer's own terms go before the store's.{%- endcomment -%}
+  {%- capture lp_returns -%}{%- render 'lp-store-map', part: 'product_returns' -%}{%- endcapture -%}
+  {%- liquid
+    assign lp_returns = lp_returns | strip
+    assign lp_product_data = product | structured_data
+    if lp_returns != blank
+      assign lp_offer = '"@type":"Offer",' | append: lp_returns | append: ','
+      assign lp_product_data = lp_product_data | replace: '"@type":"Offer",', lp_offer
+    endif
+  -%}
   <script type="application/ld+json">
-    {{- product | structured_data -}}
+    {{- lp_product_data -}}
   </script>
   {%- comment -%}LP: Shopify's own product data carries no rating. This second node has the same @id, so it adds the product's real review rating (the reviews are shown on this page). Nothing is output for a product with no reviews.{%- endcomment -%}
   {%- liquid
@@ -92,7 +102,7 @@ managed at the theme level.
           }, {
             "@type": "ListItem",
             "position": 3,
-            "name": {{ blog.title | json }},
+            "name": {{ article.title | json }},
             "item": "{{ shop.url }}{{ article.url }}"
           }
       {%- elsif request.page_type == 'page' -%}
@@ -113,11 +123,14 @@ managed at the theme level.
   {%- capture lp_alternate -%}{%- render 'lp-store-map', part: 'alternate' -%}{%- endcapture -%}
   {%- capture lp_site_name -%}{%- render 'lp-store-map', part: 'site_name' -%}{%- endcapture -%}
   {%- capture lp_countries -%}{%- render 'lp-store-map', part: 'countries' -%}{%- endcapture -%}
+  {%- comment -%}LP (D-230): what delivery costs and how long an order can be returned, once per store (home page only), as Google asks.{%- endcomment -%}
+  {%- capture lp_policies -%}{%- render 'lp-store-map', part: 'policies' -%}{%- endcapture -%}
   {%- liquid
     assign lp_name = lp_name | strip | default: shop.name
     assign lp_site_name = lp_site_name | strip | default: shop.name
     assign lp_alternate = lp_alternate | strip
     assign lp_countries = lp_countries | strip
+    assign lp_policies = lp_policies | strip
     assign lp_org_id = 'https://shop.lifepharm.com/#organization'
     assign lp_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}'
   -%}
@@ -174,6 +187,9 @@ managed at the theme level.
               {"@type":"Country","name":{{ lp_country | json }}}{%- unless forloop.last -%},{%- endunless -%}
             {%- endfor -%}
           ],
+        {%- endif -%}
+        {%- if lp_policies != blank -%}
+          {{ lp_policies }},
         {%- endif -%}
         "parentOrganization": { "@id": {{ lp_org_id | json }} }
       }

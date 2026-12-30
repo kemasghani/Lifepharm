@@ -760,7 +760,14 @@
       "quotes_slide": "Review {{ index }} of {{ count }}",
       "quotes_stars": "5 out of 5 stars",
       "quotes_verified": "Verified Buyer",
-      "quotes_show": "Show review {{ index }}"
+      "quotes_show": "Show review {{ index }}",
+      "benefit_laminine": "Supports your body’s own renewal, every day.",
+      "size_note_html": "<strong>New to LAMININE?</strong> For the first month, take 2 capsules twice a day. 120 Count covers it.",
+      "size_note_pick": "Choose 120 Count",
+      "discount_text": "Extra [percent] off",
+      "plan_points_html": "<ul><li><mark class=\"lp-save\">Extra saving of [discount]</mark> on every order</li><li>Skip or cancel any time</li></ul>",
+      "frequency_text": "Delivered every [frequency].",
+      "frequency_change": "Change"
     },
     "spelling": {
       "from": " aging|-aging|Aging",

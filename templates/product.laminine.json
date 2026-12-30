@@ -385,7 +385,7 @@
         "lp_size_note": {
           "type": "liquid",
           "settings": {
-            "liquid": "{%- for lp_ov in product.options_with_values.first.values -%}{%- if lp_ov.name contains '120' -%}{%- assign lp_pick = lp_ov -%}{%- endif -%}{%- endfor -%}<p class=\"lp-size-note\"><strong>New to LAMININE?</strong> For the first month, take 2 capsules twice a day. 120 Count covers it.{%- if lp_pick and lp_pick.selected == false %} <button type=\"button\" class=\"lp-size-note__pick\" data-lp-pick-option=\"{{ lp_pick.id }}\">Choose 120 Count</button>{%- endif -%}</p>"
+            "liquid": "{%- for lp_ov in product.options_with_values.first.values -%}{%- if lp_ov.name contains '120' -%}{%- assign lp_pick = lp_ov -%}{%- endif -%}{%- endfor -%}<p class=\"lp-size-note\">{{ 'lp.pdpb.size_note_html' | t }}{%- if lp_pick and lp_pick.selected == false %} <button type=\"button\" class=\"lp-size-note__pick\" data-lp-pick-option=\"{{ lp_pick.id }}\">{{ 'lp.pdpb.size_note_pick' | t }}</button>{%- endif -%}</p>"
           }
         }
       },

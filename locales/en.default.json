@@ -778,10 +778,42 @@
           "label": "E-Wallet Credit",
           "apply_label": "E-Wallet Credit",
           "add_label": "Add E-Wallet Credit",
-          "manage_label": "Manage E-Wallet Credit"
+          "manage_label": "Manage E-Wallet Credit",
+          "use_remaining_for_subscription_charges_label": "Use E-Wallet for future subscription charges.",
+          "subscription_renewal_preference_available": "You can use remaining E-Wallet balance for future subscription charges.",
+          "subscription_renewal_preference_removed": "E-Wallet won't be use for future subscription charges. "
         },
-        "order_covered_by_store_credit_notice": "Your order is covered by your E-Wallet Credit"
+        "order_covered_by_store_credit_notice": "Your order is covered by your E-Wallet Credit",
+        "purchase_options_subscription_store_credit_agreement_label": "Your E-Wallet is used first, then your payment method once your E-Wallet balance runs out."
       }
+    }
+  },
+  "customer_accounts": {
+    "payment_methods": {
+      "store_credit": {
+        "label": "E-Wallet",
+        "details_modal": {
+          "load_error": "Couldn't load E-Wallet.",
+          "loading_accessibility_message": "Loading E-Wallet details",
+          "transactions_list_accessibility_label": "E-Wallet transactions"
+        }
+      }
+    },
+    "payment_method_brands": {
+      "storecredit": "E-Wallet"
+    },
+    "intents": {
+      "subscription_replace_payment_method": {
+        "store_credit": {
+          "label": "Use E-Wallet for future subscription charges",
+          "turned_off": "E-Wallet turned off",
+          "turned_on": "E-Wallet turned on"
+        }
+      }
+    },
+    "gift_cards": {
+      "section_title": "E-Wallet and gift cards",
+      "store_credit_tile_accessibility_label": "E-Wallet balance {{formattedBalance}}"
     }
   }
 }

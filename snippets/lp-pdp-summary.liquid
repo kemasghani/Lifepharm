@@ -54,6 +54,9 @@
         assign lp_ideal = 'Joint pain, Skin health, Sleep, Stress, Feeling young'
     endcase
   endif
+  capture lp_ideal
+    render 'lp-spell', text: lp_ideal
+  endcapture
   assign lp_terms = lp_ideal | replace: ', and ', ',' | replace: ' and ', ',' | replace: ' & ', ',' | split: ','
   assign lp_as_icons = true
   if lp_terms.size < 1 or lp_terms.size > 6

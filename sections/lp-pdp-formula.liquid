@@ -78,7 +78,8 @@
         {%- if mf.value_1 != blank -%}
           <p class="lp-fx__lede">
             {%- if mf.header_1 != blank -%}<strong>{{ mf.header_1.value | escape }}</strong> {% endif -%}
-            {{ mf.value_1.value | replace: ' — ', ', ' | replace: '—', ', ' | escape }}
+            {%- capture lp_lede -%}{%- render 'lp-spell', text: mf.value_1.value -%}{%- endcapture -%}
+            {{ lp_lede | replace: ' — ', ', ' | replace: '—', ', ' | escape }}
           </p>
         {%- endif -%}
 

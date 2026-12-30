@@ -12,6 +12,12 @@
   {%- endcapture -%}
   {%- assign lp_skio_options = lp_skio_options | slice: 0, lp_skio_end | append: lp_skio_extra -%}
 {%- endunless -%}
+{%- comment -%}PDP B (D-220): version B's words in the store's language; the picker lays them over its English defaults{%- endcomment -%}
+{%- capture lp_b_words -%}
+  ,"lp_b":{"discount_text":{{ 'lp.pdpb.discount_text' | t | json }},"additional_subscription_content":{{ 'lp.pdpb.plan_points_html' | t | json }},"lp_frequency_text":{{ 'lp.pdpb.frequency_text' | t | json }},"lp_frequency_change":{{ 'lp.pdpb.frequency_change' | t | json }}}}
+{%- endcapture -%}
+{%- assign lp_skio_end = lp_skio_options.size | minus: 1 -%}
+{%- assign lp_skio_options = lp_skio_options | slice: 0, lp_skio_end | append: lp_b_words -%}
 {% comment %}
   This block is intended to be rendered in product detail sections of OS 2.0 themes.
   Usage:

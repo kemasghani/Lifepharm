@@ -738,6 +738,32 @@
       "cellnergy_wellness_1": "Căldură și calm",
       "cellnergy_wellness_2": "Circulație mai bună",
       "cellnergy_wellness_3": "Refacere și reînnoire"
+    },
+    "pdpb": {
+      "guarantee_note": "Încearcă-l. Dacă nu ți se potrivește, anunță-ne în cel mult 60 de zile de la livrare și îți dăm toți banii înapoi.",
+      "trust_shipping": "Livrare gratuită peste {{ amount }}",
+      "sticky_sub": "Abonament, la fiecare {{ frequency }}",
+      "sticky_one": "Achiziție unică",
+      "pay_later_with": "Plătește mai târziu cu",
+      "or": "sau",
+      "hsa": "Eligibil HSA/FSA",
+      "details": "Detalii",
+      "quotes_label": "Ce spun clienții",
+      "quotes_slide": "Recenzia {{ index }} din {{ count }}",
+      "quotes_stars": "5 din 5 stele",
+      "quotes_verified": "Cumpărător verificat",
+      "quotes_show": "Arată recenzia {{ index }}",
+      "benefit_laminine": "Susține reînnoirea naturală a organismului, în fiecare zi.",
+      "size_note_html": "<strong>Nou la LAMININE?</strong> În prima lună, ia câte 2 capsule de două ori pe zi. Ambalajul de 120 de capsule îți ajunge.",
+      "size_note_pick": "Alege 120 de capsule",
+      "discount_text": "Reducere suplimentară de [percent]",
+      "plan_points_html": "<ul><li><mark class=\"lp-save\">Economisești în plus [discount]</mark> la fiecare comandă</li><li>Poți sări peste o livrare sau anula oricând</li></ul>",
+      "frequency_text": "Livrare la fiecare [frequency].",
+      "frequency_change": "Schimbă"
+    },
+    "spelling": {
+      "from": "",
+      "to": ""
     }
   }
 }

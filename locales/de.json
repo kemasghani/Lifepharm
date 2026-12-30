@@ -738,6 +738,32 @@
       "cellnergy_wellness_1": "Wärme und Ruhe",
       "cellnergy_wellness_2": "Bessere Durchblutung",
       "cellnergy_wellness_3": "Regeneration und Erneuerung"
+    },
+    "pdpb": {
+      "guarantee_note": "Probier es aus. Wenn es nichts für dich ist, sag uns innerhalb von 60 Tagen nach der Lieferung Bescheid und wir erstatten dir den vollen Betrag.",
+      "trust_shipping": "Kostenloser Versand ab {{ amount }}",
+      "sticky_sub": "Abo, alle {{ frequency }}",
+      "sticky_one": "Einmalkauf",
+      "pay_later_with": "Später bezahlen mit",
+      "or": "oder",
+      "hsa": "HSA/FSA-fähig",
+      "details": "Details",
+      "quotes_label": "Das sagen unsere Kunden",
+      "quotes_slide": "Bewertung {{ index }} von {{ count }}",
+      "quotes_stars": "5 von 5 Sternen",
+      "quotes_verified": "Verifizierter Käufer",
+      "quotes_show": "Bewertung {{ index }} anzeigen",
+      "benefit_laminine": "Unterstützt die körpereigene Erneuerung, jeden Tag.",
+      "size_note_html": "<strong>Neu bei LAMININE?</strong> Nimm im ersten Monat zweimal täglich 2 Kapseln. Dafür reichen die 120 Kapseln.",
+      "size_note_pick": "120 Kapseln wählen",
+      "discount_text": "Extra [percent] Rabatt",
+      "plan_points_html": "<ul><li><mark class=\"lp-save\">Zusätzlich [discount] gespart</mark> bei jeder Bestellung</li><li>Jederzeit aussetzen oder kündigen</li></ul>",
+      "frequency_text": "Lieferung alle [frequency].",
+      "frequency_change": "Ändern"
+    },
+    "spelling": {
+      "from": "",
+      "to": ""
     }
   }
 }

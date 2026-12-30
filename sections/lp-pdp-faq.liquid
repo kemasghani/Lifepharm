@@ -25,7 +25,8 @@
         {%- if mf.value_1 != blank and section.settings.q_who != blank -%}
           <details class="lp-fx__item" open>
             <summary><span>{{ section.settings.q_who | replace: '[product]', product.title | escape }}</span><span class="lp-fx__plus" aria-hidden="true"></span></summary>
-            <div class="lp-fx__body"><p>{{ mf.value_1.value | replace: ' — ', ', ' | replace: '—', ', ' | escape }}</p></div>
+            {%- capture lp_who -%}{%- render 'lp-spell', text: mf.value_1.value -%}{%- endcapture -%}
+            <div class="lp-fx__body"><p>{{ lp_who | replace: ' — ', ', ' | replace: '—', ', ' | escape }}</p></div>
           </details>
         {%- endif -%}
         {%- if mf.value_2 != blank and section.settings.q_how != blank -%}

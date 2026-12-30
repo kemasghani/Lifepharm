@@ -1,0 +1,20 @@
+{% doc %}
+  Store spelling for merchant text the theme cannot edit (product metafields are never changed, CLAUDE.md §3). Each pair
+  in the store's locale (lp.spelling.from / lp.spelling.to, "|"-separated, same order) is replaced; the UK swaps US
+  spellings for British ones (D-163), the US and EU lists are empty. Pairs carry a leading space or hyphen where a bare
+  word would also match inside a longer one ("packaging").
+
+  @param {string} text - The text to respell
+
+  @example
+  {% render 'lp-spell', text: product.metafields.custom.ideal_for.value %}
+{% enddoc %}
+{%- liquid
+  assign lp_spell = text
+  assign lp_from = 'lp.spelling.from' | t | split: '|'
+  assign lp_to = 'lp.spelling.to' | t | split: '|'
+  for lp_f in lp_from
+    assign lp_spell = lp_spell | replace: lp_f, lp_to[forloop.index0]
+  endfor
+  echo lp_spell
+-%}

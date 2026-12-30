@@ -761,6 +761,10 @@
       "quotes_stars": "5 out of 5 stars",
       "quotes_verified": "Verified Buyer",
       "quotes_show": "Show review {{ index }}"
+    },
+    "spelling": {
+      "from": " aging|-aging|Aging",
+      "to": " ageing|-ageing|Ageing"
     }
   }
 }

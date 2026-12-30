@@ -746,6 +746,21 @@
       "omnia_html": "<p>Spirulina (Spirulina Platensis) Powder, Vitamin C (Ascorbic Acid), L-Cysteine, <strong>Egg Protein</strong>, Red Clover Extract, Hyaluronic Acid, Grape Seed Extract, Calcium (Tricalcium Phosphate), <strong>Fish Collagen</strong>, Niacin, Vitamin B6 (Pyridoxine Hydrochloride), <strong>Soy Extract</strong>, Pantothenic Acid (D-Pantothenate, Calcium), Magnesium (Magnesium Gluconate), Thiamin (Thiamin HCl), Riboflavin, Zinc (Zinc Gluconate), Biotin (D-Biotin), Vitamin A (Beta-Carotene), Vitamin D (Cholecalciferol), Vitamin B12 (Cyanocobalamin), Folate (Folic Acid), Selenium (Selenium Yeast); Capsule: Gelatin, Anticaking agents: Vegetable Magnesium Stearate, Silica.</p><p><strong>Avoid this product, if you are allergic to eggs, fish or soy.</strong></p>",
       "cellnergy_power_cream_html": "<p>Water (Aqua), Caprylic/Capric Triglyceride, Isopropyl Palmitate, Arnica Montana Flower Extract, Helianthus Annuus (Sunflower) Seed Oil, Glycerin, Butyrospermum Parkii (Shea) Butter, Propanediol, Cetearyl Olivate, Cetearyl Alcohol, Cetyl Palmitate, Sorbitan Olivate, Tourmaline, Egg Powder, Ethoxydiglycol, Methylpropanediol, 2,3-Butanediol, Phenoxyethanol, Glyceryl Stearate, Tribehenin, Tocopherol, Hydroxyacetophenone, Tridecyl Stearate, Cetearyl Glucoside, Neopentyl Glycol Dicaprylate/Dicaprate, Vanillyl Butyl Ether, Tridecyl Trimellitate, Sclerotium Gum, Tetrasodium Glutamate Diacetate, Acacia Senegal Gum, Fragrance (Parfum-Natural), Jojoba Esters, Xanthan Gum, Ethylhexylglycerin, Acacia Decurrens (Mimosa) Flower Wax, Dimethyl Isosorbide, Xylityl Sesquicaprylate, Helianthus Annuus (Sunflower) Seed Wax, Sodium Phytate, Avena Sativa (Oat) Kernel Extract, Polyglycerin-3, Sodium Hyaluronate, Calendula Officinalis (Marigold) Flower Extract, Biosaccharide Gum-1, ",
       "cellnergy_power_cream_2_html": "Sodium Stearoyl Lactylate, Cannabis Sativa Leaf/Stem Water, Pentylene Glycol, Sodium Acetylated Hyaluronate, Hemp Protein Extract, Sodium Hyaluronate Crosspolymer, Hydrolyzed Sodium Hyaluronate, Lactic Acid.</p>"
+    },
+    "pdpb": {
+      "guarantee_note": "Try it. If it is not for you, tell us within 60 days of delivery and we refund you in full.",
+      "trust_shipping": "Ships Free Over {{ amount }}",
+      "sticky_sub": "Subscribe, every {{ frequency }}",
+      "sticky_one": "One-Time Purchase",
+      "pay_later_with": "Pay later with",
+      "or": "or",
+      "hsa": "HSA/FSA eligible",
+      "details": "Details",
+      "quotes_label": "What customers say",
+      "quotes_slide": "Review {{ index }} of {{ count }}",
+      "quotes_stars": "5 out of 5 stars",
+      "quotes_verified": "Verified Buyer",
+      "quotes_show": "Show review {{ index }}"
     }
   }
 }

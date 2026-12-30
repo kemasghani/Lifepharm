@@ -204,7 +204,9 @@
     if (!picker || !picker.selectedVariant) return;
     const plan = picker.selectedSellingPlan;
     const name = plan ? String(plan.name || '').replace(/^Skio - /, '').replace(/^every\s+/i, '').trim() : '';
-    const text = plan ? (el.dataset.sub || '').replace('[frequency]', name) : (el.dataset.one || '');
+    const raw = plan ? (el.dataset.sub || '').replace('[frequency]', name) : (el.dataset.one || '');
+    // Written after Weglot's pass, so it asks the Weglot bridge (D-236) for the shopper's language
+    const text = window.lpWg ? window.lpWg.t(raw) : raw;
     if (text && el.textContent !== text) el.textContent = text;
     if (text && el.hidden) {
       el.hidden = false;
@@ -212,6 +214,7 @@
     }
   };
   window.lpSyncStickyPlan = syncStickyPlan;
+  if (window.lpWg) window.lpWg.on(syncStickyPlan);
   document.addEventListener('skio::update-selling-plan', () => requestAnimationFrame(syncStickyPlan));
   const syncPrice = () => document.querySelectorAll('.lp-pdp-price').forEach((box) => {
     const now = box.querySelector('.lp-pdp-price__now');
@@ -2712,7 +2715,8 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   };
 
   /* Size note: "Choose 120 Count" picks that size in the page's own variant picker (the same input a tap on the card
-     uses), so price, plan picker and sticky bar follow as usual. */
+     uses), so price, plan picker and sticky bar follow as usual. The button carries the option value id, the same value
+     the input holds: the card's name is translated (store languages and Weglot), the id is not. */
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-lp-pick-option]');
     if (!button) return;
@@ -2720,6 +2724,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     const section = button.closest('.shopify-section') || document;
     // The inputs hold option value ids; the size's name is the text of the card (label) that belongs to each input
     const input = [...section.querySelectorAll('variant-picker input[type="radio"]')].find((el) => {
+      if (el.value === value) return true;
       const label = section.querySelector(`label[for="${CSS.escape(el.id)}"]`);
       const name = label && (label.querySelector('.lp-vcard__name') || label).textContent.trim();
       return name === value;

@@ -11,7 +11,7 @@
 {%- liquid
   case product.handle
     when 'laminine'
-      assign lp_line = 'Supports your body’s own renewal, every day.'
+      assign lp_line = 'lp.pdpb.benefit_laminine' | t
     else
       assign lp_line = product.metafields.custom.product_short_summary.value | strip | replace: ' — ', ', ' | replace: '—', ', '
   endcase

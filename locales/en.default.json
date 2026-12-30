@@ -761,7 +761,14 @@
       "quotes_slide": "Review {{ index }} of {{ count }}",
       "quotes_stars": "5 out of 5 stars",
       "quotes_verified": "Verified Buyer",
-      "quotes_show": "Show review {{ index }}"
+      "quotes_show": "Show review {{ index }}",
+      "benefit_laminine": "Supports your body’s own renewal, every day.",
+      "size_note_html": "<strong>New to LAMININE?</strong> For the first month, take 2 capsules twice a day. 120 Count covers it.",
+      "size_note_pick": "Choose 120 Count",
+      "discount_text": "Extra [percent] off",
+      "plan_points_html": "<ul><li><mark class=\"lp-save\">Extra saving of [discount]</mark> on every order</li><li>Skip or cancel any time</li></ul>",
+      "frequency_text": "Delivered every [frequency].",
+      "frequency_change": "Change"
     },
     "ingredients": {
       "immune_html": "<p>Vitamin C (as Ascorbic Acid). Opti-Shield Blend: Maitake Mushroom (Grifola Frondosus, fruiting body), Reishi Mushroom (Ganoderma Lucidum, fruiting body), Turkey Tail Mushroom (Trametes Versicolor, fruiting body). Herb and Botanical Blend: Acerola Ext. (Malpighia Glabra, fruit), Ashwagandha (Withania Somnifera, root), Camu Camu Ext. (Myciaria Dubia, fruit), Pomegranate (Punica Granatum, fruit), Sea Buckthorn (Hippophae Rhamnoides, fruit). Citrus Bioflavonoids (Citrus Aurantium, fruit) and Lipid Metabolites.</p><p>Other Ingredients: Microcrystalline Cellulose, Stearic Acid, Calcium Carbonate, Vegetarian Magnesium Stearate, Silica, and Coating (Hypromellose, Polyethylene Glycol/Macrogol, Acrylates Copolymer, Polysorbate 80, Sodium Lauryl Sulfate, Glycerol Monostearate, Triethyl Citrate, Propylene Glycol).</p>",

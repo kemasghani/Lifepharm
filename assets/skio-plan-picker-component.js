@@ -10,7 +10,8 @@ import { LitElement, html, css, unsafeHTML } from 'https://cdn.jsdelivr.net/gh/l
 /**
  * LifePharm (PDP B, D-220): version B's purchase options on every product, whatever its template's block settings say:
  * One-Time Purchase listed first and chosen, the saving in dollars, the subscription terms as a checked list with
- * "Extra saving of $X on every order", and the interval as a line with a Change button.
+ * "Extra saving of $X on every order", and the interval as a line with a Change button. The theme passes the same words
+ * in the store's language as options.lp_b (snippets/skio-app-block.liquid), which win over these English defaults.
  */
 const LP_PDP_B_OPTIONS = {
   start_onetime: true,
@@ -34,7 +35,7 @@ export class SkioPlanPicker extends LitElement {
     options: {
       type: Object,
       converter: {
-        fromAttribute: value => ({ ...(value ? JSON.parse(value) : {}), ...LP_PDP_B_OPTIONS }),
+        fromAttribute: value => { const o = value ? JSON.parse(value) : {}; return { ...o, ...LP_PDP_B_OPTIONS, ...(o.lp_b || {}) } },
         toAttribute: value => JSON.stringify(value),
       },
     },
@@ -815,7 +816,7 @@ position: relative;
     const plan = group?.selected_selling_plan || this.selectedSellingPlan
     const name = (plan?.name || '').replace(/^Skio - /, '').replace(/^every\s+/i, '').trim()
     const freqId = `lp-freq-${this.key}`
-    const line = (this.options?.lp_frequency_text || 'Delivered every [frequency].').replaceAll('[frequency]', name)
+    const line = (this.options?.lp_frequency_text || 'Delivered every [frequency].').replaceAll('[frequency]', this.lpPlanName(name))
     return html`
       <div class="group-content lp-group-content">
         ${this.additionalContentText(plan)}

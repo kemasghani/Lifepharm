@@ -85,8 +85,8 @@
             "layout": "vertical",
             "dropdownPosition": "inside",
             "additional_frequency_label": "",
-            "start_onetime": false,
-            "onetime_first": false,
+            "start_onetime": true,
+            "onetime_first": true,
             "group_border_radius": 16,
             "group_border_width": 1,
             "group_border_color": "#cfd1d2",
@@ -99,12 +99,12 @@
             "onetime_title": "One-Time Purchase",
             "subscription_title": "Subscribe & Save",
             "prepaid_title": "Prepaid",
-            "discount_format": "percent",
+            "discount_format": "lp_dollars",
             "discount_style": "bubble",
-            "discount_text": "Save [discount]",
+            "discount_text": "Extra [percent] off",
             "discount_color": "#e8890c",
             "discount_text_color": "#15171b",
-            "additional_subscription_content": "<p>Save [discount], skip or cancel any time</p>",
+            "additional_subscription_content": "<ul><li><mark class=\"lp-save\">Extra saving of [discount]</mark> on every order</li><li>Skip or cancel any time</li></ul>",
             "selector_type": "dropdown",
             "button_plan_selector_width": 100,
             "default_subscription": "",
@@ -112,7 +112,10 @@
             "element_name": "skio-plan-picker",
             "product_handle": "",
             "combine_groups": false,
-            "combined_group_name": "Subscription"
+            "combined_group_name": "Subscription",
+            "lp_frequency_link": true,
+            "lp_frequency_text": "Delivered every [frequency].",
+            "lp_frequency_change": "Change"
           }
         },
         "recharge_subscriptions_subscription_widget_JW4Fdr": {
@@ -363,7 +366,7 @@
         "lp_summary": {
           "type": "liquid",
           "settings": {
-            "liquid": "{% render 'lp-pdp-summary', product: product %}"
+            "liquid": "{% render 'lp-pdp-summary', product: product, lead: false %}"
           }
         },
         "lp_ugc_title": {
@@ -378,6 +381,12 @@
             "liquid": "{%- assign lp_v = product.selected_or_first_available_variant -%}{%- assign lp_base = lp_v.compare_at_price | default: lp_v.price -%}<div class=\"lp-pdp-price\" aria-live=\"polite\"><span class=\"lp-pdp-price__now price-item--regular\">{{ lp_v.price | money }}</span><s class=\"lp-pdp-price__was\" data-base=\"{{ lp_base | money_without_currency }}\" {% unless lp_v.compare_at_price > lp_v.price %}hidden{% endunless %}>{{ lp_base | money }}</s><span class=\"lp-pdp-price__tag\" hidden></span></div>"
           },
           "disabled": true
+        },
+        "lp_size_note": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%- assign lp_v = product.selected_or_first_available_variant -%}<p class=\"lp-size-note\"><strong>New to LAMININE?</strong> For the first month, take 2 capsules twice a day. 120 Count covers it.{%- unless lp_v.title == '120 Count' %} <button type=\"button\" class=\"lp-size-note__pick\" data-lp-pick-option=\"120 Count\">Choose 120 Count</button>{%- endunless -%}</p>"
+          }
         }
       },
       "block_order": [
@@ -387,6 +396,7 @@
         "lp_rating",
         "lp_summary",
         "variant_picker",
+        "lp_size_note",
         "separator",
         "stamped_product_reviews_ugc_star_rating_badge_8VPpGa",
         "price",

@@ -7,6 +7,22 @@ import { LitElement, html, css, unsafeHTML } from 'https://cdn.jsdelivr.net/gh/l
  * Uses LitJS (<5kb) https://lit.dev/ for reactive web components
  */
 
+/**
+ * LifePharm (PDP B, D-220): version B's purchase options on every product, whatever its template's block settings say:
+ * One-Time Purchase listed first and chosen, the saving in dollars, the subscription terms as a checked list with
+ * "Extra saving of $X on every order", and the interval as a line with a Change button.
+ */
+const LP_PDP_B_OPTIONS = {
+  start_onetime: true,
+  onetime_first: true,
+  discount_format: 'lp_dollars',
+  discount_text: 'Extra [percent] off',
+  additional_subscription_content: '<ul><li><mark class="lp-save">Extra saving of [discount]</mark> on every order</li><li>Skip or cancel any time</li></ul>',
+  lp_frequency_link: true,
+  lp_frequency_text: 'Delivered every [frequency].',
+  lp_frequency_change: 'Change',
+}
+
 export class SkioPlanPicker extends LitElement {
   static properties = {
     key: { type: String },
@@ -15,7 +31,13 @@ export class SkioPlanPicker extends LitElement {
     productHandle: { type: String },
     selectedVariant: { type: Object },
 
-    options: { type: Object },
+    options: {
+      type: Object,
+      converter: {
+        fromAttribute: value => ({ ...(value ? JSON.parse(value) : {}), ...LP_PDP_B_OPTIONS }),
+        toAttribute: value => JSON.stringify(value),
+      },
+    },
 
     moneyFormat: { type: String },
 
@@ -29,6 +51,8 @@ export class SkioPlanPicker extends LitElement {
     selectedSellingPlan: { type: Object },
 
     disableUrl: { type: Boolean },
+
+    lpFreqOpen: { state: true },
 
     debug: { type: Boolean },
   }
@@ -586,7 +610,7 @@ position: relative;
       .group-container { border: 1.5px solid var(--lp-stone); border-radius: 16px; background: #fff; transition: border-color .25s cubic-bezier(.22,1,.36,1), background-color .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1); }
       .group-container:hover { border-color: #a9abad; }
       /* The chosen option: white with an amber outline and radio (D-189), never a grey fill, which read as switched off */
-      .group-container--selected, .group-container--selected:hover { border-color: var(--lp-amber); background: #fff; box-shadow: 0 0 0 .5px var(--lp-amber), 0 14px 30px -18px rgba(255,143,0,.55); }
+      .group-container--selected, .group-container--selected:hover { border-color: var(--lp-amber); background: #fff; box-shadow: 0 0 0 .5px var(--lp-amber); }
       .group-label { padding: 18px 20px; gap: 8px; }
       .group-topline { flex-direction: row; align-items: center; gap: 12px; font-weight: 600; }
       .group-container--selected .group-topline { font-weight: 600; }
@@ -607,6 +631,27 @@ position: relative;
       .selling-plan-dropdown { height: 46px; margin: 0; padding: 0 40px 0 14px; border: 1px solid var(--lp-stone); border-radius: 12px; background-color: #fff; background-position: right 14px top 50%; font-size: 15px; font-weight: 500; color: var(--lp-ink); cursor: pointer; transition: border-color .2s ease; }
       .selling-plan-dropdown:hover, .selling-plan-dropdown:focus { border-color: var(--lp-ink); outline: none; }
       .selling-plan-dropdown-label:empty { display: none; }
+      /* PDP B (D-220): checked terms, then the interval with a Change button that opens the frequency select */
+      .lp-group-content { flex-direction: column; gap: 0; }
+      /* The interval line continues the list above: same 6px step, same line height */
+      .lp-group-content > .group-content-additional + .group-content-additional { margin-top: 6px; }
+      .lp-freq__select { margin-top: 10px; }
+      .lp-group-content .group-content-additional ul { gap: 6px; }
+      .lp-group-content .group-content-additional li { padding-left: 22px; }
+      .lp-group-content .group-content-additional li::before { width: 16px; height: 16px; top: .2em; left: 0; background-color: var(--lp-amber); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+      .lp-group-content .group-content-additional ul { margin: 0; padding: 0; }
+      .lp-group-content .group-content-additional p { margin: 0; }
+      .lp-freq-list li > span { margin-right: 6px; }
+      .lp-freq__change { position: relative; min-height: 0; margin: 0; padding: 0 2px; line-height: inherit; border: 0; background: none; color: var(--lp-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .lp-freq__change:hover { color: #1f1e20; }
+      .lp-freq__change::after { content: ''; position: absolute; inset: -12px -8px; }
+      .lp-freq__change:focus-visible { outline: 2px solid var(--lp-amber); outline-offset: 2px; border-radius: 4px; }
+      .lp-freq__select[hidden] { display: none; }
+      /* The saving badge is filled amber only on the chosen option; otherwise white with an amber outline, same size */
+      .group-container:not(.group-container--last) + .group-container { margin-top: 14px; }
+      .lp-save { padding: 2px 8px; margin-left: -2px; border-radius: 6px; background: rgba(255, 143, 0, .14); box-shadow: inset 0 0 0 1px rgba(255, 143, 0, .22); color: #1f1e20; font-weight: 600; font-variant-numeric: tabular-nums; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .group-container:not(.group-container--selected) .lp-group-content { pointer-events: auto; opacity: 1; max-height: none; visibility: visible; }
+      .group-container:not(.group-container--selected) .savings.bubble { padding: 4px 9.5px; border: 1.5px solid var(--lp-amber); background: #fff; color: #1f1e20; }
       .group-input:focus-visible ~ .group-label { outline: 2px solid var(--lp-amber); outline-offset: 3px; border-radius: 16px; }
       @media (max-width: 420px) { .group-label { padding: 18px 16px; } .group-content { padding-left: 0; } .group-title { font-size: 16px; } .skio-price { font-size: 16px; gap: 6px; } .skio-price s { font-size: 13px; } .group-topline { gap: 8px; } .group-title-container { gap: 10px; } }
       @media (prefers-reduced-motion: reduce) { .group-container, .skio-radio { transition: none; } }
@@ -748,6 +793,7 @@ position: relative;
   }
 
   groupContent(group) {
+    if (this.options?.lp_frequency_link) return this.lpGroupContent(group)
     return html`
       <div class="group-content ${this.options?.layout == 'horizontal' ? '' : this.options?.show_radio_selector && this.options?.dropdownPosition == 'inside' ? '' : ''}">
         <span class="selling-plan-dropdown-label">${this.additionalFrequencyLabel()}</span>
@@ -755,6 +801,52 @@ position: relative;
 
         <!-- TODO: Make the label have the border instead of the group -->
         ${this.options?.selector_type == 'button' ? this.sellingPlanButtons(group) : ''} ${this.additionalContentText()}
+      </div>
+    `
+  }
+
+  /**
+   * LifePharm (PDP B, D-220): the subscription's terms as a short checked list (the block's additional content, then
+   * the delivery interval) and the frequency select behind a "Change" button, so the open option stays three lines.
+   * The list stays visible when Subscribe & Save is not the chosen option, so its terms are read before it is picked.
+   */
+  lpGroupContent(group) {
+    const plans = this.getAvailableSellingPlans(group)
+    const plan = group?.selected_selling_plan || this.selectedSellingPlan
+    const name = (plan?.name || '').replace(/^Skio - /, '').replace(/^every\s+/i, '').trim()
+    const freqId = `lp-freq-${this.key}`
+    const line = (this.options?.lp_frequency_text || 'Delivered every [frequency].').replaceAll('[frequency]', name)
+    return html`
+      <div class="group-content lp-group-content">
+        ${this.additionalContentText(plan)}
+        <div class="group-content-additional">
+          <ul class="lp-freq-list">
+            <li>
+              <span>${line}</span>
+              ${plans.length > 1
+                ? html`<button
+                    type="button"
+                    class="lp-freq__change"
+                    aria-expanded=${this.lpFreqOpen ? 'true' : 'false'}
+                    aria-controls=${freqId}
+                    @click=${e => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      this.lpFreqOpen = !this.lpFreqOpen
+                    }}
+                  >
+                    ${this.options?.lp_frequency_change || 'Change'}
+                  </button>`
+                : ''}
+            </li>
+          </ul>
+        </div>
+        ${plans.length > 1
+          ? html`<div class="lp-freq__select" id=${freqId} ?hidden=${!this.lpFreqOpen}>
+              <span class="selling-plan-dropdown-label">${this.additionalFrequencyLabel()}</span>
+              ${this.sellingPlanDropdown(group)}
+            </div>`
+          : ''}
       </div>
     `
   }
@@ -1413,18 +1505,15 @@ position: relative;
     return unsafeHTML(this.options?.additional_frequency_label)
   }
 
-  additionalContentText() {
+  additionalContentText(plan = this.selectedSellingPlan) {
     if (!this.options?.additional_subscription_content || this.options?.additional_subscription_content == '') return
 
     return html`
       <div class="group-content-additional">
         ${unsafeHTML(
           this.options?.additional_subscription_content
-            .replaceAll(
-              '[discount]',
-              this.options?.discount_format === 'absolute' ? this.money(this.discount(this.selectedSellingPlan).absolute) : this.discount(this.selectedSellingPlan).percent + '%'
-            )
-            .replaceAll('[future_price_adjustments]', this.postCheckoutDiscountsText(this.selectedSellingPlan) || '')
+            .replaceAll('[discount]', this.lpDiscountValue(plan, this.discount(plan)))
+            .replaceAll('[future_price_adjustments]', this.postCheckoutDiscountsText(plan) || '')
         )}
       </div>
     `
@@ -1432,7 +1521,36 @@ position: relative;
 
   // SECTION: Discount Functions
   // Calculates discount based on selling_plan.price_adjustments, returns { percent, amount } of selling plan discount
+  /**
+   * LifePharm (PDP B, D-220): discount_format "lp_dollars" shows the same saving as the live theme's percent badge (the
+   * one-time price less the plan price) as an amount in whole dollars, rounded down ($49.75 reads $49).
+   */
+  lpSaving(selling_plan) {
+    if (!selling_plan || !this.selectedVariant) return 0
+    const cents = this.selectedVariant.price - this.price(selling_plan, false)
+    return Math.max(0, Math.floor(cents / 100) * 100)
+  }
+
+  lpMoney(cents) {
+    return this.money(cents).replace(/[.,]00(?=\D*$)/, '')
+  }
+
+  lpDiscountValue(selling_plan, discount) {
+    if (this.options?.discount_format === 'lp_dollars') return this.lpMoney(this.lpSaving(selling_plan))
+    return this.options?.discount_format === 'absolute' ? this.money(discount.absolute) : discount.percent + '%'
+  }
+
   discountText(selling_plan) {
+    if (this.options?.discount_format === 'lp_dollars') {
+      if (this.lpSaving(selling_plan) < 100) return ''
+      // [percent] keeps the badge in percent ("Extra 25% off", PDP B) while [discount] elsewhere reads in dollars
+      return unsafeHTML(
+        this.options?.discount_text
+          .replaceAll('[discount]', this.lpDiscountValue(selling_plan))
+          .replaceAll('[percent]', this.discount(selling_plan).percent + '%')
+          .replaceAll('[future_price_adjustments]', '')
+      )
+    }
     const discount = this.discount(selling_plan)
     const hasInvalidDiscount = Object.values(discount).some(value => value === 0 || value === Infinity || value.toString().includes('-'))
 

@@ -2599,7 +2599,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     avatar.setAttribute('aria-hidden', 'true');
     const who = make('span', 'lp-reply__who');
     who.append(make('span', 'lp-reply__name', own ? 'LifePharm' : author || word), ' ', make('span', 'lp-reply__date', date || ''));
-    const action = make('span', 'lp-reply__action', `Show ${word}`);
+    const action = make('span', 'lp-reply__action', `Hide ${word}`);
     button.append(avatar, who, ' ', action);
 
     const panel = make('div', 'lp-reply__panel');
@@ -2608,7 +2608,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     inner.append(body);
     panel.append(inner);
     button.setAttribute('aria-controls', panel.id);
-    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-expanded', 'true'); // open by default (owner, 2026-12-31); the row still closes it
     const original = nested || byline;
     original.hidden = true;
     original.before(button, panel);

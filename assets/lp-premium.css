@@ -901,9 +901,10 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-chead { display: flex; align-items: baseline; gap: .625rem; flex: 1; min-width: 0; }
 .lp-chead__title { margin: 0; font-family: var(--lp-serif); font-weight: 400; font-size: 1.625rem; line-height: 1.15; color: rgb(var(--lp-ink)); }
 .lp-chead__count { margin: 0; font-size: .8125rem; color: rgb(var(--lp-muted)); }
-.cart-drawer .drawer__close-icon, .cart-drawer > [is="close-button"] { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgb(var(--lp-ink) / .12); color: rgb(var(--lp-ink)); transition: background-color var(--lp-dur-1) var(--lp-ease), border-color var(--lp-dur-1) var(--lp-ease); }
-.cart-drawer :is(.drawer__close-icon, [is="close-button"]) svg { width: 12px; height: 12px; }
-@media (hover: hover) { .cart-drawer :is(.drawer__close-icon, [is="close-button"]):hover { background: rgb(var(--lp-sand)); border-color: transparent; } }
+/* Close: a plain X, no circle (owner, 2026-12-31); the 44px tap area stays. */
+.cart-drawer .drawer__close-icon, .cart-drawer > [is="close-button"] { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -13px; border: 0; border-radius: 0; background: none; color: rgb(var(--lp-ink)); transition: opacity var(--lp-dur-1) var(--lp-ease); }
+.cart-drawer :is(.drawer__close-icon, [is="close-button"]) svg { width: 28px; height: 28px; stroke-width: 1.5; }
+@media (hover: hover) { .cart-drawer :is(.drawer__close-icon, [is="close-button"]):hover { opacity: .6; } }
 .cart-drawer :is(.drawer__close-icon, .share-cart-link, .lp-qty__btn, .lp-cline__remove, .lp-cline__title):focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
 
 /* Free-delivery progress: a quiet sand card, the amount in ink for contrast, the bar in brand orange */
@@ -1018,7 +1019,6 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
 .lp-csum__row--save.is-entering { overflow: hidden; animation: lp-save-in 450ms var(--lp-ease) both; }
 @keyframes lp-save-in { from { opacity: 0; max-height: 0; transform: translateY(-4px); } to { opacity: 1; max-height: 3rem; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-csum__row--save.is-entering { animation: none; } }
-.lp-ctax { margin: -.25rem 0 0; font-size: .6875rem; color: rgb(var(--lp-muted)); text-align: center; }
 .lp-cform { display: grid; grid-template-columns: 1fr; gap: .625rem; }
 /* Benefit pills (D-207): HSA/FSA (US) and free shipping, side by side, centred */
 .lp-cmeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; }
@@ -1030,7 +1030,8 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
 .lp-cmeta .lp-hsa-note__icon { width: 16px; height: 16px; }
 .lp-cform .lp-cbtn { padding-inline: 1rem; }
 .lp-cbtn > div { display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; white-space: nowrap; }
-.lp-cbtn__label { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lp-cbtn__label { display: inline-flex; align-items: center; gap: .4375rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lp-cbtn__lock { flex: none; width: 1rem; height: 1rem; margin-block-start: -.125rem; }
 .lp-cbtn__rule { flex: none; width: 1px; height: 1.125rem; background: currentColor; opacity: .35; }
 .lp-cbtn__price { display: inline-flex; align-items: baseline; gap: .5rem; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
 .lp-cbtn__was { font-size: .875rem; font-weight: 500; opacity: .8; text-decoration-thickness: 1px; }
@@ -1068,7 +1069,7 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
   .cart-drawer::part(content) { border-radius: 0; }
   .cart-drawer__top { display: contents; }
   .cart-drawer__top > :first-child { position: sticky; top: 0; z-index: 2; margin-inline: -1.25rem; padding: .625rem 1.25rem; border-bottom: 1px solid rgb(var(--lp-sand)); background: #fff; }
-  .cart-drawer__top > .lp-ship { margin-block: .875rem 1rem; }
+  .cart-drawer__top > .lp-ship { --lp-bleed: 1.25rem; margin-block: 0 1rem; }
   .lp-chead > p { white-space: nowrap; }
   @media (max-width: 359px) { .lp-chead .lp-chead__title { font-size: 1.375rem; } }
   .cart-drawer__top:not(:has(> .lp-ship)) + * .cart-drawer__line-items > :first-child { border-top: 0; }
@@ -1150,6 +1151,8 @@ button.lp-box__row { cursor: pointer; transition: border-color .2s ease, box-sha
 /* Free-delivery progress + unlocked state, one component (sections/cart-drawer.liquid, motion in lp-premium.js) */
 .lp-ship { --lp-ship-ease: cubic-bezier(.22, 1, .36, 1); display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; column-gap: .625rem; row-gap: .5rem; padding: .5rem .875rem .625rem .5rem; border-radius: 12px; background: rgb(var(--lp-sand)); box-shadow: inset 0 0 0 1px rgb(var(--lp-amber) / 0); transition: box-shadow 500ms var(--lp-ship-ease); }
 .lp-ship.is-free { box-shadow: inset 0 0 0 1px rgb(var(--lp-amber) / .4); }
+/* In the cart: one full-width band from edge to edge of the drawer, its content on the drawer's own side margin. */
+.cart-drawer .lp-ship:not(#lp-none) { margin-inline: calc(-1 * var(--lp-bleed, var(--spacing-10))); padding: .75rem var(--lp-bleed, var(--spacing-10)) .875rem; border-radius: 0; box-shadow: none; }
 .lp-ship__icon { position: relative; width: 32px; height: 32px; border-radius: 999px; overflow: hidden; background: #fff; color: rgb(var(--lp-ink) / .55); box-shadow: 0 1px 2px rgb(var(--lp-ink) / .08); }
 .lp-ship__truck, .lp-ship__video { position: absolute; inset: 0; margin: auto; transition: opacity 280ms var(--lp-ship-ease), transform 420ms var(--lp-ship-ease); }
 .lp-ship__video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; }
@@ -1162,7 +1165,8 @@ button.lp-box__row { cursor: pointer; transition: border-color .2s ease, box-sha
 .lp-ship__msg--free { opacity: 0; transform: translateY(4px); pointer-events: none; }
 .lp-ship.is-free .lp-ship__msg--free { opacity: 1; transform: none; pointer-events: auto; }
 .lp-ship.is-free .lp-ship__msg--progress { opacity: 0; transform: translateY(-4px); }
-.lp-fd__title { font-size: .8125rem; font-weight: 700; line-height: 1.35; letter-spacing: .01em; color: rgb(var(--lp-ink)); }
+.lp-fd__title { font-size: .8125rem; font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: rgb(var(--lp-ink)); }
+.lp-fd__hl { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .lp-ship__bar { grid-column: 1 / -1; height: 3px; margin-inline-start: .125rem; border-radius: 999px; background: rgb(var(--lp-ink) / .08); overflow: hidden; }
 .lp-ship__fill { display: block; height: 100%; border-radius: inherit; background: rgb(var(--lp-amber)); transform-origin: left center; transform: scaleX(var(--lp-ship-progress, 0)); }
 [dir="rtl"] .lp-ship__fill { transform-origin: right center; }

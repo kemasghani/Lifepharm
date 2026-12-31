@@ -901,10 +901,11 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .lp-chead { display: flex; align-items: baseline; gap: .625rem; flex: 1; min-width: 0; }
 .lp-chead__title { margin: 0; font-family: var(--lp-serif); font-weight: 400; font-size: 1.625rem; line-height: 1.15; color: rgb(var(--lp-ink)); }
 .lp-chead__count { margin: 0; font-size: .8125rem; color: rgb(var(--lp-muted)); }
-/* Close: a plain X, no circle (owner, 2026-12-31); the 44px tap area stays. */
-.cart-drawer .drawer__close-icon, .cart-drawer > [is="close-button"] { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -13px; border: 0; border-radius: 0; background: none; color: rgb(var(--lp-ink)); transition: opacity var(--lp-dur-1) var(--lp-ease); }
-.cart-drawer :is(.drawer__close-icon, [is="close-button"]) svg { width: 28px; height: 28px; stroke-width: 1.5; }
-@media (hover: hover) { .cart-drawer :is(.drawer__close-icon, [is="close-button"]):hover { opacity: .6; } }
+/* Share and Close: one pair of outlined controls, both 36px on one axis; an invisible ring keeps each tap area 44px (owner, 2026-12-31). */
+.cart-drawer .drawer__close-icon, .cart-drawer > [is="close-button"] { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgb(var(--lp-ink) / .14); border-radius: 999px; background: #fff; color: rgb(var(--lp-ink)); transition: background-color var(--lp-dur-1) var(--lp-ease), border-color var(--lp-dur-1) var(--lp-ease); }
+.cart-drawer .drawer__close-icon::after, .lp-cshare .share-cart-link::after { content: ""; position: absolute; inset: -4px; }
+.cart-drawer :is(.drawer__close-icon, [is="close-button"]) svg { width: 22px; height: 22px; stroke-width: 1.5; }
+@media (hover: hover) { .cart-drawer :is(.drawer__close-icon, [is="close-button"]):hover { background: rgb(var(--lp-sand)); border-color: transparent; } }
 .cart-drawer :is(.drawer__close-icon, .share-cart-link, .lp-qty__btn, .lp-cline__remove, .lp-cline__title):focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 2px; }
 
 /* Free-delivery progress: a quiet sand card, the amount in ink for contrast, the bar in brand orange */
@@ -914,10 +915,10 @@ body:has(.shopify-section--main-product) .shopify-section--text-with-icons:not(#
 .cart-drawer .free-shipping-bar .progress-bar::before { background: rgb(var(--lp-amber)); border-radius: inherit; }
 
 /* Share cart (Exigo shared-cart script) */
-.lp-cshare { display: flex; flex: none; margin-inline-end: .25rem; }
-.lp-cshare .share-cart-link { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding-inline: .75rem; border-radius: 999px; font-size: .8125rem; font-weight: 600; color: rgb(var(--lp-ink)); cursor: pointer; text-decoration: none; transition: background-color var(--lp-dur-1) var(--lp-ease); }
+.lp-cshare { display: flex; flex: none; margin-inline-end: .5rem; }
+.lp-cshare .share-cart-link { position: relative; display: inline-flex; align-items: center; gap: .375rem; min-height: 36px; padding-inline: .8125rem; border: 1px solid rgb(var(--lp-ink) / .14); border-radius: 999px; background: #fff; font-size: .8125rem; font-weight: 600; color: rgb(var(--lp-ink)); cursor: pointer; text-decoration: none; transition: background-color var(--lp-dur-1) var(--lp-ease); }
 .lp-cshare .share-cart-link svg { color: rgb(var(--lp-amber)); }
-@media (hover: hover) { .lp-cshare .share-cart-link:hover { background: rgb(var(--lp-sand)); } }
+@media (hover: hover) { .lp-cshare .share-cart-link:hover { background: rgb(var(--lp-sand)); border-color: transparent; } }
 
 /* Lines */
 .cart-drawer__line-items { display: grid; border-bottom: 1px solid rgb(var(--lp-sand)); }
@@ -1159,13 +1160,13 @@ button.lp-box__row { cursor: pointer; transition: border-color .2s ease, box-sha
 .lp-ship.is-free .lp-ship__video { opacity: 1; }
 .lp-ship.is-free .lp-ship__truck { opacity: 0; transform: translateX(8px); }
 .lp-ship__body { display: grid; min-width: 0; }
-.lp-ship__msg { grid-area: 1 / 1; display: grid; align-content: center; gap: .125rem; font-size: .8125rem; line-height: 1.35; color: rgb(var(--lp-ink)); transition: opacity 320ms var(--lp-ship-ease), transform 420ms var(--lp-ship-ease); }
+.lp-ship__msg { grid-area: 1 / 1; display: grid; align-content: center; gap: .125rem; font-size: clamp(.65625rem, 3.3vw, .75rem); white-space: nowrap; line-height: 1.35; color: rgb(var(--lp-ink)); transition: opacity 320ms var(--lp-ship-ease), transform 420ms var(--lp-ship-ease); }
 .lp-ship__msg strong { font-weight: 700; }
 .lp-ship__msg--progress { display: block; align-self: center; }
 .lp-ship__msg--free { opacity: 0; transform: translateY(4px); pointer-events: none; }
 .lp-ship.is-free .lp-ship__msg--free { opacity: 1; transform: none; pointer-events: auto; }
 .lp-ship.is-free .lp-ship__msg--progress { opacity: 0; transform: translateY(-4px); }
-.lp-fd__title { font-size: .8125rem; font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: rgb(var(--lp-ink)); }
+.lp-fd__title { font-size: inherit; font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: rgb(var(--lp-ink)); }
 .lp-fd__hl { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .lp-ship__bar { grid-column: 1 / -1; height: 3px; margin-inline-start: .125rem; border-radius: 999px; background: rgb(var(--lp-ink) / .08); overflow: hidden; }
 .lp-ship__fill { display: block; height: 100%; border-radius: inherit; background: rgb(var(--lp-amber)); transform-origin: left center; transform: scaleX(var(--lp-ship-progress, 0)); }

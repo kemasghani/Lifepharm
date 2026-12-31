@@ -287,7 +287,7 @@
         {%- if section.settings.show_checkout_button -%}
           {%- comment -%}LP: the total lives in the button (no subtotal row): Checkout | struck price before savings | total{%- endcomment -%}
           <button type="submit" name="checkout" is="custom-button" class="button button--xl lp-cbtn" aria-label="{{ checkout_label | escape }}, {{ 'cart.general.total' | t | escape }} {{ cart.total_price | money | strip_html | escape }}">
-            <span class="lp-cbtn__label">{{ checkout_label }}{%- render 'icon', icon: 'picto-lock', width: 16, height: 16, stroke_width: 2, class: 'lp-cbtn__lock' -%}</span>
+            <span class="lp-cbtn__label">{{ checkout_label }}<svg class="lp-cbtn__lock" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.25 10.5V7.75a4.75 4.75 0 0 1 9.5 0v2.75" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M6.75 10h10.5A2.75 2.75 0 0 1 20 12.75v6.5A2.75 2.75 0 0 1 17.25 22H6.75A2.75 2.75 0 0 1 4 19.25v-6.5A2.75 2.75 0 0 1 6.75 10Zm5.25 3.6a1.75 1.75 0 0 0-.95 3.22v1.93h1.9v-1.93A1.75 1.75 0 0 0 12 13.6Z"/></svg></span>
             <span class="lp-cbtn__rule" aria-hidden="true"></span>
             <span class="lp-cbtn__price">
               {%- if lp_was_total > cart.total_price -%}<s class="lp-cbtn__was">{{ lp_was_total | money }}</s>{%- endif -%}

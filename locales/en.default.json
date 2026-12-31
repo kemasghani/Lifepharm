@@ -345,7 +345,7 @@
       "remove_with_title": "Remove {{ title }}"
     },
     "free_shipping_bar": {
-      "limit_unreached_html": "You're {{ remaining_amount }} away from free delivery",
+      "limit_unreached_html": "You're {{ remaining_amount }} away from free shipping",
       "limit_reached_html": "You've unlocked free delivery"
     },
     "shipping_estimator": {
@@ -570,7 +570,7 @@
       "remove_title": "Remove Item?",
       "remove_text_html": "Remove <strong data-lp-rmv-name>this item</strong> from your cart?",
       "remove_cancel": "Cancel",
-      "free_delivery_title": "Free Delivery Unlocked",
+      "free_delivery_title_html": "Congrats, you've unlocked <strong class=\"lp-fd__hl\">free shipping</strong>",
       "free_delivery_text": "Your order ships free, at no extra cost.",
       "free_order_html": "<strong>Free delivery</strong> on this order",
       "free_chip": "Free delivery",

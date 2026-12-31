@@ -2546,11 +2546,15 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   };
 
   const build = (reply) => {
-    reply.dataset.lpReply = '';
-    const byline = reply.querySelector('.stamped-review-header-byline');
-    const body = reply.querySelector('.stamped-review-reply-body');
+    // Stamped draws two layouts: an answer to a question (byline, .stamped-review-reply-body) and a reply to a review
+    // (a nested review: the name in the header title, the text in .stamped-review-content-body). Marked only once rebuilt.
+    const nested = reply.querySelector(':scope > [id^="stamped-review-"]');
+    const byline = reply.querySelector(':scope > .stamped-review-header-byline') || nested?.querySelector('.stamped-review-header');
+    let body = reply.querySelector(':scope > .stamped-review-reply-body') || nested?.querySelector('.stamped-review-content-body');
     if (!byline || !body) return;
-    const author = (byline.querySelector('[data-author]')?.dataset.author || '').trim();
+    reply.dataset.lpReply = '';
+    if (body.tagName === 'P') { const div = make('div', 'stamped-review-reply-body'); div.append(...body.childNodes); body.replaceWith(div); body = div; }
+    const author = (byline.querySelector('[data-author]')?.dataset.author || byline.querySelector('.stamped-review-header-title')?.textContent || '').trim();
     const own = /^lifepharm\b/i.test(author);
     const word = reply.closest('.stamped-questions') ? 'Answer' : 'Reply';
     const date = byline.querySelector('.created')?.textContent.trim();
@@ -2568,13 +2572,13 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     const panel = make('div', 'lp-reply__panel');
     panel.id = `lp-reply-${++count}`;
     const inner = make('div', 'lp-reply__inner');
-    body.before(panel);
     inner.append(body);
     panel.append(inner);
     button.setAttribute('aria-controls', panel.id);
     button.setAttribute('aria-expanded', 'false');
-    byline.hidden = true;
-    byline.before(button);
+    const original = nested || byline;
+    original.hidden = true;
+    original.before(button, panel);
   };
   // Listened for on the widget: Stamped writes its list again from HTML, and a listener on the button itself would be lost.
   widget.addEventListener('click', (event) => {

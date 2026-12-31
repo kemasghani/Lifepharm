@@ -1521,6 +1521,9 @@ img[data-lp-src] { visibility: hidden; }
 /* Verified: a calm leaf green that sits with the amber and greys (icon only, 4:1 on the grey card); the words stay grey */
 .lp-quotes__verified { flex: none; display: inline-flex; align-items: center; gap: .25rem; margin-left: .25rem; font-weight: 500; }
 .lp-quotes__verified svg { flex: none; width: 12px; height: 12px; color: #2f8f5b; }
+/* One line on every phone: a step smaller below 380px; under 340px only the green check shows, the words stay for screen readers. */
+@media (max-width: 379px) { .lp-quotes__by { font-size: .6875rem; } .lp-quotes__stars { font-size: .625rem; } }
+@media (max-width: 339px) { .lp-quotes__vtext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 /* The dots sit in the card's bottom right corner, on the line of the reviewer's name */
 .lp-quotes__dots { position: absolute; right: .5rem; bottom: calc(.75rem + 3px); display: flex; gap: 0; height: 12px; }
 /* Each dot is 8px to see, 8px apart, and 44x44 to tap: the extra area overlaps the space around it, so the row stays small */

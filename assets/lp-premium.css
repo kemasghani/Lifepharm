@@ -1031,7 +1031,13 @@ button.lp-rmv__btn--go:not(#lp-none) { background: rgb(var(--lp-amber)); color: 
 .lp-cmeta .lp-hsa-note__icon { width: 16px; height: 16px; }
 .lp-cform .lp-cbtn { padding-inline: 1rem; }
 .lp-cbtn > div { display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; white-space: nowrap; }
-.lp-cbtn__label { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lp-cbtn__label { display: inline-flex; align-items: baseline; gap: .5rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+/* PDP B only (D-249): an arrow after Checkout; on hover it slides on and nudges the divider and the total with it, the push landing a beat later. */
+.lp-cbtn__arrow { flex: none; width: auto; height: .72em; }
+.lp-cbtn :is(.lp-cbtn__arrow, .lp-cbtn__rule, .lp-cbtn__price) { transition: transform 520ms cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { .lp-cbtn:hover .lp-cbtn__arrow { transform: translateX(5px); } .lp-cbtn:hover :is(.lp-cbtn__rule, .lp-cbtn__price) { transform: translateX(3px); transition-delay: 50ms; } }
+.lp-cbtn:focus-visible .lp-cbtn__arrow { transform: translateX(5px); } .lp-cbtn:focus-visible :is(.lp-cbtn__rule, .lp-cbtn__price) { transform: translateX(3px); transition-delay: 50ms; }
+@media (prefers-reduced-motion: reduce) { .lp-cbtn :is(.lp-cbtn__arrow, .lp-cbtn__rule, .lp-cbtn__price) { transition: none; transform: none !important; } }
 .lp-cbtn__rule { flex: none; width: 1px; height: 1.125rem; background: currentColor; opacity: .35; }
 .lp-cbtn__price { display: inline-flex; align-items: baseline; gap: .5rem; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
 .lp-cbtn__was { font-size: .875rem; font-weight: 500; opacity: .8; text-decoration-thickness: 1px; }

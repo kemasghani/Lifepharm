@@ -287,7 +287,7 @@
         {%- if section.settings.show_checkout_button -%}
           {%- comment -%}LP: the total lives in the button (no subtotal row): Checkout | struck price before savings | total{%- endcomment -%}
           <button type="submit" name="checkout" is="custom-button" class="button button--xl lp-cbtn" aria-label="{{ checkout_label | escape }}, {{ 'cart.general.total' | t | escape }} {{ cart.total_price | money | strip_html | escape }}">
-            <span class="lp-cbtn__label">{{ checkout_label }}</span>
+            <span class="lp-cbtn__label">{{ checkout_label }}<svg class="lp-cbtn__arrow" width="15" height="13" viewBox="4 5.5 15.5 13" aria-hidden="true" focusable="false"><path d="M5.25 12h12.5M12.75 6.75 18 12l-5.25 5.25" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span class="lp-cbtn__rule" aria-hidden="true"></span>
             <span class="lp-cbtn__price">
               {%- if lp_was_total > cart.total_price -%}<s class="lp-cbtn__was">{{ lp_was_total | money }}</s>{%- endif -%}

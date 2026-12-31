@@ -3062,7 +3062,7 @@
                   "type": "dpb_-_product-card",
                   "name": "Product Card 🎒",
                   "settings": {
-                    "product_override": "powerhouse",
+                    "product_override": "powerhouse-pack",
                     "url": "",
                     "content_direction": "column",
                     "vertical_alignment_column": "top",

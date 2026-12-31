@@ -1,6 +1,6 @@
 {%- comment -%}
   PDP summary under the rating: short lead + "Ideal for" benefits.
-  Benefits come from metafield custom.value_1 (comma list).
+  Benefits come from metafield custom.value_1 (comma list); on PDP B, custom.pdp_b_ideal_for leads when filled (D-252).
   When value_1 is empty or holds something else (Hydration and Diffuser keep wash steps there), a theme default
   per product handle is used, so every product shows the row without touching merchant data.
   PDP B (D-220): the benefits are one row of text chips that scrolls sideways, about a third of the height of the
@@ -56,6 +56,11 @@
       when 'cellnergy-wellness-north-america', 'cellnergy-wellness-rest-of-world'
         assign lp_ideal = 'Joint pain, Skin health, Sleep, Stress, Feeling young'
     endcase
+  endif
+  # PDP B (D-252): custom.pdp_b_ideal_for, a list kept for version B only, leads when it is filled; empty, the row above applies.
+  assign lp_b_ideal = lp_mf.pdp_b_ideal_for.value
+  if lp_b_ideal != blank
+    assign lp_ideal = lp_b_ideal | join: ', '
   endif
   capture lp_ideal
     render 'lp-spell', text: lp_ideal

@@ -1560,8 +1560,26 @@ img[data-lp-src] { visibility: hidden; }
   .lp-ideal--chips .lp-ideal__list:not(#lp-none) { margin-inline: calc(-1 * var(--container-gutter, 1.25rem)); padding-inline: var(--container-gutter, 1.25rem); scroll-padding-inline: var(--container-gutter, 1.25rem); }
 }
 @media (min-width: 1000px) {
-  /* One row on a wide screen too; a soft fade at the edge shows that the row scrolls */
-  .lp-ideal--chips .lp-ideal__list:not(#lp-none) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); padding-right: 3rem; }
+  .lp-ideal--chips .lp-ideal__list:not(#lp-none) { padding-right: 3rem; }
+}
+/* D-253: the row fades at the edge that still has chips beyond it, at every width, so it reads as scrollable.
+   Scroll-linked where supported: right fade at the start, both mid-way, left at the end, none when all chips fit.
+   Elsewhere a fixed right fade. */
+@property --lp-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --lp-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.lp-ideal--chips .lp-ideal__list:not(#lp-none) {
+  --lp-fade-r: 3rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--lp-fade-l), #000 calc(100% - var(--lp-fade-r)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--lp-fade-l), #000 calc(100% - var(--lp-fade-r)), transparent 100%);
+}
+@supports (animation-timeline: scroll()) {
+  .lp-ideal--chips .lp-ideal__list:not(#lp-none) { --lp-fade-r: 0px; animation: lp-chip-fade linear both; animation-timeline: scroll(self inline); }
+  @keyframes lp-chip-fade {
+    0% { --lp-fade-l: 0px; --lp-fade-r: 3rem; }
+    12% { --lp-fade-l: 2rem; }
+    88% { --lp-fade-r: 3rem; }
+    100% { --lp-fade-l: 2rem; --lp-fade-r: 0px; }
+  }
 }
 
 /* 9B: size note under the cards */

@@ -44,7 +44,7 @@ DATA = {
         ('Studied in humans as the finished formula*', 'Rarely'),
         ('Early study: 39% average rise in butyrate*', X),
         GUARANTEE], notes=[
-        '* Early pilot study: 4 adults over 4 weeks, taking DIGESTIVE+++ with LAMININE. Butyrate is the main fuel for cells lining the colon. A promising trend; the authors note further studies are warranted.']),
+        '* Early pilot study: 4 adults over 4 weeks, taking DIGESTIVE+++ with LAMININE. Butyrate is the main fuel for cells lining the colon that help improve nutrient absorption. A promising trend; the authors note further studies are warranted.']),
     'immune': dict(label='IMMUNE+++', context='Compared with typical vitamin C and mushroom immune supplements.', rows=[
         ('Life-C Blend: vitamin C made for 24-hour support', 'Standard vitamin C'),
         ('Reishi, maitake and turkey tail mushrooms together', 'Usually one mushroom'),

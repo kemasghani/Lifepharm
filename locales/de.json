@@ -570,7 +570,7 @@
       "remove_title": "Artikel entfernen?",
       "remove_text_html": "<strong data-lp-rmv-name>Diesen Artikel</strong> aus dem Warenkorb entfernen?",
       "remove_cancel": "Abbrechen",
-      "free_delivery_title": "Kostenloser Versand gesichert",
+      "free_delivery_title_html": "Kostenloser Versand gesichert",
       "free_delivery_text": "Wir liefern deine Bestellung ohne Versandkosten.",
       "free_order_html": "<strong>Kostenloser Versand</strong> für diese Bestellung",
       "free_chip": "Kostenloser Versand",

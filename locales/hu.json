@@ -570,7 +570,7 @@
       "remove_title": "Eltávolítja a terméket?",
       "remove_text_html": "<strong data-lp-rmv-name>Ez a termék</strong> kikerül a kosárból. Folytatja?",
       "remove_cancel": "Mégse",
-      "free_delivery_title": "Ingyenes a szállítás",
+      "free_delivery_title_html": "Ingyenes a szállítás",
       "free_delivery_text": "Rendelését szállítási költség nélkül küldjük.",
       "free_order_html": "<strong>Ingyenes szállítás</strong> erre a rendelésre",
       "free_chip": "Ingyenes szállítás",

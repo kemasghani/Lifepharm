@@ -570,7 +570,7 @@
       "remove_title": "Elimini produsul?",
       "remove_text_html": "Elimini <strong data-lp-rmv-name>acest produs</strong> din coș?",
       "remove_cancel": "Renunță",
-      "free_delivery_title": "Ai livrare gratuită",
+      "free_delivery_title_html": "Ai livrare gratuită",
       "free_delivery_text": "Îți trimitem comanda fără niciun cost de livrare.",
       "free_order_html": "<strong>Livrare gratuită</strong> la această comandă",
       "free_chip": "Livrare gratuită",

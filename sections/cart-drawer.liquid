@@ -298,8 +298,8 @@
       </form>
       {%- comment -%}LP: no "taxes and shipping calculated at checkout" line under Checkout (owner, 2026-12-31).{%- endcomment -%}
       <p class="lp-drawer-trust">
-        <span>{% render 'lp-icon', name: 'shield', size: 14 %}{{ 'lp.trust.guarantee' | t }}</span>
-        <span>{% render 'lp-icon', name: 'lock', size: 14 %}{{ 'lp.trust.secure' | t }}</span>
+        <span>{% render 'lp-icon', name: 'shield', size: 14 %}<span class="lp-drawer-trust__text">{{ 'lp.cart.trust_guarantee_html' | t }}</span></span>
+        <span>{% render 'lp-icon', name: 'lock', size: 14 %}<span class="lp-drawer-trust__text">{{ 'lp.cart.trust_secure_html' | t }}</span></span>
       </p>
     </div>
   {%- endif -%}

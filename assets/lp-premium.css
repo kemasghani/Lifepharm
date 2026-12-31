@@ -1510,6 +1510,17 @@ img[data-lp-src] { visibility: hidden; }
    ========================================================================================================== */
 /* 6A: one benefit sentence under the title */
 .lp-pdp-benefit { margin: 0; max-width: 34rem; font-size: 1.0625rem; line-height: 1.45; color: rgb(var(--lp-ink)); }
+/* PDP B, LAMININE (D-250): the product name (the h1) and its benefit read as one sentence, the name in bold, one size; the parent is block flow, so both items go inline. */
+.product-info:has(.lp-pdp-benefit--lead) > :is([data-block-type="title"], [data-block-id="lp_benefit"]) { display: inline; }
+.product-info:has(.lp-pdp-benefit--lead) > [data-block-type="title"] .product-info__title:not(#lp-none),
+.lp-pdp-benefit--lead:not(#lp-none) { display: inline; max-width: none; font-family: var(--lp-sans, "Metropolis", ui-sans-serif, system-ui, sans-serif); font-size: clamp(1.375rem, 1rem + 1.25vw, 1.875rem); line-height: 1.25; letter-spacing: -.01em; color: rgb(var(--lp-ink)); }
+.product-info:has(.lp-pdp-benefit--lead) > [data-block-type="title"] .product-info__title:not(#lp-none) { font-weight: 800; letter-spacing: .01em; text-transform: none; }
+.lp-pdp-benefit--lead { margin: 0; font-weight: 400; }
+.product-info:has(.lp-pdp-benefit--lead) > [data-block-id="lp_benefit"] + * { margin-block-start: 1rem; }
+/* PDP B (D-250): the drawer trust line with its key words and icons in bold. */
+.cart-drawer .lp-drawer-trust .lp-drawer-trust__text { display: inline; }
+.cart-drawer .lp-drawer-trust strong { font-weight: 600; color: rgb(var(--lp-ink)); }
+.cart-drawer .lp-drawer-trust svg { stroke-width: 2.2; }
 .shopify-section--main-product .product-info > .product-info__block-item[data-block-id="lp_benefit"] { --product-info-block-spacing: .375rem; }
 
 /* 5A: review quotes, one at a time */

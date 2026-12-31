@@ -1,7 +1,7 @@
 {% doc %}
   PDP B (D-220): one benefit line under the product title, on every product. It is the product's own short summary
   (metafield custom.product_short_summary), moved up from the summary under the rating, so no merchant data changes.
-  LAMININE keeps the line written for version B.
+  LAMININE keeps the line written for version B, and it reads on from the title as one sentence (D-250).
 
   @param {product} product - The product
 
@@ -12,10 +12,11 @@
   case product.handle
     when 'laminine'
       assign lp_line = 'lp.pdpb.benefit_laminine' | t
+      assign lp_lead = ' lp-pdp-benefit--lead'
     else
       assign lp_line = product.metafields.custom.product_short_summary.value | strip | replace: ' — ', ', ' | replace: '—', ', '
   endcase
 -%}
 {%- if lp_line != blank -%}
-  <p class="lp-pdp-benefit">{{ lp_line | escape }}</p>
+  <p class="lp-pdp-benefit{{ lp_lead }}">{{ lp_line | escape }}</p>
 {%- endif -%}

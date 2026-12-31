@@ -5,7 +5,8 @@
     assign visual = product.featured_media.preview_image
   endif
   assign heading = section.settings.heading | default: mf.header_7.value
-  assign ing_html = mf.text_ingredients | metafield_tag | replace: ' — ', ', ' | replace: '—', ', '
+  # metafield_tag already encodes apostrophes and quotes; decode them once so the escape below does not print "&#39;".
+  assign ing_html = mf.text_ingredients | metafield_tag | replace: ' — ', ', ' | replace: '—', ', ' | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&'
   assign ing_paras = ing_html | split: '<p'
   assign sep = '|~|'
   assign ing_titles = ''

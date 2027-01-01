@@ -462,6 +462,7 @@
           "settings": {
             "icon": "energy",
             "label": "Month 1",
+            "moment": "For lighter mornings",
             "text": "Supports everyday energy"
           }
         },
@@ -470,6 +471,7 @@
           "settings": {
             "icon": "sleep",
             "label": "Month 2",
+            "moment": "For calmer nights",
             "text": "More restful sleep"
           }
         },
@@ -478,6 +480,7 @@
           "settings": {
             "icon": "clarity",
             "label": "Month 3",
+            "moment": "For clearer days",
             "text": "Sharper mental clarity"
           }
         },
@@ -486,6 +489,7 @@
           "settings": {
             "icon": "vitality",
             "label": "Ongoing",
+            "moment": "For the years ahead",
             "text": "Supports healthy ageing"
           }
         }
@@ -497,8 +501,15 @@
         "s4"
       ],
       "settings": {
-        "heading": "LAMININE Benefits That Build <em>Month by Month</em>",
-        "button_label": "Shop LAMININE",
+        "heading": "Feel More Like You, <em>Month by Month</em>",
+        "text": "What LAMININE helps support, from your first month onwards.",
+        "product": "laminine",
+        "offer_title": "Feel It For Yourself",
+        "offer_guarantee": "60 days to decide",
+        "offer_text": "[size], delivered every 4 weeks",
+        "offer_promise": "Cancel any time",
+        "offer_note": "Subscribe & Save [percent]%",
+        "button_label": "Start my first month",
         "button_url": "shopify://products/laminine",
         "disclaimer": "Individual results may vary.",
         "image_alt": "A LAMININE bottle on a stone block with a glass of water and an egg in linen"

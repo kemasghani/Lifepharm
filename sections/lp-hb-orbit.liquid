@@ -1,7 +1,24 @@
 {%- comment -%}
-  Homepage B, version 2: LAMININE's benefits month by month as four callouts over one still-life
-  photograph, each joined to the bottle by a fine line (real label, D-257). Stages and wording as in D-150. One reveal, on the picture.
+  Homepage B, version 2: LAMININE's benefits month by month on one rising line that passes behind the bottle
+  (D-260, real label, D-257), closed by a live offer. Stages and wording as in D-150.
+  The line, the gap behind the cap and the four stages use the photograph's own 2400 x 1357 box: a new photograph needs new values.
+  One reveal: the line draws itself. Words are never hidden.
 {%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  assign v = product.selected_or_first_available_variant
+  assign alloc = v.selling_plan_allocations | first
+  assign price = alloc.price | default: v.price
+  assign saving = 0
+  if price < v.price
+    assign saving = v.price | minus: price | times: 100 | divided_by: v.price
+  endif
+  assign offer_text = section.settings.offer_text | replace: '[product]', product.title | replace: '[size]', v.title
+  assign offer_note = section.settings.offer_note | replace: '[percent]', saving
+  if saving == 0
+    assign offer_note = blank
+  endif
+-%}
 <section class="lp-orb" aria-labelledby="lp-orb-title-{{ section.id }}">
   <div class="container">
     <header class="lp-orb__head">
@@ -9,68 +26,128 @@
       {%- if section.settings.text != blank -%}<p class="lp-orb__lead">{{ section.settings.text }}</p>{%- endif -%}
     </header>
     <div class="lp-orb__stage">
-      <div class="lp-orb__pic" data-lp-reveal>
+      <div class="lp-orb__pic">
         <picture>
           <source media="(max-width: 699px)" srcset="{{ 'lp-hb-orbit-m.webp' | asset_url }}" width="1000" height="920">
-          <img src="{{ 'lp-hb-orbit-900.webp' | asset_url }}" srcset="{{ 'lp-hb-orbit-900.webp' | asset_url }} 900w, {{ 'lp-hb-orbit-1500.webp' | asset_url }} 1500w, {{ 'lp-hb-orbit-2400.webp' | asset_url }} 2400w" sizes="(min-width: 1200px) 1184px, 95vw" width="2400" height="1357" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+          <img src="{{ 'lp-hb-orbit-900.webp' | asset_url }}" srcset="{{ 'lp-hb-orbit-900.webp' | asset_url }} 900w, {{ 'lp-hb-orbit-1500.webp' | asset_url }} 1500w, {{ 'lp-hb-orbit-2400.webp' | asset_url }} 2400w" sizes="(min-width: 1280px) 1184px, 95vw" width="2400" height="1357" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
         </picture>
+        <svg class="lp-orb__rise" viewBox="0 0 1184 669" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lp-orb-g-{{ section.id }}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1184" y2="0"><stop offset="0" stop-color="#FF8F00" stop-opacity=".25"/><stop offset=".3" stop-color="#FF8F00"/><stop offset="1" stop-color="#FF8F00"/></linearGradient>
+            <mask id="lp-orb-m-{{ section.id }}" maskUnits="userSpaceOnUse" x="-20" y="0" width="1224" height="669"><path fill="#fff" d="M-20 0h536v669h-536zM664 0h540v669h-540z"/></mask>
+          </defs>
+          <path mask="url(#lp-orb-m-{{ section.id }})" stroke="url(#lp-orb-g-{{ section.id }})" stroke-width="2" stroke-linecap="round" d="M-12 300 C18 291.3 47 282.9 77 274 C150 252.1 223 218.6 296 204 C446 174.0 596 163.5 746 138 C821 125.2 896 107.0 971 87 C1046 67.0 1121 43.3 1196 18"/>
+        </svg>
       </div>
-      <ol class="lp-orb__list" role="list">
-        {%- for block in section.blocks -%}
-          <li class="lp-orb__sticker lp-orb__sticker--{{ forloop.index }}" {{ block.shopify_attributes }}>
-            <span class="lp-orb__icon">{% render 'lp-line-icon', name: block.settings.icon %}</span>
-            <span class="lp-orb__body"><span class="lp-orb__label">{{ block.settings.label | escape }}</span><span class="lp-orb__text">{{ block.settings.text | escape }}</span></span>
-          </li>
-        {%- endfor -%}
-      </ol>
+      <div class="lp-orb__sheet">
+        <ol class="lp-orb__list" role="list" data-lp-reveal>
+          {%- for block in section.blocks -%}
+            <li class="lp-orb__step" style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <span class="lp-orb__icon">{% render 'lp-line-icon', name: block.settings.icon %}</span>
+              <span class="lp-orb__body"><span class="lp-orb__label">{{ block.settings.label | escape }}</span>{%- if block.settings.moment != blank -%}<span class="lp-orb__moment">{{ block.settings.moment | escape }}</span>{%- endif -%}<span class="lp-orb__text">{{ block.settings.text | escape }}</span></span>
+            </li>
+          {%- endfor -%}
+        </ol>
+        {%- if product != blank -%}
+          <div class="lp-orb__offer">
+            <div class="lp-orb__pitch">
+              {%- if section.settings.offer_title != blank -%}<h3 class="lp-orb__offer-title">{{ section.settings.offer_title | escape }}</h3>{%- endif -%}
+              {%- if offer_text != blank -%}<p>{{ offer_text | escape }}</p>{%- endif -%}
+              <ul class="lp-orb__promises" role="list">
+                {%- if section.settings.offer_guarantee != blank -%}<li>{% render 'lp-icon', name: 'check', size: 16 %}{{ section.settings.offer_guarantee | escape }}</li>{%- endif -%}
+                {%- if alloc != blank and section.settings.offer_promise != blank -%}<li>{% render 'lp-icon', name: 'check', size: 16 %}{{ section.settings.offer_promise | escape }}</li>{%- endif -%}
+              </ul>
+            </div>
+            <div class="lp-orb__cost">
+              <p class="lp-orb__price"><strong>{{ price | money }}</strong>{% if saving > 0 %} <s>{{ v.price | money }}</s>{% endif %}</p>
+              {%- if offer_note != blank -%}<p class="lp-orb__save">{{ offer_note | escape }}</p>{%- endif -%}
+            </div>
+            {%- if section.settings.button_label != blank -%}<a class="button button--xl lp-orb__cta" href="{{ section.settings.button_url | default: product.url }}"><span>{{ section.settings.button_label | escape }}</span>{% render 'lp-icon', name: 'arrow', size: 18 %}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
     </div>
-    <div class="lp-orb__foot">
-      {%- if section.settings.button_label != blank -%}<a class="button button--xl" href="{{ section.settings.button_url }}"><span>{{ section.settings.button_label | escape }}</span>{% render 'lp-icon', name: 'arrow', size: 18 %}</a>{%- endif -%}
-      {%- if section.settings.disclaimer != blank -%}<p class="lp-orb__note">{{ section.settings.disclaimer | escape }}</p>{%- endif -%}
-    </div>
+    {%- if section.settings.disclaimer != blank -%}<p class="lp-orb__note">{{ section.settings.disclaimer | escape }}</p>{%- endif -%}
   </div>
 </section>
 
 {% stylesheet %}
-.lp-orb { padding-block: var(--hb-gap, 4rem); background: #fff; overflow: hidden; }
+.lp-orb { --glide: cubic-bezier(.16, 1, .3, 1); padding-block: var(--hb-gap, 4rem); background: #fff; overflow: hidden; color: rgb(var(--lp-ink)); }
 .lp-orb__head { display: grid; gap: .75rem; max-width: 46rem; margin-inline: auto; text-align: center; }
 .lp-orb__head > * { margin: 0; }
 .lp-orb__title em { font-style: normal; color: rgb(var(--lp-amber)); }
-.lp-orb__lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.55; color: rgb(var(--lp-ink) / .8); }
-.lp-orb__stage { position: relative; max-width: 74rem; margin: clamp(1rem, 2vw, 1.5rem) auto clamp(1rem, 2vw, 1.75rem); }
-.lp-orb__pic { overflow: hidden; border-radius: var(--lp-radius-lg); }
+.lp-orb__lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.5; text-wrap: balance; }
+.lp-orb__stage { position: relative; max-width: 74rem; margin: clamp(1.25rem, 2.4vw, 2rem) auto 0; }
+.lp-orb__pic { position: relative; overflow: hidden; background: #E2E3E4; border-radius: var(--lp-radius-lg); }
 .lp-orb__pic img { display: block; width: 100%; height: auto; }
+.lp-orb__rise { display: none; }
 .lp-orb__list { margin: 0; padding: 0; list-style: none; }
-.lp-orb__sticker { display: flex; align-items: center; gap: .875rem; border-radius: 1rem; background: #fff; box-shadow: 0 0 0 1px var(--lp-hairline), 0 18px 34px -28px rgb(var(--lp-ink) / .5); color: rgb(var(--lp-ink)); }
-.lp-orb__icon { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: rgb(var(--lp-amber) / .14); }
-.lp-orb__icon svg { width: 1.45rem; height: 1.45rem; }
+.lp-orb .lp-orb__list[data-lp-reveal] { opacity: 1; transform: none; }
+.lp-orb__step { position: relative; display: flex; align-items: center; gap: .875rem; }
+.lp-orb__icon { position: relative; flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgb(var(--lp-amber)), 0 10px 20px -10px rgb(var(--lp-ink) / .45); }
+.lp-orb__step:last-child .lp-orb__icon { background: rgb(var(--lp-amber)); color: #1F1E20; }
+.lp-orb__icon svg { width: 1.3rem; height: 1.3rem; }
 .lp-orb__body { display: grid; gap: .2rem; }
-.lp-orb__label { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.lp-orb__text { font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
-.lp-orb__foot { display: grid; justify-items: center; gap: .75rem; }
-.lp-orb__note { margin: 0; font-size: .75rem; color: rgb(var(--lp-muted)); }
-@media (min-width: 1200px) {
-  .lp-orb__stage { container-type: inline-size; }
-  .lp-orb__sticker { --w: max(23cqw, 14.5rem); position: absolute; width: var(--w); min-height: 6.75rem; padding: 1rem 1.25rem; }
-  .lp-orb__sticker::after { content: ""; position: absolute; top: 50%; left: 100%; width: calc(var(--to) - 2.5cqw - var(--w)); height: 7px; background: radial-gradient(circle at calc(100% - 3.5px) 50%, rgb(var(--lp-amber)) 3.5px, transparent 4px), linear-gradient(rgb(var(--lp-amber)), rgb(var(--lp-amber))) 0 50% / calc(100% - 4px) 1px no-repeat; transform: translateY(-50%); }
-  .lp-orb__sticker:nth-child(even)::after { left: auto; right: 100%; transform: translateY(-50%) scaleX(-1); }
-  .lp-orb__sticker:nth-child(odd) { left: 2.5%; }
-  .lp-orb__sticker:nth-child(even) { right: 2.5%; }
-  .lp-orb__sticker:nth-child(-n+2) { top: 16.5%; --to: 44cqw; }
-  .lp-orb__sticker:nth-child(n+3) { top: 35%; --to: 43cqw; }
+.lp-orb__label { font-size: .75rem; font-weight: 800; letter-spacing: .1em; line-height: 1.3; text-transform: uppercase; }
+.lp-orb__moment { font-size: 1.125rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.lp-orb__text { font-size: .9375rem; line-height: 1.35; }
+.lp-orb__offer { display: grid; gap: .875rem; }
+.lp-orb__offer p, .lp-orb__offer h3 { margin: 0; }
+.lp-orb .lp-orb__offer-title { font-size: clamp(1.25rem, 1.7vw, 1.4375rem); font-weight: 600; line-height: 1.2; }
+.lp-orb__pitch p { margin-block-start: .3rem; font-size: .875rem; line-height: 1.4; }
+.lp-orb__promises { display: flex; flex-wrap: wrap; gap: .25rem 1.125rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.lp-orb__promises li { display: inline-flex; align-items: center; gap: .35rem; font-size: .875rem; font-weight: 600; line-height: 1.4; }
+.lp-orb__promises svg { flex: none; color: rgb(var(--lp-amber)); stroke-width: 2.5; }
+.lp-orb__price { display: flex; align-items: baseline; gap: .5rem; font-variant-numeric: lining-nums; }
+.lp-orb__price strong { font-family: var(--heading-font-family); font-size: 1.875rem; font-weight: 400; line-height: 1.05; }
+.lp-orb__price s { font-size: .9375rem; color: #5F5E60; text-decoration-thickness: 1px; }
+.lp-orb__save { font-size: .8125rem; font-weight: 600; line-height: 1.3; }
+.lp-orb__cta svg { transition: transform .35s var(--glide); }
+@media (hover: hover) { .lp-orb__cta:hover svg { transform: translateX(4px); } }
+.lp-orb__note { margin: 1rem 0 0; font-size: .75rem; text-align: center; color: #5F5E60; }
+@media (min-width: 1000px) {
+  .lp-orb__stage { container-type: inline-size; max-width: clamp(60rem, calc((100svh - 19.5rem) * 1.7686), 74rem); }
+  .lp-orb__sheet { display: contents; }
+  .lp-orb__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(255 255 255 / .42), rgb(255 255 255 / 0) 42%); }
+  .lp-orb__rise { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; clip-path: inset(0 0 0 0); transition: clip-path 1.9s cubic-bezier(.45, 0, .2, 1); }
+  .lp-js .lp-orb__stage:not(:has(.is-in)) .lp-orb__rise { clip-path: inset(0 100% 0 0); }
+  .lp-orb__list { position: absolute; z-index: 2; inset: 0 0 auto; aspect-ratio: 2400 / 1357; }
+  .lp-orb__step { position: absolute; left: calc(var(--x) - 1.5rem); top: calc(var(--y) - 1.5rem); display: grid; gap: .5rem; width: 19cqw; }
+  .lp-orb__step:nth-child(1) { --x: 6.5%; --y: 41%; }
+  .lp-orb__step:nth-child(2) { --x: 25%; --y: 30.5%; }
+  .lp-orb__step:nth-child(3) { --x: 63%; --y: 20.6%; }
+  .lp-orb__step:nth-child(4) { --x: 82%; --y: 13%; }
+  .lp-orb__icon { width: 3rem; height: 3rem; transition: transform .7s var(--glide) calc(var(--i) * .36s + .1s); }
+  .lp-js .lp-orb__list:not(.is-in) .lp-orb__icon { transform: scale(.72); }
+  .lp-orb__moment { font-size: clamp(1.0625rem, 1.75cqw, 1.3125rem); }
+  .lp-orb__text { font-size: clamp(.875rem, 1.3cqw, .9375rem); white-space: nowrap; }
+  .lp-orb__offer { position: relative; z-index: 3; grid-template-columns: 1fr auto auto; align-items: center; gap: clamp(1.5rem, 3.4cqw, 2.75rem); width: min(94%, 56rem); margin: -3.25rem auto 0; padding: 1.25rem 1.25rem 1.25rem 2rem; border-radius: 1.5rem; background: rgb(255 255 255 / .96); box-shadow: inset 0 0 0 1px #fff, 0 1px 2px rgb(var(--lp-ink) / .06), 0 18px 36px -20px rgb(var(--lp-ink) / .3), 0 40px 64px -36px rgb(var(--lp-ink) / .45); }
+  .lp-orb__cost { padding-inline-start: clamp(1.5rem, 3.4cqw, 2.75rem); border-inline-start: 1px solid #CFD1D2; }
 }
-@media (max-width: 1199px) {
-  .lp-orb__pic img { aspect-ratio: 1 / .92; object-fit: cover; object-position: 50% 100%; }
-  .lp-orb__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: .75rem 1.5rem; }
-  .lp-orb__sticker { flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1rem; }
-  .lp-orb__icon { width: 2.5rem; height: 2.5rem; }
-  .lp-orb__text { font-size: 1rem; }
-  }
-@media (min-width: 700px) and (max-width: 1199px) {
+@media (max-width: 999px) {
+  .lp-orb__pic { border-radius: var(--lp-radius-lg) var(--lp-radius-lg) 0 0; }
+  .lp-orb__pic img { aspect-ratio: 1 / .84; object-fit: cover; object-position: 50% 80%; }
+  .lp-orb__sheet { position: relative; margin-block-start: -1.75rem; padding: 1.5rem 1.25rem 1.25rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 0 0 1px var(--lp-hairline), 0 30px 48px -36px rgb(var(--lp-ink) / .5); }
+  .lp-orb__list { position: relative; display: grid; gap: .875rem; }
+  .lp-orb__list::before { content: ""; position: absolute; top: 1.375rem; bottom: 1.375rem; left: calc(1.375rem - 1px); width: 2px; background: linear-gradient(rgb(var(--lp-amber) / .3), rgb(var(--lp-amber)) 40%); transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.45, 0, .2, 1); }
+  .lp-js .lp-orb__list:not(.is-in)::before { transform: scaleY(0); }
+  .lp-orb__offer { margin-block-start: 1.25rem; padding-block-start: 1.25rem; border-block-start: 1px solid #CFD1D2; }
+  .lp-orb__cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+  .lp-orb .lp-orb__cta { width: 100%; padding-inline: .75rem; font-size: .9375rem; letter-spacing: .04em; white-space: nowrap; }
+  .lp-orb__cta svg { flex: none; }
+}
+@media (min-width: 700px) and (max-width: 999px) {
   .lp-orb__pic img { aspect-ratio: 16 / 9; }
-  .lp-orb__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lp-orb__sheet { padding: 1.75rem; }
+  .lp-orb__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .lp-orb__list::before { top: calc(1.375rem - 1px); bottom: auto; left: 1.375rem; width: 78%; height: 2px; background: linear-gradient(90deg, rgb(var(--lp-amber) / .3), rgb(var(--lp-amber)) 40%); }
+  .lp-js .lp-orb__list:not(.is-in)::before { transform: scaleX(0); }
+  .lp-orb__step { flex-direction: column; align-items: flex-start; }
+  .lp-orb__offer { grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem 1.5rem; }
+  .lp-orb__cost { display: block; }
+  .lp-orb__cta { grid-column: 1 / -1; }
 }
-@media (max-width: 699px) { .lp-orb__foot .button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .lp-orb__rise, .lp-orb__icon, .lp-orb__list::before, .lp-orb__cta svg { transition: none !important; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -80,6 +157,13 @@
     { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in <em> to colour it." },
     { "type": "inline_richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "image_alt", "label": "Picture description", "default": "LAMININE bottle and an egg on a white stage" },
+    { "type": "header", "content": "Offer" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "offer_title", "label": "Title", "default": "Start Your First Month" },
+    { "type": "text", "id": "offer_text", "label": "Text", "info": "[product] and [size] come from the product.", "default": "[size], delivered every 4 weeks" },
+    { "type": "text", "id": "offer_guarantee", "label": "Guarantee" },
+    { "type": "text", "id": "offer_promise", "label": "Promise", "info": "Shown only when the product has a subscription.", "default": "Cancel any time" },
+    { "type": "text", "id": "offer_note", "label": "Note under the price", "info": "[percent] is the live subscription saving.", "default": "Subscribe & Save [percent]%" },
     { "type": "text", "id": "button_label", "label": "Button label" },
     { "type": "url", "id": "button_url", "label": "Button link" },
     { "type": "text", "id": "disclaimer", "label": "Small print", "default": "Individual results may vary." }
@@ -88,6 +172,7 @@
     { "type": "stage", "name": "Stage", "settings": [
       { "type": "select", "id": "icon", "label": "Icon", "default": "energy", "options": [{ "value": "energy", "label": "Energy" }, { "value": "sleep", "label": "Sleep" }, { "value": "clarity", "label": "Clarity" }, { "value": "vitality", "label": "Vitality" }] },
       { "type": "text", "id": "label", "label": "Label" },
+      { "type": "text", "id": "moment", "label": "Moment", "info": "What it is for, in the customer's words. An aim, not a promise: start with For." },
       { "type": "text", "id": "text", "label": "Benefit" }
     ] }
   ],

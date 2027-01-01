@@ -66,8 +66,7 @@
         "benefit_2": "Supports your body's natural renewal*",
         "benefit_3": "Clinically studied and fully NSF tested",
         "secondary_style": "link"
-      },
-      "disabled": true
+      }
     },
     "logo_list_cGNNLB": {
       "type": "lp-press",
@@ -950,12 +949,13 @@
         "cycle_speed": 6,
         "background": "#ffffff",
         "background_gradient": ""
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
-    "slideshow_promo",
     "lp_home_hero",
+    "slideshow_promo",
     "logo_list_cGNNLB",
     "lp_home_steps",
     "lp_tabs",

@@ -247,7 +247,7 @@
         "settings": {}
       }
     },
-    "lp_offer_enable": true,
+    "lp_offer_enable": false,
     "lp_offer_code": "GLOWGIFT",
     "lp_offer_buy_variant": "46315568824537",
     "lp_offer_buy_label": "LAMIDERM 50 mL",

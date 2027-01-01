@@ -3,7 +3,7 @@
   on a page that has that hero and never touches another template (no :has() scope, which restyled the page on each
   accordion frame, D-217).
 
-  The system: one heading size, one vertical rhythm, one panel radius, the warm daylight of the hero photograph, and quiet
+  The system: one heading size, one vertical rhythm, one panel radius, photographs in one neutral daylight, and quiet
   grounds: white and the style guide's light grey, with straight edges. Nothing tilts, bounces or decorates: the page has to read
   as a health brand, not as an illustration (owner, 2027-01-01).
 
@@ -14,7 +14,7 @@
   :root {
     --hb-gap: clamp(3.25rem, 6vw, 5.75rem);
     --hb-head-gap: clamp(1.5rem, 2.8vw, 2.5rem);
-    --hb-stage: linear-gradient(180deg, #FFEBCB, #FFDCA8);
+    --hb-stage: #F1F1F2;
     --hb-soft: #F1F1F2;
   }
   /* One heading size, one rhythm */
@@ -23,10 +23,10 @@
   .lp-voices__head, .lp-bld__head { margin-block-end: var(--hb-head-gap); }
   .lp-bld__lead, .lp-mech__lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.55; color: rgb(var(--lp-ink) / .8); }
 
-  /* Coloured grounds: light grey for the stories, the hero's daylight for the closing scene */
+  /* Light grey grounds: the stories and the closing scene */
   .lp-voices, .lp-guarantee { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--hb-gap) !important; background: var(--hb-soft); }
   .lp-guarantee { background: var(--hb-stage); }
-  :is(.lp-voices, .lp-guarantee) :is(.lp-eyebrow, em) { color: rgb(var(--lp-ink)) !important; }
+  .lp-voices :is(.lp-eyebrow, em), .lp-guarantee .lp-eyebrow { color: rgb(var(--lp-ink)) !important; }
   .lp-voices .lp-voices__link svg { color: inherit; }
   .lp-voices .carousel-arrow { box-shadow: 0 0 0 1.5px rgb(var(--lp-ink)), 0 10px 20px -10px rgb(var(--lp-ink) / .5) !important; }
 
@@ -46,7 +46,7 @@
   .lp-hfaq__help-icon { color: rgb(var(--lp-ink)); box-shadow: none; }
   .lp-hfaq__help .button { background: #fff; color: rgb(var(--lp-ink)); box-shadow: 0 0 0 1.5px rgb(var(--lp-ink)) !important; }
 
-  /* Closing scene: the hero's light again */
+  /* Closing scene */
   .lp-guarantee__card { overflow: visible; border-radius: 0; background: none; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
   .lp-guarantee__copy { padding: 0; }
   .lp-guarantee__text { color: rgb(var(--lp-ink)); }
@@ -59,6 +59,8 @@
   @media (max-width: 699px) { .lp-mech__media { aspect-ratio: 1; } }
   @media (max-width: 999px) {
     .lp-guarantee__card { justify-items: stretch; }
-    .lp-guarantee__media { width: min(78%, 22rem); margin-block-start: 1rem; }
+    .lp-guarantee__media { width: min(100%, 34rem); aspect-ratio: 5 / 4; }
+    .lp-guarantee__img { object-position: 50% 22%; }
   }
+  @media (max-width: 699px) { :root { --hb-gap: 2.75rem; --hb-head-gap: 1.25rem; } }
 </style>

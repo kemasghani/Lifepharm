@@ -1,6 +1,6 @@
 {%- comment -%}
-  Homepage B, version 2: a full-width stage. The scene is a
-  Blender render in window daylight around the real LAMININE packshot; the copy stands on its quiet left side. Price and review
+  Homepage B, version 2: a full-width photograph (Higgsfield scene, the real
+  LAMININE label laid back on the bottle, D-257); the copy stands on its quiet left side. Price and review
   figures are live.
   The scene is the largest thing in the first view, so it is preloaded through the lp-head markers (D-085).
 {%- endcomment -%}
@@ -13,17 +13,17 @@
   assign d2 = 'lp-hb-hero-2160.webp' | asset_url
   assign d3 = 'lp-hb-hero-2880.webp' | asset_url
   assign m1 = 'lp-hb-hero-m-800.webp' | asset_url
-  assign m2 = 'lp-hb-hero-m-1400.webp' | asset_url
+  assign m2 = 'lp-hb-hero-m-1000.webp' | asset_url
 -%}
 {%- capture dset -%}{{ d1 }} 1440w, {{ d2 }} 2160w, {{ d3 }} 2880w{%- endcapture -%}
-{%- capture mset -%}{{ m1 }} 800w, {{ m2 }} 1400w{%- endcapture -%}
-<!--lp-head <link rel="preload" as="image" fetchpriority="high" media="(max-width: 699.98px)" imagesrcset="{{ mset | escape }}" imagesizes="100vw"><link rel="preload" as="image" fetchpriority="high" media="(min-width: 700px)" imagesrcset="{{ dset | escape }}" imagesizes="100vw"> lp-head-->
+{%- capture mset -%}{{ m1 }} 800w, {{ m2 }} 1000w{%- endcapture -%}
+<!--lp-head <link rel="preload" as="image" fetchpriority="high" media="(max-width: 699.98px)" imagesrcset="{{ mset | escape }}" imagesizes="(min-resolution: 3dppx) 85vw, 100vw"><link rel="preload" as="image" fetchpriority="high" media="(min-width: 700px)" imagesrcset="{{ dset | escape }}" imagesizes="100vw"> lp-head-->
 {% render 'lp-hb-system' %}
 <section class="lp-hbh" aria-labelledby="lp-hbh-title-{{ section.id }}">
   <div class="lp-hbh__stage">
     <picture class="lp-hbh__scene">
-      <source media="(min-width: 700px)" srcset="{{ dset | escape }}" sizes="100vw" width="2880" height="1330">
-      <img src="{{ m1 }}" srcset="{{ mset | escape }}" sizes="100vw" width="1400" height="1260" alt="{{ section.settings.image_alt | escape }}" loading="eager" decoding="sync" fetchpriority="high">
+      <source media="(min-width: 700px)" srcset="{{ dset | escape }}" sizes="100vw" width="2880" height="1165">
+      <img src="{{ m1 }}" srcset="{{ mset | escape }}" sizes="(min-resolution: 3dppx) 85vw, 100vw" width="1000" height="641" alt="{{ section.settings.image_alt | escape }}" loading="eager" decoding="sync" fetchpriority="high">
     </picture>
 
     {%- if product != blank and section.settings.badge_label != blank -%}
@@ -78,7 +78,7 @@
 
 {% stylesheet %}
 .lp-hbh { background: #fff; }
-.lp-hbh__stage { position: relative; isolation: isolate; overflow: hidden; background: #FFEBCB; }
+.lp-hbh__stage { position: relative; isolation: isolate; overflow: hidden; background: #E2E3E4; }
 .lp-hbh__scene { display: block; }
 .lp-hbh__scene img { display: block; width: 100%; height: auto; }
 .lp-hbh__copy { display: grid; justify-items: start; gap: 1rem; }
@@ -100,28 +100,37 @@
 .lp-hbh__trust { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; margin: 0; padding: clamp(.75rem, 1.4vw, 1.25rem) 0 clamp(1.5rem, 2.6vw, 2.5rem); list-style: none; }
 .lp-hbh__trust li { display: inline-flex; align-items: center; gap: .6rem; font-size: clamp(.875rem, 1.1vw, 1rem); font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; }
 .lp-hbh__trust svg { flex: none; color: rgb(var(--lp-amber)); }
-@media (min-width: 700px) {
+@media (min-width: 1000px) {
   .lp-hbh__stage { height: clamp(430px, min(42vw, 100svh - 220px), 720px); }
   .lp-hbh__scene, .lp-hbh__scene img { position: absolute; inset: 0; height: 100%; }
-  .lp-hbh__scene img { object-fit: cover; object-position: 100% 62%; }
+  .lp-hbh__scene img { object-fit: cover; object-position: 100% 46%; }
   .lp-hbh__inner { position: relative; display: grid; align-items: center; height: 100%; }
   .lp-hbh__copy { width: 44%; padding-block-end: clamp(1rem, 2.4vw, 2.25rem); }
-  .lp-hbh__badge { inset: 14% auto auto 47%; }
+  .lp-hbh__badge { inset: 15% auto auto 48.5%; }
 }
-@media (min-width: 700px) and (max-width: 999px) { .lp-hbh__trust { grid-template-columns: repeat(2, auto); justify-content: space-evenly; } .lp-hbh__badge { display: none; } }
-@media (max-width: 699px) {
+@media (max-width: 999px) {
   .lp-hbh__stage { display: grid; background: #fff; overflow: visible; }
-  .lp-hbh__scene { position: relative; overflow: hidden; aspect-ratio: 390 / 272; }
-  .lp-hbh__scene img { height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .lp-hbh__scene { position: relative; overflow: hidden; aspect-ratio: 390 / 250; }
+  .lp-hbh__scene img { height: 100%; object-fit: cover; object-position: 50% 50%; }
   .lp-hbh__scene { grid-area: 1 / 1 / 2 / 2; }
   .lp-hbh__badge { display: none; }
-  .lp-hbh__copy { gap: .75rem; padding-block: .625rem .25rem; }
-  .lp-hbh h1.lp-hbh__title { font-size: clamp(2.375rem, 11vw, 2.875rem); }
-  .lp-hbh__cta { width: 100%; }
+  .lp-hbh__copy { gap: .5rem; padding-block: .625rem 0; }
+  .lp-hbh h1.lp-hbh__title { font-size: clamp(2.25rem, 10.3vw, 2.75rem); }
+  .lp-hbh__text { font-size: .9375rem; line-height: 1.45; }
+  .lp-hbh__cta { width: 100%; margin-block-start: .125rem; }
   .lp-hbh__rating { justify-self: center; font-size: .8125rem; }
   .lp-hbh__trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .75rem; padding-block: .75rem 1.5rem; }
   .lp-hbh__trust li { align-items: center; gap: .4rem; font-size: .75rem; line-height: 1.25; white-space: normal; }
   .lp-hbh__trust svg { width: 18px; height: 18px; }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .lp-hbh__scene { aspect-ratio: 2 / 1; }
+  .lp-hbh__scene img { object-position: 100% 50%; }
+  .lp-hbh__copy { padding-block: 1.5rem .5rem; }
+  .lp-hbh__cta { width: auto; }
+  .lp-hbh__rating { justify-self: start; font-size: .875rem; }
+  .lp-hbh__trust { padding-block: 1rem 2rem; }
+  .lp-hbh__trust li { font-size: .9375rem; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-hbh__badge, .lp-hbh__cta svg { transition: none; } }
 {% endstylesheet %}

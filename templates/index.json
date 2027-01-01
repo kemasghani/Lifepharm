@@ -109,7 +109,9 @@
         "button_label": "Read the Studies",
         "button_url": "shopify://pages/our-studies",
         "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent disease.",
-        "proof": "<strong>Clinically studied</strong> as the finished formula, with every study published"
+        "proof": "<strong>Clinically studied</strong> as the finished formula, with every study published",
+        "image_asset": "lp-hb-laminine-ingredients",
+        "image_alt": "A LAMININE bottle behind a cracked egg, pea pods and white fish on a stone table"
       }
     },
     "lp_home_faq": {
@@ -190,7 +192,9 @@
         "caption": "",
         "rating_text": "<strong>[reviews]+</strong> verified LAMININE reviews",
         "show_payment_icons": true,
-        "payment_label": "Accepted payment methods"
+        "payment_label": "Accepted payment methods",
+        "image_asset": "lp-hb-couple-kitchen",
+        "image_alt": "A couple sharing a laugh over coffee in a bright kitchen"
       }
     },
     "lp_hb_stories": {
@@ -338,7 +342,8 @@
         "rating_text": "<strong>[rating]</strong> out of 5 · [reviews]+ verified reviews",
         "product": "laminine",
         "badge_label": "Our best seller",
-        "badge_note": "with Subscribe & Save"
+        "badge_note": "with Subscribe & Save",
+        "image_alt": "A woman smiling at her kitchen counter beside a LAMININE bottle and a glass of water"
       }
     },
     "lp_hb_showcase": {
@@ -494,7 +499,8 @@
         "heading": "LAMININE Benefits That Build <em>Month by Month</em>",
         "button_label": "Shop LAMININE",
         "button_url": "shopify://products/laminine",
-        "disclaimer": "Individual results may vary."
+        "disclaimer": "Individual results may vary.",
+        "image_alt": "A LAMININE bottle on a stone block with a glass of water and an egg in linen"
       }
     },
     "lp_hb_builder": {

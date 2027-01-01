@@ -1,0 +1,89 @@
+{%- comment -%}
+  Homepage B, version 2: LAMININE's benefits month by month as four stickers around the bottle, whose ring of beads is the
+  dotted arc of its own label (Blender render, real packshot). Stages and wording as in D-150. One reveal, on the picture.
+{%- endcomment -%}
+<section class="lp-orb" aria-labelledby="lp-orb-title-{{ section.id }}">
+  <div class="container">
+    <header class="lp-orb__head">
+      <h2 id="lp-orb-title-{{ section.id }}" class="h1 lp-orb__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="lp-orb__lead">{{ section.settings.text }}</p>{%- endif -%}
+    </header>
+    <div class="lp-orb__stage">
+      <div class="lp-orb__pic" data-lp-reveal>
+        <img src="{{ 'lp-hb-orbit-900.webp' | asset_url }}" srcset="{{ 'lp-hb-orbit-900.webp' | asset_url }} 900w, {{ 'lp-hb-orbit-1500.webp' | asset_url }} 1500w" sizes="(min-width: 1000px) 672px, 100vw" width="1500" height="1103" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+      </div>
+      <ol class="lp-orb__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="lp-orb__sticker lp-orb__sticker--{{ forloop.index }}" style="--c: {{ block.settings.tint }}" {{ block.shopify_attributes }}>
+            <span class="lp-orb__icon">{% render 'lp-line-icon', name: block.settings.icon %}</span>
+            <span class="lp-orb__body"><span class="lp-orb__label">{{ block.settings.label | escape }}</span><span class="lp-orb__text">{{ block.settings.text | escape }}</span></span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    <div class="lp-orb__foot">
+      {%- if section.settings.button_label != blank -%}<a class="button button--xl" href="{{ section.settings.button_url }}"><span>{{ section.settings.button_label | escape }}</span>{% render 'lp-icon', name: 'arrow', size: 18 %}</a>{%- endif -%}
+      {%- if section.settings.disclaimer != blank -%}<p class="lp-orb__note">{{ section.settings.disclaimer | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.lp-orb { padding-block: clamp(3.25rem, 6vw, 5.75rem); background: #fff; overflow: hidden; }
+.lp-orb__head { display: grid; gap: .75rem; max-width: 46rem; margin-inline: auto; text-align: center; }
+.lp-orb__head > * { margin: 0; }
+.lp-orb__title em { font-style: normal; color: rgb(var(--lp-amber)); }
+.lp-orb__lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.55; color: rgb(var(--lp-ink) / .8); }
+.lp-orb__stage { position: relative; max-width: 74rem; margin: clamp(1rem, 2vw, 1.5rem) auto clamp(1rem, 2vw, 1.75rem); }
+.lp-orb__pic { max-width: 42rem; margin-inline: auto; }
+.lp-orb__pic img { display: block; width: 100%; height: auto; }
+.lp-orb__list { margin: 0; padding: 0; list-style: none; }
+.lp-orb__sticker { display: flex; align-items: center; gap: .875rem; background: color-mix(in srgb, var(--c) 24%, #fff); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 70%, #fff), 0 18px 34px -24px rgb(var(--lp-ink) / .55); color: rgb(var(--lp-ink)); }
+.lp-orb__icon { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; }
+.lp-orb__icon svg { width: 1.45rem; height: 1.45rem; }
+.lp-orb__body { display: grid; gap: .2rem; }
+.lp-orb__label { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.lp-orb__text { font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.lp-orb__foot { display: grid; justify-items: center; gap: .75rem; }
+.lp-orb__note { margin: 0; font-size: .75rem; color: rgb(var(--lp-muted)); }
+@media (min-width: 1000px) {
+  .lp-orb__sticker { position: absolute; width: max-content; max-width: 19rem; padding: 1.25rem 1.9rem 1.25rem 1.25rem; }
+  .lp-orb__text { max-width: 9.5em; }
+  .lp-orb__sticker--1 { left: 0; top: 10%; border-radius: 999px; transform: rotate(-5deg); }
+  .lp-orb__sticker--2 { right: 0; top: 6%; border-radius: 28px; transform: rotate(5deg); }
+  .lp-orb__sticker--3 { left: 1%; top: 60%; border-radius: 28px; transform: rotate(4deg); }
+  .lp-orb__sticker--4 { right: 2%; top: 55%; border-radius: 999px; transform: rotate(-4deg); }
+}
+@media (max-width: 999px) {
+  .lp-orb__pic { max-width: 30rem; }
+  .lp-orb__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: .25rem 1.5rem; }
+  .lp-orb__sticker { flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1rem; border-radius: 22px; }
+  .lp-orb__icon { width: 2.5rem; height: 2.5rem; }
+  .lp-orb__text { font-size: 1rem; }
+  .lp-orb__foot .button { width: 100%; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP Home B months",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in <em> to colour it." },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "image_alt", "label": "Picture description", "default": "LAMININE bottle on a stage inside a ring of coloured beads" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "text", "id": "disclaimer", "label": "Small print", "default": "Individual results may vary." }
+  ],
+  "blocks": [
+    { "type": "stage", "name": "Stage", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "energy", "options": [{ "value": "energy", "label": "Energy" }, { "value": "sleep", "label": "Sleep" }, { "value": "clarity", "label": "Clarity" }, { "value": "vitality", "label": "Vitality" }] },
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "text", "id": "text", "label": "Benefit" },
+      { "type": "color", "id": "tint", "label": "Colour", "default": "#FF8F00" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "LP Home B months" }]
+}
+{% endschema %}

@@ -1,0 +1,160 @@
+{%- comment -%}
+  Homepage B, version 2: a full-width stage. The scene (stage, egg, beads in the colours of the label's dotted arc) is a
+  Blender render around the real LAMININE packshot; the copy stands on its quiet left side. Price and review figures are live.
+  The scene is the largest thing in the first view, so it is preloaded through the lp-head markers (D-085).
+{%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  assign v = product.selected_or_first_available_variant
+  assign alloc = v.selling_plan_allocations | first
+  assign price = alloc.price | default: v.price
+  assign d1 = 'lp-hb-hero-1440.webp' | asset_url
+  assign d2 = 'lp-hb-hero-2160.webp' | asset_url
+  assign d3 = 'lp-hb-hero-2880.webp' | asset_url
+  assign m1 = 'lp-hb-hero-m-800.webp' | asset_url
+  assign m2 = 'lp-hb-hero-m-1400.webp' | asset_url
+-%}
+{%- capture dset -%}{{ d1 }} 1440w, {{ d2 }} 2160w, {{ d3 }} 2880w{%- endcapture -%}
+{%- capture mset -%}{{ m1 }} 800w, {{ m2 }} 1400w{%- endcapture -%}
+<!--lp-head <link rel="preload" as="image" fetchpriority="high" media="(max-width: 699.98px)" imagesrcset="{{ mset | escape }}" imagesizes="100vw"><link rel="preload" as="image" fetchpriority="high" media="(min-width: 700px)" imagesrcset="{{ dset | escape }}" imagesizes="100vw"> lp-head-->
+{% render 'lp-hb-system' %}
+<section class="lp-hbh" aria-labelledby="lp-hbh-title-{{ section.id }}">
+  <div class="lp-hbh__stage">
+    <picture class="lp-hbh__scene">
+      <source media="(min-width: 700px)" srcset="{{ dset | escape }}" sizes="100vw" width="2880" height="1330">
+      <img src="{{ m1 }}" srcset="{{ mset | escape }}" sizes="100vw" width="1400" height="1260" alt="{{ section.settings.image_alt | escape }}" loading="eager" decoding="sync" fetchpriority="high">
+    </picture>
+
+    {%- if product != blank and section.settings.badge_label != blank -%}
+      <a class="lp-hbh__badge" href="{{ product.url }}">
+        <span class="lp-hbh__badge-label">{{ section.settings.badge_label | escape }}</span>
+        <strong class="lp-hbh__badge-price">{{ price | money }}</strong>
+        {%- if alloc != blank -%}<span class="lp-hbh__badge-note">{{ section.settings.badge_note | escape }}</span>{%- endif -%}
+      </a>
+    {%- endif -%}
+
+    <div class="container lp-hbh__inner">
+      <div class="lp-hbh__copy">
+        {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow lp-hbh__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h1 id="lp-hbh-title-{{ section.id }}" class="h0 lp-hbh__title">{{ section.settings.heading }}</h1>
+        {%- if section.settings.text != blank -%}<p class="lp-hbh__text">{{ section.settings.text }}</p>{%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_url | default: routes.all_products_collection_url }}" class="button button--xl lp-hbh__cta">
+            <span>{{ section.settings.button_label | escape }}</span>{% render 'lp-icon', name: 'arrow', size: 18 %}
+          </a>
+        {%- endif -%}
+        {%- liquid
+          capture lp_reviews
+            render 'lp-review-count', live: true
+          endcapture
+          assign src = all_products['laminine']
+          assign avg = src.metafields.stamped.reviews_average.value | default: src.metafields.stamped.reviews_average | times: 1.0 | times: 10 | floor | divided_by: 10.0
+          assign rating_text = section.settings.rating_text | replace: '[reviews]', lp_reviews | replace: '[rating]', avg
+          if lp_reviews == blank or avg <= 0
+            assign rating_text = blank
+          endif
+        -%}
+        {%- if rating_text != blank -%}
+          <p class="lp-hbh__rating">
+            <span class="lp-hbh__stars" aria-hidden="true">{%- for i in (1..5) -%}{% render 'lp-icon', name: 'star', size: 16 %}{%- endfor -%}</span>
+            <span>{{ rating_text }}</span>
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+    <svg class="lp-hbh__wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48V30C240 2 480 0 720 18s480 24 720-6v36z" fill="#fff"/></svg>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="container">
+      <ul class="lp-hbh__trust" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>{% render 'lp-icon', name: block.settings.icon, size: 22 %}<span>{{ block.settings.text | escape }}</span></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+.lp-hbh { background: #fff; }
+.lp-hbh__stage { position: relative; isolation: isolate; overflow: hidden; background: #FFEBC8; }
+.lp-hbh__scene { display: block; }
+.lp-hbh__scene img { display: block; width: 100%; height: auto; }
+.lp-hbh__wave { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(18px, 3.2vw, 46px); }
+.lp-hbh__copy { display: grid; justify-items: start; gap: 1rem; }
+.lp-hbh__copy > * { margin: 0; }
+.lp-hbh .lp-hbh__eyebrow { color: rgb(var(--lp-ink)); }
+.lp-hbh h1.lp-hbh__title { font-size: clamp(2.5rem, 5.1vw, 5rem); line-height: 1.02; text-wrap: balance; }
+.lp-hbh__text { max-width: 27rem; font-size: clamp(1rem, 1.25vw, 1.1875rem); line-height: 1.55; color: rgb(var(--lp-ink)); }
+.lp-hbh__cta { margin-block-start: .25rem; }
+.lp-hbh__cta svg { transition: transform var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-hbh__cta:hover svg { transform: translateX(4px); } }
+.lp-hbh__rating { display: inline-flex; align-items: center; gap: .6rem; font-size: .875rem; color: rgb(var(--lp-ink)); }
+.lp-hbh__stars { display: inline-flex; gap: 1px; color: rgb(var(--lp-amber)); }
+.lp-hbh__stars svg { fill: currentColor; }
+.lp-hbh__badge { position: absolute; z-index: 1; display: grid; place-content: center; justify-items: center; gap: .1rem; width: clamp(104px, 10.4vw, 158px); aspect-ratio: 1; color: rgb(var(--lp-ink)); text-align: center; text-decoration: none; transform: rotate(-8deg); transition: transform var(--lp-dur-2) var(--lp-ease); filter: drop-shadow(0 10px 18px rgb(140 76 0 / .22)); }
+.lp-hbh__badge::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; clip-path: polygon(50% 0%,56.4% 4.6%,64% 2.4%,69% 8.4%,77% 8.1%,80.2% 15.4%,87.9% 17.3%,89% 25.1%,95.5% 29.4%,94.3% 37.2%,99.4% 43.3%,96% 50%,99.4% 56.7%,94.3% 62.8%,95.5% 70.6%,89% 74.9%,87.9% 82.7%,80.2% 84.6%,77% 91.9%,69% 91.6%,64% 97.6%,56.4% 95.4%,50% 100%,43.6% 95.4%,36% 97.6%,31% 91.6%,23% 91.9%,19.8% 84.6%,12.1% 82.7%,11% 74.9%,4.5% 70.6%,5.7% 62.8%,.6% 56.7%,4% 50%,.6% 43.3%,5.7% 37.2%,4.5% 29.4%,11% 25.1%,12.1% 17.3%,19.8% 15.4%,23% 8.1%,31% 8.4%,36% 2.4%,43.6% 4.6%); }
+@media (hover: hover) { .lp-hbh__badge:hover { transform: rotate(0deg) scale(1.04); } }
+.lp-hbh__badge-label { max-width: 7em; font-size: clamp(.5625rem, .74vw, .6875rem); font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.lp-hbh__badge-price { font-family: var(--heading-font-family); font-weight: 400; font-size: clamp(1.375rem, 2.2vw, 2.125rem); line-height: 1.1; }
+.lp-hbh__badge-note { max-width: 7.5em; font-size: clamp(.625rem, .74vw, .6875rem); line-height: 1.25; }
+.lp-hbh__trust { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; margin: 0; padding: clamp(.75rem, 1.4vw, 1.25rem) 0 clamp(1.5rem, 2.6vw, 2.5rem); list-style: none; }
+.lp-hbh__trust li { display: inline-flex; align-items: center; gap: .6rem; font-size: clamp(.875rem, 1.1vw, 1rem); font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; }
+.lp-hbh__trust svg { flex: none; color: rgb(var(--lp-amber)); }
+@media (min-width: 700px) {
+  .lp-hbh__stage { height: clamp(430px, min(42vw, 100svh - 220px), 720px); }
+  .lp-hbh__scene, .lp-hbh__scene img { position: absolute; inset: 0; height: 100%; }
+  .lp-hbh__scene img { object-fit: cover; object-position: 100% 62%; }
+  .lp-hbh__inner { position: relative; display: grid; align-items: center; height: 100%; }
+  .lp-hbh__copy { width: 44%; padding-block-end: clamp(1rem, 2.4vw, 2.25rem); }
+  .lp-hbh__badge { inset: 9% auto auto 50%; }
+}
+@media (min-width: 700px) and (max-width: 999px) { .lp-hbh__trust { grid-template-columns: repeat(2, auto); justify-content: space-evenly; } .lp-hbh__badge { display: none; } }
+@media (max-width: 699px) {
+  .lp-hbh__stage { display: grid; background: #fff; overflow: visible; }
+  .lp-hbh__scene { position: relative; overflow: hidden; aspect-ratio: 390 / 272; }
+  .lp-hbh__scene img { height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .lp-hbh__wave { inset: auto 0 -1px; grid-area: 1 / 1 / 2 / 2; height: 20px; }
+  .lp-hbh__scene { grid-area: 1 / 1 / 2 / 2; }
+  .lp-hbh__badge { grid-area: 1 / 1 / 2 / 2; inset: .75rem auto auto .75rem; width: 112px; }
+  .lp-hbh__copy { gap: .75rem; padding-block: .625rem .25rem; }
+  .lp-hbh h1.lp-hbh__title { font-size: clamp(2.375rem, 11vw, 2.875rem); }
+  .lp-hbh__cta { width: 100%; }
+  .lp-hbh__rating { justify-self: center; font-size: .8125rem; }
+  .lp-hbh__trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .75rem; padding-block: .75rem 1.5rem; }
+  .lp-hbh__trust li { align-items: center; gap: .4rem; font-size: .75rem; line-height: 1.25; white-space: normal; }
+  .lp-hbh__trust svg { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-hbh__badge, .lp-hbh__cta svg { transition: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP Home B stage hero",
+  "settings": [
+    { "type": "paragraph", "content": "The scene is a fixed render (theme assets lp-hb-hero). Prices and reviews are live." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Feel Good At Every Age" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop best sellers" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "inline_richtext", "id": "rating_text", "label": "Rating text", "info": "[reviews] is the live LAMININE review count, [rating] its live average." },
+    { "type": "text", "id": "image_alt", "label": "Scene description", "default": "LAMININE bottle on a round stage with an egg and an arc of coloured beads" },
+    { "type": "header", "content": "Price badge" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "badge_label", "label": "Label", "default": "Our best seller" },
+    { "type": "text", "id": "badge_note", "label": "Note under the price", "default": "with Subscribe & Save" }
+  ],
+  "blocks": [
+    { "type": "chip", "name": "Trust fact", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
+        { "value": "shield", "label": "Shield" }, { "value": "badge", "label": "Badge" }, { "value": "flag", "label": "Flag" },
+        { "value": "truck", "label": "Truck" }, { "value": "flask", "label": "Flask" }, { "value": "leaf", "label": "Leaf" } ] },
+      { "type": "text", "id": "text", "label": "Text", "default": "60-day money-back guarantee" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "LP Home B stage hero" }]
+}
+{% endschema %}

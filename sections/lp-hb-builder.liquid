@@ -1,0 +1,198 @@
+{%- comment -%}
+  Homepage B, version 2: build a routine. The shopper ticks the goals they care about; the matching bottles step onto the
+  podium and the Subscribe & Save total follows. LAMININE and OMEGA+++ start ticked (the starter routine of D-146). Each item is
+  the product's first available variant on its first selling plan; prices come from the products, never typed. Adding uses the
+  theme's own cart flow (bundled drawer section, variant:add, cart:change).
+{%- endcomment -%}
+<lp-builder class="lp-bld" data-currency="{{ cart.currency.iso_code }}" data-locale="{{ request.locale.iso_code }}-{{ localization.country.iso_code }}" data-error="{{ section.settings.error_text | escape }}" role="group" aria-labelledby="lp-bld-title-{{ section.id }}">
+  <div class="container">
+    <header class="lp-bld__head">
+      <h2 id="lp-bld-title-{{ section.id }}" class="h1 lp-bld__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="lp-bld__lead">{{ section.settings.text }}</p>{%- endif -%}
+    </header>
+    <div class="lp-bld__panel">
+      <div class="lp-bld__goals" role="group" aria-labelledby="lp-bld-q-{{ section.id }}">
+        <p class="lp-bld__legend" id="lp-bld-q-{{ section.id }}">{{ section.settings.legend | escape }}</p>
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign v = p.selected_or_first_available_variant -%}
+          {%- assign alloc = v.selling_plan_allocations | first -%}
+          {%- assign now = alloc.price | default: v.price -%}
+          <label class="lp-bld__goal" style="--c: {{ block.settings.accent }}" {{ block.shopify_attributes }}>
+            <input type="checkbox" value="{{ v.id }}" data-key="{{ block.id }}" data-price="{{ now }}" data-full="{{ v.price }}" data-plan="{{ alloc.selling_plan.id }}"{% if block.settings.selected and v.available %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+            <span class="lp-bld__thumb">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 200 | image_tag: loading: 'lazy', widths: '120,200', sizes: '64px', alt: '' }}{%- endif -%}</span>
+            <span class="lp-bld__goal-body"><span class="lp-bld__goal-name">{{ block.settings.goal | escape }}</span><span class="lp-bld__goal-product">{{ p.title | escape }} · {{ v.title | escape }}</span></span>
+            <span class="lp-bld__goal-price">{{ now | money }}</span>
+            <span class="lp-bld__tick" aria-hidden="true">{% render 'lp-icon', name: 'check', size: 16 %}</span>
+          </label>
+        {%- endfor -%}
+      </div>
+
+      <div class="lp-bld__result">
+        <div class="lp-bld__stage" aria-hidden="true">
+          <span class="lp-bld__sun"></span>
+          <img class="lp-bld__tray" src="{{ 'lp-hb-tray.webp' | asset_url }}" width="1400" height="341" alt="" loading="lazy">
+          <div class="lp-bld__bottles">
+            {%- for block in section.blocks -%}
+              {%- assign p = block.settings.product -%}
+              {%- if p == blank or p.featured_media == blank -%}{%- continue -%}{%- endif -%}
+              <span class="lp-bld__bottle{% if block.settings.selected %} is-on{% endif %}" data-key="{{ block.id }}">{{ p.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300,450,600,800', sizes: '300px', alt: '' }}</span>
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="lp-bld__summary">
+          <p class="lp-bld__total" aria-live="polite"><strong data-total></strong> <s data-full-total></s> <span class="lp-bld__save" data-save data-template="{{ section.settings.save_text | escape }}"></span></p>
+          <p class="lp-bld__note">{{ section.settings.plan_note | escape }}</p>
+          <button type="button" class="button button--xl lp-bld__button" data-add><span>{{ section.settings.button_label | escape }}</span>{% render 'lp-icon', name: 'arrow', size: 18 %}</button>
+          <p class="lp-bld__error" role="alert" hidden></p>
+          {%- if section.settings.footnote != blank -%}<p class="lp-bld__foot">{{ section.settings.footnote | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</lp-builder>
+
+{% javascript %}
+  if (!customElements.get('lp-builder')) {
+    customElements.define('lp-builder', class extends HTMLElement {
+      connectedCallback() {
+        if (this.inputs) return;
+        this.inputs = [...this.querySelectorAll('input[type="checkbox"]')];
+        this.button = this.querySelector('[data-add]');
+        this.error = this.querySelector('.lp-bld__error');
+        this.money = new Intl.NumberFormat(this.dataset.locale, { style: 'currency', currency: this.dataset.currency });
+        this.inputs.forEach((input) => input.addEventListener('change', () => this.update()));
+        this.button.addEventListener('click', () => this.add());
+        this.update();
+      }
+      get chosen() { return this.inputs.filter((input) => input.checked); }
+      update() {
+        const sum = (key) => this.chosen.reduce((total, input) => total + Number(input.dataset[key]), 0);
+        const total = sum('price'), full = sum('full'), save = this.querySelector('[data-save]'), was = this.querySelector('[data-full-total]');
+        this.querySelector('[data-total]').textContent = this.money.format(total / 100);
+        was.textContent = this.money.format(full / 100);
+        save.textContent = save.dataset.template.replace('[saving]', this.money.format((full - total) / 100));
+        was.hidden = save.hidden = full <= total;
+        this.button.disabled = this.chosen.length === 0;
+        const keys = this.chosen.map((input) => input.dataset.key);
+        this.querySelectorAll('.lp-bld__bottle').forEach((bottle) => bottle.classList.toggle('is-on', keys.includes(bottle.dataset.key)));
+      }
+      async add() {
+        if (this.button.getAttribute('aria-busy') === 'true') return;
+        const items = this.chosen.map((input) => Object.assign({ id: Number(input.value), quantity: 1 }, input.dataset.plan ? { selling_plan: Number(input.dataset.plan) } : {}));
+        if (!items.length) return;
+        const root = window.Shopify?.routes?.root || '/';
+        const sections = [];
+        document.documentElement.dispatchEvent(new CustomEvent('cart:prepare-bundled-sections', { bubbles: true, detail: { sections } }));
+        this.button.setAttribute('aria-busy', 'true');
+        this.error.hidden = true;
+        try {
+          const response = await fetch(root + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify({ items, sections: sections.join(',') })
+          });
+          const added = await response.json();
+          if (!response.ok) throw new Error(added.description || added.message || '');
+          const cart = await (await fetch(root + 'cart.js')).json();
+          cart.sections = added.sections;
+          this.dispatchEvent(new CustomEvent('variant:add', { bubbles: true, detail: { items: added.items || [], cart } }));
+          document.documentElement.dispatchEvent(new CustomEvent('cart:change', { bubbles: true, detail: { baseEvent: 'variant:add', cart } }));
+        } catch (error) {
+          this.error.textContent = error.message || this.dataset.error;
+          this.error.hidden = false;
+        } finally {
+          this.button.removeAttribute('aria-busy');
+        }
+      }
+    });
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+.lp-bld { display: block; padding-block: clamp(3rem, 5vw, 5rem); background: #fff; }
+.lp-bld__head { display: grid; gap: .75rem; max-width: 42rem; margin: 0 auto clamp(1.5rem, 3vw, 2.5rem); text-align: center; }
+.lp-bld__head > * { margin: 0; }
+.lp-bld__title em { font-style: normal; color: rgb(var(--lp-amber)); }
+.lp-bld__lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.55; color: rgb(var(--lp-ink) / .8); }
+.lp-bld__panel { display: grid; overflow: hidden; border-radius: var(--lp-radius-lg); background: rgb(241 241 242); }
+.lp-bld__goals { display: grid; align-content: center; gap: .75rem; min-width: 0; margin: 0; padding: clamp(1.25rem, 3vw, 2.75rem); border: 0; }
+.lp-bld__legend { margin: 0 0 .5rem; font-weight: 600; font-size: clamp(1.125rem, 1.5vw, 1.375rem); color: rgb(var(--lp-ink)); }
+.lp-bld__goal { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 28px; align-items: center; gap: .875rem; padding: .625rem 1rem .625rem .625rem; border-radius: var(--lp-radius); background: #fff; box-shadow: 0 0 0 1px var(--lp-hairline); cursor: pointer; transition: box-shadow var(--lp-dur-2) var(--lp-ease); }
+.lp-bld__goal input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.lp-bld__goal:has(:checked) { box-shadow: 0 0 0 2px rgb(var(--lp-amber)), 0 14px 28px -22px rgb(var(--lp-ink) / .6); }
+.lp-bld__goal:has(:focus-visible) { outline: 2px solid rgb(var(--lp-ink)); outline-offset: 4px; }
+@media (hover: hover) { .lp-bld__goal:not(:has(:checked)):hover { box-shadow: 0 0 0 1.5px rgb(var(--lp-ink) / .35); } }
+.lp-bld__goal:has(:disabled) { opacity: .5; }
+.lp-bld__thumb { width: 56px; height: 56px; border-radius: 14px; background: color-mix(in srgb, var(--c) 22%, #fff); overflow: hidden; }
+.lp-bld__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lp-bld__goal-body { display: grid; gap: .15rem; }
+.lp-bld__goal-name { font-weight: 600; font-size: 1rem; line-height: 1.25; color: rgb(var(--lp-ink)); }
+.lp-bld__goal-product { font-size: .8125rem; color: rgb(var(--lp-muted)); }
+.lp-bld__goal-price { font-size: .9375rem; font-weight: 600; color: rgb(var(--lp-ink)); }
+.lp-bld__tick { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink) / .35); color: transparent; transition: background-color var(--lp-dur-2) var(--lp-ease); }
+.lp-bld__goal:has(:checked) .lp-bld__tick { background: rgb(var(--lp-amber)); box-shadow: none; color: #1F1E20; }
+.lp-bld__result { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.lp-bld__stage { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(250px, 29vw, 400px); background: linear-gradient(180deg, #FFDD99, #FFC65C); }
+.lp-bld__sun { position: absolute; z-index: -1; left: 50%; bottom: -12%; width: min(92%, 30rem); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .42); transform: translateX(-50%); }
+.lp-bld__tray { position: absolute; left: 50%; bottom: 3%; width: min(108%, 44rem); max-width: none; height: auto; transform: translateX(-50%); filter: brightness(1.09) drop-shadow(0 14px 14px rgb(140 76 0 / .2)); }
+.lp-bld__bottles { position: absolute; inset: 5% 7% 11%; display: flex; justify-content: center; }
+.lp-bld__bottle { flex: 0 1 0; min-width: 0; max-width: 220px; height: 100%; opacity: 0; transform: translateY(-28px); transition: flex-grow 450ms var(--lp-ease), opacity 300ms var(--lp-ease), transform 450ms var(--lp-ease); }
+.lp-bld__bottle.is-on { flex-grow: 1; opacity: 1; transform: none; }
+.lp-bld__bottle img { display: block; width: 180%; max-width: none; margin-inline-start: -40%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.lp-bld__summary { display: grid; gap: .5rem; padding: clamp(1.25rem, 2.4vw, 2rem) clamp(1.25rem, 3vw, 2.5rem); background: #fff; box-shadow: inset 0 0 0 1px var(--lp-hairline); border-radius: 0 0 var(--lp-radius-lg) var(--lp-radius-lg); }
+.lp-bld__summary > p { margin: 0; }
+.lp-bld__total { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+.lp-bld__total strong { font-family: var(--heading-font-family); font-weight: 400; font-size: clamp(2rem, 2.8vw, 2.5rem); line-height: 1.1; color: rgb(var(--lp-ink)); }
+.lp-bld__total s { color: rgb(var(--lp-muted)); }
+.lp-bld__total [hidden] { display: none; }
+.lp-bld__save { align-self: center; padding: .3rem .7rem; border-radius: 999px; background: color-mix(in srgb, rgb(var(--lp-amber)) 20%, #fff); font-size: .8125rem; font-weight: 600; color: rgb(var(--lp-ink)); }
+.lp-bld__note { font-size: .875rem; color: rgb(var(--lp-ink) / .8); }
+.lp-bld__button { width: 100%; margin-block-start: .25rem; }
+.lp-bld__button[aria-busy="true"] { opacity: .7; cursor: progress; }
+.lp-bld__button svg { transition: transform var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-bld__button:hover svg { transform: translateX(4px); } }
+.lp-bld__error { font-size: .8125rem; color: #B42318; }
+.lp-bld__foot { font-size: .75rem; color: rgb(var(--lp-muted)); text-align: center; }
+@media (min-width: 1000px) { .lp-bld__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } .lp-bld__summary { border-radius: 0 0 var(--lp-radius-lg) 0; } }
+@media (max-width: 999px) { .lp-bld__result { order: -1; } .lp-bld__stage { min-height: 230px; } .lp-bld__summary { order: 2; } .lp-bld__panel { display: flex; flex-direction: column; } .lp-bld__result { display: contents; } .lp-bld__stage { order: 0; } .lp-bld__goals { order: 1; } .lp-bld__goal { gap: .75rem; } }
+@media (max-width: 999px) { .lp-bld__bottles { max-width: 34rem; margin-inline: auto; } }
+@media (max-width: 699px) {
+  .lp-bld__goals { padding: 1.25rem .875rem; gap: .625rem; }
+  .lp-bld__goal { grid-template-columns: 48px minmax(0, 1fr) auto 24px; gap: .625rem; padding: .5rem .75rem .5rem .5rem; }
+  .lp-bld__thumb { width: 48px; height: 48px; border-radius: 12px; }
+  .lp-bld__goal-name { font-size: .9375rem; letter-spacing: -.01em; }
+  .lp-bld__goal-product { font-size: .75rem; }
+  .lp-bld__goal-price { font-size: .875rem; }
+  .lp-bld__tick { width: 24px; height: 24px; }
+  .lp-bld .lp-bld__button { padding-inline: .75rem; font-size: .9375rem; letter-spacing: .05em; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-bld__bottle, .lp-bld__goal, .lp-bld__tick { transition: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP Home B routine builder",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in <em> to colour it.", "default": "Build Your <em>Daily Routine</em>" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "legend", "label": "Question above the goals", "default": "What would you like to support?" },
+    { "type": "text", "id": "save_text", "label": "Saving", "info": "[saving] is the amount saved.", "default": "You save [saving]" },
+    { "type": "text", "id": "plan_note", "label": "Subscription note" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add routine to cart" },
+    { "type": "text", "id": "footnote", "label": "Footnote" },
+    { "type": "text", "id": "error_text", "label": "Error message", "default": "Something went wrong. Please try again." }
+  ],
+  "blocks": [
+    { "type": "goal", "name": "Goal", "settings": [
+      { "type": "text", "id": "goal", "label": "Goal" },
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "checkbox", "id": "selected", "label": "Ticked from the start", "default": false },
+      { "type": "color", "id": "accent", "label": "Product colour", "default": "#FF8F00" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "LP Home B routine builder" }]
+}
+{% endschema %}

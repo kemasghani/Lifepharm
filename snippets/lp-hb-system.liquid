@@ -1,0 +1,69 @@
+{% doc %}
+  Homepage B, version 2: the one visual system every section of the page shares. Printed by the stage hero, so it exists only
+  on a page that has that hero and never touches another template (no :has() scope, which restyled the page on each
+  accordion frame, D-217).
+
+  The system: one heading size, one vertical rhythm, one panel radius, one amber stage (the light of the 3D scenes), one wave
+  between coloured and white grounds, one arch, and the beads of the label's dotted arc. Grounds alternate amber and white.
+
+  @example
+  {% render 'lp-hb-system' %}
+{% enddoc %}
+<style>
+  :root {
+    --hb-gap: clamp(3.25rem, 6vw, 5.75rem);
+    --hb-head-gap: clamp(1.5rem, 2.8vw, 2.5rem);
+    --hb-stage: linear-gradient(180deg, #FFDD99, #FFC65C);
+    --hb-soft: #F1F1F2;
+    --hb-wave: clamp(18px, 3.2vw, 46px);
+    --hb-wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0v18c240 28 480 30 720 12s480-24 720 6V0z' fill='%23fff'/%3E%3C/svg%3E");
+    --hb-wave-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48V30C240 2 480 0 720 18s480 24 720-6v36z' fill='%23fff'/%3E%3C/svg%3E");
+    --hb-beads: url("{{ 'lp-hb-beads-r.webp' | asset_url }}");
+  }
+  /* One heading size, one rhythm */
+  h2:is(.lp-show__title, .lp-orb__title, .lp-voices__title, .lp-bld__title, .lp-mech__title, .lp-hfaq__title, .lp-guarantee__title) { font-size: clamp(2.125rem, 4vw, 3.5rem) !important; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+  .lp-orb, .lp-bld, .lp-mech, .lp-hfaq { padding-block: var(--hb-gap); }
+  .lp-voices__head, .lp-bld__head { margin-block-end: var(--hb-head-gap); }
+  .lp-bld__lead, .lp-mech__lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.55; color: rgb(var(--lp-ink) / .8); }
+
+  /* Amber grounds: the same stage light, the same wave in and out */
+  .lp-voices, .lp-guarantee { position: relative; isolation: isolate; overflow: hidden; padding-block: calc(var(--hb-gap) + var(--hb-wave) * .6) !important; background: var(--hb-stage); }
+  :is(.lp-voices, .lp-guarantee)::before, :is(.lp-voices, .lp-guarantee)::after { content: ""; position: absolute; inset: -1px 0 auto; z-index: -1; height: var(--hb-wave); background: var(--hb-wave-top) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+  :is(.lp-voices, .lp-guarantee)::after { inset: auto 0 -1px; background-image: var(--hb-wave-bottom); }
+  :is(.lp-voices, .lp-guarantee) :is(.lp-eyebrow, em) { color: rgb(var(--lp-ink)) !important; }
+  .lp-voices .lp-voices__link svg { color: inherit; }
+  .lp-voices .carousel-arrow { box-shadow: 0 0 0 1.5px rgb(var(--lp-ink)), 0 10px 20px -10px rgb(var(--lp-ink) / .5) !important; }
+
+  /* Press: a quiet line on the white ground, part of the page instead of a band */
+  .lp-press { padding-block: 0 calc(var(--hb-gap) * .85); border: 0; background: #fff; }
+  .lp-press__label { color: rgb(var(--lp-muted)) !important; }
+
+  /* White grounds: the same soft panel */
+  .lp-mech__media { background: #FFC65C; }
+  .lp-mech__proof { border-radius: var(--lp-radius); background: var(--hb-soft); }
+  .lp-hfaq__main { max-width: none; }
+  .lp-hfaq__item { border-radius: var(--lp-radius); }
+  .lp-hfaq__item[open] { background: #fff; box-shadow: 0 0 0 2px rgb(var(--lp-amber)), 0 14px 28px -22px rgb(var(--lp-ink) / .6); }
+  .lp-hfaq__icon { background: var(--hb-soft); }
+  .lp-hfaq__help { border-radius: var(--lp-radius-lg); background: var(--hb-stage); }
+  .lp-hfaq__help p { color: rgb(var(--lp-ink)); }
+  .lp-hfaq__help-icon { color: rgb(var(--lp-ink)); box-shadow: none; }
+  .lp-hfaq__help .button { background: #fff; color: rgb(var(--lp-ink)); box-shadow: 0 0 0 1.5px rgb(var(--lp-ink)) !important; }
+
+  /* Closing scene: the hero's light again, the couple in the showcase's arch */
+  .lp-guarantee__card { overflow: visible; border-radius: 0; background: none; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+  .lp-guarantee__copy { padding: 0; }
+  .lp-guarantee__text { color: rgb(var(--lp-ink)); }
+  .lp-guarantee__ring { fill: rgb(var(--lp-ink)); }
+  .lp-guarantee__seal-core { background: #fff; }
+  .lp-guarantee__stars { color: rgb(var(--lp-ink)); }
+  .lp-guarantee__media { justify-self: center; width: min(100%, 30rem); min-height: 0; aspect-ratio: 1 / 1.08; }
+  .lp-guarantee__img { border-radius: 999px 999px var(--lp-radius-lg) var(--lp-radius-lg); box-shadow: 0 0 0 10px #fff, 0 40px 60px -36px rgb(140 76 0 / .55); object-position: 78% 30%; }
+  .lp-guarantee__media::after { content: ""; position: absolute; right: -24%; bottom: -12%; width: 46%; aspect-ratio: 644 / 768; background: var(--hb-beads) center / contain no-repeat; pointer-events: none; }
+  .lp-guarantee .lp-guarantee__cta { box-shadow: 0 16px 28px -14px rgb(140 76 0 / .7); }
+  @media (max-width: 699px) { .lp-mech__media { aspect-ratio: 1; } }
+  @media (max-width: 999px) {
+    .lp-guarantee__card { justify-items: stretch; }
+    .lp-guarantee__media { width: min(78%, 22rem); margin-block-start: 1rem; }
+  }
+</style>

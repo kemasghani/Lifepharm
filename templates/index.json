@@ -343,7 +343,7 @@
         "product": "laminine",
         "badge_label": "Our best seller",
         "badge_text": "Supports energy and restful sleep",
-        "badge_note": "with Subscribe & Save",
+        "badge_note": "Subscribe & Save [percent]%",
         "image_alt": "A woman smiling at her kitchen counter beside a LAMININE bottle and a glass of water"
       }
     },

@@ -9,6 +9,14 @@
   assign v = product.selected_or_first_available_variant
   assign alloc = v.selling_plan_allocations | first
   assign price = alloc.price | default: v.price
+  assign saving = 0
+  if price < v.price
+    assign saving = v.price | minus: price | times: 100 | divided_by: v.price
+  endif
+  assign card_note = section.settings.badge_note
+  if card_note contains '[percent]' and saving == 0
+    assign card_note = blank
+  endif
   assign d1 = 'lp-hb-hero-1440.webp' | asset_url
   assign d2 = 'lp-hb-hero-2160.webp' | asset_url
   assign d3 = 'lp-hb-hero-2880.webp' | asset_url
@@ -31,18 +39,19 @@
         <div class="lp-hbh__plane">
           <a id="lp-hbh-card-{{ section.id }}" class="lp-hbh__card" href="{{ product.url }}">
             {%- if product.featured_image != blank -%}
-              <span class="lp-hbh__card-pic">{{ product.featured_image | image_url: width: 240 | image_tag: loading: 'eager', fetchpriority: 'low', widths: '160, 240', sizes: '80px', alt: '' }}</span>
+              <span class="lp-hbh__card-pic">{{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '160, 240', sizes: '80px', alt: '' }}</span>
             {%- endif -%}
             <span class="lp-hbh__card-body">
               {%- if section.settings.badge_label != blank -%}<span class="lp-hbh__card-label">{{ section.settings.badge_label | escape }}</span>{%- endif -%}
               <strong class="lp-hbh__card-name">{{ product.title | escape }}</strong>
               {%- if section.settings.badge_text != blank -%}<span class="lp-hbh__card-text">{{ section.settings.badge_text | escape }}</span>{%- endif -%}
-              <span class="lp-hbh__card-price">{{ price | money }}</span>
-              {%- if alloc != blank -%}<span class="lp-hbh__card-note">{{ section.settings.badge_note | escape }}</span>{%- endif -%}
+              <span class="lp-hbh__card-price">{{ price | money }}{% if saving > 0 %} <s>{{ v.price | money }}</s>{% endif %}</span>
+              {%- if alloc != blank and card_note != blank -%}<span class="lp-hbh__card-note">{{ card_note | replace: '[percent]', saving | escape }}</span>{%- endif -%}
             </span>
             <span class="lp-hbh__card-go" aria-hidden="true">{% render 'lp-icon', name: 'arrow', size: 16 %}</span>
           </a>
           <span class="lp-hbh__line" aria-hidden="true"></span>
+          <span class="lp-hbh__dot" aria-hidden="true"></span>
           <button type="button" class="lp-hbh__pin" aria-expanded="true" aria-controls="lp-hbh-card-{{ section.id }}" aria-label="{{ product.title | escape }}"><span aria-hidden="true"></span></button>
         </div>
       {%- endif -%}
@@ -110,28 +119,50 @@
 .lp-hbh__scene picture { display: contents; }
 .lp-hbh__inner { pointer-events: none; }
 .lp-hbh__copy > * { pointer-events: auto; }
-.lp-hbh__plane { --ratio: 2.474; --fy: .46; --x: 53.3%; --y: 60.5%; --end: 42%; --dot: 1.75rem; position: absolute; right: 0; top: calc((100cqh - var(--h)) * var(--fy)); --w: max(100cqw, 100cqh * var(--ratio)); --h: calc(var(--w) / var(--ratio)); width: var(--w); height: var(--h); pointer-events: none; }
+.lp-hbh__plane { --glide: cubic-bezier(.16, 1, .3, 1); --ratio: 2.474; --fy: .46; --x: 53.3%; --y: 60.5%; --end: 42%; --dot: 1.75rem; position: absolute; right: 0; top: calc((100cqh - var(--h)) * var(--fy)); --w: max(100cqw, 100cqh * var(--ratio)); --h: calc(var(--w) / var(--ratio)); width: var(--w); height: var(--h); pointer-events: none; }
 .lp-hbh__plane > * { position: absolute; pointer-events: auto; }
-.lp-hbh__line { left: calc(var(--x) - 1px); top: var(--end); width: 2px; height: calc(var(--y) - var(--end)); background: rgb(var(--lp-amber)); pointer-events: none !important; transform-origin: 50% 100%; transition: transform var(--lp-dur-2) var(--lp-ease); }
+.lp-hbh__line { left: calc(var(--x) - .75px); top: var(--end); width: 1.5px; height: calc(var(--y) - var(--end)); background: rgb(var(--lp-amber)); pointer-events: none !important; transform-origin: 50% 100%; transition: transform .55s var(--glide) .08s; }
+.lp-hbh__dot { left: calc(var(--x) - 3.5px); top: calc(var(--end) - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--lp-amber)); pointer-events: none !important; transition: transform .35s var(--glide) .42s; }
 .lp-hbh__pin { left: calc(var(--x) - 22px); top: calc(var(--y) - 22px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
-.lp-hbh__pin > span { position: relative; display: block; width: var(--dot); height: var(--dot); border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; box-shadow: 0 0 0 3px #fff, 0 8px 16px -6px rgb(var(--lp-ink) / .6); transform: rotate(45deg); transition: transform var(--lp-dur-2) var(--lp-ease); }
+.lp-hbh__pin > span { position: relative; display: block; width: var(--dot); height: var(--dot); border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; box-shadow: 0 0 0 3px #fff, 0 8px 16px -6px rgb(var(--lp-ink) / .6); transform: rotate(45deg); transition: transform .5s var(--glide), box-shadow .3s var(--glide); }
+.lp-hbh__pin::after { content: ""; position: absolute; inset: 0; margin: auto; width: var(--dot); height: var(--dot); border-radius: 50%; box-shadow: 0 0 0 2px rgb(var(--lp-amber)); opacity: 0; pointer-events: none; animation: lp-hbh-ring 1.1s var(--glide) 1s 1; }
+@keyframes lp-hbh-ring { from { opacity: .7; transform: none; } to { opacity: 0; transform: scale(2.1); } }
 .lp-hbh__pin > span::before, .lp-hbh__pin > span::after { content: ""; position: absolute; inset: 0; margin: auto; width: 42%; height: 2px; border-radius: 1px; background: currentColor; }
 .lp-hbh__pin > span::after { transform: rotate(90deg); }
 .lp-hbh__pin:focus-visible { outline: 2px solid rgb(var(--lp-ink)); outline-offset: -2px; }
-.lp-hbh__card { bottom: calc(100% - var(--end)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .875rem; padding: .875rem; border-radius: 1.125rem; background: #fff; color: rgb(var(--lp-ink)); text-decoration: none; box-shadow: 0 22px 40px -26px rgb(var(--lp-ink) / .65); transform-origin: 60% 100%; transition: opacity var(--lp-dur-2) var(--lp-ease), transform var(--lp-dur-2) var(--lp-ease), visibility 0s, box-shadow var(--lp-dur-2) var(--lp-ease); }
+.lp-hbh__card { bottom: calc(100% - var(--end)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: .875rem; border-radius: 1.25rem; background: rgb(255 255 255 / .93); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); color: rgb(var(--lp-ink)); text-decoration: none; font-variant-numeric: lining-nums; box-shadow: inset 0 0 0 1px #fff, 0 1px 2px rgb(var(--lp-ink) / .06), 0 14px 28px -16px rgb(var(--lp-ink) / .28), 0 34px 54px -30px rgb(var(--lp-ink) / .45); transform-origin: var(--from, 56%) 100%; transition: opacity .4s var(--glide) .3s, transform .65s var(--glide) .3s, visibility 0s; }
+.lp-hbh__card-body > *, .lp-hbh__card-pic, .lp-hbh__card-go { transition: opacity .5s var(--glide) .42s, transform .6s var(--glide) .42s, background-color .25s var(--glide); }
+.lp-hbh__card-body > :nth-last-child(-n + 2), .lp-hbh__card-go { transition-delay: .5s, .5s, 0s; }
 .lp-hbh__card-pic { display: block; width: 5rem; aspect-ratio: 1; overflow: hidden; border-radius: .75rem; background: #F1F1F2; }
 .lp-hbh .lp-hbh__card-pic img { position: static; width: 100%; height: 100%; object-fit: contain; }
 .lp-hbh__card-body { display: grid; justify-items: start; gap: .2rem; }
 .lp-hbh__card-label { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
 .lp-hbh__card-name { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
 .lp-hbh__card-text { font-size: .8125rem; line-height: 1.35; }
-.lp-hbh__card-price { margin-block-start: .125rem; font-family: var(--heading-font-family); font-size: 1.5rem; line-height: 1.1; }
-.lp-hbh__card-note { font-size: .75rem; line-height: 1.25; }
-.lp-hbh__card-go { display: grid; place-items: center; align-self: end; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; }
-@media (hover: hover) { .lp-hbh__card:hover { box-shadow: 0 0 0 1.5px rgb(var(--lp-amber)), 0 22px 40px -26px rgb(var(--lp-ink) / .65); } }
-.lp-hbh__plane:has(.lp-hbh__pin[aria-expanded="false"]) .lp-hbh__card { opacity: 0; visibility: hidden; transform: translateY(8px) scale(.97); transition: opacity var(--lp-dur-2) var(--lp-ease), transform var(--lp-dur-2) var(--lp-ease), visibility 0s var(--lp-dur-2); }
-.lp-hbh__plane:has(.lp-hbh__pin[aria-expanded="false"]) .lp-hbh__line { transform: scaleY(0); }
+.lp-hbh__card-price { display: flex; align-items: baseline; gap: .5rem; margin-block-start: .25rem; font-family: var(--heading-font-family); font-size: 1.625rem; line-height: 1.1; }
+.lp-hbh__card-price s { font-family: var(--text-font-family); font-size: .8125rem; color: var(--lp-muted, #5F5E60); text-decoration-thickness: 1px; }
+.lp-hbh__card-note { font-size: .75rem; font-weight: 600; line-height: 1.25; }
+.lp-hbh__card-go { display: grid; place-items: center; align-self: end; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #F1F1F2; color: #1F1E20; }
+.lp-hbh__card-go svg { transition: transform .35s var(--glide); }
+@media (hover: hover) {
+  .lp-hbh__card:hover .lp-hbh__card-go { background: rgb(var(--lp-amber)); }
+  .lp-hbh__card:hover .lp-hbh__card-go svg { transform: translateX(2px); }
+  .lp-hbh__pin:hover > span { box-shadow: 0 0 0 5px #fff, 0 8px 16px -6px rgb(var(--lp-ink) / .6); }
+}
+.lp-hbh__card:active .lp-hbh__card-go { background: rgb(var(--lp-amber)); }
+.lp-hbh__plane:has([aria-expanded="false"]) .lp-hbh__card { opacity: 0; visibility: hidden; transform: translateY(10px) scale(.94); transition: opacity .2s ease-out, transform .32s var(--glide), visibility 0s .32s; }
+.lp-hbh__plane:has([aria-expanded="false"]) :is(.lp-hbh__card-body > *, .lp-hbh__card-pic, .lp-hbh__card-go) { opacity: 0; transform: translateY(6px); transition: opacity .15s ease-out, transform 0s .32s; }
+.lp-hbh__plane:has([aria-expanded="false"]) .lp-hbh__dot { transform: scale(0); transition: transform .2s var(--glide) .1s; }
+.lp-hbh__plane:has([aria-expanded="false"]) .lp-hbh__line { transform: scaleY(0); transition: transform .4s var(--glide) .14s; }
 .lp-hbh__pin[aria-expanded="false"] > span { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .lp-hbh__card { opacity: 0; transform: translateY(10px) scale(.94); }
+    .lp-hbh__card-body > *, .lp-hbh__card-pic, .lp-hbh__card-go { opacity: 0; transform: translateY(6px); }
+    .lp-hbh__dot { transform: scale(0); }
+    .lp-hbh__line { transform: scaleY(0); }
+  }
+}
 .lp-hbh__trust { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; margin: 0; padding: clamp(.75rem, 1.4vw, 1.25rem) 0 clamp(1.5rem, 2.6vw, 2.5rem); list-style: none; }
 .lp-hbh__trust li { display: inline-flex; align-items: center; gap: .6rem; font-size: clamp(.875rem, 1.1vw, 1rem); font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; }
 .lp-hbh__trust svg { flex: none; color: rgb(var(--lp-amber)); }
@@ -165,12 +196,12 @@
   .lp-hbh__card-pic, .lp-hbh__card-text { display: none; }
 }
 @media (max-width: 699px) {
-  .lp-hbh__plane { --ratio: 1.56; --fy: .5; --x: 43.1%; --y: 65.8%; --end: 42%; --dot: 1.375rem; }
+  .lp-hbh__plane { --ratio: 1.56; --fy: .5; --x: 43.1%; --y: 65.8%; --end: 42%; --dot: 1.375rem; --from: 90%; }
   .lp-hbh__card { left: .75rem; right: calc(100% - var(--x) - 1.125rem); width: auto; gap: .25rem; padding: .625rem .625rem .625rem .75rem; border-radius: .875rem; }
   .lp-hbh__card-label { display: none; }
   .lp-hbh__card-body { gap: .1rem; }
   .lp-hbh__card-name { font-size: .9375rem; }
-  .lp-hbh__card-price { font-size: 1.25rem; }
+  .lp-hbh__card-price { gap: .375rem; margin-block-start: 0; font-size: 1.3125rem; }
   .lp-hbh__card-go { top: .625rem; right: .625rem; width: 1.75rem; height: 1.75rem; }
 }
 @media (min-width: 700px) and (max-width: 999px) {
@@ -183,13 +214,20 @@
   .lp-hbh__trust { padding-block: 1rem 2rem; }
   .lp-hbh__trust li { font-size: .9375rem; }
 }
-@media (prefers-reduced-motion: reduce) { .lp-hbh__card, .lp-hbh__line, .lp-hbh__pin > span, .lp-hbh__cta svg { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .lp-hbh__plane *, .lp-hbh__cta svg { transition: none !important; } .lp-hbh__pin::after { animation: none; } }
 {% endstylesheet %}
 
 {% javascript %}
   document.addEventListener('click', (event) => {
     const pin = event.target.closest('.lp-hbh__pin');
     if (pin) pin.setAttribute('aria-expanded', String(pin.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('keydown', (event) => {
+    const plane = event.key === 'Escape' && event.target.closest('.lp-hbh__plane');
+    if (!plane) return;
+    const pin = plane.querySelector('.lp-hbh__pin');
+    pin.setAttribute('aria-expanded', 'false');
+    pin.focus();
   });
 {% endjavascript %}
 
@@ -209,7 +247,7 @@
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "text", "id": "badge_label", "label": "Label", "default": "Our best seller" },
     { "type": "text", "id": "badge_text", "label": "Short benefit", "info": "Shown from 1280 px wide." },
-    { "type": "text", "id": "badge_note", "label": "Note under the price", "default": "with Subscribe & Save" }
+    { "type": "text", "id": "badge_note", "label": "Note under the price", "info": "[percent] is the live subscription saving.", "default": "Subscribe & Save [percent]%" }
   ],
   "blocks": [
     { "type": "chip", "name": "Trust fact", "settings": [

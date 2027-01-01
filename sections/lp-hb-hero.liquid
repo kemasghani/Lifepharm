@@ -1,6 +1,7 @@
 {%- comment -%}
-  Homepage B, version 2: a full-width stage. The scene (stage, egg, beads in the colours of the label's dotted arc) is a
-  Blender render around the real LAMININE packshot; the copy stands on its quiet left side. Price and review figures are live.
+  Homepage B, version 2: a full-width stage. The scene is a
+  Blender render in window daylight around the real LAMININE packshot; the copy stands on its quiet left side. Price and review
+  figures are live.
   The scene is the largest thing in the first view, so it is preloaded through the lp-head markers (D-085).
 {%- endcomment -%}
 {%- liquid
@@ -62,7 +63,6 @@
         {%- endif -%}
       </div>
     </div>
-    <svg class="lp-hbh__wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48V30C240 2 480 0 720 18s480 24 720-6v36z" fill="#fff"/></svg>
   </div>
 
   {%- if section.blocks.size > 0 -%}
@@ -78,10 +78,9 @@
 
 {% stylesheet %}
 .lp-hbh { background: #fff; }
-.lp-hbh__stage { position: relative; isolation: isolate; overflow: hidden; background: #FFEBC8; }
+.lp-hbh__stage { position: relative; isolation: isolate; overflow: hidden; background: #FFEBCB; }
 .lp-hbh__scene { display: block; }
 .lp-hbh__scene img { display: block; width: 100%; height: auto; }
-.lp-hbh__wave { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(18px, 3.2vw, 46px); }
 .lp-hbh__copy { display: grid; justify-items: start; gap: 1rem; }
 .lp-hbh__copy > * { margin: 0; }
 .lp-hbh .lp-hbh__eyebrow { color: rgb(var(--lp-ink)); }
@@ -93,12 +92,11 @@
 .lp-hbh__rating { display: inline-flex; align-items: center; gap: .6rem; font-size: .875rem; color: rgb(var(--lp-ink)); }
 .lp-hbh__stars { display: inline-flex; gap: 1px; color: rgb(var(--lp-amber)); }
 .lp-hbh__stars svg { fill: currentColor; }
-.lp-hbh__badge { position: absolute; z-index: 1; display: grid; place-content: center; justify-items: center; gap: .1rem; width: clamp(104px, 10.4vw, 158px); aspect-ratio: 1; color: rgb(var(--lp-ink)); text-align: center; text-decoration: none; transform: rotate(-8deg); transition: transform var(--lp-dur-2) var(--lp-ease); filter: drop-shadow(0 10px 18px rgb(140 76 0 / .22)); }
-.lp-hbh__badge::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; clip-path: polygon(50% 0%,56.4% 4.6%,64% 2.4%,69% 8.4%,77% 8.1%,80.2% 15.4%,87.9% 17.3%,89% 25.1%,95.5% 29.4%,94.3% 37.2%,99.4% 43.3%,96% 50%,99.4% 56.7%,94.3% 62.8%,95.5% 70.6%,89% 74.9%,87.9% 82.7%,80.2% 84.6%,77% 91.9%,69% 91.6%,64% 97.6%,56.4% 95.4%,50% 100%,43.6% 95.4%,36% 97.6%,31% 91.6%,23% 91.9%,19.8% 84.6%,12.1% 82.7%,11% 74.9%,4.5% 70.6%,5.7% 62.8%,.6% 56.7%,4% 50%,.6% 43.3%,5.7% 37.2%,4.5% 29.4%,11% 25.1%,12.1% 17.3%,19.8% 15.4%,23% 8.1%,31% 8.4%,36% 2.4%,43.6% 4.6%); }
-@media (hover: hover) { .lp-hbh__badge:hover { transform: rotate(0deg) scale(1.04); } }
-.lp-hbh__badge-label { max-width: 7em; font-size: clamp(.5625rem, .74vw, .6875rem); font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.lp-hbh__badge { position: absolute; z-index: 1; display: grid; justify-items: start; gap: .15rem; padding: .875rem 1.125rem; border-radius: .875rem; background: #fff; color: rgb(var(--lp-ink)); text-decoration: none; box-shadow: 0 18px 34px -24px rgb(var(--lp-ink) / .6); transition: box-shadow var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-hbh__badge:hover { box-shadow: 0 0 0 1.5px rgb(var(--lp-amber)), 0 18px 34px -24px rgb(var(--lp-ink) / .6); } }
+.lp-hbh__badge-label { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
 .lp-hbh__badge-price { font-family: var(--heading-font-family); font-weight: 400; font-size: clamp(1.375rem, 2.2vw, 2.125rem); line-height: 1.1; }
-.lp-hbh__badge-note { max-width: 7.5em; font-size: clamp(.625rem, .74vw, .6875rem); line-height: 1.25; }
+.lp-hbh__badge-note { font-size: .75rem; line-height: 1.25; }
 .lp-hbh__trust { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; margin: 0; padding: clamp(.75rem, 1.4vw, 1.25rem) 0 clamp(1.5rem, 2.6vw, 2.5rem); list-style: none; }
 .lp-hbh__trust li { display: inline-flex; align-items: center; gap: .6rem; font-size: clamp(.875rem, 1.1vw, 1rem); font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; }
 .lp-hbh__trust svg { flex: none; color: rgb(var(--lp-amber)); }
@@ -108,16 +106,15 @@
   .lp-hbh__scene img { object-fit: cover; object-position: 100% 62%; }
   .lp-hbh__inner { position: relative; display: grid; align-items: center; height: 100%; }
   .lp-hbh__copy { width: 44%; padding-block-end: clamp(1rem, 2.4vw, 2.25rem); }
-  .lp-hbh__badge { inset: 9% auto auto 50%; }
+  .lp-hbh__badge { inset: 14% auto auto 47%; }
 }
 @media (min-width: 700px) and (max-width: 999px) { .lp-hbh__trust { grid-template-columns: repeat(2, auto); justify-content: space-evenly; } .lp-hbh__badge { display: none; } }
 @media (max-width: 699px) {
   .lp-hbh__stage { display: grid; background: #fff; overflow: visible; }
   .lp-hbh__scene { position: relative; overflow: hidden; aspect-ratio: 390 / 272; }
   .lp-hbh__scene img { height: 100%; object-fit: cover; object-position: 50% 62%; }
-  .lp-hbh__wave { inset: auto 0 -1px; grid-area: 1 / 1 / 2 / 2; height: 20px; }
   .lp-hbh__scene { grid-area: 1 / 1 / 2 / 2; }
-  .lp-hbh__badge { grid-area: 1 / 1 / 2 / 2; inset: .75rem auto auto .75rem; width: 112px; }
+  .lp-hbh__badge { display: none; }
   .lp-hbh__copy { gap: .75rem; padding-block: .625rem .25rem; }
   .lp-hbh h1.lp-hbh__title { font-size: clamp(2.375rem, 11vw, 2.875rem); }
   .lp-hbh__cta { width: 100%; }
@@ -140,7 +137,7 @@
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop best sellers" },
     { "type": "url", "id": "button_url", "label": "Button link" },
     { "type": "inline_richtext", "id": "rating_text", "label": "Rating text", "info": "[reviews] is the live LAMININE review count, [rating] its live average." },
-    { "type": "text", "id": "image_alt", "label": "Scene description", "default": "LAMININE bottle on a round stage with an egg and an arc of coloured beads" },
+    { "type": "text", "id": "image_alt", "label": "Scene description", "default": "LAMININE bottle and an egg on a white stage in soft window light" },
     { "type": "header", "content": "Price badge" },
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "text", "id": "badge_label", "label": "Label", "default": "Our best seller" },

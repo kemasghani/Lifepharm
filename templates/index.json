@@ -102,15 +102,14 @@
       ],
       "settings": {
         "image": "shopify://shop_images/lp-kive-laminine-egg-flatlay.jpg",
-        "caption": "From egg extract to LAMININE",
+        "caption": "Egg extract, pea protein and marine protein",
         "eyebrow": "Inside LAMININE",
         "heading": "What makes LAMININE <em>different</em>",
         "text": "<p>One ingredient sits at the heart of every capsule, and you won't find it anywhere else.</p>",
         "button_label": "Read the Studies",
         "button_url": "shopify://pages/our-studies",
         "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent disease.",
-        "proof": "<strong>Clinically studied</strong> as the finished formula, with every study published",
-        "film": true
+        "proof": "<strong>Clinically studied</strong> as the finished formula, with every study published"
       }
     },
     "lp_home_faq": {
@@ -350,8 +349,7 @@
           "settings": {
             "product": "laminine",
             "group": "1",
-            "text": "Supports energy and restful sleep",
-            "tint": "#FFCB66"
+            "text": "Supports energy and restful sleep"
           }
         },
         "p2": {
@@ -359,8 +357,7 @@
           "settings": {
             "product": "omega",
             "group": "1",
-            "text": "Supports heart and circulation",
-            "tint": "#F9C6C0"
+            "text": "Supports heart and circulation"
           }
         },
         "p3": {
@@ -368,8 +365,7 @@
           "settings": {
             "product": "immune",
             "group": "1",
-            "text": "Supports a healthy immune system",
-            "tint": "#FBE67C"
+            "text": "Supports a healthy immune system"
           }
         },
         "p4": {
@@ -377,8 +373,7 @@
           "settings": {
             "product": "digestive",
             "group": "1",
-            "text": "Helps ease bloating and indigestion",
-            "tint": "#BFE5B6"
+            "text": "Helps ease bloating and indigestion"
           }
         },
         "p5": {
@@ -386,8 +381,7 @@
           "settings": {
             "product": "lamiderm-apex-smart-serum",
             "group": "2",
-            "text": "Supports collagen for firmer skin",
-            "tint": "#C3D2F2"
+            "text": "Supports collagen for firmer skin"
           }
         },
         "p6": {
@@ -395,8 +389,7 @@
           "settings": {
             "product": "omnia",
             "group": "2",
-            "text": "Supports hair, skin and nails",
-            "tint": "#B9D9F3"
+            "text": "Supports hair, skin and nails"
           }
         },
         "p7": {
@@ -404,8 +397,7 @@
           "settings": {
             "product": "cellnergy-wellness",
             "group": "3",
-            "text": "Helps ease aches and muscle tension",
-            "tint": "#E2E3E4"
+            "text": "Helps ease aches and muscle tension"
           }
         },
         "p8": {
@@ -413,8 +405,7 @@
           "settings": {
             "product": "cellnergy-power-cream",
             "group": "3",
-            "text": "Soothing warmth for achy joints",
-            "tint": "#F6CFC9"
+            "text": "Soothing warmth for achy joints"
           }
         },
         "p9": {
@@ -422,8 +413,7 @@
           "settings": {
             "product": "cellnergy-footcharge",
             "group": "3",
-            "text": "Supports circulation and restful sleep",
-            "tint": "#D5E3EA"
+            "text": "Supports circulation and restful sleep"
           }
         },
         "p10": {
@@ -431,8 +421,7 @@
           "settings": {
             "product": "cellnergy-hydration-system",
             "group": "3",
-            "text": "Supports daily hydration and energy",
-            "tint": "#C6E6EC"
+            "text": "Supports daily hydration and energy"
           }
         }
       },
@@ -467,8 +456,7 @@
           "settings": {
             "icon": "energy",
             "label": "Month 1",
-            "text": "Supports everyday energy",
-            "tint": "#FF8F00"
+            "text": "Supports everyday energy"
           }
         },
         "s2": {
@@ -476,8 +464,7 @@
           "settings": {
             "icon": "sleep",
             "label": "Month 2",
-            "text": "More restful sleep",
-            "tint": "#1B86D1"
+            "text": "More restful sleep"
           }
         },
         "s3": {
@@ -485,8 +472,7 @@
           "settings": {
             "icon": "clarity",
             "label": "Month 3",
-            "text": "Sharper mental clarity",
-            "tint": "#3DAE2B"
+            "text": "Sharper mental clarity"
           }
         },
         "s4": {
@@ -494,8 +480,7 @@
           "settings": {
             "icon": "vitality",
             "label": "Ongoing",
-            "text": "Supports healthy ageing",
-            "tint": "#E1251B"
+            "text": "Supports healthy ageing"
           }
         }
       },

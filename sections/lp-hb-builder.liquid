@@ -31,7 +31,6 @@
 
       <div class="lp-bld__result">
         <div class="lp-bld__stage" aria-hidden="true">
-          <span class="lp-bld__sun"></span>
           <img class="lp-bld__tray" src="{{ 'lp-hb-tray.webp' | asset_url }}" width="1400" height="341" alt="" loading="lazy">
           <div class="lp-bld__bottles">
             {%- for block in section.blocks -%}
@@ -134,8 +133,7 @@
 .lp-bld__tick { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--lp-ink) / .35); color: transparent; transition: background-color var(--lp-dur-2) var(--lp-ease); }
 .lp-bld__goal:has(:checked) .lp-bld__tick { background: rgb(var(--lp-amber)); box-shadow: none; color: #1F1E20; }
 .lp-bld__result { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.lp-bld__stage { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(250px, 29vw, 400px); background: linear-gradient(180deg, #FFDD99, #FFC65C); }
-.lp-bld__sun { position: absolute; z-index: -1; left: 50%; bottom: -12%; width: min(92%, 30rem); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .42); transform: translateX(-50%); }
+.lp-bld__stage { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(250px, 29vw, 400px); background: linear-gradient(180deg, #FFEBCB, #FFDCA8); }
 .lp-bld__tray { position: absolute; left: 50%; bottom: 3%; width: min(108%, 44rem); max-width: none; height: auto; transform: translateX(-50%); filter: brightness(1.09) drop-shadow(0 14px 14px rgb(140 76 0 / .2)); }
 .lp-bld__bottles { position: absolute; inset: 5% 7% 11%; display: flex; justify-content: center; }
 .lp-bld__bottle { flex: 0 1 0; min-width: 0; max-width: 220px; height: 100%; opacity: 0; transform: translateY(-28px); transition: flex-grow 450ms var(--lp-ease), opacity 300ms var(--lp-ease), transform 450ms var(--lp-ease); }

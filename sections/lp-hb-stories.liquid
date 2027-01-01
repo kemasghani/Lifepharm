@@ -2,7 +2,7 @@
   Homepage B, version 2: customer videos as a mosaic (two tall, three small) beside one card per video: a short line in the
   customer's own words and a summary of what the video says. Photo and card open the same player. Cards carry no stars and no
   "verified" mark, because a video is not a Stamped review; the figures in the header are the live Stamped ones.
-  Ground, waves and heading size come from lp-hb-system (.lp-voices). Nothing but the posters loads until a video is opened.
+  Ground and heading size come from lp-hb-system (.lp-voices). Nothing but the posters loads until a video is opened.
 {%- endcomment -%}
 {%- liquid
   capture lp_reviews
@@ -115,7 +115,7 @@
 .lp-sto__head { display: grid; justify-items: center; gap: .75rem; max-width: 46rem; margin: 0 auto var(--hb-head-gap, 2rem); text-align: center; }
 .lp-sto__head > * { margin: 0; }
 .lp-sto__rating { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .6rem; font-size: .9375rem; color: rgb(var(--lp-ink)); }
-.lp-sto__stars { display: inline-flex; gap: 2px; color: rgb(var(--lp-ink)); }
+.lp-sto__stars { display: inline-flex; gap: 2px; color: rgb(var(--lp-amber)); }
 .lp-sto__stars svg, .lp-sto__stars svg * { fill: currentColor; }
 .lp-sto__lead { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.55; color: rgb(var(--lp-ink)); text-wrap: balance; }
 .lp-sto__grid { display: grid; gap: 1.25rem; }
@@ -124,7 +124,7 @@
 .lp-sto__mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.5rem, 1vw, .875rem); }
 .lp-sto__tile { grid-column: span 2; aspect-ratio: 1; }
 .lp-sto__tile:nth-child(-n + 2) { grid-column: span 3; aspect-ratio: 5 / 7; }
-.lp-sto__shot { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: clamp(.875rem, 1.6vw, 1.375rem); background: #fff; cursor: pointer; box-shadow: 0 22px 36px -28px rgb(140 76 0 / .8); }
+.lp-sto__shot { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: clamp(.875rem, 1.6vw, 1.375rem); background: #fff; cursor: pointer; box-shadow: 0 22px 36px -28px rgb(var(--lp-ink) / .55); }
 .lp-sto__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.16, 1, .3, 1); }
 .lp-sto__shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 rgb(var(--lp-amber)); transition: box-shadow 200ms ease-out; }
 .lp-sto__play { position: absolute; top: .75rem; right: .75rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; color: rgb(var(--lp-ink)); box-shadow: 0 10px 22px -10px rgb(var(--lp-ink) / .7); transition: background-color 200ms ease-out; }
@@ -132,7 +132,7 @@
 .lp-sto__tile:nth-child(n + 3) .lp-sto__play { width: 2.25rem; height: 2.25rem; }
 .lp-sto__tile:nth-child(n + 3) .lp-sto__play svg { width: 16px; }
 
-.lp-sto__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: .4rem 1rem; padding: 1.125rem 1.375rem; border-radius: var(--lp-radius, 1rem); background: #fff; box-shadow: 0 22px 36px -30px rgb(140 76 0 / .8); transition: box-shadow 200ms ease-out; }
+.lp-sto__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: .4rem 1rem; padding: 1.125rem 1.375rem; border-radius: var(--lp-radius, 1rem); background: #fff; box-shadow: 0 22px 36px -30px rgb(var(--lp-ink) / .55); transition: box-shadow 200ms ease-out; }
 .lp-sto__quote { margin: 0; padding: 0; border: 0; font-style: normal; }
 .lp-sto__quote p { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: rgb(var(--lp-ink)); text-wrap: pretty; }
 .lp-sto__topic { justify-self: end; align-self: start; padding: .3rem .6rem; border-radius: .4rem; background: var(--tint); color: rgb(var(--lp-ink)); font-size: .6875rem; font-weight: 800; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; }
@@ -145,7 +145,7 @@
 .lp-sto__time { font-weight: 400; color: rgb(var(--lp-muted)); font-variant-numeric: tabular-nums; }
 .lp-sto__watch:focus-visible { outline: 0; }
 .lp-sto__watch:focus-visible::after, .lp-sto__shot:focus-visible { outline: 3px solid rgb(var(--lp-ink)); outline-offset: 3px; }
-.lp-sto__card.is-lit { box-shadow: 0 0 0 2px rgb(var(--lp-amber)), 0 22px 36px -30px rgb(140 76 0 / .8); }
+.lp-sto__card.is-lit { box-shadow: 0 0 0 2px rgb(var(--lp-amber)), 0 22px 36px -30px rgb(var(--lp-ink) / .55); }
 .lp-sto__tile.is-lit .lp-sto__shot::after { box-shadow: inset 0 0 0 4px rgb(var(--lp-amber)); }
 .lp-sto__tile.is-lit .lp-sto__play { background: rgb(var(--lp-amber)); }
 .lp-sto__tile.is-lit img { transform: scale(1.03); }

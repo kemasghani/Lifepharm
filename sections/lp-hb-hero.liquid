@@ -1,6 +1,6 @@
 {%- comment -%}
   Homepage B, version 2: a full-width photograph (Higgsfield scene, the real
-  LAMININE label laid back on the bottle, D-257); the copy stands on its quiet left side. Price and review
+  LAMININE label laid back on the bottle, D-257), with a product card whose line ends on the cap (D-258); the copy stands on its quiet left side. Price and review
   figures are live.
   The scene is the largest thing in the first view, so it is preloaded through the lp-head markers (D-085).
 {%- endcomment -%}
@@ -21,18 +21,32 @@
 {% render 'lp-hb-system' %}
 <section class="lp-hbh" aria-labelledby="lp-hbh-title-{{ section.id }}">
   <div class="lp-hbh__stage">
-    <picture class="lp-hbh__scene">
+    <div class="lp-hbh__scene">
+      <picture>
       <source media="(min-width: 700px)" srcset="{{ dset | escape }}" sizes="100vw" width="2880" height="1165">
       <img src="{{ m1 }}" srcset="{{ mset | escape }}" sizes="(min-resolution: 3dppx) 85vw, 100vw" width="1000" height="641" alt="{{ section.settings.image_alt | escape }}" loading="eager" decoding="sync" fetchpriority="high">
-    </picture>
-
-    {%- if product != blank and section.settings.badge_label != blank -%}
-      <a class="lp-hbh__badge" href="{{ product.url }}">
-        <span class="lp-hbh__badge-label">{{ section.settings.badge_label | escape }}</span>
-        <strong class="lp-hbh__badge-price">{{ price | money }}</strong>
-        {%- if alloc != blank -%}<span class="lp-hbh__badge-note">{{ section.settings.badge_note | escape }}</span>{%- endif -%}
-      </a>
-    {%- endif -%}
+      </picture>
+      {%- if product != blank -%}
+        {%- comment -%} The plane has the same box as the photograph under object-fit: cover, so the pin stays on the cap at every size. {%- endcomment -%}
+        <div class="lp-hbh__plane">
+          <a id="lp-hbh-card-{{ section.id }}" class="lp-hbh__card" href="{{ product.url }}">
+            {%- if product.featured_image != blank -%}
+              <span class="lp-hbh__card-pic">{{ product.featured_image | image_url: width: 240 | image_tag: loading: 'eager', fetchpriority: 'low', widths: '160, 240', sizes: '80px', alt: '' }}</span>
+            {%- endif -%}
+            <span class="lp-hbh__card-body">
+              {%- if section.settings.badge_label != blank -%}<span class="lp-hbh__card-label">{{ section.settings.badge_label | escape }}</span>{%- endif -%}
+              <strong class="lp-hbh__card-name">{{ product.title | escape }}</strong>
+              {%- if section.settings.badge_text != blank -%}<span class="lp-hbh__card-text">{{ section.settings.badge_text | escape }}</span>{%- endif -%}
+              <span class="lp-hbh__card-price">{{ price | money }}</span>
+              {%- if alloc != blank -%}<span class="lp-hbh__card-note">{{ section.settings.badge_note | escape }}</span>{%- endif -%}
+            </span>
+            <span class="lp-hbh__card-go" aria-hidden="true">{% render 'lp-icon', name: 'arrow', size: 16 %}</span>
+          </a>
+          <span class="lp-hbh__line" aria-hidden="true"></span>
+          <button type="button" class="lp-hbh__pin" aria-expanded="true" aria-controls="lp-hbh-card-{{ section.id }}" aria-label="{{ product.title | escape }}"><span aria-hidden="true"></span></button>
+        </div>
+      {%- endif -%}
+    </div>
 
     <div class="container lp-hbh__inner">
       <div class="lp-hbh__copy">
@@ -92,11 +106,32 @@
 .lp-hbh__rating { display: inline-flex; align-items: center; gap: .6rem; font-size: .875rem; color: rgb(var(--lp-ink)); }
 .lp-hbh__stars { display: inline-flex; gap: 1px; color: rgb(var(--lp-amber)); }
 .lp-hbh__stars svg { fill: currentColor; }
-.lp-hbh__badge { position: absolute; z-index: 1; display: grid; justify-items: start; gap: .15rem; padding: .875rem 1.125rem; border-radius: .875rem; background: #fff; color: rgb(var(--lp-ink)); text-decoration: none; box-shadow: 0 18px 34px -24px rgb(var(--lp-ink) / .6); transition: box-shadow var(--lp-dur-2) var(--lp-ease); }
-@media (hover: hover) { .lp-hbh__badge:hover { box-shadow: 0 0 0 1.5px rgb(var(--lp-amber)), 0 18px 34px -24px rgb(var(--lp-ink) / .6); } }
-.lp-hbh__badge-label { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
-.lp-hbh__badge-price { font-family: var(--heading-font-family); font-weight: 400; font-size: clamp(1.375rem, 2.2vw, 2.125rem); line-height: 1.1; }
-.lp-hbh__badge-note { font-size: .75rem; line-height: 1.25; }
+.lp-hbh__scene { container-type: size; }
+.lp-hbh__scene picture { display: contents; }
+.lp-hbh__inner { pointer-events: none; }
+.lp-hbh__copy > * { pointer-events: auto; }
+.lp-hbh__plane { --ratio: 2.474; --fy: .46; --x: 53.3%; --y: 60.5%; --end: 42%; --dot: 1.75rem; position: absolute; right: 0; top: calc((100cqh - var(--h)) * var(--fy)); --w: max(100cqw, 100cqh * var(--ratio)); --h: calc(var(--w) / var(--ratio)); width: var(--w); height: var(--h); pointer-events: none; }
+.lp-hbh__plane > * { position: absolute; pointer-events: auto; }
+.lp-hbh__line { left: calc(var(--x) - 1px); top: var(--end); width: 2px; height: calc(var(--y) - var(--end)); background: rgb(var(--lp-amber)); pointer-events: none !important; transform-origin: 50% 100%; transition: transform var(--lp-dur-2) var(--lp-ease); }
+.lp-hbh__pin { left: calc(var(--x) - 22px); top: calc(var(--y) - 22px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
+.lp-hbh__pin > span { position: relative; display: block; width: var(--dot); height: var(--dot); border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; box-shadow: 0 0 0 3px #fff, 0 8px 16px -6px rgb(var(--lp-ink) / .6); transform: rotate(45deg); transition: transform var(--lp-dur-2) var(--lp-ease); }
+.lp-hbh__pin > span::before, .lp-hbh__pin > span::after { content: ""; position: absolute; inset: 0; margin: auto; width: 42%; height: 2px; border-radius: 1px; background: currentColor; }
+.lp-hbh__pin > span::after { transform: rotate(90deg); }
+.lp-hbh__pin:focus-visible { outline: 2px solid rgb(var(--lp-ink)); outline-offset: -2px; }
+.lp-hbh__card { bottom: calc(100% - var(--end)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .875rem; padding: .875rem; border-radius: 1.125rem; background: #fff; color: rgb(var(--lp-ink)); text-decoration: none; box-shadow: 0 22px 40px -26px rgb(var(--lp-ink) / .65); transform-origin: 60% 100%; transition: opacity var(--lp-dur-2) var(--lp-ease), transform var(--lp-dur-2) var(--lp-ease), visibility 0s, box-shadow var(--lp-dur-2) var(--lp-ease); }
+.lp-hbh__card-pic { display: block; width: 5rem; aspect-ratio: 1; overflow: hidden; border-radius: .75rem; background: #F1F1F2; }
+.lp-hbh .lp-hbh__card-pic img { position: static; width: 100%; height: 100%; object-fit: contain; }
+.lp-hbh__card-body { display: grid; justify-items: start; gap: .2rem; }
+.lp-hbh__card-label { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.lp-hbh__card-name { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
+.lp-hbh__card-text { font-size: .8125rem; line-height: 1.35; }
+.lp-hbh__card-price { margin-block-start: .125rem; font-family: var(--heading-font-family); font-size: 1.5rem; line-height: 1.1; }
+.lp-hbh__card-note { font-size: .75rem; line-height: 1.25; }
+.lp-hbh__card-go { display: grid; place-items: center; align-self: end; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; }
+@media (hover: hover) { .lp-hbh__card:hover { box-shadow: 0 0 0 1.5px rgb(var(--lp-amber)), 0 22px 40px -26px rgb(var(--lp-ink) / .65); } }
+.lp-hbh__plane:has(.lp-hbh__pin[aria-expanded="false"]) .lp-hbh__card { opacity: 0; visibility: hidden; transform: translateY(8px) scale(.97); transition: opacity var(--lp-dur-2) var(--lp-ease), transform var(--lp-dur-2) var(--lp-ease), visibility 0s var(--lp-dur-2); }
+.lp-hbh__plane:has(.lp-hbh__pin[aria-expanded="false"]) .lp-hbh__line { transform: scaleY(0); }
+.lp-hbh__pin[aria-expanded="false"] > span { transform: none; }
 .lp-hbh__trust { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; margin: 0; padding: clamp(.75rem, 1.4vw, 1.25rem) 0 clamp(1.5rem, 2.6vw, 2.5rem); list-style: none; }
 .lp-hbh__trust li { display: inline-flex; align-items: center; gap: .6rem; font-size: clamp(.875rem, 1.1vw, 1rem); font-weight: 600; color: rgb(var(--lp-ink)); white-space: nowrap; }
 .lp-hbh__trust svg { flex: none; color: rgb(var(--lp-amber)); }
@@ -106,14 +141,13 @@
   .lp-hbh__scene img { object-fit: cover; object-position: 100% 46%; }
   .lp-hbh__inner { position: relative; display: grid; align-items: center; height: 100%; }
   .lp-hbh__copy { width: 44%; padding-block-end: clamp(1rem, 2.4vw, 2.25rem); }
-  .lp-hbh__badge { inset: 15% auto auto 48.5%; }
+  .lp-hbh__card { left: calc(var(--x) - 11.5rem); width: 20.5rem; }
 }
 @media (max-width: 999px) {
   .lp-hbh__stage { display: grid; background: #fff; overflow: visible; }
   .lp-hbh__scene { position: relative; overflow: hidden; aspect-ratio: 390 / 250; }
   .lp-hbh__scene img { height: 100%; object-fit: cover; object-position: 50% 50%; }
   .lp-hbh__scene { grid-area: 1 / 1 / 2 / 2; }
-  .lp-hbh__badge { display: none; }
   .lp-hbh__copy { gap: .5rem; padding-block: .625rem 0; }
   .lp-hbh h1.lp-hbh__title { font-size: clamp(2.25rem, 10.3vw, 2.75rem); }
   .lp-hbh__text { font-size: .9375rem; line-height: 1.45; }
@@ -123,7 +157,24 @@
   .lp-hbh__trust li { align-items: center; gap: .4rem; font-size: .75rem; line-height: 1.25; white-space: normal; }
   .lp-hbh__trust svg { width: 18px; height: 18px; }
 }
+@media (max-width: 1279px) {
+  .lp-hbh__card { left: calc(var(--x) - 5rem); width: 12.5rem; grid-template-columns: minmax(0, 1fr); }
+  .lp-hbh__card-go { position: absolute; top: .875rem; right: .875rem; }
+  .lp-hbh__card-note { white-space: nowrap; }
+  .lp-hbh__card-label { max-width: 7.5rem; }
+  .lp-hbh__card-pic, .lp-hbh__card-text { display: none; }
+}
+@media (max-width: 699px) {
+  .lp-hbh__plane { --ratio: 1.56; --fy: .5; --x: 43.1%; --y: 65.8%; --end: 42%; --dot: 1.375rem; }
+  .lp-hbh__card { left: .75rem; right: calc(100% - var(--x) - 1.125rem); width: auto; gap: .25rem; padding: .625rem .625rem .625rem .75rem; border-radius: .875rem; }
+  .lp-hbh__card-label { display: none; }
+  .lp-hbh__card-body { gap: .1rem; }
+  .lp-hbh__card-name { font-size: .9375rem; }
+  .lp-hbh__card-price { font-size: 1.25rem; }
+  .lp-hbh__card-go { top: .625rem; right: .625rem; width: 1.75rem; height: 1.75rem; }
+}
 @media (min-width: 700px) and (max-width: 999px) {
+  .lp-hbh__plane { --fy: .5; }
   .lp-hbh__scene { aspect-ratio: 2 / 1; }
   .lp-hbh__scene img { object-position: 100% 50%; }
   .lp-hbh__copy { padding-block: 1.5rem .5rem; }
@@ -132,8 +183,15 @@
   .lp-hbh__trust { padding-block: 1rem 2rem; }
   .lp-hbh__trust li { font-size: .9375rem; }
 }
-@media (prefers-reduced-motion: reduce) { .lp-hbh__badge, .lp-hbh__cta svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-hbh__card, .lp-hbh__line, .lp-hbh__pin > span, .lp-hbh__cta svg { transition: none !important; } }
 {% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    const pin = event.target.closest('.lp-hbh__pin');
+    if (pin) pin.setAttribute('aria-expanded', String(pin.getAttribute('aria-expanded') !== 'true'));
+  });
+{% endjavascript %}
 
 {% schema %}
 {
@@ -147,9 +205,10 @@
     { "type": "url", "id": "button_url", "label": "Button link" },
     { "type": "inline_richtext", "id": "rating_text", "label": "Rating text", "info": "[reviews] is the live LAMININE review count, [rating] its live average." },
     { "type": "text", "id": "image_alt", "label": "Scene description", "default": "LAMININE bottle and an egg on a white stage in soft window light" },
-    { "type": "header", "content": "Price badge" },
+    { "type": "header", "content": "Product card pointing at the bottle" },
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "text", "id": "badge_label", "label": "Label", "default": "Our best seller" },
+    { "type": "text", "id": "badge_text", "label": "Short benefit", "info": "Shown from 1280 px wide." },
     { "type": "text", "id": "badge_note", "label": "Note under the price", "default": "with Subscribe & Save" }
   ],
   "blocks": [

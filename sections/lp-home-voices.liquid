@@ -1,0 +1,81 @@
+{%- comment -%}
+  Homepage B (A/B test): customer videos with their heading in one section, so the heading sits close to the videos
+  it introduces and the eye runs eyebrow, heading, faces, link down one centre line. Holds an app block (Tolstoy).
+  Tolstoy writes card sizes inline (112px wide on a phone); the mobile rules below enlarge them for this section only
+  so the next video is cut at the screen edge. Tolstoy's own dashboard setting would change homepage A as well.
+{%- endcomment -%}
+{%- capture lp_reviews -%}{%- render 'lp-review-count', live: true -%}{%- endcapture -%}
+<section class="lp-voices" aria-labelledby="lp-voices-title-{{ section.id }}">
+  <div class="container">
+    <header class="lp-voices__head">
+      {%- if lp_reviews != blank and section.settings.eyebrow != blank -%}
+        <p class="lp-eyebrow">{{ section.settings.eyebrow | escape | replace: '[reviews]', lp_reviews }}</p>
+      {%- elsif section.settings.eyebrow_fallback != blank -%}
+        <p class="lp-eyebrow">{{ section.settings.eyebrow_fallback | escape }}</p>
+      {%- endif -%}
+      <h2 id="lp-voices-title-{{ section.id }}" class="h2 lp-voices__title">{{ section.settings.heading }}</h2>
+    </header>
+
+    <div class="lp-voices__media">
+      {%- for block in section.blocks -%}
+        {%- render block -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+      <p class="lp-voices__more">
+        <a href="{{ section.settings.link_url }}" class="lp-voices__link">
+          <span>{{ section.settings.link_label | escape }}</span>
+          {% render 'lp-icon', name: 'arrow', size: 18 %}
+        </a>
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.lp-voices { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: rgb(var(--lp-page)); }
+.lp-voices__head { display: grid; justify-items: center; gap: .75rem; max-width: 40rem; margin: 0 auto clamp(1.5rem, 2.6vw, 2.25rem); text-align: center; }
+.lp-voices__head > * { margin: 0; }
+.lp-voices__title em { font-style: normal; color: rgb(var(--lp-amber)); }
+.lp-voices__more { display: flex; justify-content: center; margin: clamp(1.25rem, 2vw, 1.75rem) 0 0; }
+.lp-voices__link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; color: rgb(var(--lp-ink)); text-decoration: underline; text-decoration-color: rgb(var(--lp-ink) / .25); text-underline-offset: 5px; transition: text-decoration-color var(--lp-dur-2) var(--lp-ease); }
+.lp-voices__link svg { color: rgb(var(--lp-amber)); transition: transform var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-voices__link:hover { text-decoration-color: rgb(var(--lp-amber)); } .lp-voices__link:hover svg { transform: translateX(4px); } }
+.lp-voices__link:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 4px; border-radius: 4px; }
+
+.lp-voices tolstoy-carousel { display: block; margin: 0 !important; width: 100% !important; }
+.lp-voices .carousel-row { margin-block: 0 !important; }
+.lp-voices .carousel-card, .lp-voices .carousel-card > button:first-child { border: 0 !important; border-radius: var(--lp-radius-sm) !important; }
+.lp-voices .carousel-card > button:first-child { box-shadow: 0 12px 28px -18px rgb(var(--lp-ink) / .55); }
+.lp-voices .carousel-arrow { width: 44px !important; height: 44px !important; border-radius: 50%; background: #fff !important; box-shadow: 0 0 0 1px var(--lp-hairline), 0 6px 16px -8px rgb(var(--lp-ink) / .35); color: rgb(var(--lp-ink)); transition: box-shadow var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-voices .carousel-arrow:hover { box-shadow: 0 0 0 1px rgb(var(--lp-amber)), 0 6px 16px -8px rgb(var(--lp-ink) / .35); } }
+.lp-voices .carousel-arrow-slot { width: 44px !important; flex: none; }
+
+@media (max-width: 699px) {
+  .lp-voices__media { margin-inline: calc(-1 * var(--container-gutter, 20px)); }
+  .lp-voices .carousel-row { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .lp-voices .carousel-media-row { gap: 0 !important; }
+  .lp-voices .carousel-arrow-slot { display: none !important; }
+  .lp-voices .carousel-track { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 58%; gap: .75rem !important; padding-inline: var(--container-gutter, 20px); scroll-padding-inline: var(--container-gutter, 20px); scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .lp-voices .carousel-track::-webkit-scrollbar { display: none; }
+  .lp-voices .carousel-card { width: auto !important; height: auto !important; aspect-ratio: 9 / 16; scroll-snap-align: start; }
+  .lp-voices .carousel-card > button:first-child { height: 100% !important; }
+  .lp-voices .carousel-play { top: 50% !important; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP Home videos",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "[reviews] becomes the live LAMININE review count.", "default": "[reviews]+ verified LAMININE reviews" },
+    { "type": "text", "id": "eyebrow_fallback", "label": "Eyebrow without a review count", "default": "Verified reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap words in <em> to colour them.", "default": "Hear it from <em>our customers</em>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read all reviews" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "LP Home videos" }]
+}
+{% endschema %}

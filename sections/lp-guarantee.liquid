@@ -3,7 +3,11 @@
     <div class="lp-guarantee__card{% if section.settings.image != blank %} lp-guarantee__card--media{% endif %}">
       {%- if section.settings.image != blank -%}
         <figure class="lp-guarantee__media" data-lp-reveal>
-          {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400,480,560,640,720,800,900,1000,1100,1200,1320,1440,1600', sizes: '(min-width: 1000px) 45vw, (min-resolution: 3dppx) 67vw, 100vw', class: 'lp-guarantee__img' }}
+          {%- if section.settings.image_asset != blank -%}
+            <img class="lp-guarantee__img" src="{{ section.settings.image_asset | append: '-800.webp' | asset_url }}" srcset="{{ section.settings.image_asset | append: '-800.webp' | asset_url }} 800w, {{ section.settings.image_asset | append: '-1000.webp' | asset_url }} 1000w, {{ section.settings.image_asset | append: '-1400.webp' | asset_url }} 1400w" sizes="(min-width: 1000px) 480px, (min-resolution: 3dppx) 80vw, 95vw" width="1400" height="1400" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+          {%- else -%}
+            {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400,480,560,640,720,800,900,1000,1100,1200,1320,1440,1600', sizes: '(min-width: 1000px) 45vw, (min-resolution: 3dppx) 67vw, 100vw', class: 'lp-guarantee__img' }}
+          {%- endif -%}
           {%- if section.settings.caption != blank -%}<figcaption class="lp-guarantee__caption">{{ section.settings.caption | escape }}</figcaption>{%- endif -%}
         </figure>
       {%- endif -%}
@@ -90,6 +94,8 @@
   "tag": "div",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Theme image (draft)", "info": "Name of a picture in the theme, used instead of the image above." },
+    { "type": "text", "id": "image_alt", "label": "Theme image description" },
     { "type": "text", "id": "caption", "label": "Image caption" },
     { "type": "inline_richtext", "id": "rating_text", "label": "Rating text" },
     { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },

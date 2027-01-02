@@ -1,0 +1,130 @@
+{%- comment -%}
+  Homepage B (A/B test): what makes LAMININE different, read at a glance: a short lead, a vertical flow of steps (icon
+  disc, title, one sentence, joined by a dotted line) and one proof line with the link to the studies, beside the formula photo and its
+  caption. Trust facts the hero already shows are not repeated. One reveal, on the photo only.
+{%- endcomment -%}
+<section class="lp-mech" aria-labelledby="lp-mech-title-{{ section.id }}">
+  <div class="container lp-mech__grid">
+    <figure class="lp-mech__figure">
+      <div class="lp-mech__media" data-lp-reveal>
+        {%- if section.settings.image != blank -%}
+          {%- if section.settings.image_asset != blank -%}
+            <img class="lp-mech__img" src="{{ section.settings.image_asset | append: '-800.webp' | asset_url }}" srcset="{{ section.settings.image_asset | append: '-800.webp' | asset_url }} 800w, {{ section.settings.image_asset | append: '-1000.webp' | asset_url }} 1000w, {{ section.settings.image_asset | append: '-1400.webp' | asset_url }} 1400w" sizes="(min-width: 1000px) 42vw, (min-resolution: 3dppx) 80vw, 95vw" width="1400" height="1400" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+          {%- else -%}
+            {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 1000px) 42vw, (min-resolution: 3dppx) 67vw, 100vw', widths: '480,560,640,720,800,900,1000,1100,1200,1320,1440,1600', class: 'lp-mech__img' }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'lp-mech__img' }}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.caption != blank -%}<figcaption class="lp-mech__caption">{{ section.settings.caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+
+    <div class="lp-mech__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="lp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="lp-mech-title-{{ section.id }}" class="h1 lp-mech__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="lp-mech__lead">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ol class="lp-mech__flow" role="list">
+          {%- for block in section.blocks -%}
+            <li class="lp-mech__step" {{ block.shopify_attributes }}>
+              <span class="lp-mech__disc">{%- render 'lp-line-icon', name: block.settings.icon -%}</span>
+              <div class="lp-mech__step-body">
+                <h3 class="lp-mech__step-title">{{ block.settings.title | escape }}</h3>
+                {%- if block.settings.text != blank -%}<p class="lp-mech__step-text">{{ block.settings.text | escape }}</p>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      {%- if section.settings.proof != blank -%}
+        <div class="lp-mech__proof">
+          <span class="lp-mech__proof-icon">{%- render 'lp-line-icon', name: 'flask' -%}</span>
+          <p class="lp-mech__proof-text">{{ section.settings.proof }}</p>
+          {%- if section.settings.button_label != blank -%}
+            <a href="{{ section.settings.button_url }}" class="lp-mech__link">
+              <span>{{ section.settings.button_label | escape }}</span>
+              {% render 'lp-icon', name: 'arrow', size: 18 %}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.disclaimer != blank -%}
+    <div class="container"><p class="lp-mech__disclaimer">{{ section.settings.disclaimer | escape }}</p></div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+.lp-mech { padding-block: var(--lp-section-gap); background: rgb(var(--lp-page)); }
+.lp-mech__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: center; }
+@media (min-width: 1000px) { .lp-mech__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.lp-mech__figure { margin: 0; display: grid; gap: .75rem; }
+.lp-mech__media { border-radius: var(--lp-radius-lg); overflow: hidden; aspect-ratio: 1; background: rgb(var(--lp-sand)); }
+@media (max-width: 699px) { .lp-mech__media { aspect-ratio: 4 / 3; } }
+.lp-mech__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp-mech__caption { font-size: .8125rem; color: rgb(var(--lp-muted)); text-align: center; }
+.lp-mech__copy { display: grid; gap: 1rem; justify-items: start; max-width: 36rem; }
+.lp-mech__copy > * { margin: 0; }
+.lp-mech__title em { font-style: normal; color: rgb(var(--lp-amber)); }
+.lp-mech__lead { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; color: rgb(var(--lp-ink) / .8); }
+.lp-mech__lead p { margin: 0; }
+.lp-mech__flow { --lp-disc: 3rem; --lp-flow-gap: 1.375rem; display: grid; gap: var(--lp-flow-gap); width: 100%; margin: clamp(.5rem, 1vw, .75rem) 0 0; padding: 0; list-style: none; }
+.lp-mech__step { position: relative; display: grid; grid-template-columns: var(--lp-disc) minmax(0, 1fr); align-items: start; column-gap: 1.125rem; }
+.lp-mech__step:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--lp-disc) / 2 - 1px); top: calc(var(--lp-disc) + .4rem); bottom: calc(-1 * var(--lp-flow-gap) + .4rem); border-left: 2px dotted rgb(var(--lp-amber)); }
+.lp-mech__disc { display: grid; place-items: center; width: var(--lp-disc); height: var(--lp-disc); border-radius: 50%; background: rgb(var(--lp-amber)); color: #1F1E20; box-shadow: 0 10px 22px -10px rgb(var(--lp-amber) / .75), inset 0 1px 0 rgb(255 255 255 / .35); }
+.lp-mech__disc svg { width: 1.45rem; height: 1.45rem; }
+.lp-mech__step-body { display: grid; gap: .2rem; padding-block-start: .3rem; }
+.lp-mech h3.lp-mech__step-title { margin: 0; font-family: var(--text-font-family); font-size: clamp(1rem, 1.2vw, 1.0625rem); font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: rgb(var(--lp-ink)); }
+.lp-mech__step-text { margin: 0; font-size: .9375rem; line-height: 1.5; color: rgb(var(--lp-ink) / .72); max-width: 32rem; }
+.lp-mech__proof { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .25rem .875rem; width: 100%; margin-block-start: clamp(.75rem, 1.5vw, 1.25rem); padding: 1rem 1.25rem; border-radius: var(--lp-radius); background: rgb(var(--lp-sand)); }
+.lp-mech__proof-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; color: rgb(var(--lp-ink)); grid-row: span 2; }
+.lp-mech__proof-icon svg { width: 1.25rem; height: 1.25rem; }
+.lp-mech__proof-text { margin: 0; font-size: .9375rem; line-height: 1.45; color: rgb(var(--lp-ink) / .85); }
+.lp-mech__proof-text strong { font-weight: 700; color: rgb(var(--lp-ink)); }
+.lp-mech__link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-block: -.6rem; font-size: .9375rem; font-weight: 600; color: rgb(var(--lp-ink)); text-decoration: underline; text-decoration-color: rgb(var(--lp-ink) / .25); text-underline-offset: 4px; }
+.lp-mech__link svg { color: rgb(var(--lp-amber)); transition: transform var(--lp-dur-2) var(--lp-ease); }
+@media (hover: hover) { .lp-mech__link:hover { text-decoration-color: rgb(var(--lp-amber)); } .lp-mech__link:hover svg { transform: translateX(4px); } }
+.lp-mech__link:focus-visible { outline: 2px solid rgb(var(--lp-amber-deep)); outline-offset: 4px; border-radius: 4px; }
+.lp-mech__disclaimer { margin: clamp(2rem, 3.5vw, 3rem) auto 0; font-size: .75rem; line-height: 1.5; text-align: center; color: rgb(var(--lp-muted)); text-wrap: balance; }
+@media (max-width: 699px) {
+  .lp-mech__flow { --lp-disc: 2.75rem; --lp-flow-gap: 1.125rem; }
+  .lp-mech__step { column-gap: .875rem; }
+  .lp-mech__disc svg { width: 1.3rem; height: 1.3rem; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP Home mechanism",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Theme image (draft)", "info": "Name of a picture in the theme, used instead of the image above." },
+    { "type": "text", "id": "image_alt", "label": "Theme image description" },
+    { "type": "text", "id": "caption", "label": "Image caption" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in <em> to colour it.", "default": "What makes LAMININE <em>different</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "inline_richtext", "id": "proof", "label": "Proof line", "info": "Shown in a small panel with a flask icon and the link. Bold the key words." },
+    { "type": "text", "id": "button_label", "label": "Link label" },
+    { "type": "url", "id": "button_url", "label": "Link" },
+    { "type": "text", "id": "disclaimer", "label": "Disclaimer" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "egg", "options": [{"value": "energy", "label": "Energy"}, {"value": "sleep", "label": "Sleep"}, {"value": "clarity", "label": "Clarity"}, {"value": "vitality", "label": "Vitality"}, {"value": "immunity", "label": "Immunity"}, {"value": "daylight", "label": "Daylight"}, {"value": "egg", "label": "Egg"}, {"value": "dna", "label": "Dna"}, {"value": "sprout", "label": "Sprout"}, {"value": "flask", "label": "Flask"}] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Egg Extract" },
+        { "type": "text", "id": "text", "label": "One sentence", "default": "Fertilized Avian Egg Extract, exclusive to LifePharm." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "LP Home mechanism" }]
+}
+{% endschema %}
